@@ -3326,7 +3326,7 @@
 		)
 		(uuid "2d555430-73da-54b7-8b65-6a7d9c4622c3")
 	)
-	(text "PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\nStagger capacitor, ports 1..4: none / 100n / 220n / 470n.\nHigh level 3.3 V x 100k / 110k = 3.0 V (LDO EN needs >= 1.0 V).\nHold a port off for >= 1 s when power-cycling a tuner.\nKeep a ROOT port (this whole hub) off for >= 100 ms: the PRTPWR\npins are BC_EN straps read when this hub leaves reset, and a\nstagger capacitor that is still charged could read as 1\n(docs/footprints/usb.md section 6.5)."
+	(text "PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\nStagger capacitor, ports 1..4: none / 10n / 22n / 100n\n(tau 0 / 1 / 2.2 / 10 ms with the 100k series resistor).\nRn9x 10k sits AT THE HUB PIN: it is the BC_EN strap (= 0).\nA charged stagger capacitor puts <= 0.30 V on the strap pin\n(3.3 V x 10k / 110k; VIL = 0.8 V), so the strap always reads 0.\nHigh level at the LDO EN pin: 3.3 V (EN current 10 nA).\nHold a port off for >= 1 s when power-cycling a tuner."
 		(exclude_from_sim no)
 		(at 63.5 162.56 0)
 		(effects
@@ -3857,6 +3857,16 @@
 		)
 		(uuid "4adc535d-a676-571f-ab7f-529924a43d1a")
 	)
+	(label "PRTPWR1"
+		(at 31.75 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "29c962b7-5e22-569a-94a4-5ed326e1ff03")
+	)
 	(label "+3V3_HUB2"
 		(at 31.75 170.18 180)
 		(effects
@@ -3886,6 +3896,16 @@
 			(justify right bottom)
 		)
 		(uuid "5e92bdcb-2e56-5562-8ecf-fbf6466735a5")
+	)
+	(label "PRTPWR2"
+		(at 31.75 185.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4d9b2c5a-f54c-5e1e-981e-16d1e4f64b56")
 	)
 	(label "+3V3_HUB2"
 		(at 31.75 205.74 180)
@@ -3917,6 +3937,16 @@
 		)
 		(uuid "94108741-5ce9-56ed-9007-683c0c5187d6")
 	)
+	(label "PRTPWR3"
+		(at 31.75 220.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ec5b7b6e-a6e5-58d1-b612-d7f130a92ee9")
+	)
 	(label "+3V3_HUB2"
 		(at 31.75 241.3 180)
 		(effects
@@ -3946,6 +3976,16 @@
 			(justify right bottom)
 		)
 		(uuid "267d8ce8-69ea-5050-a14b-25929a1f0df0")
+	)
+	(label "PRTPWR4"
+		(at 77.47 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "da0bedde-cc21-5df1-8e46-63d3e3b0ed76")
 	)
 	(global_label "USB_T5_N"
 		(shape passive)
@@ -4127,26 +4167,6 @@
 			)
 		)
 	)
-	(global_label "PWR_EN_5"
-		(shape passive)
-		(at 31.75 162.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1d5aa024-3156-50f1-938f-913ed0a4db04")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.75 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "PWR_EN_6"
 		(shape passive)
 		(at 44.45 177.8 0)
@@ -4159,26 +4179,6 @@
 		(uuid "b4032863-d05c-5b70-b8aa-4aef87325a8d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "PWR_EN_6"
-		(shape passive)
-		(at 31.75 185.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a5593378-15c5-5af7-99f5-8d70f50e0478")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.75 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4229,26 +4229,6 @@
 	)
 	(global_label "PWR_EN_7"
 		(shape passive)
-		(at 31.75 220.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "46a477e4-01e7-5334-98d9-2a93c9d84bb5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.75 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "PWR_EN_7"
-		(shape passive)
 		(at 31.75 231.14 180)
 		(effects
 			(font
@@ -4279,26 +4259,6 @@
 		(uuid "92a1d6fa-9c73-5336-b846-92deadf3f98d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 248.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "PWR_EN_8"
-		(shape passive)
-		(at 77.47 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a89a0283-6ec0-5d3f-9b85-d9987b64ce3b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 77.47 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8058,7 +8018,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 38.1 157.456 90)
 			(effects
 				(font
@@ -8084,7 +8044,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1 % 0402"
+		(property "Description" "Resistor 100k 1 % 0402"
 			(at 38.1 154.94 0)
 			(effects
 				(font
@@ -8093,7 +8053,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25741"
 			(at 38.1 154.94 0)
 			(effects
 				(font
@@ -8102,7 +8062,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF1003TCE"
 			(at 38.1 154.94 0)
 			(effects
 				(font
@@ -8218,7 +8178,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 38.1 165.076 90)
 			(effects
 				(font
@@ -8244,7 +8204,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1 % 0402"
+		(property "Description" "Resistor 10k 1 % 0402"
 			(at 38.1 162.56 0)
 			(effects
 				(font
@@ -8253,7 +8213,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 38.1 162.56 0)
 			(effects
 				(font
@@ -8262,7 +8222,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "0402WGF1002TCE"
 			(at 38.1 162.56 0)
 			(effects
 				(font
@@ -8406,7 +8366,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 38.1 180.316 90)
 			(effects
 				(font
@@ -8432,7 +8392,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1 % 0402"
+		(property "Description" "Resistor 100k 1 % 0402"
 			(at 38.1 177.8 0)
 			(effects
 				(font
@@ -8441,7 +8401,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25741"
 			(at 38.1 177.8 0)
 			(effects
 				(font
@@ -8450,7 +8410,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF1003TCE"
 			(at 38.1 177.8 0)
 			(effects
 				(font
@@ -8566,7 +8526,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 38.1 187.936 90)
 			(effects
 				(font
@@ -8592,7 +8552,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1 % 0402"
+		(property "Description" "Resistor 10k 1 % 0402"
 			(at 38.1 185.42 0)
 			(effects
 				(font
@@ -8601,7 +8561,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 38.1 185.42 0)
 			(effects
 				(font
@@ -8610,7 +8570,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "0402WGF1002TCE"
 			(at 38.1 185.42 0)
 			(effects
 				(font
@@ -8726,7 +8686,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "10n"
 			(at 38.1 199.112 90)
 			(effects
 				(font
@@ -8752,7 +8712,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 100 nF 16 V X7R 10 % 0402"
+		(property "Description" "MLCC 10 nF 50 V X7R 10 % 0402 (PWR_EN stagger, port 2)"
 			(at 38.1 195.58 0)
 			(effects
 				(font
@@ -8761,7 +8721,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C15195"
 			(at 38.1 195.58 0)
 			(effects
 				(font
@@ -8770,7 +8730,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 38.1 195.58 0)
 			(effects
 				(font
@@ -8914,7 +8874,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 38.1 215.876 90)
 			(effects
 				(font
@@ -8940,7 +8900,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1 % 0402"
+		(property "Description" "Resistor 100k 1 % 0402"
 			(at 38.1 213.36 0)
 			(effects
 				(font
@@ -8949,7 +8909,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25741"
 			(at 38.1 213.36 0)
 			(effects
 				(font
@@ -8958,7 +8918,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF1003TCE"
 			(at 38.1 213.36 0)
 			(effects
 				(font
@@ -9074,7 +9034,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 38.1 223.496 90)
 			(effects
 				(font
@@ -9100,7 +9060,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1 % 0402"
+		(property "Description" "Resistor 10k 1 % 0402"
 			(at 38.1 220.98 0)
 			(effects
 				(font
@@ -9109,7 +9069,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 38.1 220.98 0)
 			(effects
 				(font
@@ -9118,7 +9078,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "0402WGF1002TCE"
 			(at 38.1 220.98 0)
 			(effects
 				(font
@@ -9234,7 +9194,7 @@
 				)
 			)
 		)
-		(property "Value" "220n"
+		(property "Value" "22n"
 			(at 38.1 234.672 90)
 			(effects
 				(font
@@ -9260,7 +9220,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 220 nF 16 V X7R 10 % 0402 (PWR_EN stagger, port 3)"
+		(property "Description" "MLCC 22 nF 50 V X7R 10 % 0402 (PWR_EN stagger, port 3)"
 			(at 38.1 231.14 0)
 			(effects
 				(font
@@ -9269,7 +9229,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C16772"
+		(property "LCSC" "C1532"
 			(at 38.1 231.14 0)
 			(effects
 				(font
@@ -9278,7 +9238,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B224KO5NNNC"
+		(property "MPN" "0402B223K500NT"
 			(at 38.1 231.14 0)
 			(effects
 				(font
@@ -9287,7 +9247,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 38.1 231.14 0)
 			(effects
 				(font
@@ -9422,7 +9382,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 38.1 251.436 90)
 			(effects
 				(font
@@ -9448,7 +9408,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1 % 0402"
+		(property "Description" "Resistor 100k 1 % 0402"
 			(at 38.1 248.92 0)
 			(effects
 				(font
@@ -9457,7 +9417,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25741"
 			(at 38.1 248.92 0)
 			(effects
 				(font
@@ -9466,7 +9426,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF1003TCE"
 			(at 38.1 248.92 0)
 			(effects
 				(font
@@ -9582,7 +9542,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 83.82 149.836 90)
 			(effects
 				(font
@@ -9608,7 +9568,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1 % 0402"
+		(property "Description" "Resistor 10k 1 % 0402"
 			(at 83.82 147.32 0)
 			(effects
 				(font
@@ -9617,7 +9577,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 83.82 147.32 0)
 			(effects
 				(font
@@ -9626,7 +9586,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "0402WGF1002TCE"
 			(at 83.82 147.32 0)
 			(effects
 				(font
@@ -9742,7 +9702,7 @@
 				)
 			)
 		)
-		(property "Value" "470n"
+		(property "Value" "100n"
 			(at 83.82 161.012 90)
 			(effects
 				(font
@@ -9768,7 +9728,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 470 nF 10 V X5R 10 % 0402 (PWR_EN stagger, port 4)"
+		(property "Description" "MLCC 100 nF 16 V X7R 10 % 0402"
 			(at 83.82 157.48 0)
 			(effects
 				(font
@@ -9777,7 +9737,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C47339"
+		(property "LCSC" "C1525"
 			(at 83.82 157.48 0)
 			(effects
 				(font
@@ -9786,7 +9746,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05A474KP5NNNC"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 83.82 157.48 0)
 			(effects
 				(font

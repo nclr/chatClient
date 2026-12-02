@@ -9,8 +9,8 @@ Sheet instance "USB" (references 300-399).  Four pages:
 Authority: docs/research/03_usb_hub.md section 3, as amended by docs/ARCHITECTURE.md rulings U1-U6:
     U1  3 x USB2514BI-AEZG-TR (C58940); one 24 MHz crystal per hub; no external 1 M across the crystals
     U2  no TPS2051B switches, bleed resistors or their capacitors; each leaf OCS_N1..4 has 10 k to that hub's 3.3 V
-    U3  leaf PRTPWRn -> 10 k -> PWR_EN_n; capacitor PWR_EN_n to GND: none / 100 n / 220 n / 470 n for ports 1..4;
-        100 k pull-down on every PWR_EN_n
+    U3  (as re-ruled, ARCHITECTURE section 6, S2) leaf PRTPWRn has 10 k to GND directly at the hub pin;
+        PRTPWRn -> 100 k -> PWR_EN_n; capacitor PWR_EN_n to GND: none / 10 n / 22 n / 100 n for ports 1..4
     U4  reset chain, VBUS sensing, connector, ESD array, choke as spec 03; plus a 22 k VBUS bleed (R307, see below)
     U5  leaf A ports 1-4 = T1-T4, leaf B ports 1-4 = T5-T8
 
@@ -40,10 +40,10 @@ would never leave reset.  Across C301 it does what the ruling asks: the 1 uF on 
 19.5 k x 1 uF = 19.5 ms instead of 168 ms.  Numbers: docs/footprints/usb.md section 6
 (script design/standalone/usb/tools/usb_calc.py).
 
-Known consequence of ruling U3 (reported, not changed): the leaf PRTPWR pins are also the BC_EN straps, read when
-the leaf leaves reset.  A stagger capacitor still charged at that moment (leaf reset shorter than about 35 ms with
-the port powered) can be read as BC_EN = 1 through the 10 k series resistor; the port is then powered permanently
-until the next clean reset.  docs/footprints/usb.md section 6.5.
+Ruling U3 as first written (10 k series, 100 k and up to 470 nF on the PWR_EN side) let a charged stagger
+capacitor be read as BC_EN = 1 when a leaf left reset.  The re-ruled network removes that: with 10 k to GND at
+the pin and 100 k in series, a capacitor charged to 3.3 V puts at most 3.3 V x 10k / 110k = 0.30 V on the strap
+pin (VIL 0.8 V).  History and the old numbers: docs/footprints/usb.md section 6.5.
 """
 
 # ---- USB2514B/Bi pin list, transcribed from MCHP Fig. 3-3 and Table 3-1 (numbers) / Table 3-2 (names).
@@ -63,7 +63,7 @@ HUB_PIN = {
 HUB_SUPPLY = (5, 10, 15, 23, 29, 36)          # VDDA33 x 4, VDD33 x 2: one 100 nF each
 # downstream port k -> (D- pin, D+ pin, PRTPWR pin, OCS_N pin)        MCHP Table 3-1
 HUB_PORT = {1: (1, 2, 12, 13), 2: (3, 4, 16, 17), 3: (6, 7, 18, 19), 4: (8, 9, 20, 21)}
-STAGGER = {1: None, 2: 'usb_c_100n', 3: 'usb_c_220n', 4: 'usb_c_470n'}      # ARCHITECTURE U3
+STAGGER = {1: None, 2: 'usb_c_10n', 3: 'usb_c_22n', 4: 'usb_c_100n'}        # ARCHITECTURE U3 as re-ruled (S2)
 
 
 def _hub(sh, ref, nets):
@@ -142,18 +142,18 @@ def _leaf(design, name, title, hub_ref, y_ref, base, c_en, tuners, x_tag):
     sh.block('Port power control and over-current pull-ups (ARCHITECTURE U2, U3)')
     for k, t in zip((1, 2, 3, 4), tuners):
         sh.two(r(11 + k), 'usb_r_10k', rail, f'OCS_N{k}')                    # U2: OCS_N inactive
-        sh.two(f'R{380 + t}', 'usb_r_10k', f'PRTPWR{k}', f'PWR_EN_{t}')      # U3: series 10 k
-        sh.two(f'R{390 + t}', 'usb_r_100k', f'PWR_EN_{t}', 'GND')            # U3: pull-down
+        sh.two(f'R{380 + t}', 'usb_r_100k', f'PRTPWR{k}', f'PWR_EN_{t}')     # U3: series 100 k
+        sh.two(f'R{390 + t}', 'usb_r_10k', f'PRTPWR{k}', 'GND')              # U3: strap pull-down AT THE HUB PIN
         if STAGGER[k]:
             sh.two(f'C{380 + t}', STAGGER[k], f'PWR_EN_{t}', 'GND')          # U3: stagger
     sh.note('PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\n'
-            'Stagger capacitor, ports 1..4: none / 100n / 220n / 470n.\n'
-            'High level 3.3 V x 100k / 110k = 3.0 V (LDO EN needs >= 1.0 V).\n'
-            'Hold a port off for >= 1 s when power-cycling a tuner.\n'
-            'Keep a ROOT port (this whole hub) off for >= 100 ms: the PRTPWR\n'
-            'pins are BC_EN straps read when this hub leaves reset, and a\n'
-            'stagger capacitor that is still charged could read as 1\n'
-            '(docs/footprints/usb.md section 6.5).')
+            'Stagger capacitor, ports 1..4: none / 10n / 22n / 100n\n'
+            '(tau 0 / 1 / 2.2 / 10 ms with the 100k series resistor).\n'
+            'Rn9x 10k sits AT THE HUB PIN: it is the BC_EN strap (= 0).\n'
+            'A charged stagger capacitor puts <= 0.30 V on the strap pin\n'
+            '(3.3 V x 10k / 110k; VIL = 0.8 V), so the strap always reads 0.\n'
+            'High level at the LDO EN pin: 3.3 V (EN current 10 nA).\n'
+            'Hold a port off for >= 1 s when power-cycling a tuner.')
     return sh
 
 

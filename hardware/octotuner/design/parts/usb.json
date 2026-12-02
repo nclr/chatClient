@@ -122,25 +122,25 @@
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
     "note": "jlc.py 2026-12-02: C1525 CL05B104KO5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 37100438. Shared with tuner / RF."
   },
-  "usb_c_220n": {
-    "mpn": "CL05B224KO5NNNC",
-    "lcsc": "C16772",
-    "value": "220n",
+  "usb_c_10n": {
+    "mpn": "CL05B103KB5NNNC",
+    "lcsc": "C15195",
+    "value": "10n",
     "manufacturer": "Samsung Electro-Mechanics",
-    "description": "MLCC 220 nF 16 V X7R 10 % 0402 (PWR_EN stagger, port 3)",
+    "description": "MLCC 10 nF 50 V X7R 10 % 0402 (PWR_EN stagger, port 2)",
     "symbol": "Device:C",
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C16772 CL05B224KO5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 405084."
+    "note": "jlc.py 2026-12-02: C15195 CL05B103KB5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 7411627. Shared with the tuner cell."
   },
-  "usb_c_470n": {
-    "mpn": "CL05A474KP5NNNC",
-    "lcsc": "C47339",
-    "value": "470n",
-    "manufacturer": "Samsung Electro-Mechanics",
-    "description": "MLCC 470 nF 10 V X5R 10 % 0402 (PWR_EN stagger, port 4)",
+  "usb_c_22n": {
+    "mpn": "0402B223K500NT",
+    "lcsc": "C1532",
+    "value": "22n",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 22 nF 50 V X7R 10 % 0402 (PWR_EN stagger, port 3)",
     "symbol": "Device:C",
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C47339 CL05A474KP5NNNC | Samsung Electro-Mechanics | 0402 | Preferred Extended | stock 467716 (no Basic 470 nF 0402 exists)."
+    "note": "jlc.py 2026-12-02: C1532 0402B223K500NT | FH (Guangdong Fenghua Advanced Tech) | 0402 | Basic | stock 451914."
   },
   "usb_c_10u_0603": {
     "mpn": "CL10A106KP8NNNC",

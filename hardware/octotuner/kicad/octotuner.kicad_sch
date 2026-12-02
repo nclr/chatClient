@@ -1493,7 +1493,7 @@
 		)
 		(uuid "5b804f04-92ff-5f1a-8989-9942d78a6c3e")
 	)
-	(text "J301   USB-C receptacle, data only\nU304 ESD array, L301 CM choke\nVBUS sense -> U305, U306 reset chain\nU301   root hub USB2514BI\n   port 1 -> U302 leaf hub A\n             ports 1-4 = T1-T4\n   port 2 -> U303 leaf hub B\n             ports 1-4 = T5-T8\nLeaf PRTPWRn -> 10k -> PWR_EN_n\n   100k pull-down, stagger capacitor\n   none / 100n / 220n / 470n\n\nSupply: +3V3 (430 mA max)\nVBUS_UP is sensed, never a supply\nReferences 300-399\nPages: USB, Root, LeafA, LeafB"
+	(text "J301   USB-C receptacle, data only\nU304 ESD array, L301 CM choke\nVBUS sense -> U305, U306 reset chain\nU301   root hub USB2514BI\n   port 1 -> U302 leaf hub A\n             ports 1-4 = T1-T4\n   port 2 -> U303 leaf hub B\n             ports 1-4 = T5-T8\nLeaf PRTPWRn -> 100k -> PWR_EN_n\n   10k strap pull-down at hub pin, stagger\n   none / 10n / 22n / 100n\n\nSupply: +3V3 (430 mA max)\nVBUS_UP is sensed, never a supply\nReferences 300-399\nPages: USB, Root, LeafA, LeafB"
 		(exclude_from_sim no)
 		(at 220.44 38.56 0)
 		(effects

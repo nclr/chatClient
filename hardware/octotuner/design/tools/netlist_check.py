@@ -367,7 +367,7 @@ def check_cell_ports(nl, rp):
         rp.check(nl.pins(f'RF_T{k}') == {(c1, '1'), (f'R{10 + k}', '2')}, f'RF_T{k}', str(sorted(nl.pins(f'RF_T{k}'))))
         rp.check(nl.pins(f'USB_T{k}_P') == {(rtl, '40'), (leaf, dp)}, f'USB_T{k}_P', str(sorted(nl.pins(f'USB_T{k}_P'))))
         rp.check(nl.pins(f'USB_T{k}_N') == {(rtl, '41'), (leaf, dm)}, f'USB_T{k}_N', str(sorted(nl.pins(f'USB_T{k}_N'))))
-        want = {(ldo, '4'), (f'R{380 + k}', '2'), (f'R{390 + k}', '1')}
+        want = {(ldo, '4'), (f'R{380 + k}', '2')}
         if port > 1:
             want.add((f'C{380 + k}', '1'))                 # stagger capacitor, none on port 1 (ruling U3)
         rp.check(nl.pins(f'PWR_EN_{k}') == want, f'PWR_EN_{k}', str(sorted(nl.pins(f'PWR_EN_{k}'))))
@@ -376,19 +376,20 @@ def check_cell_ports(nl, rp):
         prt = {1: '12', 2: '16', 3: '18', 4: '20'}[port]
         rp.check(nl.net(f'R{380 + k}', '1') == nl.net(leaf, prt) and f'PRTPWR{port}' in nl.func(leaf, prt),
                  f'PWR_EN_{k} is driven from {leaf} PRTPWR{port}', f'{nl.net(f"R{380 + k}", "1")} / {nl.net(leaf, prt)}')
-        rp.check(nl.net(f'R{390 + k}', '2') == 'GND', f'R{390 + k} pulls PWR_EN_{k} to GND')
-        vals = {2: '100n', 3: '220n', 4: '470n'}
+        rp.check(nl.net(f'R{390 + k}', '1') == nl.net(leaf, prt) and nl.net(f'R{390 + k}', '2') == 'GND',
+                 f'R{390 + k} pulls {leaf} PRTPWR{port} (BC_EN strap) to GND at the hub pin')
+        vals = {2: '10n', 3: '22n', 4: '100n'}
         if port > 1:
             c = f'C{380 + k}'
             rp.check(nl.comp[c]['value'] == vals[port] and nl.net(c, '2') == 'GND',
                      f'stagger capacitor {c} = {vals[port]} to GND', nl.comp[c]['value'])
-        rp.check(nl.comp[f'R{380 + k}']['value'] == '10k' and nl.comp[f'R{390 + k}']['value'] == '100k',
-                 f'PWR_EN_{k} series 10k / pull-down 100k')
+        rp.check(nl.comp[f'R{380 + k}']['value'] == '100k' and nl.comp[f'R{390 + k}']['value'] == '10k',
+                 f'PWR_EN_{k} series 100k / strap pull-down 10k at the hub pin')
         # VMID and GND enter the cell as global nets
         fb7 = f'FB{cell(k, 7)}'
         rp.check('VMID' in (nl.net(fb7, '1'), nl.net(fb7, '2')), f'{fb7} connects cell {k} to VMID')
     rp.info('RF_IN, USB_DP, USB_DM, PWR_EN of T1..T8 each end on exactly the expected partner pins; '
-            'VMID enters each cell through its FB7; stagger capacitors none / 100n / 220n / 470n per leaf')
+            'VMID enters each cell through its FB7; stagger capacitors none / 10n / 22n / 100n per leaf')
 
 
 def check_usb(nl, rp):

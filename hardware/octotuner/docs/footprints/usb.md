@@ -467,6 +467,12 @@ the literal text; if the judge meant C302, the divider values have to be re-rule
 
 ### 6.5 Leaf BC_EN straps and the stagger capacitors - a consequence of ruling U3
 
+> **Superseded.** The network analysed in this section (10 k series, 100 k and 100/220/470 nF on
+> the PWR_EN side) was replaced after capture (ARCHITECTURE U3 as re-ruled, S2): 10 k to GND at
+> the hub pin, 100 k in series, none / 10 nF / 22 nF / 100 nF. A capacitor charged to 3.3 V now
+> puts at most 0.30 V on the strap pin (VIL 0.8 V), so the latch-up described below cannot occur.
+> The tables in sections 6.4 and 6.5 describe the old network and are kept as the record of why.
+
 Facts: (1) PRTPWRn of a hub is also the strap BC_ENn, read when RESET_N rises (MCHP Table 3-2);
 (2) a port strapped BC_EN = 1 has its power on "as soon as the power on reset and hardware
 configuration process has completed", without enumeration and without VBUS_DET (MCHP 4.1), and

@@ -67,11 +67,14 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
   switches, their bleed resistors and capacitors are **deleted** from spec 03. Leaf OCS_N1..4
   each get 10 k to that hub's 3.3 V. Linux gets no over-current event for a shorted cell;
   the LDO current limit protects the board.
-- U3. Leaf PRTPWRn -> series 10 k -> PWR_EN_n, with a capacitor to GND at the PWR_EN side that
-  staggers the four cells of a leaf: none, 100 nF, 220 nF, 470 nF (ports 1..4). The 100 k
-  pull-down per PWR_EN stays. These parts live on the USB sheet, not in the cell.
+- U3. (re-ruled after capture, see S2) Each leaf PRTPWRn pin has **10 k to GND directly at the
+  hub pin** (this is the BC_EN strap, = 0). PRTPWRn -> series **100 k** -> PWR_EN_n, with a
+  capacitor to GND at the PWR_EN side that staggers the four cells of a leaf: none, 10 nF,
+  22 nF, 100 nF (ports 1..4). No other pull-down on PWR_EN_n. These parts live on the USB
+  sheet, not in the cell.
 - U4. Reset chain, VBUS sensing, USB-C connector, ESD array and common-mode choke as spec 03.
-  Add 22 k across the VBUS sense capacitor for a fast cut-off on unplug.
+  A 22 k bleed (R307) sits from VBUS_UP to GND, across the VBUS input capacitor C301 (not
+  across the sense-node capacitor, where it would keep the root hub in reset).
 - U5. Port map: leaf A (root port 1) ports 1-4 = T1-T4; leaf B (root port 2) ports 1-4 = T5-T8.
 - U6. One High-Speed bus for eight multiplexes is accepted. PROTO-GATE: 24 h eight-stream soak.
 
@@ -145,3 +148,33 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
 6. Sourcing: RTL2832U and R860 are at zero stock at JLCPCB and need pre-order, global
    sourcing or consignment through the customer's own account.
 7. The RTL2832U demodulates DVB-T only, not DVB-T2.
+
+## 6. Rulings after schematic capture
+
+- S1. Antenna-node capacitance. With the manufacturer land patterns RF_ANT carries about 2.6 pF
+  over a solid layer 2 (0.8 pF was modelled). Layout: **layer-2 copper cut-out under the lands
+  of J1 centre contact, the gas tube, R1 and C1** (layer 3 stays solid ground there and layer 1
+  ground keeps >= 0.5 mm from those lands). The high-pass values are re-tuned for the as-built
+  capacitance and the result stated in docs/footprints/rf.md. PROTO-GATE: input return loss.
+- S2. PRTPWR/BC_EN strap. The first U3 network could leave a tuner permanently powered after a
+  short leaf reset (a charged stagger capacitor was read as BC_EN = 1). U3 above is the fix:
+  a charged capacitor now puts at most 3.3 V x 10k/110k = 0.30 V on the strap pin against
+  VIL = 0.8 V. Time constants 0 / 1 / 2.2 / 10 ms, all Basic parts.
+- S3. Exposed-pad vias are real GND vias placed by the layout at the positions in each
+  footprint's EP_VIAS field (0.45 mm pad / 0.20 mm drill, in the masked streets). They are not
+  footprint pads.
+- S4. Regulator thermal pads (WSON-6) keep the masked-street pattern (62.5 % soldered area):
+  the cell LDO dissipates about 0.20-0.24 W, the hub LDO 0.31 W, the RF LDO 0.09 W.
+  PROTO-GATE: temperature reading on the first article.
+- S5. Murata wire-wound inductors use Murata's own land patterns; ferrite beads stay on KiCad
+  stock lands. One C-number always uses one footprint name on every sheet.
+- S6. EEPROM pull-ups R15/R16 stay fitted (they are the I2C pull-ups); only the EEPROM and its
+  decoupling capacitor are DNP.
+- S7. 2.2 uF stays C326606 (10 V, +-10 %), not the 6.3 V Basic alternative.
+- S8. Mounting holes connect directly to GND. The +5V_RF LDO (TLV76750) may be placed in the RF
+  front-end zone next to the LNA, fed by the 5.76 V pre-regulator rail from the power zone.
+- S9. The bottom row of cells (T5-T8) is the top-row cell layout **rotated 180 degrees**, not
+  mirrored (all parts stay on the top side). Section 3's "mirror image" wording is void.
+- S10. Net classes are applied in the PCB project from the patterns printed by
+  design/standalone/rf/netclasses.py plus USB90 for USB_* pairs and Power for the supply rails.
+

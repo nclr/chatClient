@@ -25,7 +25,8 @@ import pcbnew
 from . import geom, rules, shapes
 from .shapes import Item, Shape
 
-VERSION = 'r6'
+VERSION = 'r7'                # r7: necks keep the RF75 / USB90 track-to-track gaps; 'escape' stubs (ruling L3)
+TO_MM = pcbnew.ToMM
 SQ2 = math.sqrt(2.0)
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 DCOST = [1.0, SQ2, 1.0, SQ2, 1.0, SQ2, 1.0, SQ2]
@@ -574,7 +575,10 @@ class Router:
                         return True
         # outward stub; its end is snapped to the grid.  If the full stub does not fit, shorter
         # ones are tried (a neighbour's waypoint track may fan out right after the pad row).
-        styles = ['neck'] if neck_only else ['track', 'neck']
+        # A stub that lies entirely inside its IC's courtyard may also be an 'escape': it keeps only
+        # the class clearance to RF75 / USB90 tracks, because the rule file waives the track-to-track
+        # rules there (ruling L3).  Its copper is an ordinary track / neck all the same.
+        kind = 'neck' if neck_only else 'track'
         for extra in (self.stub, self.stub - 0.1, self.stub - 0.2):
             if extra < 0.05:
                 continue
@@ -587,21 +591,39 @@ class Router:
             else:
                 tip = (p.x, gy if (gy - p.y) * p.uy >= d - 1e-9 else g.xy(i, j + int(round(p.uy)))[1])
             pts = [p.xy, tip]
-            for style in styles:
+            for style in (kind, 'escape'):
+                if style == 'escape' and not self._in_courtyard(p, pts, w):
+                    continue
                 it = Item(style, bnet, cls, w / 2)
                 if self.space.clear(it, 0, pts):
                     if not g.on_grid(*tip):
                         notes.append(f'{p.ref}.{p.num}: pad is off the {self.pitch} mm grid, stub end not on a node')
-                    conn = Conn(bnet, style, w, stub=True)
+                    conn = Conn(bnet, kind, w, stub=True)
                     conn.paths.append((0, pts))
                     conn.length = geom.length(pts)
-                    conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind=style)
+                    conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind=kind)
                     for s in conn.shapes:
                         self.space.add(s)
                     conns.append(conn)
                     self._stub_len[(p.ref, p.num)] = geom.dist(p.xy, tip)
                     return True
         notes.append(f'{p.ref}.{p.num} [{bnet}]: escape stub blocked')
+        return False
+
+    def _in_courtyard(self, p, pts, w):
+        """True if the stub ``pts`` (LOCAL), ``w`` wide, lies entirely inside the pin-escape
+        courtyard of the pad's own IC (pcb.Board.escape_courtyards), with the margin the rule
+        file's enclosedByArea() test needs."""
+        ps = self.board.escape_courtyards(w / 2 + rules.ESCAPE_MARGIN).get(self.blk.ref(p.ref))
+        if ps is None:
+            return False
+        bp = [self.blk.to_board(q) for q in pts]
+        for i in range(ps.OutlineCount()):
+            o = ps.Outline(i)
+            poly = [(TO_MM(o.CPoint(j).x), TO_MM(o.CPoint(j).y)) for j in range(o.PointCount())]
+            if all(geom.point_in_poly(poly, x, y) for x, y in bp) and \
+                    not any(geom.seg_poly_crossings(a, b, poly) for a, b in zip(bp, bp[1:])):
+                return True
         return False
 
     # ------------------------------------------------------------------ one net

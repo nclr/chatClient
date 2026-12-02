@@ -82,6 +82,7 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
     for blk in board.blocks:
         if blk.region:
             problems += blk.check_region()
+    escapes = board.add_escape_areas()                # ruling L3: rule areas ESCAPE_<ref> = IC courtyards
     board.b.BuildConnectivity()                       # KiCad re-nets copper here (as on every save)
     net_problems = []
     for blk in board.blocks:
@@ -98,6 +99,7 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
         'refs_on_board': sorted(board.fps) if refs is not None else None,
         'allow_unconnected': sorted(allow_unconnected),
         'unplaced': board.unplaced(),
+        'escape_areas': escapes,
         'region_check': [p for p in problems if p not in net_problems],
         'net_check': net_problems,
         'reports': _clean([r for blk in board.blocks for r in blk.reports]),
@@ -110,6 +112,7 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
     if verbose:
         print(f'  blocks: ' + ', '.join(f"{b['name']} ({b['parts']} parts)" for b in meta['blocks']))
         print(f"  placed {len(board.placed)} of {len(board.fps)} footprints, {len(meta['unplaced'])} still parked")
+        print(f"  pin-escape areas (IC courtyards, ruling L3): {', '.join(escapes) or 'none'}")
         for line in board.log:
             print(f'  note: {line}')
         print(f"  region check: {'PASS' if len(problems) == len(net_problems) else 'FAIL'}")
@@ -293,7 +296,7 @@ def do_dru(board_path):
     for line in difflib.unified_diff(verb.splitlines(), want.splitlines(), 'spec 05 section 3.3', dru.name, lineterm='', n=0):
         print('   ', line)
     for old_, new_, why in rules.DRU_PATCHES:
-        print(f'    changed: {new_.splitlines()[0][:60]} ...: {why}')
+        print(f'    changed: {why}')
     for rule, why in rules.DRU_ADDITIONS:
         print(f'    added: {rule.splitlines()[0]}: {why}')
     ok = have == want

@@ -113,17 +113,23 @@
 	(constraint disallow track))
 
 (rule "RF75 to other nets"
-	(condition "A.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'RF75' && B.NetName != 'GND'")
+	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
+	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
+	(condition "A.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'RF75' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	# >= 4 w to foreign signals
 	(constraint clearance (min 0.60mm)))
 
 (rule "RF75 to coplanar ground"
-	(condition "A.NetClass == 'RF75' && A.Type == 'track' && B.NetName == 'GND' && (B.Type == 'zone' || B.Type == 'track')")
+	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
+	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
+	(condition "A.NetClass == 'RF75' && A.Type == 'track' && B.NetName == 'GND' && (B.Type == 'zone' || B.Type == 'track') && !(B.Type == 'track' && A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	# GCPW gap of the 75 ohm geometry
 	(constraint clearance (min 0.40mm)))
 
 (rule "RF75 to RF75"
-	(condition "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && A.NetName != B.NetName")
+	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
+	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
+	(condition "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && A.NetName != B.NetName && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	# room for a stitched ground guard between branches
 	(constraint clearance (min 1.50mm)))
 
@@ -139,7 +145,9 @@
 	(constraint skew (max 0.25mm) (within_diff_pairs)))
 
 (rule "USB90 to other nets"
-	(condition "A.NetClass == 'USB90' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'USB90' && B.NetName != 'GND'")
+	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
+	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
+	(condition "A.NetClass == 'USB90' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'USB90' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	(constraint clearance (min 0.50mm)))
 
 (rule "USB90 via count"
@@ -148,7 +156,20 @@
 
 (rule "Power track width"
 	(condition "A.NetClass == 'Power' && A.Type == 'track'")
-	(constraint track_width (min 0.30mm)))
+	# ARCHITECTURE L2: neck-down to the land width at fine-pitch pins; "build stats" fails on more than
+	# 3 mm of Power track below 0.30 mm per pin
+	(constraint track_width (min 0.20mm)))
+
+(rule "RF50 width"
+	(condition "A.NetClass == 'RF50' && A.Type == 'track'")
+	# ARCHITECTURE L4 / M2: 50 ohm microstrip on L1 over L2 (docs/research/05_jlcpcb_dfm.md section 2)
+	(constraint track_width (min 0.35mm) (opt 0.35mm) (max 0.35mm)))
+
+(rule "Controlled-impedance tracks to copper pours"
+	(condition "(A.NetClass == 'RF75' || A.NetClass == 'RF50' || A.NetClass == 'USB90') && A.Type == 'track' && B.Type == 'zone'")
+	# ARCHITECTURE L3 / M2: every pour of another net keeps 0.40 mm from RF75, RF50 and USB90 tracks.
+	# The zone filler obeys this rule, so pours pull back by themselves.
+	(constraint clearance (min 0.40mm)))
 
 # ---------------------------------------------------------------- assembly (JLCPCB PCBA)
 (rule "Courtyard clearance"

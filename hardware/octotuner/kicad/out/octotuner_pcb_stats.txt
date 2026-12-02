@@ -6,6 +6,9 @@ controlled-impedance widths found (allowed: RF75 0.14, RF50 0.35, USB90 0.28 wit
   RF75   (no tracks)
   RF50   (no tracks)
   USB90  (no tracks)
+Power neck-downs (copper below 0.3 mm at a pad): none
+net-tied copper lines (invisible to the track rules; each one is a PROBLEM): none
+pin-escape areas (IC courtyards, ARCHITECTURE L3): none; 0 pin-escape pair(s) nearer than an RF75 / USB90 track-to-track rule (waived by the rule file; listed for review)
 nets that change layer: 0
-zone fill area (mm2): +3V3 In2.Cu: 5492.81, GND B.Cu: 24990.51, GND F.Cu: 24979.07, GND In1.Cu: 24990.51, GND In2.Cu: 6270.23, VMID In2.Cu: 12973.51
+zone fill area (mm2): +3V3 In2.Cu: 5508.72, GND B.Cu: 24990.51, GND F.Cu: 24979.07, GND In1.Cu: 24990.51, GND In2.Cu: 6270.23, VMID In2.Cu: 13007.18
 PROBLEMS: none

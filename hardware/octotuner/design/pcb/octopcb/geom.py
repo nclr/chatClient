@@ -300,6 +300,25 @@ def seg_seg_dist(a, b, c, d):
     return min(seg_point_dist(a, c, d), seg_point_dist(b, c, d), seg_point_dist(c, a, b), seg_point_dist(d, a, b))
 
 
+def seg_poly_crossings(a, b, poly):
+    """Parameters t (0 < t < 1) at which the segment a-b crosses an edge of the closed polygon
+    ``poly`` (list of points).  Collinear overlaps are ignored."""
+    out = []
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = len(poly)
+    for i in range(n):
+        c, d = poly[i], poly[(i + 1) % n]
+        ex, ey = d[0] - c[0], d[1] - c[1]
+        den = dx * ey - dy * ex
+        if abs(den) < 1e-15:
+            continue
+        t = ((c[0] - a[0]) * ey - (c[1] - a[1]) * ex) / den
+        u = ((c[0] - a[0]) * dy - (c[1] - a[1]) * dx) / den
+        if 0.0 < t < 1.0 and -1e-12 <= u <= 1.0 + 1e-12:
+            out.append(t)
+    return out
+
+
 def poly_edge_dist(poly, x, y):
     return min(seg_point_dist((x, y), a, b) for a, b in zip(poly, poly[1:] + poly[:1]))
 

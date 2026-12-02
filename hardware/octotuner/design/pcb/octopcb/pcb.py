@@ -51,7 +51,8 @@ class Board:
         self.placed = {}                     # ref -> block name (who placed it)
         self.blocks = []                     # Block contexts in creation order
         self.log = []                        # free-form notes of primitives (skipped vias ...)
-        self.controlled = None               # shapes of RF75 / USB90 tracks (ctx.Block keeps it; None = not scanned)
+        self._escape_refs = None             # ICs with a pad on an RF75 / RF50 / USB90 net (ruling L3)
+        self._escape_cache = {}              # (ref, inset, position, orientation) -> SHAPE_POLY_SET
 
     # ------------------------------------------------------------------ creation / load / save
     @classmethod
@@ -103,6 +104,85 @@ class Board:
         self.b.BuildConnectivity()
         pcbnew.SaveBoard(str(path), self.b, True)            # True: never touch the project file
         return path
+
+    # ------------------------------------------------------------------ pin-escape areas (ruling L3)
+    # The rule file waives the track-to-track rules of RF75 / USB90 tracks only for pairs of tracks
+    # that BOTH lie entirely inside a rule area named ESCAPE_<ref> (A.enclosedByArea('ESCAPE_*')).
+    # Such an area is the courtyard of an IC (reference U...) that has a pad on an RF75, RF50 or
+    # USB90 net, on F.Cu, with no restriction of its own.  The toolkit writes them (finish(), from
+    # the courtyards as placed); block code never draws them.  KiCad 9.0.9 has no "enclosed by
+    # courtyard" function and intersectsCourtyard() is true for a track that merely pokes into a
+    # courtyard: it hid violations outside the courtyard in the test of README section 6.
+    def escape_refs(self):
+        """References of the ICs whose courtyard is a pin-escape area (whether placed or not)."""
+        if self._escape_refs is None:
+            out = set()
+            for ref, fp in self.fps.items():
+                if not re.fullmatch(r'U\d+', ref):
+                    continue
+                for p in fp.Pads():
+                    n = str(p.GetNetname())
+                    if n and self.netclass(n) in rules.ESCAPE_CLASSES:
+                        out.add(ref)
+                        break
+            self._escape_refs = out
+        return self._escape_refs
+
+    def escape_courtyards(self, inset=0.0):
+        """{ref: SHAPE_POLY_SET} of the pin-escape areas in force on this board (BOARD nm): the
+        courtyard of every escape IC that a block placed or that already has its ESCAPE_ area
+        (loaded boards), shrunk by ``inset`` mm (round corners)."""
+        have = {str(z.GetZoneName())[len(rules.ESCAPE_PREFIX):] for z in self.b.Zones()
+                if z.GetIsRuleArea() and str(z.GetZoneName()).startswith(rules.ESCAPE_PREFIX)}
+        out = {}
+        for ref in sorted(self.escape_refs()):
+            if ref not in self.placed and ref not in have:
+                continue
+            fp = self.fps[ref]
+            pos = fp.GetPosition()
+            key = (ref, round(inset, 4), pos.x, pos.y, round(fp.GetOrientationDegrees(), 4))
+            ps = self._escape_cache.get(key)
+            if ps is None:
+                fp.BuildCourtyardCaches()
+                ps = pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(pcbnew.F_CrtYd))
+                if ps.OutlineCount() and inset > 0:
+                    ps.Deflate(FROM_MM(inset), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, FROM_MM(0.002))
+                self._escape_cache[key] = ps
+            if ps.OutlineCount():
+                out[ref] = ps
+        return out
+
+    def add_escape_areas(self):
+        """Write (or re-shape) the ESCAPE_<ref> rule area of every placed escape IC.  Returns the
+        references."""
+        zones = {str(z.GetZoneName()): z for z in self.b.Zones() if z.GetIsRuleArea()}
+        done = []
+        for ref, cy in self.escape_courtyards().items():
+            if ref not in self.placed:
+                continue
+            name = rules.ESCAPE_PREFIX + ref
+            z = zones.get(name)
+            if z is None:
+                z = pcbnew.ZONE(self.b)
+                z.SetIsRuleArea(True)
+                ls = pcbnew.LSET()
+                ls.AddLayer(pcbnew.F_Cu)
+                z.SetLayerSet(ls)
+                for f in ('SetDoNotAllowTracks', 'SetDoNotAllowVias', 'SetDoNotAllowCopperPour',
+                          'SetDoNotAllowPads', 'SetDoNotAllowFootprints'):
+                    getattr(z, f)(False)
+                z.SetZoneName(name)
+                self.b.Add(z)
+            o = z.Outline()
+            o.RemoveAllContours()
+            src = cy.Outline(0)
+            o.NewOutline()
+            for i in range(src.PointCount()):
+                q = src.CPoint(i)
+                o.Append(q.x, q.y)
+            z.SetHatchStyle(pcbnew.ZONE_BORDER_DISPLAY_STYLE_NO_HATCH)
+            done.append(ref)
+        return done
 
     # ------------------------------------------------------------------ nets
     def net(self, name):

@@ -35,6 +35,7 @@ NPTH_COPPER = 0.25          # rule "JLC non-plated hole to copper"
 
 class Shape:
     """kind: pad | track | via | neck | graphic | keepout | edge | hole | npth
+    (an Item - the new copper asked about - may also be an "escape": see separation())
     layer: 0..3 (L1..L4);  'hole' shapes use layer -1.
     geom:  ('circle', x, y, r) | ('capsule', x0, y0, x1, y1, r) | ('poly', [(x, y), ...])"""
     __slots__ = ('kind', 'layer', 'net', 'geom', 'cls', 'smd', 'no_tracks', 'no_vias', 'pth', 'tag', 'bbox')
@@ -132,7 +133,7 @@ def separation(item, s, same_net):
     if k == 'npth':
         return NPTH_COPPER
     if k == 'edge':
-        return EDGE_TRACK if item.kind in ('track', 'neck') else EDGE_COPPER
+        return EDGE_TRACK if item.kind in ('track', 'neck', 'escape') else EDGE_COPPER
     if k == 'keepout':
         if item.kind == 'via':
             return 0.0 if s.no_vias else None
@@ -143,10 +144,11 @@ def separation(item, s, same_net):
         return None
     sep = max(item.clr, rules.CLASS.get(s.cls, rules.CLASS['Default'])['clearance'])
     if k in ('track', 'neck'):
-        # item.kind 'neck' = pin-width copper planned as a pin escape: the track-to-track rules of
-        # RF75 / USB90 are not applied to it here.  Block._necks decides, segment by segment,
-        # whether it can be written as an ordinary track (README "Neck-downs and pin escapes").
-        if item.kind == 'track':
+        # item.kind 'escape' = an escape stub that lies entirely inside the courtyard of its IC
+        # (Router._stub checks that): the rule file waives the track-to-track rules of RF75 /
+        # USB90 tracks that touch that courtyard (ruling L3), i.e. towards the shapes tagged
+        # 'escape' by mark_escapes().  Tracks and necks - ordinary tracks - keep them.
+        if item.kind in ('track', 'neck') or (item.kind == 'escape' and s.tag != 'escape'):
             if s.cls == 'RF75':
                 sep = max(sep, rules.RF75_GND_GAP if item.gnd else rules.RF75_OTHER_GAP)
             elif s.cls == 'USB90' and not item.gnd:
@@ -374,7 +376,33 @@ def board_shapes(board, box=None):
         out += [s for s in drawing_shapes(d, cls_of) if hit(s.bbox)]
     for z in b.Zones():
         out += [s for s in zone_shapes(z) if hit(s.bbox)]
+    mark_escapes(board, out)
     return out
+
+
+def mark_escapes(board, shapes_):
+    """Tag 'escape' on every straight RF75 / USB90 track shape on L1 that touches a pin-escape
+    courtyard (pcb.Board.escape_courtyards): only towards those does an 'escape' item - a stub that
+    lies entirely inside its IC's courtyard - keep the mere class clearance (ruling L3; the rule
+    file's A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'); see separation())."""
+    polys = None
+    for s in shapes_:
+        if s.kind != 'track' or s.layer != 0 or s.cls not in rules.TRACK_TO_TRACK or s.geom[0] != 'capsule' \
+                or s.tag != 'track':
+            continue
+        if polys is None:
+            polys = []
+            for ps in board.escape_courtyards().values():
+                for i in range(ps.OutlineCount()):
+                    o = ps.Outline(i)
+                    polys.append([(TO_MM(o.CPoint(j).x), TO_MM(o.CPoint(j).y)) for j in range(o.PointCount())])
+        g = s.geom
+        a, c = (g[1], g[2]), (g[3], g[4])
+        for poly in polys:
+            if geom.point_in_poly(poly, *a) or geom.point_in_poly(poly, *c) or \
+                    min(geom.seg_seg_dist(a, c, poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))) < g[5]:
+                s.tag = 'escape'
+                break
 
 
 # ---------------------------------------------------------------------- raster maps

@@ -50,7 +50,7 @@ Always run from `design/pcb`. Python 3 with `pcbnew` (KiCad 9.0.9) and `numpy`; 
 | `layout` | regenerate the board from scratch, run `design/pcb/layout.py` (`--layout FILE` for another one), run the region check of every block | board, `<board>.layout.json` |
 | `fill` | pour all zones | board |
 | `drc` | `kicad-cli pcb drc --schematic-parity --severity-all --all-track-errors --format json`; summary by violation type, by block region / floorplan zone, by unconnected net; `--details N` prints N items | `kicad/out/octotuner_pcb_drc.json` |
-| `stats` | track length per net class and layer, via counts, widths of RF75 / RF50 / USB90 tracks versus the allowed geometry, nets that change layer, neck copper | `..._stats.txt/.json` |
+| `stats` | track length per net class and layer, via counts, widths of RF75 / RF50 / USB90 tracks versus the allowed geometry, nets that change layer, Power neck-downs per pad (ruling L2), the pin-escape pairs the rule file waives (ruling L3). Every entry under PROBLEMS fails the build (list in section 6.3) | `..._stats.txt/.json` |
 | `render` | PNG per copper layer, `top` composite, `routes` (L1 red over L4 blue, zone fills removed), 3D top view; `--zoom` adds a box at up to 2400 dpi; a layout module may define `ZOOMS` | `kicad/out/render/*.png` |
 | `netclasses` | class of every net as KiCad resolved it on the loaded board, the matching pattern, check against ARCHITECTURE S10 / S20 | `..._netclasses.txt` |
 | `floorplan` | print the section 7 zones table, the eight cell transforms, all ports, holes | - |
@@ -63,7 +63,8 @@ Always run from `design/pcb`. Python 3 with `pcbnew` (KiCad 9.0.9) and `numpy`; 
 Exit code 0 only if every step passed. `drc` fails on any error, on any unconnected item whose
 nets are not all on the layout's allow list, and on any parity difference. Warnings are printed
 and do not fail the build. `layout` fails if a block leaves its region or if KiCad re-netted copper
-of a block (section 5.1).
+of a block (section 5.1). `stats` fails on any PROBLEMS line. `layout` (and `standalone`) also
+write the pin-escape rule areas `ESCAPE_<ref>` (section 6.2) and print which ICs got one.
 
 `--board PATH` makes `fill drc stats render netclasses dru` act on any board that has its
 `.kicad_pro` and `.kicad_dru` beside it (every board this toolkit writes has).
@@ -94,20 +95,22 @@ of a block (section 5.1).
   Result on the current netlist: Default 524, Power 99, RF75 39, RF50 5, USB90 24 (691 nets
   including 128 single-pin `unconnected-...` nets): PASS.
 - **Rule file**: `kicad/octotuner.kicad_dru` is cut out of spec 05 section 3.3 at build time
-  (`rules.dru_verbatim()`), with exactly one deviation (`rules.DRU_PATCHES`, shown by the `dru`
-  target):
+  (`rules.dru_verbatim()`) and changed only by the rulings of ARCHITECTURE section 10
+  (`rules.DRU_PATCHES`, `rules.DRU_ADDITIONS`; `python3 -m octopcb.build dru` prints the diff):
 
-  ```
-  -   (constraint skew (max 0.25mm)))
-  +   (constraint skew (max 0.25mm) (within_diff_pairs)))
-  ```
+  | ruling | rule | change |
+  |---|---|---|
+  | L1 | "USB90 intra-pair skew" | `(constraint skew (max 0.25mm) (within_diff_pairs))`: without the option KiCad compares every USB90 net with the longest USB90 net of the board (10 false errors on the proof board) |
+  | L2 | "Power track width" | `(min 0.20mm)` instead of 0.30 mm: neck-down to the land width at fine-pitch pins. The LENGTH of narrow Power track is limited by `stats` (section 6) |
+  | L3 | "RF75 to other nets", "RF75 to coplanar ground" (tracks only), "RF75 to RF75", "USB90 to other nets" | condition gets `&& !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))`: waived for pin escapes inside an IC courtyard (section 6) |
+  | L3 | new "Controlled-impedance tracks to copper pours" | `(A.NetClass == 'RF75' \|\| ... 'RF50' \|\| ... 'USB90') && A.Type == 'track' && B.Type == 'zone'`: clearance 0.40 mm to every pour of another net |
+  | L4 | new "RF50 width" | `A.NetClass == 'RF50' && A.Type == 'track'`: track_width min = opt = max 0.35 mm |
 
-  KiCad 9.0.9 accepts the spec's line, but it means something else than intended: without
-  `within_diff_pairs` all nets matching the rule form ONE group and every USB90 net is compared
-  with the longest USB90 net of the board. On the proof board this gave 10 errors of the form
-  "skew ... target net length 40.4 mm (from USB_T1_N); actual 0.0 mm" on the pins of the other
-  hub ports. With the option the rule compares P with N of each pair (negative test, section 12).
-  **This is a change of rule semantics, not of syntax: the judge should confirm it in spec 05.**
+  The two new rules sit at the end of the controlled-impedance block (a later rule wins in KiCad).
+  The pour rule acts on zones only: pads, the pair partner and the pour of the track's own net
+  keep their old clearances (measured on the proof board: L1 GND fill 0.400 mm from every RF75 /
+  USB90 track, 0.150 mm from their pads). The zone filler obeys the rule, so pours pull back by
+  themselves; DRC reports a pour that is too near only when the fill is stale.
 - **Parity**: `kicad-cli pcb drc --schematic-parity` on the generated board: 0 differences.
 
 Two facts about KiCad 9.0.9 that shape the DRC step (both re-proved in this session):
@@ -183,7 +186,7 @@ that grid.
 | `ZONES`, `ZONE[name]`, `zone_rect(name)`, `zone_at(x, y)`, `table()` | the zones table of 7.1 (x, y, owner, L3 net) |
 | `outline(board)` | 240 x 105 mm outline, 2 mm corner radius, on Edge.Cuts |
 | `mounting_holes(board)`, `fiducials(board)` | H401..H406 and FID401..FID403 at the decreed positions; `MOUNTING_HOLES`, `MOUNTING_KEEPOUT_R` (4.5 mm circle drawn on Dwgs.User), `FIDUCIALS`, `CONNECTORS` |
-| `planes(board, box=None)` | the board planes: GND zones on L1, L2, L4 (priority 0), GND on L3 (priority 0) and the L3 rail planes of the table (VMID, +3V3) at priority 1: the split lines are the table borders (each rail piece is pulled back 0.05 mm, the fill keeps the zone clearance). Table rows of one rail that touch are merged into one zone (the +3V3 rows usb_a + usb_root + usb_corridor), because KiCad reports abutting zones of equal priority as `zones_intersect`. Clipped to `box` on partial boards; a rail with no pad on a partial board gets no zone |
+| `planes(board, box=None)` | the board planes: GND zones on L1, L2, L4 (priority 0), GND on L3 (priority 0) and the L3 rail planes of the table (VMID, +3V3) at priority 1: the split lines are the table borders (each rail piece is pulled back 0.05 mm, the fill keeps the zone clearance). Table rows of one rail that touch are merged into one zone, because KiCad reports abutting zones of equal priority as `zones_intersect`: since ruling L5 (corridor x 200-204, y 34-105) the four +3V3 rows usb_a, usb_root, usb_corridor and usb_b are ONE zone, and the corridor joins strip B over its full 4 mm width. Clipped to `box` on partial boards; a rail with no pad on a partial board gets no zone |
 | `cell_transform(k)`, `cell_block(board, k)`, `cell_instances()`, `cell_port(k, name)`, `all_cell_ports()`, `CELL_REGION`, `CELL_PORTS`, `CELL_RING_GAPS` | section 7.2 |
 | `LINK50_PORT` | the 50 ohm link at (40, 52.5) |
 
@@ -200,9 +203,9 @@ Points may be `(x, y)` tuples or `PadRef` objects.
 | `blk.place_facing(ref, target_pad, dist, lateral=0, pad='1', snap=0.05)` | place a two-terminal part with its **centre** `dist` beyond the outer end of `target_pad` along that pad's escape direction (`lateral` to the left of it), rotated so that its pad `pad` is the one nearest to the target. This is how a decoupling capacitor is put at a pin. `dist` is to the part centre: 1.2 mm suits an 0402, an 0805 needs about 1.9 mm (at 1.2 mm its land lies on the IC's lands). The board position is snapped to the 0.05 mm grid (`snap=None`: as computed) |
 | `blk.pad(ref, num)` -> `PadRef` | pad-relative addressing. Fields: `x, y` (centre), `w, h` (extent along local x / y), `net` (board name), `layer` (`'F.Cu'` or `'*'` for through-hole), `side` (`N E S W` side of its footprint, `C` = centre pad), `ux, uy` (unit vector of the escape direction: outwards along the pad's long axis), `length`, `fine` (narrow elongated pad: QFN, WSON). Methods: `.xy`, `.out(d)` (point d from the centre along the escape direction), `.end(d)` (point d beyond the pad's outer end), `.side_pt(lateral, d)` |
 | `blk.pads(ref)` | all numbered pads |
-| `blk.track(net, pts, width=None, layer='F.Cu', corner=None, radius=0.3)` | polyline. `width` default = net class track width (RF75 0.14, RF50 0.35, USB90 0.28, Power 0.50, Default 0.20). `corner`: `None` (as given), `'45'` (insert doglegs so that every segment is at 0 / 45 / 90 degrees), `'chamfer'` (cut every corner by `radius`), `'arc'` (fillet with `radius`, real `PCB_ARC` objects). Layers: `'F.Cu' 'In1.Cu' 'In2.Cu' 'B.Cu'` or `'L1'..'L4'` |
-| `blk.arc(net, start, mid, end, width=None, layer='F.Cu')` | one arc track |
-| `blk.neck(net, pts, width=0.2, layer='F.Cu')` | pin-width copper where a class rule forbids a track that narrow (section 6); refuses a width below 0.10 mm |
+| `blk.track(net, pts, width=None, layer='F.Cu', corner=None, radius=0.3)` | polyline; returns the list of tracks made. `width` default = net class track width (RF75 0.14, RF50 0.35, USB90 0.28, Power 0.50, Default 0.20). `corner`: `None` (as given), `'45'` (insert doglegs so that every segment is at 0 / 45 / 90 degrees), `'chamfer'` (cut every corner by `radius`), `'arc'` (fillet with `radius`, real `PCB_ARC` objects). Layers: `'F.Cu' 'In1.Cu' 'In2.Cu' 'B.Cu'` or `'L1'..'L4'`. On F.Cu a straight segment is cut in two where it crosses the courtyard of a placed escape IC (section 6.2): place the IC before you draw its escapes |
+| `blk.arc(net, start, mid, end, width=None, layer='F.Cu')` | one arc track (never cut, so never part of a waived pin escape) |
+| `blk.neck(net, pts, width=0.2, layer='F.Cu')` | pin-width ordinary track (section 6): a Power neck-down or the escape of a pin beside an RF75 / USB90 pin; the same as `track` with a default of 0.20 mm and a refusal below 0.10 mm |
 | `blk.via(net, x, y)` / `blk.via(net, point)` | through via 0.45 / 0.20; `power=True`: 0.60 / 0.30; `size=0.8`: 0.80 / 0.40. Blind, buried and micro vias do not exist here |
 | `blk.ep_vias(ref, net=None, positions=None)` | real vias 0.45 / 0.20 at the positions of the footprint field `EP_VIAS` (ARCHITECTURE S3). The field is the text `"x,y;x,y;..."` in millimetres in the footprint's own frame (before its rotation), as stored by the `octo_tuner`, `octo_usb`, `octo_power` footprints and, since ruling S19, by `octo_rf:SOT-89-3_MiniCircuits_DF782`. The net of each via is the net of the pad under it; a position beside the lands (S19) becomes a GND via; `positions=[...]` for a footprint without the field |
 | `blk.diffpair(net_p, net_n, centre_line, start=None, end=None, width=None, gap=None, compensate=True)` | edge-coupled pair from a centre-line polyline, mitred corners; width / gap from the class (USB90: 0.28 / 0.20). `start=(pad_p, pad_n)` / `end=(...)` fan the pair into two pads: the first (last) centre-line point must lie on the symmetry axis of the two pads, at least pad end + 0.12 mm + jog away. 0.5 mm pitch lands are entered at full width, 0.4 mm pitch lands through a 0.20 mm neck with one 45 degree jog (about 1.0 mm; spec 05 2.3 allows 2 mm). `compensate` adds 45 degree bumps to the shorter track until the skew is below 0.05 mm. Returns and stores a report: `length_p`, `length_n`, `skew`, `neck_length`, `bumps`, `ok` |
@@ -251,36 +254,75 @@ rounds. Do not use `pcbnew.FromMM` in block code: it truncates, and about 1 % of
 0.05 mm grid come out 1 nm short (133.2 -> 133.199999). That was enough for two instances of one
 block to be routed differently.
 
-## 6. Neck-downs (read this before routing a Power net to a QFN pin)
+## 6. Neck-downs and pin escapes (read this before routing at a QFN pin)
 
-The rule file demands Power-class **tracks** >= 0.30 mm ("Power track width") and the Power class
-clearance is 0.20 mm. A 0.4 mm pitch land is 0.20 mm wide with 0.20 mm to its neighbours: a
-0.30 mm track cannot leave it without a clearance error, and a 0.20 mm track is a width error
-(proved in the negative test). The rule file has no neck-down exemption and it is copied from the
-spec, so the toolkit writes pin-width copper on such nets as a **net-tied copper line**
-(`PCB_SHAPE` on a copper layer with a net; `blk.neck`): it is the same copper, it takes part in
-connectivity, clearance and zone filling (proved: the proof board has 0 unconnected items with
-about 53 mm of necks), but it is not a "track" for the width rule. `stats` lists the neck length
-per net. Keep necks short: the router limits one to `neck_max` (3 mm). Setting
-`ctx.NECK_MODE = 'track'` writes ordinary tracks instead - use it if the judge adds an exemption
-to the rule file. **Open point for the judge:** a "Power neck-down <= 3 mm at IC pins" rule would
-be the cleaner solution.
+All copper the toolkit writes is ordinary tracks, arcs, vias and zones: every rule of the rule
+file sees it. (Before rulings L2 / L3 necks were net-tied copper lines that four rules could not
+see; the toolkit writes none any more, and `stats` fails on any it finds.)
 
-What DRC does and does not see on a neck (planted and checked in the review):
+### 6.1 Power neck-downs (ruling L2)
 
-| check | seen on a neck? |
-|---|---|
-| clearance to tracks, vias, pads, other necks (net class value), board edge 0.30 mm | yes |
-| zone fill keeps the class clearance from it | yes |
-| connectivity (unconnected items) | yes |
-| minimum copper width 0.10 mm | **no** (`blk.neck` refuses < 0.10 mm itself) |
-| "RF75 to other nets" 0.60, "USB90 to other nets" 0.50, "Tracks to board edge" 0.50, "Power track width" | **no**: these rules say `A.Type == 'track'` |
+A 0.4 mm pitch land is 0.20 mm wide with 0.20 mm to its neighbours: a full 0.30 mm Power track
+cannot leave it. The rule file allows Power tracks down to **0.20 mm**; `blk.neck(net, pts)` draws
+such a pin-width track (default 0.20 mm), and the router starts every Power connection at a
+fine-pitch pad as a 0.20 mm neck that must reach wider copper of the net (a capacitor pad, a via)
+within `neck_max` (3 mm). Below 0.20 mm DRC reports "Track width (board setup constraints min width
+0.2000 mm)". The LENGTH cannot be limited by a KiCad rule, so `stats` measures it:
 
-The router also uses a neck, not a track, for the escape stub of an ordinary pin that sits next
-to a USB90 or RF75 pin of the same package (a track there would break the 0.50 / 0.60 mm
-track-to-track rule, which no copper can meet at a 0.4 mm pitch). That is a second place where
-the rule file and the packages disagree; `stats` lists the neck length of every net, so it can
-be reviewed. **Open point for the judge** together with the Power neck-down.
+- narrow copper = Power-class tracks and arcs below 0.30 mm; pieces that meet outside a pad are
+  one piece (a junction inside a land does not join them); only the length OUTSIDE the lands of
+  the net counts;
+- per pad: the sum of the pieces touching it; **more than 3.0 mm at one pad is a PROBLEM**
+  ("Power net +1V2_T1: 3.91 mm of track below 0.3 mm at pad FB1104.1 (ARCHITECTURE L2 allows 3.0
+  mm per pin)"); a narrow piece that touches no pad at all is a PROBLEM too;
+- the table "Power neck-downs" lists every pad with its length (proof board: 58 pads, longest
+  2.44 mm at C1133.1).
+
+### 6.2 Pin escapes beside RF75 / USB90 pins (ruling L3)
+
+"RF75 to other nets" (0.60), "RF75 to coplanar ground" (0.40 to GND tracks), "RF75 to RF75" (1.50)
+and "USB90 to other nets" (0.50) are track-to-track rules that no copper can meet at the
+neighbouring pin of a 0.4 / 0.5 mm pitch package. Ruling L3 waives them inside the courtyard of
+the IC the RF / USB track starts or ends on. In the rule file:
+
+```
+!(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))
+```
+
+- `ESCAPE_<ref>` is a rule area (F.Cu, no restriction of its own) equal to the courtyard of an IC
+  (`U...`) that has a pad on an RF75, RF50 or USB90 net. **The toolkit writes them** in `layout`
+  / `standalone` from the courtyards as placed (proof board: ESCAPE_U1102, ESCAPE_U1502,
+  ESCAPE_U302). Never draw or move one yourself.
+- Waived = the RF75 / USB90 track (A) touches such a courtyard and the track of the other net (B)
+  lies **entirely** inside one. Any piece of B outside the courtyard is checked in full.
+- Every straight F.Cu segment you or the router draw is cut where it crosses the courtyard of a
+  placed escape IC, shrunk by half the track width + 0.015 mm, so the piece inside qualifies. Place
+  the IC before you draw its escapes; arcs are never cut.
+- The router may end the escape stub of a pin beside an RF75 / USB90 track inside the courtyard
+  (an `escape`: about 0.10 mm beyond the land, the courtyards end 0.245-0.30 mm beyond the lands)
+  and keeps the full track-to-track distance everywhere else, also for Power necks.
+- `stats` lists every waived pair that is nearer than the rule ("pin-escape pairs ... listed for
+  review") with the gap, for the reviewers.
+
+Why not `intersectsCourtyard()`: it is true for a whole segment that merely touches a courtyard.
+With it on both tracks, the proof board's planted USB_T2_P track 0.26 mm beside the +3V3_HUB1 neck
+of U302 pad 5 was reported 0 times out of 6, including the pieces 0.3 mm outside the courtyard
+(the negative test repeats this comparison every run).
+
+**Consequence for the usb author (found with a scratch build, see the hand-over report):** on the
+USB2514B the VDD33 pin 5 sits between pair 2 (pins 3 / 4) and pair 3 (pins 6 / 7) at 0.5 mm pitch.
+Its escape stub inside the courtyard is legal, but the courtyard ends 0.245 mm beyond the lands and
+the pairs cannot turn away from the pin within it: the router reports pin 5 as boxed in, and any
+continuation of the supply outside the courtyard breaks "USB90 to other nets". The same holds for
+every non-GND pin between or beside two pairs that leave straight. This needs a decision of the
+judge (or a placement where the pairs leave at an angle) before the hub is laid out.
+
+### 6.3 What `stats` fails on (PROBLEMS)
+
+RF75 / RF50 / USB90 track of a width other than 0.14 / 0.35 / 0.28 (0.20 neck); an RF75 / RF50 /
+USB90 net with a via or a track off F.Cu; any track on In1.Cu (L2 is unbroken GND, no DRC rule
+forbids it); more than 3 mm of Power track below 0.30 mm at one pad, or narrow Power track at no
+pad; any net-tied copper line.
 
 ## 7. Router
 
@@ -290,8 +332,9 @@ What it does:
 
 - Obstacle map from the real geometry on the board at that moment: pads (true shapes), tracks,
   arcs, vias, necks, holes, rule areas, board edge, and the block region. Required distance per
-  pair of items mirrors the rule file: class clearances (0.15, Power 0.20), track to RF75 track
-  0.60 (GND 0.40), track to USB90 track 0.50, via holes 0.20 / pad holes 0.45 hole to hole,
+  pair of items mirrors the rule file: class clearances (0.15, Power 0.20), track and neck to RF75
+  track 0.60 (GND 0.40), track and neck to USB90 track 0.50 (waived only for an escape stub inside
+  the IC's courtyard, section 6.2), via holes 0.20 / pad holes 0.45 hole to hole,
   tracks 0.50 from the edge, own-net vias 0.10 from own SMD pads (no via in a pad), and no via
   of any net within 0.40 / 0.30 mm of an RF / USB track (keeps anti-pads out of their reference
   plane - DRC cannot see that). Zone fills are not obstacles: zones are re-poured afterwards.
@@ -299,7 +342,10 @@ What it does:
   corners), layers L1 + L4 by default (`layers=('F.Cu', 'B.Cu', 'In2.Cu')` adds L3), through vias
   (Default 0.45 / 0.20, Power 0.60 / 0.30), tracks Default 0.20, Power 0.30 mm.
 - Fine-pitch pads (QFN, WSON) are left by a straight stub along the pad axis first (0.30 mm
-  beyond the pad end; a GND pin next to an exposed pad of GND is tied straight inwards instead).
+  beyond the pad end, else 0.20 / 0.10 mm; a GND pin next to an exposed pad of GND is tied straight
+  inwards instead). Beside an RF75 / USB90 track that touches the IC's courtyard the stub may end
+  inside the courtyard (an escape, section 6.2, typically 0.10 mm beyond the land); what follows
+  it keeps the full track-to-track distance.
 - Plane nets: a net with a zone on L2, L3 or L4 that covers the spot (GND; VMID and +3V3 where
   their L3 plane is) gets a via beside each pad group, at most `fanout_max` (4 mm) of track away.
   A pad group that cannot reach the plane within that length is joined to other copper of the net
@@ -310,8 +356,10 @@ What it does:
   escape stub. (Before the review a cornered search went back along its own stub, through the
   land and out between the lands, or left the stub end backwards at 135 degrees: legal copper,
   DRC-clean, but an acute corner and a dead spur. Two such places were in the stress-test board.)
-- Power nets on fine-pitch pins start as a neck (section 6) that must reach wider copper of the
-  net (a capacitor pad, a via) within `neck_max`.
+- Power nets on fine-pitch pins start as a 0.20 mm neck (section 6.1, an ordinary track) that
+  must reach wider copper of the net (a capacitor pad, a via) within `neck_max`.
+- Every straight F.Cu segment it writes is cut at the courtyard border of an escape IC
+  (section 6.2); lengths and vias are not affected.
 - Rip-up and re-route: when a connection finds no way, the search is repeated with the copper of
   the other nets that THIS router call routed passable at a price; the nets the best path
   crosses are ripped up and routed again right after. Escape stubs and everything that was on
@@ -466,8 +514,9 @@ DRC demo.kicad_pcb: 0 error(s), 3 warning(s), 0 unconnected item(s) (0 not on th
 - `--details N` prints items with coordinates in board mm; subtract your block origin (or use
   `blk.to_local`) to get block coordinates.
 - Frequent types: `clearance` (the message names the class or rule and the actual distance),
-  `track_width` (rule name; the Power rule is worded "board setup constraints min width 0.3000
-  mm" by KiCad although it comes from the rule file), `items_not_allowed` (RF75 off L1),
+  `track_width` (rule name; a MINIMUM of a custom rule is worded "board setup constraints min
+  width 0.2000 mm" (Power) / "0.3500 mm" (RF50) by KiCad although it comes from the rule file; a
+  maximum names the rule), `items_not_allowed` (RF75 off L1),
   `diff_pair_gap_out_of_range`, `skew_out_of_range`, `hole_clearance`, `hole_to_hole`,
   `solder_mask_bridge` (a mask opening spans copper of two nets: usually a part on the ground
   ring or a track through a land's mask opening), `zones_intersect` (two zones, same priority),
@@ -490,12 +539,20 @@ Board: a 68 x 96 mm window of the real floorplan (same coordinates, same L3 tabl
 | `rf_demo` | RF_T1 between R11 and C1101: 0.14 mm, two 45 degree bends as arcs, via fence, an L2 cut-out rule area, a local zone with stitching |
 | `integrate` | VMID link on L4 between the two VMID plane pieces |
 
-Results (see the hand-over report for the exact console output):
+Results after rulings L1-L5 (toolkit as described here; about 50 s for the whole target):
 
-- layout 20 s; region check PASS; router 17 / 17 nets in each cell instance, 4 / 4 in the hub block.
+- layout 17 s; region check PASS; net check PASS; pin-escape areas ESCAPE_U1102, ESCAPE_U1502,
+  ESCAPE_U302. Router **unchanged** by the rulings: 17 / 17 nets, 157.825 mm, 29 vias in each cell
+  instance; 4 / 4 nets, 38.342 mm, 8 vias in the hub block. 476 track segments (414 before: the
+  cuts at the courtyard borders; no length changed).
 - DRC with the real rule file and parity: **0 errors, 0 unconnected items, 0 parity differences**;
   3 warnings, all expected: the cell-5 pair ends at its port (2 x `track_dangling`; the proof has
   no USB strip B), and the +3V3 plane piece of strip B has nothing on it (`isolated_copper`).
+- `stats`: PROBLEMS none; 58 pads with a Power neck-down, the longest 2.44 mm (C1133.1, +1V2_T1);
+  no net-tied copper line; no waived pin-escape pair (no Power or signal pin of the proof sits
+  beside a drawn USB / RF track).
+- Pour gaps measured on the filled board (ruling L3): L1 GND fill **0.400 mm** from every RF75 /
+  USB90 track (5 nets), **0.150 mm** from their 17 pads (pads keep the class clearance).
 - Nets deliberately not routed (their partner parts are not on the proof board, so DRC has
   nothing to connect): `+1V2_USB`, `+3V3_ADC`, `VCMI`, `ADC_IP`, `ADC_IN`, `AGC_OD`, `T_SCL`,
   `T_SDA` of T1 and T5; USB_T5_P/N end at the cell-5 port.
@@ -503,22 +560,30 @@ Results (see the hand-over report for the exact console output):
   L1 only, no via, 0.28 mm with 2 x 1.0 mm of 0.20 mm neck at the 0.4 mm pitch pads.
   RF_T1: 39.995 mm, 0.14 mm, L1 only, no via, 32 fence vias. Stitching in the cell block: 23
   vias placed, 12 candidates skipped because they would have violated a clearance.
-- Negative test on a copy: 24 planted faults, every one reported by DRC. The first nine: 0.10 mm
-  clearance, RF75 0.20 mm wide, RF75 on B.Cu, 0.40 mm intra-pair skew, Power track 0.20 mm, a cut
-  net, a pad on the wrong net, a wrong value, a removed part. Added by the review, so that every
-  rule of spec 05 section 3.3 that matters for copper has fired at least once: three vias on a
-  USB90 net ("USB90 via count"), a pair with 0.35 mm gap ("USB90 pair geometry on L1"), two RF75
-  nets 0.86 mm apart ("RF75 to RF75"), a signal 0.40 mm from an RF75 track ("RF75 to other
-  nets"), a GND track 0.30 mm from it ("RF75 to coplanar ground"), a signal 0.30 mm from a USB90
-  track ("USB90 to other nets"), a via 0.35 / 0.15 (drill, diameter, annulus), two via holes
-  0.10 mm apart ("JLC hole to hole, vias"), a track and a via 0.10 mm from the edge ("Tracks to
-  board edge", "JLC copper to routed edge"), a 0.08 mm track, 0.6 mm silkscreen text, and a neck
-  0.08 mm from a track. The test also fails if KiCad re-netted any planted copper (section 5.1).
+- Negative test on a copy: **33 planted faults, every one reported** (DRC or, where DRC cannot,
+  `stats`): 0.10 mm clearance, RF75 0.20 mm wide, RF75 on B.Cu, 0.40 mm intra-pair skew, a Power
+  track 0.15 mm wide (below the L2 floor; `stats` also reports it as narrow Power copper at no
+  pin), a cut net, a pad on the wrong net, a wrong value, a removed part, three vias on a USB90
+  net, a pair with 0.35 mm gap, two RF75 nets 0.86 mm apart, a signal 0.40 mm from an RF75 track,
+  a GND track 0.30 mm from it, a signal 0.30 mm from a USB90 track, a via 0.35 / 0.15 (drill,
+  diameter, annulus), two via holes 0.10 mm apart, a track and a via 0.10 mm from the edge, a
+  0.08 mm track, 0.6 mm silkscreen text, a Power neck 0.08 mm from a track, a net-tied copper
+  line 0.08 mm from a track (DRC clearance + `stats`), RF50 tracks 0.20 and 0.50 mm wide ("RF50
+  width"), 4.2 mm of 0.20 mm Power track at FB1104.1 (`stats`: 3.91 mm outside the land > 3 mm),
+  a GND pour 0.15 mm from a USB pair and a VMID pour 0.15 mm from an RF50 track ("Controlled-
+  impedance tracks to copper pours"; stale fill, see section 3; every one of these violations is
+  between one track and one zone, never a pad or the pair partner), and USB_T2_P drawn out of
+  U302 pad 4 beside the router's +3V3_HUB1 neck of pad 5 (0.26 mm): reported for the neck piece
+  outside the courtyard, **not** reported for the two pairs whose +3V3_HUB1 piece lies inside it
+  (ruling L3). The same board under `intersectsCourtyard('U*')` instead of the escape areas
+  reports 0 of those 5 violations. The test also fails if KiCad re-netted any planted copper.
 - Determinism: two builds in fresh processes give byte-identical board files (zones filled) and
-  identical `layout.json`.
+  identical `layout.json` (re-run after the rulings).
 - Real board (`python3 -m octopcb.build all`, no block modules yet): 961 footprints, 9 placed
-  (holes, fiducials), planes poured, 0 errors, 0 parity differences; the unconnected items are
-  the parked parts.
+  (holes, fiducials), planes poured, 0 errors, 0 parity differences, `stats` PROBLEMS none; the
+  build exits 1 only because of the unconnected items of the 952 parked parts. The L3 fill is one
+  +3V3 piece (strip A, root, corridor x 200-204 down to y = 105, strip B: ruling L5), three VMID
+  pieces (cells top, cells bottom, power) and GND elsewhere.
 - Whole-cell router stress test (`python3 -m octopcb.build standalone cell_stress`, 6 minutes):
   all 86 parts of cell 1 in the 40 x 33 mm cell, the RTL2832U group as in `rtl_demo`, the other
   56 parts shelf-packed 0.7 mm apart with no electrical sense, every non-critical net given to
@@ -528,7 +593,9 @@ Results (see the hand-over report for the exact console output):
   router's output is clean even when it is cornered, it does not rescue a placement without
   escape lanes, and failures are what costs time (the 17 nets of the sensible `rtl_demo`
   placement take 8 s). A whole cell with a real placement has not been timed: nobody has laid one
-  out yet. The target "a few minutes per cell" is plausible, not proved.
+  out yet. The target "a few minutes per cell" is plausible, not proved. **Not re-run** after
+  rulings L2 / L3 (router r7: necks now keep the RF / USB track-to-track distances, which can only
+  make it stricter near RF and USB tracks; the stress board has none).
 
 ### 12.1 Independent review (second engineer, scratch boards, own scripts)
 
@@ -558,33 +625,46 @@ Results (see the hand-over report for the exact console output):
   pair 0.28 / 0.20 with 2 x 1.02 mm of 0.20 mm neck, both nets 40.007 mm; the L2 rule area has
   0.000 mm2 of zone copper inside it after refill; the L1 pour stays 0.40 mm from the RF75 track.
 
-## 13. Known limitations and open points
+## 13. What DRC does NOT check for you
 
-- **USB pairs and the L1 ground pour** (found in the review, for the judge / the usb author): the
-  board-level GND pour on L1 comes within 0.15 mm of a USB90 pair (measured on the proof), because
-  spec 05 has a pour rule for RF75 (0.40 mm) but none for USB90; the 90.9 ohm figure of spec 05
-  2.3 is for a pair without coplanar ground. Until the spec says otherwise, keep the pour away
-  with `blk.keepout('F.Cu', polygon_along_the_pair, tracks=False, vias=False, copper=True)`.
-- **RF50 width** is not in the rule file (spec 05 3.3 has no RF50 rule): a 0.20 mm RF50 track
-  passes DRC. Only `stats` flags it (PROBLEMS, which fails the build).
-- **Necks are invisible to four rules** (section 6), and the router uses them at Power pins and
-  beside USB90 / RF75 pins.
+DRC with the rule file is the arbiter for everything it can see. These things it cannot see; the
+second column says who checks them.
+
+| not checked by DRC | checked by |
+|---|---|
+| length of narrow Power track (> 3 mm below 0.30 mm at one pad) | `stats` (PROBLEM) |
+| any track on L2 (In1.Cu must be unbroken GND); RF75 / RF50 / USB90 tracks off L1 or with vias; widths of RF / USB tracks against the allowed set | `stats` (PROBLEM) |
+| net-tied copper lines (a `PCB_SHAPE` with a net): seen for clearance, invisible to every track rule | `stats` (PROBLEM) |
+| the track-to-track distance of a pin escape inside an IC courtyard (waived, ruling L3) | `stats` lists every waived pair with its gap; reviewers |
+| copper re-netted by KiCad (a wrong net name that only touches other copper is silently renamed) | `layout` net check (section 5.1) |
+| copper or courtyards outside the block region | `layout` region check |
+| vias of other nets under or beside RF / USB tracks (anti-pads in the L2 reference); L3 split lines under RF / USB tracks (ARCHITECTURE 7.1) | router keeps vias away; your own vias and splits: reviewers |
+| RF_LINK50 length 85-100 mm (S25), branch lengths <= 100 mm (R4), pair length to the port | `stats` "controlled nets" lengths; the rf / usb author |
+| stale zone fill: DRC checks the fill as it is | `fill` before `drc` (`all`, `standalone` and `demo` do) |
+| placement rules of spec 05 4.6 (1.0 mm around a QFN, part gaps), crystal within 3 mm of the R860 clock pins, decoupling distance | the block author; reviewers (courtyards may touch, that is all DRC knows) |
+| exposed-pad via positions (S3), two ground vias at every RF shunt capacitor (R4), fence and stitching pitch, ring geometry (T9 / L6) | the primitives (`ep_vias`, `fence`, `stitch`, `ring`) and the reviewers |
+| a pour clearance to RF / USB **pads** (0.15 mm, the class value: the 0.40 mm rule is for tracks) and track-to-pad distances of RF / USB tracks (class clearance only) | by design (spec 05 3.2); reviewers where it matters |
+| current capacity of Power copper, thermal relief of pads, silkscreen polarity marks (4.6) | the block author |
+| more than 199 items of one violation type (KiCad stops listing) | the DRC summary prints `199+` |
+
+## 14. Known limitations and open points
+
+- **USB2514B VDD33 pin 5 between two pairs** (section 6.2): the L3 waiver ends at the courtyard,
+  0.245 mm beyond the lands; outside it "USB90 to other nets" (0.50 mm) cannot be met by the supply
+  of a pin that sits between two pairs leaving straight at 0.5 mm pitch. Open point for the judge
+  and the usb author before the hub layout.
 - **KiCad re-nets copper** (section 5.1): the net check of the build is what catches it.
 - KiCad reports one clearance error per track unless asked; the toolkit asks
   (`--all-track-errors`). Counts are still capped at 199 per type.
-
-- **Floorplan table (ARCHITECTURE 7.1)**: the rectangle x 200-204, y 92-105 belongs to no zone,
-  and the USB corridor (200-204 x 34-92) meets USB strip B (40-200 x 92-105) in the single point
-  (200, 92). On L3 the corridor's +3V3 plane therefore does not reach strip B; the unassigned
-  rectangle is an isolated GND piece that the fill removes. The integrator has to carry +3V3
-  into strip B by other copper, or the judge extends the corridor to y = 105.
 - **In-process rebuilds are not byte-identical** (pcbnew keeps library state, the UUID sequence
   shifts); one build per process is (the `determinism` target uses fresh processes).
-- **Rule file**: one semantic patch (skew, section 3; re-proved in the review: the verbatim rule
-  gives 10 false errors on the proof board) and the neck-down work-around (section 6) wait for
-  the judge. Rules of spec 05 still not exercised by a planted violation: inner-layer track
-  width, plated-hole-to-track and non-plated-hole rules, pad hole size / annulus, "JLC hole to
-  hole, pads", silkscreen to pad.
+- **Rule file**: the deviations from spec 05 3.3 are the rulings L1-L4 (section 3); spec 05 itself
+  still shows the verbatim text. Rules of spec 05 still not exercised by a planted violation:
+  inner-layer track width, plated-hole-to-track and non-plated-hole rules, pad hole size / annulus,
+  "JLC hole to hole, pads", silkscreen to pad.
+- Removing an item through the pcbnew Python proxies (`board.Remove(track)` while Python still
+  holds the object) can corrupt SWIG's type table: later calls return bare `SwigPyObject`s.
+  Reshape items in place, or build a fresh board.
 - The ring, tracks, vias and zones you draw by waypoints are not checked while drawing: DRC
   tells you. Only `fence`, `stitch`, the ring's vias and the router look at obstacles.
 - `diffpair` handles pad pairs whose axis is the pair's axis (two neighbouring pads on one side

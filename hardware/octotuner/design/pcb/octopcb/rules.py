@@ -115,6 +115,18 @@ POWER_NECK_MIN_W = 0.20         # rule "Power track width": the floor, = the wid
 POWER_NECK_MAX_LEN = 3.0        # ruling L2: at most this much Power copper below POWER_MIN_W per pin (stats)
 POUR_GAP = 0.40                 # ruling L3: copper pours to RF75 / RF50 / USB90 tracks
 ALLOWED_WIDTHS = {'RF75': {0.14}, 'RF50': {0.35}, 'USB90': {0.28, 0.20}}
+# Ruling L3, pin escapes: the track-to-track rules of RF75 / USB90 are waived between an RF75 / USB90
+# track that touches the courtyard of an IC it starts or ends on and a track of another net that lies
+# ENTIRELY inside that courtyard (the escape of a neighbouring pin).  The toolkit marks the courtyards
+# of the ICs with a pad of these classes with rule areas ESCAPE_<ref> (pcb.Board.add_escape_areas) and
+# splits every F.Cu segment where it crosses a courtyard shrunk by half its width + ESCAPE_MARGIN
+# (ctx.Block._seg): the piece inside qualifies, the piece outside is checked in full.
+ESCAPE_CLASSES = ('RF75', 'RF50', 'USB90')
+ESCAPE_PREFIX = 'ESCAPE_'
+ESCAPE_MARGIN = 0.015           # mm: > KiCad's 0.005 mm polygon error + the 0.002 mm courtyard approximation
+_WAIVE = "A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*')"
+_WAIVE_NOTE = ('\t# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A\n'
+               '\t# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)\n')
 
 # Extra distance a ROUTER track keeps from a track of these classes (track-to-track custom rules).
 TRACK_TO_TRACK = {'RF75': RF75_OTHER_GAP, 'USB90': USB_OTHER_GAP}
@@ -189,6 +201,25 @@ DRU_PATCHES = [
      'Ruling L2.  A 0.4 mm pitch land is 0.20 mm wide with 0.20 mm to its neighbours: a 0.30 mm Power track '
      'cannot leave it.  The rule file now allows 0.20 mm; the LENGTH of such a neck is not something a KiCad '
      'rule can limit, so "stats" measures it (more than 3 mm below 0.30 mm at one pad fails the build).'),
+] + [
+    (f'\t(condition "{cond}")\n',
+     _WAIVE_NOTE + f'\t(condition "{cond} && !({pre}{_WAIVE})")\n',
+     f'Ruling L3 ("{rule}").  The clearance of an RF75 / USB90 track to the tracks of other nets is waived only '
+     'inside the courtyard of the IC it starts or ends on.  KiCad 9.0.9 cannot test "inside a courtyard" for a '
+     'part of a track: intersectsCourtyard() is true for a whole segment that merely touches one (on both tracks '
+     'it hid every violation up to 0.3 mm outside the courtyard in the test), so the toolkit draws each such '
+     'courtyard as a rule area and splits tracks at its edge; the rule waives the pair only if the other net\'s '
+     'track lies entirely inside (enclosedByArea) and the RF75 / USB90 track touches one (intersectsArea).')
+    for rule, pre, cond in (
+        ('RF75 to other nets', '',
+         "A.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'RF75' && B.NetName != 'GND'"),
+        ('RF75 to coplanar ground', "B.Type == 'track' && ",
+         "A.NetClass == 'RF75' && A.Type == 'track' && B.NetName == 'GND' && (B.Type == 'zone' || B.Type == 'track')"),
+        ('RF75 to RF75', '',
+         "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && A.NetName != B.NetName"),
+        ('USB90 to other nets', '',
+         "A.NetClass == 'USB90' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'USB90' && B.NetName != 'GND'"),
+    )
 ]
 
 # DRU_ADDITIONS: (rule text, reason) - new rules, inserted in this order in front of DRU_ANCHOR

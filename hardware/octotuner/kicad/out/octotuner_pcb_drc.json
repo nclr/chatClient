@@ -35,11 +35,6 @@
     1
    ],
    [
-    "zone:usb_b",
-    "warning",
-    1
-   ],
-   [
     "zone:usb_root",
     "warning",
     1
@@ -54,7 +49,7 @@
    [
     "isolated_copper",
     "warning",
-    5
+    4
    ]
   ],
   "errors": 0,
@@ -430,7 +425,7 @@
    ]
   ],
   "unconnected_not_allowed": 499,
-  "warnings": 204
+  "warnings": 203
  },
  "unconnected_items": [
   {
@@ -18489,10 +18484,10 @@
    "description": "Isolated copper fill",
    "items": [
     {
-     "description": "Zone 'planes:+3V3 L3 usb_b' [+3V3] on In2.Cu, priority 1",
+     "description": "Zone 'planes:+3V3 L3 usb_a+usb_b+usb_root+usb_corridor' [+3V3] on In2.Cu, priority 1",
      "pos": {
-      "x": 199.95,
-      "y": 92.05
+      "x": 239.95,
+      "y": 0.05
      },
      "uuid": "73e57d3e-05c2-4cb5-99da-103123d64723"
     }
@@ -18509,21 +18504,6 @@
       "x": 199.95,
       "y": 13.05
      },
-     "uuid": "b8eb9e32-1817-4f5f-9a01-286672beee17"
-    }
-   ],
-   "severity": "warning",
-   "type": "isolated_copper"
-  },
-  {
-   "description": "Isolated copper fill",
-   "items": [
-    {
-     "description": "Zone 'planes:VMID L3 cells_bottom' [VMID] on In2.Cu, priority 1",
-     "pos": {
-      "x": 199.95,
-      "y": 59.05
-     },
      "uuid": "e5ceba8c-7484-48de-a541-da70380d9e89"
     }
    ],
@@ -18539,7 +18519,7 @@
       "x": 239.95,
       "y": 34.05
      },
-     "uuid": "fb695537-ab9e-4f31-a86c-c9931040bef4"
+     "uuid": "fecd2967-a0fa-4412-9d5b-4fe98d91d4ad"
     }
    ],
    "severity": "warning",
@@ -18549,12 +18529,12 @@
    "description": "Isolated copper fill",
    "items": [
     {
-     "description": "Zone 'planes:+3V3 L3 usb_a+usb_root+usb_corridor' [+3V3] on In2.Cu, priority 1",
+     "description": "Zone 'planes:VMID L3 cells_bottom' [VMID] on In2.Cu, priority 1",
      "pos": {
-      "x": 239.95,
-      "y": 0.05
+      "x": 199.95,
+      "y": 59.05
      },
-     "uuid": "fecd2967-a0fa-4412-9d5b-4fe98d91d4ad"
+     "uuid": "fb695537-ab9e-4f31-a86c-c9931040bef4"
     }
    ],
    "severity": "warning",

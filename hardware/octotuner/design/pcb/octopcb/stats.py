@@ -121,6 +121,62 @@ def power_necks(board, step=0.01):
     return rows, problems
 
 
+def waived_escapes(board):
+    """Ruling L3: the rule file waives the track-to-track rules of RF75 / USB90 between a track of
+    those classes that touches an ESCAPE_<ref> rule area (an IC courtyard) and a track of another net
+    that lies ENTIRELY inside it (a pin escape).  List every such pair that is nearer than the waived
+    rule asks, with the edge-to-edge gap, so that a reviewer sees what DRC no longer checks.
+    Returns {'areas': [...], 'pairs': [...]}."""
+    b = board.b
+    areas = [z for z in b.Zones() if z.GetIsRuleArea() and str(z.GetZoneName()).startswith(rules.ESCAPE_PREFIX)]
+    out = {'areas': sorted(str(z.GetZoneName()) for z in areas), 'pairs': []}
+    if not areas:
+        return out
+    tracks = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetLayer() == pcbnew.F_Cu and str(t.GetNetname())]
+    for z in sorted(areas, key=lambda z: str(z.GetZoneName())):
+        zb = z.GetBoundingBox()
+        inside, touching = [], []
+        for t in tracks:
+            if not zb.Intersects(t.GetBoundingBox()):
+                continue
+            ps = pcbnew.SHAPE_POLY_SET()
+            t.TransformShapeToPolygon(ps, pcbnew.F_Cu, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
+            rest = pcbnew.SHAPE_POLY_SET(ps)
+            rest.BooleanSubtract(z.Outline())
+            if rest.IsEmpty():
+                inside.append(t)
+            if board.netclass(str(t.GetNetname())) in rules.TRACK_TO_TRACK:
+                cut = pcbnew.SHAPE_POLY_SET(ps)
+                cut.BooleanIntersection(z.Outline())
+                if not cut.IsEmpty():
+                    touching.append(t)
+        for a in touching:
+            na = str(a.GetNetname())
+            ca = board.netclass(na)
+            for o in inside:
+                no = str(o.GetNetname())
+                if no == na:
+                    continue
+                co = board.netclass(no)
+                if ca == 'RF75':
+                    rule, need = (('RF75 to RF75', rules.RF75_RF75_GAP) if co == 'RF75' else
+                                  ('RF75 to coplanar ground', rules.RF75_GND_GAP) if no == 'GND' else
+                                  ('RF75 to other nets', rules.RF75_OTHER_GAP))
+                else:
+                    if co == 'USB90' or no == 'GND':
+                        continue
+                    rule, need = 'USB90 to other nets', rules.USB_OTHER_GAP
+                d = geom.seg_seg_dist(shapes._xy(a.GetStart()), shapes._xy(a.GetEnd()),
+                                      shapes._xy(o.GetStart()), shapes._xy(o.GetEnd())) \
+                    - TO_MM(a.GetWidth()) / 2 - TO_MM(o.GetWidth()) / 2
+                if d < need - 1e-6:
+                    out['pairs'].append({'area': str(z.GetZoneName()), 'controlled': na, 'other': no,
+                                         'gap': round(d, 3), 'rule': f'"{rule}"', 'min': need,
+                                         'len_c': round(TO_MM(a.GetLength()), 3), 'len_o': round(TO_MM(o.GetLength()), 3)})
+    out['pairs'].sort(key=lambda r: (r['area'], r['controlled'], r['other'], r['gap']))
+    return out
+
+
 def shapes_natural(name):
     ref, _, num = name.partition('.')
     return ref, int(num) if num.isdigit() else 0
@@ -165,6 +221,10 @@ def collect(board):
                 s, e = d.GetStart(), d.GetEnd()
                 necks[str(d.GetNetname())] += TO_MM(math.hypot(e.x - s.x, e.y - s.y))
     neck_rows, problems = power_necks(board)
+    for n, L in sorted(necks.items()):
+        problems.append(f'net {n}: {L:.2f} mm of net-tied copper line (a PCB_SHAPE with a net on a copper layer): no '
+                        f'track rule sees it - draw a track (ARCHITECTURE L2 / L3)')
+    escapes = waived_escapes(board)
     for cls in CONTROLLED:
         ok = rules.ALLOWED_WIDTHS[cls]
         for w, L in sorted(widths.get(cls, {}).items()):
@@ -181,6 +241,9 @@ def collect(board):
         cls = board.netclass(net) if net else 'Default'
         if cls in CONTROLLED and ls - {'F.Cu'}:
             problems.append(f'{cls} net {net} has tracks on {sorted(ls - {"F.Cu"})}')
+        if 'In1.Cu' in ls:
+            # no rule of the rule file forbids it
+            problems.append(f'net {net or "(none)"} has tracks on In1.Cu: L2 is unbroken GND (ARCHITECTURE 7.1)')
     zones = defaultdict(float)
     for z in b.Zones():
         if z.GetIsRuleArea():
@@ -200,6 +263,8 @@ def collect(board):
                                 'layers': sorted(net_layers[n]), 'vias': net_vias.get(n, 0)}
                             for n in sorted(net_len) if n and board.netclass(n) in CONTROLLED},
         'neck_copper_by_net': {n: round(v, 3) for n, v in sorted(necks.items())},
+        'escape_areas': escapes['areas'],
+        'waived_escapes': escapes['pairs'],
         'power_necks': neck_rows,
         'power_narrow_by_net': {n: round(sum(L for w, L in ws.items() if w < rules.POWER_MIN_W - 1e-9), 3)
                                 for n, ws in sorted(net_widths.items())
@@ -243,8 +308,14 @@ def text(st):
     if st.get('power_narrow_by_net'):
         out.append(f'Power track below {rules.POWER_MIN_W} mm, total per net (mm): ' +
                    ', '.join(f'{n} {v}' for n, v in st['power_narrow_by_net'].items()))
-    out.append('pin escapes written as net-tied copper lines (ARCHITECTURE L3; invisible to the track rules, mm per net): ' +
-               (', '.join(f'{n} {v}' for n, v in st['neck_copper_by_net'].items()) or 'none'))
+    out.append('net-tied copper lines (invisible to the track rules; each one is a PROBLEM): ' +
+               (', '.join(f'{n} {v} mm' for n, v in st['neck_copper_by_net'].items()) or 'none'))
+    pairs = st.get('waived_escapes') or []
+    out.append(f"pin-escape areas (IC courtyards, ARCHITECTURE L3): {', '.join(st.get('escape_areas') or []) or 'none'}; "
+               f"{len(pairs)} pin-escape pair(s) nearer than an RF75 / USB90 track-to-track rule "
+               f"(waived by the rule file; listed for review)")
+    for r in pairs:
+        out.append(f"  {r['area']:14s} {r['controlled']:22s} - {r['other']:22s} {r['gap']:.3f} mm (rule {r['rule']} {r['min']} mm)")
     out.append(f"nets that change layer: {len(st['layer_changing_nets'])}")
     for r in st['layer_changing_nets']:
         out.append(f"  {r['net']:22s} {r['class']:8s} {','.join(r['layers'])}  vias {r['vias']}")

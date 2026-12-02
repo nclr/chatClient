@@ -15,7 +15,7 @@
   },
   {
    "items": {
-    "zone": 7
+    "zone": 6
    },
    "name": "planes",
    "origin": [
@@ -27,6 +27,7 @@
   }
  ],
  "board": "octotuner.kicad_pcb",
+ "escape_areas": [],
  "layout_result": {
   "blocks": []
  },
@@ -201,11 +202,11 @@
     ],
     [
      204,
-     92
+     105
     ],
     [
      200,
-     92
+     105
     ]
    ]
   },

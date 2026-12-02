@@ -1,22 +1,26 @@
 {
  "controlled_nets": {},
+ "escape_areas": [],
  "footprints": 961,
  "layer_changing_nets": [],
  "length_by_class": {},
  "length_by_class_layer": {},
  "neck_copper_by_net": {},
+ "power_narrow_by_net": {},
+ "power_necks": [],
  "problems": [],
  "tracks": 0,
  "vias": {},
  "vias_by_class": {},
  "vias_total": 0,
+ "waived_escapes": [],
  "widths_by_class": {},
  "zone_fill_mm2": {
-  "+3V3 In2.Cu": 5492.81,
+  "+3V3 In2.Cu": 5508.72,
   "GND B.Cu": 24990.51,
   "GND F.Cu": 24979.07,
   "GND In1.Cu": 24990.51,
   "GND In2.Cu": 6270.23,
-  "VMID In2.Cu": 12973.51
+  "VMID In2.Cu": 13007.18
  }
 }

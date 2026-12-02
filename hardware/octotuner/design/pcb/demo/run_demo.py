@@ -6,6 +6,8 @@
    must report.  The step passes only if every planted violation is found.
 """
 import json
+import math
+import re
 import shutil
 from pathlib import Path
 
@@ -21,11 +23,50 @@ BOARD = OUT / 'demo.kicad_pcb'
 NEG = OUT / 'negative.kicad_pcb'
 
 
+def pour_gaps(path):
+    """Ruling L3 on the clean board: the L1 GND pour as filled keeps >= 0.40 mm from every RF75 / RF50
+    / USB90 track, but only the class clearance (0.15 mm) from their PADS - pads are not tracks.
+    Returns (ok, text)."""
+    board = Board.load(path, seed='pour-gaps')
+    b = board.b
+    fill = pcbnew.SHAPE_POLY_SET()
+    for z in b.Zones():
+        if not z.GetIsRuleArea() and str(z.GetNetname()) == 'GND' and z.IsOnLayer(pcbnew.F_Cu) and z.IsFilled():
+            fill.Append(z.GetFilledPolysList(pcbnew.F_Cu))
+    def gap_seg(a, c, hw):
+        return math.sqrt(fill.SquaredDistanceToSeg(pcbnew.SEG(a, c))) / 1e6 - hw
+    trk, pad = {}, {}
+    for t in b.GetTracks():
+        n = str(t.GetNetname())
+        if t.GetClass() == 'PCB_TRACK' and t.GetLayer() == pcbnew.F_Cu and board.netclass(n) in ('RF75', 'RF50', 'USB90'):
+            g = gap_seg(t.GetStart(), t.GetEnd(), pcbnew.ToMM(t.GetWidth()) / 2)
+            trk[n] = min(trk.get(n, 9.9), g)
+    for fp in b.GetFootprints():
+        for pd in fp.Pads():
+            n = str(pd.GetNetname())
+            if n and board.netclass(n) in ('USB90', 'RF75') and pd.IsOnLayer(pcbnew.F_Cu):
+                ps = pcbnew.SHAPE_POLY_SET()
+                pd.TransformShapeToPolygon(ps, pcbnew.F_Cu, 0, FROM_MM(0.001), pcbnew.ERROR_INSIDE)
+                o = ps.Outline(0)
+                g = min(gap_seg(o.CPoint(i), o.CPoint((i + 1) % o.PointCount()), 0.0) for i in range(o.PointCount()))
+                pad[f'{fp.GetReference()}.{pd.GetNumber()}'] = g
+    tmin = min(trk.values()) if trk else None
+    pmin = min(pad.values()) if pad else None
+    ok = tmin is not None and tmin >= 0.40 - 0.002 and pmin is not None and pmin < 0.40 - 0.05
+    txt = (f"pour gaps (L1 GND fill, ruling L3): to RF75 / USB90 tracks min {tmin:.3f} mm (rule 0.40) over "
+           f"{len(trk)} nets; to RF75 / USB90 pads min {pmin:.3f} mm (pads keep the class clearance 0.15) over "
+           f"{len(pad)} pads -> {'PASS' if ok else 'FAIL'}")
+    return ok, txt
+
+
 def positive(details=20):
     ok = build.do_layout(BOARD, HERE / 'layout.py')
     ok &= build.do_fill(BOARD)
     ok &= build.do_drc(BOARD, details=details)
     ok &= build.do_stats(BOARD)
+    g_ok, g_txt = pour_gaps(BOARD)
+    print(g_txt)
+    ok &= g_ok
     lay = build.load_layout(HERE / 'layout.py')
     build.do_render(BOARD, OUT / 'render', zooms=lay.ZOOMS)
     return ok
@@ -138,15 +179,20 @@ def plant():
     blk.track('LED_A_T1', [(80.0, 36.28), (83.0, 36.28)], 0.20)
     expect.append(('Power neck (an ordinary track since ruling L2) 0.08 mm from a track', 'violations', 'clearance',
                    'Track [+3V3_RTL_T1]'))
-    # (b) a pin escape 0.20 mm beside a USB90 track is still a net-tied copper line (ruling L3): the
-    # track rule "USB90 to other nets" does not see it (by design), every clearance check does
-    blk.track('USB_T5_P', [(62.0, 35.0), (65.0, 35.0)], 0.28)
-    blk.track('USB_T5_N', [(62.0, 35.48), (65.0, 35.48)], 0.28)
-    made = blk.neck('LED_K_T1', [(62.0, 35.0 - 0.14 - 0.20 - 0.10), (65.0, 35.0 - 0.14 - 0.20 - 0.10)], 0.20)
-    assert all(m.GetClass() == 'PCB_SHAPE' for m in made), 'an escape beside a USB90 track must be a copper line (L3)'
+    # (b) a net-tied copper line (the toolkit writes none since rulings L2 / L3): DRC still sees its
+    # clearance, and "stats" fails on it because no track rule sees it
+    cl = pcbnew.PCB_SHAPE(board.b, pcbnew.SHAPE_T_SEGMENT)
+    cl.SetStart(pcbnew.VECTOR2I(FROM_MM(62.0), FROM_MM(34.56)))
+    cl.SetEnd(pcbnew.VECTOR2I(FROM_MM(65.0), FROM_MM(34.56)))
+    cl.SetWidth(FROM_MM(0.20))
+    cl.SetLayer(pcbnew.F_Cu)
+    cl.SetNet(board.net('LED_K_T1'))
+    board.b.Add(cl)
     blk.track('IRRC_T1', [(62.0, 34.56 - 0.10 - 0.08 - 0.10), (65.0, 34.56 - 0.10 - 0.08 - 0.10)], 0.20)
-    expect.append(('pin escape (net-tied copper line) 0.08 mm from a track', 'violations', 'clearance',
+    expect.append(('net-tied copper line 0.08 mm from a track (clearance)', 'violations', 'clearance',
                    ('Segment [LED_K_T1]', 'Track [IRRC_T1]', 'actual 0.0800')))
+    expect.append(('the same copper line is a stats problem (ARCHITECTURE L2 / L3)', 'stats', '',
+                   'net LED_K_T1: 3.00 mm of net-tied copper line'))
     # ---- added with rulings L2 - L4
     # 17. an RF50 track of the wrong width
     blk.track('/RF/RF_STAR', [(62.0, 44.5), (65.0, 44.5)], 0.20)
@@ -175,6 +221,14 @@ def plant():
     expect.append(('VMID pour 0.15 mm from the RF50 track RF_STAR (rule "... tracks to copper pours")', 'violations',
                    'clearance', ("Controlled-impedance tracks to copper pours' clearance 0.4000 mm; actual 0.15",
                                  'Track [/RF/RF_STAR]', "Zone 'negative:VMID pour'")))
+    # 21. ruling L3, pin escapes: USB_T2_P from U302 pad 4 straight out, 0.26 mm beside the router's
+    # +3V3_HUB1 neck of pad 5 (0.5 mm pitch).  Both are split at U302's courtyard border (rule area
+    # ESCAPE_U302).  Inside the courtyard the "USB90 to other nets" rule is waived; outside it must fire.
+    hub = Block(board, 'neg_hub', origin=(40.0, 0.0))
+    q4 = hub.pad('U302', 4)
+    hub.track('USB_T2_P', [q4.xy, q4.end(0.55)], 0.28)
+    expect.append(('USB_T2_P beside the +3V3_HUB1 neck OUTSIDE the U302 courtyard (rule "USB90 to other nets")',
+                   'violations', 'clearance', ('USB90 to other nets', 'Track [USB_T2_P]', 'Track [/USB/LeafA/+3V3_HUB1]')))
     board.fill()
     for t in late:                                      # 0.25 mm towards -y, no refill
         a, e = t.GetStart(), t.GetEnd()
@@ -222,11 +276,39 @@ def negative(details=20):
     print(f"  pour rule: {len(pour)} violation(s), every one between one moved track and one zone (no pad, no pair partner): "
           f"{'yes' if pour and not wrong else 'NO'}")
     ok &= bool(pour) and not wrong
-    # by design NOT reported (ruling L3, README section 6.2): the copper-line escape 0.20 mm beside USB_T5_P
-    blind = [texts(v) for v in rep.get('violations', []) if 'USB90 to other nets' in v.get('description', '')
-             and 'Segment [LED_K_T1]' in texts(v)]
-    print(f"  pin-escape copper line 0.20 mm beside USB_T5_P against 'USB90 to other nets': "
-          f"{'not reported (as ruled in L3: the reviewers measure it)' if not blind else 'REPORTED'}")
+    # ruling L3, pin escapes: the pairs of tracks that lie entirely inside an IC courtyard and are nearer
+    # than a track-to-track rule (stats lists them) must NOT be reported; everything else must be
+    inside = [r for r in st['waived_escapes'] if r['controlled'] == 'USB_T2_P']
+    keys = {(r['controlled'], r['other'], r['len_c'], r['len_o']) for r in inside}
+    def items(v):
+        return [(m.group(1), float(m.group(2))) for m in
+                (re.search(r'Track \[([^\]]+)\] on F.Cu, length ([0-9.]+) mm', i.get('description', '')) for i in v.get('items', []))
+                if m]
+    leaked = []
+    for v in rep.get('violations', []):
+        it = items(v)
+        if len(it) == 2 and v.get('type') == 'clearance':
+            for (na, la), (nb, lb) in (it, it[::-1]):
+                if (na, nb, round(la, 3), round(lb, 3)) in keys:
+                    leaked.append(texts(v))
+    waived_ok = bool(inside) and not leaked
+    print(f"  pin escape INSIDE the U302 courtyard: {len(inside)} pair(s) USB_T2_P / +3V3_HUB1 nearer than 0.50 mm "
+          f"({', '.join(str(r['gap']) for r in inside)} mm), reported by DRC: {len(leaked)} -> "
+          f"{'waived as ruled (PASS)' if waived_ok else 'FAIL'}")
+    ok &= waived_ok
+    # counter-evidence: the same board under intersectsCourtyard() instead of the escape areas
+    var = OUT / 'negative_cy.kicad_pcb'
+    shutil.copy(NEG, var)
+    shutil.copy(NEG.with_suffix('.kicad_pro'), var.with_suffix('.kicad_pro'))
+    var.with_suffix('.kicad_dru').write_text(NEG.with_suffix('.kicad_dru').read_text().replace(
+        "enclosedByArea('ESCAPE_*')", "intersectsCourtyard('U*')"))
+    vrep = drc.run(var, parity=False, quiet=True)
+    def outside(r):
+        return [texts(v) for v in r.get('violations', []) if 'USB90 to other nets' in v.get('description', '')
+                and 'Track [USB_T2_P]' in texts(v)]
+    n_enc, n_cy = len(outside(rep)), len(outside(vrep))
+    print(f"  the same violations with intersectsCourtyard('U*') in place of the escape areas: {n_cy} of {n_enc} "
+          f"reported ({'it hides violations outside the courtyard: not usable' if n_cy < n_enc else 'no difference'})")
     print('  negative test:', 'PASS (every planted violation was reported)' if ok else 'FAIL')
     return ok
 

@@ -99,7 +99,10 @@ def run(board_path, out_json=None, parity=True, expect_refs=None, allow_unconnec
     with tempfile.TemporaryDirectory(prefix='octopcb_drc_') as tmp:
         stage = Path(tmp)
         stage_board(board_path, stage)
-        cmd = ['kicad-cli', 'pcb', 'drc', '--severity-all', '--format', 'json', '--units', 'mm',
+        # --all-track-errors: without it KiCad reports ONE clearance violation per track and stays
+        # silent about the others (a track too close to a via AND to an RF line showed only one of
+        # the two, and which one differed from run to run)
+        cmd = ['kicad-cli', 'pcb', 'drc', '--severity-all', '--all-track-errors', '--format', 'json', '--units', 'mm',
                '-o', str(stage / 'drc.json')]
         if parity:
             cmd.append('--schematic-parity')

@@ -106,6 +106,7 @@ class Block:
         self.items = []                      # (kind, pcbnew item) created by this block
         self.refs = []                       # board references placed by this block
         self.reports = []                    # diff pair / router / primitive reports
+        self.intent = []                     # (kind, item, board net name the block asked for)
         g = 0.05
         if any(abs(v / g - round(v / g)) > 1e-6 for v in (self.tf.ox, self.tf.oy)):
             board.log.append(f'{name}: block origin {origin} is not on the 0.05 mm grid')
@@ -159,7 +160,7 @@ class Block:
         return (p['x'], p['y'])
 
     # ------------------------------------------------------------------ placement
-    def place(self, ref, x, y, rot=0, ref_text='fab'):
+    def place(self, ref, x, y, rot=0, ref_text='fab', _quiet=False):
         """Put footprint ``ref`` (local name) at local (x, y) with local orientation ``rot``
         (degrees, counter-clockwise on screen, any angle).  ref_text: 'fab' (reference shown on
         F.Fab at the part centre, 0.5 mm; default), 'silk' (keep the library's silkscreen
@@ -175,22 +176,28 @@ class Block:
         self._ref_text(fp, ref_text)
         self.board.placed[bref] = self.name
         self.refs.append(bref)
-        if any(abs(v / 0.05 - round(v / 0.05)) > 1e-6 for v in (bx, by)):
+        if not _quiet and any(abs(v / 0.05 - round(v / 0.05)) > 1e-6 for v in (bx, by)):
             self.board.log.append(f'{self.name}: {bref} placed off the 0.05 mm grid at ({bx}, {by})')
         return fp
 
-    def place_facing(self, ref, target, dist, lateral=0.0, pad='1', ref_text='fab'):
-        """Place a part ``dist`` beyond the outer end of pad ``target`` (a PadRef) along its escape
-        direction (``lateral`` to the left of it), rotated in 90 degree steps so that the part's
-        pad ``pad`` is the one nearest to the target.  Returns the footprint."""
+    def place_facing(self, ref, target, dist, lateral=0.0, pad='1', ref_text='fab', snap=0.05):
+        """Place a part with its CENTRE ``dist`` beyond the outer end of pad ``target`` (a PadRef)
+        along its escape direction (``lateral`` to the left of it), rotated in 90 degree steps so
+        that the part's pad ``pad`` is the one nearest to the target.  ``dist`` is measured to the
+        part centre: 1.2 mm suits an 0402, an 0805 needs about 1.9 mm.  The BOARD position is
+        snapped to the ``snap`` grid (0.05 mm; None = as computed), because many lands end off
+        the grid.  Returns the footprint."""
         x, y = target.side_pt(lateral, target.length / 2 + dist)
+        if snap:
+            bx, by = self.tf.pt(x, y)
+            x, y = self.tf.inv(round(round(bx / snap) * snap, 6), round(round(by / snap) * snap, 6))
         best = None
         fp = None
         for rot in (0, 90, 180, 270):
             if fp is not None:
                 self.board.placed.pop(self.ref(ref), None)
                 self.refs.remove(self.ref(ref))
-            fp = self.place(ref, x, y, rot, ref_text)
+            fp = self.place(ref, x, y, rot, ref_text, _quiet=True)
             q = self.pad(ref, pad)
             d = geom.dist(q.xy, target.xy)
             if best is None or d < best[0] - 1e-9:
@@ -320,6 +327,7 @@ class Block:
         t.SetNet(ni)
         self.board.b.Add(t)
         self.items.append(('track', t))
+        self.intent.append(('track', t, str(ni.GetNetname())))
         return t
 
     def _arc(self, ni, a, m, b, w, layer):
@@ -332,6 +340,7 @@ class Block:
         t.SetNet(ni)
         self.board.b.Add(t)
         self.items.append(('track', t))
+        self.intent.append(('arc', t, str(ni.GetNetname())))
         return t
 
     def arc(self, net, start, mid, end, width=None, layer='F.Cu'):
@@ -343,6 +352,9 @@ class Block:
         where the track-to-track rules cannot be met.  Written as a net-tied copper line
         (NECK_MODE 'shape') - same copper, same connectivity, same clearance checks, but not a
         "track" for the width rule.  Keep necks short (README: Neck-downs)."""
+        if width < 0.10 - 1e-9:
+            # a net-tied copper line is no "track": the 0.10 mm minimum width rule would not see it
+            raise ValueError(f'{self.name}: neck of {net} is {width} mm wide; minimum copper width is 0.10 mm')
         pts = geom.dedupe([_xy(p) for p in pts])
         return self._necks(self._net(net), pts, width, layer)
 
@@ -360,6 +372,7 @@ class Block:
             s.SetNet(ni)
             self.board.b.Add(s)
             self.items.append(('neck', s))
+            self.intent.append(('neck', s, str(ni.GetNetname())))
             made.append(s)
         return made
 
@@ -373,11 +386,12 @@ class Block:
         v.SetNet(ni)
         self.board.b.Add(v)
         self.items.append(('via', v))
+        self.intent.append(('via', v, str(ni.GetNetname())))
         return v
 
     def via(self, net, x, y=None, size=None, drill=None, power=False):
-        """Through via.  Default 0.45 / 0.20 mm; power=True (or a Power-class net with no size
-        given and power=None) 0.60 / 0.30 mm."""
+        """Through via.  Default 0.45 / 0.20 mm for every net; power=True: 0.60 / 0.30 mm;
+        size=0.8: 0.80 / 0.40 mm (drill follows the size for 0.45 / 0.6 / 0.8)."""
         if y is None:
             x, y = _xy(x)
         if size is None:
@@ -428,6 +442,7 @@ class Block:
             v.SetNet(self.board.net(bnet))
             self.board.b.Add(v)
             self.items.append(('via', v))
+            self.intent.append(('via', v, bnet))
             out.append(self.tf.inv(bx, by))
         return out
 
@@ -814,6 +829,30 @@ class Block:
     def router(self, **kw):
         from .router import Router
         return Router(self, **kw)
+
+    # ------------------------------------------------------------------ net check
+    def check_nets(self):
+        """KiCad re-nets copper when the connectivity is built (on every save and fill): a track,
+        via or neck that touches copper of another net and has no pad of its own net in its
+        cluster silently TAKES THAT OTHER NET.  No DRC error follows - the short has been
+        'repaired' by renaming.  This compares the net every item has now with the net the block
+        asked for.  Call after Board.save() / BuildConnectivity; returns problem strings."""
+        problems = []
+        for kind, it, want in self.intent:
+            try:
+                got = str(it.GetNetname())
+            except Exception:                              # item was removed from the board
+                continue
+            if got != want:
+                if kind == 'via':
+                    p = it.GetPosition()
+                    where = f'({TO_MM(p.x):.3f}, {TO_MM(p.y):.3f})'
+                else:
+                    a, b = it.GetStart(), it.GetEnd()
+                    where = f'({TO_MM(a.x):.3f}, {TO_MM(a.y):.3f}) - ({TO_MM(b.x):.3f}, {TO_MM(b.y):.3f})'
+                problems.append(f'{self.name}: {kind} drawn on net "{want}" at {where} was re-netted to "{got}" by KiCad: '
+                                f'it touches copper of "{got}" and no pad of "{want}"')
+        return problems
 
     # ------------------------------------------------------------------ region check
     def check_region(self, port_radius=0.75, tol=0.002):

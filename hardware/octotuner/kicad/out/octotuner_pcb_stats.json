@@ -12,11 +12,11 @@
  "vias_total": 0,
  "widths_by_class": {},
  "zone_fill_mm2": {
-  "+3V3 In2.Cu": 5479.43,
+  "+3V3 In2.Cu": 5492.81,
   "GND B.Cu": 24990.51,
   "GND F.Cu": 24979.07,
   "GND In1.Cu": 24990.51,
   "GND In2.Cu": 6270.23,
-  "VMID In2.Cu": 12986.85
+  "VMID In2.Cu": 12973.51
  }
 }

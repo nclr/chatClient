@@ -5,6 +5,7 @@ Nothing in here is a design choice of this toolkit: every number is copied from 
 """
 from . import geom
 from .ctx import Block, cell_net_map, cell_ref_map
+from .pcb import FROM_MM
 
 BOARD_W, BOARD_H = 240.0, 105.0
 CORNER_R = 2.0
@@ -186,12 +187,12 @@ def planes(board, box=None, l1=True, l3_inset=0.0):
             one = pcbnew.SHAPE_POLY_SET()
             one.NewOutline()
             for x, y in geom.rect(r[0] + l3_inset, r[1] + l3_inset, r[2] - l3_inset, r[3] - l3_inset):
-                one.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
+                one.Append(FROM_MM(x), FROM_MM(y))
             ps.BooleanAdd(one)
         ps.Simplify()
         # pull every piece 0.05 mm back from the table lines: two pieces of one rail that meet in
         # a single point (corridor and strip B at (200, 92)) would otherwise also "intersect"
-        ps.Deflate(pcbnew.FromMM(0.05), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, pcbnew.FromMM(0.005))
+        ps.Deflate(FROM_MM(0.05), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, FROM_MM(0.005))
         for i in range(ps.OutlineCount()):
             o = ps.Outline(i)
             poly = [(round(pcbnew.ToMM(o.CPoint(j).x), 4), round(pcbnew.ToMM(o.CPoint(j).y), 4))

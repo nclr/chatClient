@@ -25,7 +25,7 @@ import pcbnew
 from . import geom, rules, shapes
 from .shapes import Item, Shape
 
-VERSION = 'r2'
+VERSION = 'r6'
 SQ2 = math.sqrt(2.0)
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 DCOST = [1.0, SQ2, 1.0, SQ2, 1.0, SQ2, 1.0, SQ2]
@@ -318,10 +318,11 @@ class Router:
 
     # ------------------------------------------------------------------ A*
     def _astar(self, item, via_item, sources, goals, via_goal=None, max_len=None, allow_layers=None,
-               max_expand=None, soft=None, soft_via=None):
+               max_expand=None, soft=None, soft_via=None, forbid=None):
         """sources / goals: sets of (layer, i, j).  via_goal: bool array [ny, nx] of nodes where a
         plane via may be dropped (terminal action).  soft: {layer: bytes}, soft_via: bytes - cells
-        that are passable at ``rip_cost`` (copper of nets that may be ripped up).
+        that are passable at ``rip_cost`` (copper of nets that may be ripped up).  forbid: {layer: bool array}
+        of cells this net's own wire must not enter (the pad rows of its own fine-pitch pads).
         Returns (nodes, end) with nodes a list of (layer, i, j) and end 'goal' or 'via', or
         (None, reason).
 
@@ -334,7 +335,10 @@ class Router:
         layers = allow_layers or self.layers
         blk = {}
         for l in layers:
-            blk[l] = self.space.blocked(item, l).tobytes()
+            m = self.space.blocked(item, l)
+            if forbid is not None and l in forbid:
+                m = m | forbid[l]                           # own pad rows (see _own_pad_rows)
+            blk[l] = m.tobytes()
         multi = len(layers) > 1
         vblk = self.space.via_blocked(via_item).tobytes() if (multi or via_goal is not None) else None
         vg = None
@@ -610,6 +614,20 @@ class Router:
         via_size = self._via(bnet)
         via_item = Item('via', bnet, cls, via_size[0] / 2, via_size[1])
         plane = bnet in self.planes
+        plane_goal = None
+        if plane:
+            # where a plane via of this net may be dropped: inside a zone outline of the net and
+            # inside the region.  A net whose plane is somewhere else on the board (+3V3 in the
+            # power zone, where layer 3 is VMID) is an ordinary net HERE: its pads are joined by
+            # tracks.
+            plane_goal = np.zeros((self.grid.ny, self.grid.nx), dtype=bool)
+            for _, poly in self.planes[bnet]:
+                plane_goal |= geom.np_inside_poly(self.space.X, self.space.Y, poly)
+            plane_goal &= ~self.space.region_mask(via_size[0] / 2)
+            if not plane_goal.any():
+                plane, plane_goal = False, None
+                rep['notes'].append('no plane of this net under the region: routed as an ordinary net')
+        forbid = self._own_pad_rows(bnet)
         failed_src = set()
         guard = 0
         while True:
@@ -645,20 +663,27 @@ class Router:
                 if plane and not c['plane']:
                     continue
                 goals |= self._terminals(c, item)
-            via_goal = None
-            if plane:
-                via_goal = np.zeros((self.grid.ny, self.grid.nx), dtype=bool)
-                for _, poly in self.planes[bnet]:
-                    via_goal |= geom.np_inside_poly(self.space.X, self.space.Y, poly)
-                via_goal &= ~self.space.region_mask(via_size[0] / 2)
+            via_goal = plane_goal if plane else None
             t0 = time.time()
+            free_len = max_len                              # length limit of an ordinary connection
             if plane and max_len is None:
                 max_len = self.fanout_max
             layers_ok = [0] if (plane or style == 'neck') else None
             nodes, end = None, 'no reachable target terminal'
             if plane or not goals or not sources:
                 nodes, end = self._astar(item, via_item, sources, goals, via_goal=via_goal, max_len=max_len,
-                                         allow_layers=layers_ok)
+                                         allow_layers=layers_ok, forbid=forbid)
+                if nodes is None and plane and sources:
+                    # no plane via and no plane-connected copper within fanout_max: join any other
+                    # copper of the net by an ordinary track; that group goes for the plane later
+                    goals2 = set()
+                    for c in others:
+                        goals2 |= self._terminals(c, item)
+                    if goals2:
+                        n2, e2 = self._astar(item, via_item, sources, goals2, max_len=free_len,
+                                             allow_layers=[0] if style == 'neck' else None, forbid=forbid)
+                        if n2 is not None:
+                            nodes, end = n2, e2
             else:
                 # aim at the nearest part of the rest of the net first (a tight target box keeps
                 # the A* heuristic sharp), widen if that part cannot be reached
@@ -675,11 +700,11 @@ class Router:
                         continue
                     tried = len(sub)
                     nodes, end = self._astar(item, via_item, sources, sub, max_len=max_len,
-                                             allow_layers=layers_ok, max_expand=limit)
+                                             allow_layers=layers_ok, max_expand=limit, forbid=forbid)
                     if nodes is not None or end.startswith('no free source') or end.startswith('no path'):
                         break
             if nodes is None and self.rip_limit > 0 and not end.startswith('no reachable target'):
-                r = self._rip_search(bnet, item, via_item, sources, goals, via_goal, max_len, layers_ok)
+                r = self._rip_search(bnet, item, via_item, sources, goals, via_goal, max_len, layers_ok, forbid)
                 if r is not None:
                     nodes, end, victims = r
                     ripped += [v for v in victims if v not in ripped]
@@ -700,7 +725,30 @@ class Router:
         rep['status'] = 'routed' if not rep['failed'] else ('partial' if rep['connections'] else 'failed')
         return ripped
 
-    def _rip_search(self, bnet, item, via_item, sources, goals, via_goal, max_len, layers_ok):
+    def _own_pad_rows(self, bnet):
+        """{0: bool array}: cells a wire of ``bnet`` must not enter on L1 - the inside of the pad row
+        of its own fine-pitch pads (everything nearer to the pad centre than the end of its escape
+        stub).  Without it a cornered search walks back along its own stub, through the pad, and
+        leaves between the lands under the package, or leaves the stub end backwards at 135
+        degrees (both seen in the whole-cell stress test).  A last-resort fallback that lifted
+        the rule when nothing else worked was tried in the review and dropped: on the stress
+        test it routed fewer nets (31 instead of 36 of 51) and took 45 % longer."""
+        m = None
+        g = self.grid
+        for p in self.pads.get(bnet, []):
+            if not (p.fine and p.layer == 'F.Cu'):
+                continue
+            keep = self._stub_len.get((p.ref, p.num), p.length / 2 + self.stub)
+            w = g.window((p.x, p.y, p.x, p.y), keep)
+            if w is None:
+                continue
+            if m is None:
+                m = np.zeros((g.ny, g.nx), dtype=bool)
+            i0, i1, j0, j1 = w
+            m[j0:j1, i0:i1] |= np.hypot(self.space.X[j0:j1, i0:i1] - p.x, self.space.Y[j0:j1, i0:i1] - p.y) < keep - 1e-6
+        return {0: m} if m is not None else None
+
+    def _rip_search(self, bnet, item, via_item, sources, goals, via_goal, max_len, layers_ok, forbid=None):
         """A connection of ``bnet`` found no way: search again with the routed copper of the
         other nets (this router's own work only, never their escape stubs, never copper that was
         on the board before) passable at a price, rip up the nets the best path crosses and
@@ -718,7 +766,7 @@ class Router:
         soft = {l: (with_all[l] & ~self.space.blocked(item, l)).tobytes() for l in layers}
         soft_via = (v_with & ~self.space.via_blocked(via_item)).tobytes()
         nodes, end = self._astar(item, via_item, sources, goals, via_goal=via_goal, max_len=max_len,
-                                 allow_layers=layers_ok, soft=soft, soft_via=soft_via)
+                                 allow_layers=layers_ok, soft=soft, soft_via=soft_via, forbid=forbid)
         by_net = {}
         for c in others:
             by_net.setdefault(c.net, []).append(c)

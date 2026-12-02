@@ -14,8 +14,15 @@ import pcbnew
 from . import rules
 from .netlist import Netlist
 
-FROM_MM = pcbnew.FromMM
 TO_MM = pcbnew.ToMM
+
+
+def FROM_MM(mm):
+    """Millimetres -> internal units (nm), ROUNDED to the nearest nm.  pcbnew.FromMM truncates
+    (int(mm * 1e6)): about 1 % of the coordinates on a 0.05 mm grid came out 1 nm short (133.2 ->
+    133.199999), which made instances of one block differ by 1 nm from each other and let the
+    router find different solutions for two cells.  Use this function everywhere."""
+    return int(round(float(mm) * 1e6))
 
 
 def V(x, y):

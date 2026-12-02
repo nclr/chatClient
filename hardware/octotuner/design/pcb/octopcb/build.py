@@ -5,7 +5,7 @@
     new          kicad/octotuner.kicad_pcb from the netlist: outline, every part parked off-board
     layout       regenerate the board from scratch and run design/pcb/layout.py
     fill         pour all zones
-    drc          kicad-cli pcb drc --schematic-parity --severity-all (JSON), summary, exit code
+    drc          kicad-cli pcb drc --schematic-parity --severity-all --all-track-errors (JSON), summary, exit code
     render       PNG per layer + composites (+ 3D top view) into kicad/out/render/
     stats        track length per class, vias, RF / USB widths, layer-changing nets
     netclasses   resolved net class of every net (as KiCad resolved it) and the pattern check
@@ -82,6 +82,11 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
     for blk in board.blocks:
         if blk.region:
             problems += blk.check_region()
+    board.b.BuildConnectivity()                       # KiCad re-nets copper here (as on every save)
+    net_problems = []
+    for blk in board.blocks:
+        net_problems += blk.check_nets()
+    problems += net_problems
     regs = [{'name': blk.name, 'polygon': blk.region_board()} for blk in board.blocks
             if blk.region and blk.name not in ('planes', 'mech')]
     meta = {
@@ -93,7 +98,8 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
         'refs_on_board': sorted(board.fps) if refs is not None else None,
         'allow_unconnected': sorted(allow_unconnected),
         'unplaced': board.unplaced(),
-        'region_check': problems,
+        'region_check': [p for p in problems if p not in net_problems],
+        'net_check': net_problems,
         'reports': _clean([r for blk in board.blocks for r in blk.reports]),
         'log': list(board.log),
     }
@@ -106,7 +112,8 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
         print(f"  placed {len(board.placed)} of {len(board.fps)} footprints, {len(meta['unplaced'])} still parked")
         for line in board.log:
             print(f'  note: {line}')
-        print(f"  region check: {'PASS' if not problems else 'FAIL'}")
+        print(f"  region check: {'PASS' if len(problems) == len(net_problems) else 'FAIL'}")
+        print(f"  net check (copper re-netted by KiCad): {'PASS' if not net_problems else 'FAIL'}")
         for p in problems:
             print(f'    {p}')
         print(f'  wrote {board.path}')
@@ -130,6 +137,8 @@ def router_summary(board):
                 for n, nr in sorted(r['nets'].items()):
                     if nr['status'] != 'routed':
                         print(f"    {n}: {nr['status']}: " + '; '.join(nr['failed'][:3]))
+                    for note in nr.get('notes', []):
+                        print(f'    {n}: note: {note}')
             elif r.get('kind') == 'diffpair':
                 print(f"  diff pair [{blk.name}] {r['net_p']}/{r['net_n']}: P {r['length_p']} mm, N {r['length_n']} mm, "
                       f"skew {r['skew']} mm, neck {r['neck_length']} mm, {'OK' if r['ok'] else 'CHECK'}")

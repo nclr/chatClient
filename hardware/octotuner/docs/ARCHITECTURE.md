@@ -195,7 +195,7 @@ top view. Outline 240 x 105 mm, corner radius 2 mm. All parts on the top side.
 | USB strip A (leaf hub A, pairs and PWR_EN to T1-T4) | 40-200 | 0-13 | usb | +3V3 |
 | USB strip B (leaf hub B, pairs and PWR_EN to T5-T8) | 40-200 | 92-105 | usb | +3V3 |
 | USB root (USB-C, ESD, choke, root hub, reset logic) | 200-240 | 0-34 | usb | +3V3 |
-| USB corridor (root hub -> leaf B pair, +3V3 link) | 200-204 | 34-92 | usb | +3V3 |
+| USB corridor (root hub -> leaf B pair, +3V3 link) | 200-204 | 34-105 | usb | +3V3 |
 | Power (jack, protection, bucks, hub LDO, fan header) | 204-240 | 34-105 | power | VMID |
 
 - Connectors: F connector on the left edge centred at y = 52.5; USB-C on the right edge at
@@ -313,4 +313,25 @@ From here on only values on existing footprints may change.
   root port (the ESD clamp rail floats); PWR_EN timing at TP381/384/385/388; LEAFA_EN /
   LEAFB_EN high level at TP304/305; +5V_RF ripple with R436 as the headroom tuning part;
   R403 acts as the fusible link of the fan branch.
+
+## 10. Rulings on the PCB toolkit (design/pcb, reviewed independently: ready for block authors)
+
+- L1. The USB90 skew rule carries `(within_diff_pairs)`; the verbatim spec-05 rule compared
+  every USB90 net with the longest one. Confirmed.
+- L2. Power-class tracks may neck down to the pad width at fine-pitch pins: the rule file's
+  Power minimum track width becomes 0.20 mm and the toolkit's stats target fails the build if
+  any Power net has more than 3 mm of track below 0.30 mm per pin. Necks are then ordinary
+  tracks (visible to every track rule), not net-tied copper lines.
+- L3. Clearance of RF75 / RF50 / USB90 tracks to copper **pours** is >= 0.40 mm, in the rule
+  file. Clearance of those tracks to other nets' tracks and pads is waived only inside the
+  courtyard of the IC they start or end on (pin escapes); if KiCad cannot express that, the
+  escapes stay as the toolkit does them today and the reviewers measure them.
+- L4. RF50 width (0.35 mm) is enforced in the rule file like RF75.
+- L5. The USB corridor zone is x 200-204, y 34-105 (table in 7.1 corrected), so the +3V3
+  layer-3 region joins strip B over the full corridor width.
+- L6. Ground ring (T9) as the toolkit draws it: 1.0 mm copper band, stitching vias on the
+  inner half, 0.4 mm solder-mask opening on the outer half. It is a shielding fence and a
+  rework provision for a soldered frame; no can is fitted.
+- L7. Generated boards and images of the standalone and demo builds are not committed; the
+  block sources and the main board are.
 

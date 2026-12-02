@@ -1,0 +1,91 @@
+{
+  "_comment": "Demo catalogue for the toolchain proof only (design/demo). C-numbers checked with tools/jlc.py on 2026-12-01. NOT the OctoTuner BOM.",
+  "r0402_10k": {
+    "mpn": "0402WGF1002TCE", "lcsc": "C25744", "value": "10k", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 10k 1% 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric"
+  },
+  "r0402_1k": {
+    "mpn": "0402WGF1001TCE", "lcsc": "C11702", "value": "1k", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 1k 1% 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric"
+  },
+  "r0402_12k": {
+    "mpn": "0402WGF1202TCE", "lcsc": "C25752", "value": "12k", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 12k 1% 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric"
+  },
+  "r0402_0r": {
+    "mpn": "0402WGF0000TCE", "lcsc": "C17168", "value": "0R", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 0 ohm 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric"
+  },
+  "c0402_100n": {
+    "mpn": "CL05B104KO5NNNC", "lcsc": "C1525", "value": "100n", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 100nF 16V X7R 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric"
+  },
+  "c0402_1u": {
+    "mpn": "CL05A105KA5NQNC", "lcsc": "C52923", "value": "1u", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 1uF 25V X5R 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric"
+  },
+  "led_0603_red": {
+    "mpn": "KT-0603R", "lcsc": "C2286", "value": "RED", "manufacturer": "Hubei KENTO Elec",
+    "description": "LED red 0603",
+    "symbol": "Device:LED", "footprint": "LED_SMD:LED_0603_1608Metric"
+  },
+  "usb2514bi": {
+    "mpn": "USB2514BI-AEZG-TR", "lcsc": "C58940", "value": "USB2514BI", "manufacturer": "Microchip",
+    "description": "USB 2.0 Hi-Speed 4-port hub controller, QFN-36",
+    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809192317_Microchip-Tech-USB2514BI-AEZG-TR_C58940.pdf",
+    "symbol": "Interface_USB:USB2514B_Bi",
+    "footprint": "Package_DFN_QFN:QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm"
+  },
+  "xtal_24m_3225": {
+    "mpn": "X322524MOB4SI", "lcsc": "C70590", "value": "24MHz", "manufacturer": "YXC",
+    "description": "Crystal 24 MHz 12 pF 3225-4P",
+    "symbol": "Device:Crystal_GND24", "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+  },
+  "ldo_tlv75533": {
+    "mpn": "TLV75533PDRVR", "lcsc": "C2861750", "value": "TLV75533P", "manufacturer": "Texas Instruments",
+    "description": "LDO 3.3 V 500 mA WSON-6",
+    "symbol": "Regulator_Linear:TLV75533PDRV",
+    "footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+  },
+  "eeprom_m24c02": {
+    "mpn": "M24C02-WMN6TP", "lcsc": "C7562", "value": "M24C02", "manufacturer": "STMicroelectronics",
+    "description": "I2C EEPROM 2 kbit SOIC-8", "dnp_default": true,
+    "symbol": "Memory_EEPROM:M24C02-WMN", "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+  },
+  "buf_74lvc2g17": {
+    "mpn": "74LVC2G17GW,125", "lcsc": "C80500", "value": "74LVC2G17", "manufacturer": "Nexperia",
+    "description": "Dual Schmitt-trigger buffer SOT-363",
+    "symbol": "74xGxx:74LVC2G17", "footprint": "octo_demo:SOT-363_L2.0-W1.3-P0.65-LS2.1-BR"
+  },
+  "buf_74lvc2g17_easyeda": {
+    "mpn": "74LVC2G17GW,125", "lcsc": "C80500", "value": "74LVC2G17", "manufacturer": "Nexperia",
+    "description": "Dual Schmitt-trigger buffer SOT-363 (symbol + footprint imported with easyeda2kicad into the project library octo_demo)",
+    "symbol": "octo_demo:74LVC2G17GW,125", "footprint": "octo_demo:SOT-363_L2.0-W1.3-P0.65-LS2.1-BR"
+  },
+  "mounting_hole_m3": {
+    "mpn": "", "lcsc": "", "value": "M3", "description": "M3 mounting hole (no BOM line)", "bom": false,
+    "symbol": "Mechanical:MountingHole", "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "testpoint_1mm": {
+    "mpn": "", "lcsc": "", "value": "TP", "description": "Test pad 1 mm (bare copper, no BOM line)", "bom": false,
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+  },
+  "hdr_1x02": {
+    "mpn": "PZ254V-11-02P", "lcsc": "C492401", "value": "HDR 1x2", "manufacturer": "XFCN",
+    "description": "Pin header 1x2 2.54 mm",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  },
+  "hdr_1x04": {
+    "mpn": "PZ254V-11-04P", "lcsc": "C492403", "value": "HDR 1x4", "manufacturer": "XFCN",
+    "description": "Pin header 1x4 2.54 mm",
+    "symbol": "Connector_Generic:Conn_01x04",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+  }
+}

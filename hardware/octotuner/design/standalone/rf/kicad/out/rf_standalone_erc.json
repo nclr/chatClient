@@ -1,0 +1,24 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T19:28:01+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ffc78cc3-b120-56c0-98a9-20ec2ea00916",
+            "violations": []
+        },
+        {
+            "path": "/RF/",
+            "uuid_path": "/ffc78cc3-b120-56c0-98a9-20ec2ea00916/75bf1f9c-fa4a-5863-9a37-dca314886f5d",
+            "violations": []
+        }
+    ],
+    "source": "rf_standalone.kicad_sch"
+}

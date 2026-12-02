@@ -1,0 +1,121 @@
+(footprint "GDT_Bourns_2051-SM_4.5x3.2mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Gas discharge tube, Bourns 2051-xx-SM, 4.5 x 3.2 x 2.7 mm, land pattern per Bourns datasheet rev E")
+	(tags "GDT gas discharge tube surge Bourns 2051")
+	(property "Reference" "REF**"
+		(at 0 -3.2 0)
+		(layer "F.SilkS")
+		(uuid "ad27fdbc-2790-5a8a-8b99-d7a5725f4660")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "GDT_Bourns_2051-SM_4.5x3.2mm"
+		(at 0 3.2 0)
+		(layer "F.Fab")
+		(uuid "98789331-a751-5d57-a2f9-aaa5defb6609")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/2051.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6f860132-5f4d-5970-b101-f8e3d53354f8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Gas discharge tube, Bourns 2051-xx-SM, 4.5 x 3.2 x 2.7 mm, land pattern per Bourns datasheet rev E"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dde3c81d-9bf1-5f3d-8a6e-839e60fe3d0f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -2.25 -1.6)
+		(end 2.25 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d8a994c4-052e-5d5c-99c4-a4ad7d01cf41")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "b0c0aa8c-5070-556d-97e5-f190739d9112")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -1.2 -1.76)
+		(end 1.2 -1.76)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2dd1448b-b44e-5ebe-b040-9aaee25d4d5b")
+	)
+	(fp_line
+		(start -1.2 1.76)
+		(end 1.2 1.76)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e9842bbf-fa29-543b-b78f-f9b712c13ac5")
+	)
+	(fp_rect
+		(start -3.25 -2.35)
+		(end 3.25 2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ef60d67b-85fe-5563-abb0-da2a3fe04de3")
+	)
+	(pad "1" smd rect
+		(at -2.25 0)
+		(size 1.5 4.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1b805d08-7f79-50d9-a79d-527b99834d98")
+	)
+	(pad "2" smd rect
+		(at 2.25 0)
+		(size 1.5 4.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5c4675b2-e071-572a-a844-88fd93151e68")
+	)
+	(embedded_fonts no)
+)

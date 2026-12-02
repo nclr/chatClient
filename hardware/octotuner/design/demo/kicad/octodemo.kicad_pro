@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "filename": "octodemo.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "9af8615b-eb96-5413-b50d-874c71a6c14b",
+      "Root"
+    ],
+    [
+      "585b5ca4-999b-5bef-9076-d1da413e3236",
+      "Hub"
+    ],
+    [
+      "6138ac6d-7f5f-5b69-b4a6-e33bb1c5c681",
+      "T1"
+    ],
+    [
+      "382fd86c-ef98-584a-8370-1ccfac97cb8a",
+      "T2"
+    ]
+  ],
+  "text_variables": {}
+}

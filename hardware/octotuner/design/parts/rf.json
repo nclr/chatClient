@@ -1,0 +1,198 @@
+{
+  "_comment": "RF front end (sheet RF, references 1-99). Every C-number, MPN, package and stock figure checked with tools/jlc.py on 2026-12-01 (stock at the time of the query in each note). Variant VU is the built variant; rf_u_* entries are the UHF-only (U) alternatives and are not placed by the sheet.",
+
+  "rf_conn_f": {
+    "mpn": "531-40047-3", "lcsc": "C3174829", "value": "F 531-40047-3", "manufacturer": "Amphenol RF",
+    "description": "F connector female, right angle, through hole, 75 ohm, 3/8-32 UNEF",
+    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401291200_Amphenol-ICC-531-40047-3_C3174829.pdf",
+    "symbol": "octo_rf:F_531-40047-3", "footprint": "octo_rf:F_Amphenol_531-40047-3_Horizontal",
+    "note": "Extended, package 'Plugin' (wave/hand soldered by JLCPCB), stock 1950"
+  },
+  "rf_gdt_90v": {
+    "mpn": "2051-09-SM-RPLF", "lcsc": "C719173", "value": "GDT 90V", "manufacturer": "Bourns",
+    "description": "Gas discharge tube 90 V, 2 kA 8/20 us, < 0.5 pF, 4.5 x 3.2 mm SMD",
+    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404231816_BOURNS-2051-09-SM-RPLF_C719173.pdf",
+    "symbol": "octo_rf:GDT_2051-SM", "footprint": "octo_rf:GDT_Bourns_2051-SM_4.5x3.2mm",
+    "note": "Extended, catalogue package '1812', stock 4844"
+  },
+  "rf_tvs_pesd5v0f1bl": {
+    "mpn": "PESD5V0F1BL,315", "lcsc": "C45961", "value": "PESD5V0F1BL", "manufacturer": "Nexperia",
+    "description": "Bidirectional ESD diode 5.5 V, 0.4 pF, SOD882 (DFN1006-2)",
+    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407241031_Nexperia-PESD5V0F1BL-315_C45961.pdf",
+    "symbol": "Device:D_TVS", "footprint": "Diode_SMD:D_SOD-882",
+    "note": "Extended, DFN1006-2, stock 99382"
+  },
+  "rf_lna_pga103": {
+    "mpn": "PGA-103+", "lcsc": "C3008207", "value": "PGA-103+", "manufacturer": "Mini-Circuits",
+    "description": "E-pHEMT MMIC LNA 0.05-4 GHz, NF 0.5 dB, 5 V 97 mA, SOT-89 (case DF782)",
+    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204261415_Mini-Circuits-PGA-103-_C3008207.pdf",
+    "symbol": "octo_rf:PGA-103+", "footprint": "octo_rf:SOT-89-3_MiniCircuits_DF782_GndVias",
+    "note": "Extended, SOT-89-4 in the catalogue (tab counted as pin 4), stock 467: limits a build to 467 boards"
+  },
+
+  "rf_l0402_30n": {
+    "mpn": "LQW15AN30NG00D", "lcsc": "C91623", "value": "30nH", "manufacturer": "Murata",
+    "description": "Wire-wound RF inductor 30 nH 2 % 0402, 270 mA, SRF 3.3 GHz",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
+    "note": "Extended, stock 5681 (2 per board)"
+  },
+  "rf_l0402_8n2": {
+    "mpn": "LQW15AN8N2G00D", "lcsc": "C84404", "value": "8.2nH", "manufacturer": "Murata",
+    "description": "Wire-wound RF inductor 8.2 nH 2 % 0402, 540 mA, SRF 5.5 GHz",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
+    "note": "Extended, stock 37009. Same C-number as the tuner cell input inductor (ARCHITECTURE T2): value string and footprint must agree with the tuner catalogue for the BOM to merge"
+  },
+  "rf_l0402_4n3": {
+    "mpn": "LQW15AN4N3B00D", "lcsc": "C91625", "value": "4.3nH", "manufacturer": "Murata",
+    "description": "Wire-wound RF inductor 4.3 nH +-0.1 nH 0402, 750 mA, SRF 10 GHz",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
+    "note": "Extended, stock 50384"
+  },
+  "rf_l0603_390n": {
+    "mpn": "LQW18ANR39J00D", "lcsc": "C98096", "value": "390nH", "manufacturer": "Murata",
+    "description": "Wire-wound RF inductor 390 nH 5 % 0603, 80 mA (stabiliser, carries no DC)",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW18AN_0603",
+    "note": "Extended, stock 3634"
+  },
+  "rf_l0805_220n": {
+    "mpn": "LQW2BASR22J00L", "lcsc": "C337958", "value": "220nH", "manufacturer": "Murata",
+    "description": "Wire-wound RF choke 220 nH 5 % 0805, 400 mA, 0.70 ohm (LNA bias feed)",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW2BAS_0805",
+    "note": "Extended, stock 7123"
+  },
+  "rf_fb0603_220r": {
+    "mpn": "BLM18PG221SN1D", "lcsc": "C80165", "value": "BLM18PG221SN1D", "manufacturer": "Murata",
+    "description": "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 0.1 ohm, 0603",
+    "symbol": "Device:FerriteBead", "footprint": "Inductor_SMD:L_0603_1608Metric",
+    "note": "Extended, stock 116783. Also used by the power subsystem (FB402/FB403): value string and footprint must agree"
+  },
+
+  "rf_r1206_1m": {
+    "mpn": "1206W4F1004T5E", "lcsc": "C17927", "value": "1M", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 1 Mohm 1 % 1206, 200 V working voltage (antenna static bleed)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_1206_3216Metric",
+    "note": "Basic, stock 2291740"
+  },
+  "rf_r0402_100k": {
+    "mpn": "0402WGF1003TCE", "lcsc": "C25741", "value": "100k", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 100k 1% 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "Basic, stock 10455626"
+  },
+  "rf_r0402_10k": {
+    "mpn": "0402WGF1002TCE", "lcsc": "C25744", "value": "10k", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 10k 1% 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "Basic, stock 28403805"
+  },
+  "rf_r0402_100r": {
+    "mpn": "0402WGF1000TCE", "lcsc": "C25076", "value": "100R", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 100 ohm 1% 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "Basic, stock 8261916"
+  },
+  "rf_r0402_75r": {
+    "mpn": "0402WGF750JTCE", "lcsc": "C25133", "value": "75R", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 75 ohm 1% 0402 (star fan-out series resistor)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "Preferred extended, stock 874133 (8 per board)"
+  },
+  "rf_r0402_0r": {
+    "mpn": "0402WGF0000TCE", "lcsc": "C17168", "value": "0R", "manufacturer": "UNI-ROYAL",
+    "description": "Resistor 0 ohm 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "Basic, stock 11464758"
+  },
+  "rf_r0402_pad_shunt": {
+    "mpn": "", "lcsc": "", "value": "ATT shunt", "dnp_default": true,
+    "description": "ATT1 pi-pad shunt position, not fitted in the 0 dB default (ARCHITECTURE R5); values in the pad table on the sheet",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "No part is ordered for this position"
+  },
+
+  "rf_c0805_1n_1kv": {
+    "mpn": "CC0805KRX7RCBB102", "lcsc": "C309495", "value": "1n 1kV", "manufacturer": "YAGEO",
+    "description": "MLCC 1 nF 1 kV X7R 10 % 0805 (antenna DC block, surge rated)",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "note": "Extended, stock 257593"
+  },
+  "rf_c0402_22p": {
+    "mpn": "CL05C220JB5NNNC", "lcsc": "C70464", "value": "22p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 22 pF 50 V C0G 5 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 218721"
+  },
+  "rf_c0402_10p": {
+    "mpn": "CL05C100JB5NNNC", "lcsc": "C32949", "value": "10p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 10 pF 50 V C0G 5 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Basic, stock 1352721"
+  },
+  "rf_c0402_47p": {
+    "mpn": "CL05C470JB5NNNC", "lcsc": "C84706", "value": "47p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 47 pF 50 V C0G 5 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 53941"
+  },
+  "rf_c0402_1n_c0g": {
+    "mpn": "CL05C102JB5NNNC", "lcsc": "C307441", "value": "1n C0G", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 1 nF 50 V C0G 5 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 212920"
+  },
+  "rf_c0402_100p": {
+    "mpn": "CL05C101JB5NNNC", "lcsc": "C26409", "value": "100p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 100 pF 50 V C0G 5 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 805336"
+  },
+  "rf_c0402_100n": {
+    "mpn": "CL05B104KO5NNNC", "lcsc": "C1525", "value": "100n", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 100nF 16V X7R 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Basic, stock 37113401"
+  },
+  "rf_c0805_10u": {
+    "mpn": "CL21A106KAYNNNE", "lcsc": "C15850", "value": "10u", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 10 uF 25 V X5R 10 % 0805",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "note": "Basic, stock 9669034. Same part as the power subsystem's LDO capacitors (spec 04)"
+  },
+  "rf_c0402_5p6": {
+    "mpn": "0402CG5R6C500NT", "lcsc": "C1574", "value": "5.6p", "manufacturer": "FH (Fenghua)",
+    "description": "MLCC 5.6 pF +-0.25 pF 50 V C0G 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 86842"
+  },
+  "rf_c0402_6p8": {
+    "mpn": "CL05C6R8CB5NNNC", "lcsc": "C318598", "value": "6.8p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 6.8 pF +-0.25 pF 50 V C0G 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 12163. Also the variant U value of C4"
+  },
+  "rf_c0402_8p2": {
+    "mpn": "CL05C8R2CB5NNNC", "lcsc": "C318599", "value": "8.2p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 8.2 pF +-0.25 pF 50 V C0G 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Extended, stock 11573"
+  },
+
+  "rf_u_c0402_12p": {
+    "mpn": "CL05C120JB5NNNC", "lcsc": "C26406", "value": "12p", "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 12 pF 50 V C0G 5 % 0402 (variant U: C2)",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Variant U only, not placed by the sheet. Extended, stock 52028"
+  },
+  "rf_u_l0402_13n": {
+    "mpn": "LQW15AN13NG00D", "lcsc": "C341684", "value": "13nH", "manufacturer": "Murata",
+    "description": "Wire-wound RF inductor 13 nH 2 % 0402, 430 mA, SRF 5.0 GHz (variant U: L2, L3)",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
+    "note": "Variant U only, not placed by the sheet. Extended, stock 5415"
+  },
+  "rf_u_c0402_3p3": {
+    "mpn": "0402CG3R3C500NT", "lcsc": "C1565", "value": "3.3p", "manufacturer": "FH (Fenghua)",
+    "description": "MLCC 3.3 pF +-0.25 pF 50 V C0G 0402 (variant U: C3)",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "Variant U only, not placed by the sheet. Preferred extended, stock 90456"
+  }
+}

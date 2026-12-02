@@ -1,0 +1,348 @@
+{
+  "_comment": "Tuner cell (design/sheets/tuner_cell.py). Every C-number, MPN, package and stock figure was confirmed with tools/jlc.py on 2026-12-01 (stock/class in the note fields). Pin sources and footprint checks: docs/footprints/tuner.md. Value strings follow the toolchain demo convention (100n, 4k7, 0R).",
+  "tun_r860": {
+    "mpn": "R860",
+    "lcsc": "C52043392",
+    "value": "R860",
+    "manufacturer": "Rafael Micro",
+    "description": "Silicon TV tuner 42-1002 MHz, QFN-24 4x4 mm (R820T2 successor; alternates R820T2, R820T: same footprint and driver)",
+    "symbol": "octo_tuner:R860",
+    "footprint": "octo_tuner:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_MaskedStreets",
+    "note": "jlc.py 2026-12-01: C52043392 R860 Rafael Micro QFN24 Extended stock 0 (pre-order / global sourcing / consignment, PROJECT_BRIEF). Pinout from the R820T datasheet; R860 pinout vendor-asserted identical (ARCHITECTURE T10, PROTO-GATE). No EasyEDA model exists for this C-number."
+  },
+  "tun_rtl2832u": {
+    "mpn": "RTL2832U",
+    "lcsc": "C5151452",
+    "value": "RTL2832U",
+    "manufacturer": "Realtek Semicon",
+    "description": "DVB-T COFDM demodulator + USB 2.0 HS, QFN-48 6x6 mm P0.4 mm",
+    "symbol": "octo_tuner:RTL2832U",
+    "footprint": "octo_tuner:QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets",
+    "note": "jlc.py 2026-12-01: C5151452 RTL2832U Realtek QFN-48 Extended stock 0, flag \"This product is no longer manufactured\" (sourcing gate, ARCHITECTURE section 5 item 6)."
+  },
+  "tun_ldo_tlv75533": {
+    "mpn": "TLV75533PDRVR",
+    "lcsc": "C2861750",
+    "value": "TLV75533P",
+    "manufacturer": "Texas Instruments",
+    "description": "LDO 3.3 V 500 mA with enable, WSON-6 2x2 mm (DRV), cell regulator and port power switch",
+    "datasheet": "http://www.ti.com/lit/ds/symlink/tlv755p.pdf",
+    "symbol": "octo_tuner:TLV75533PDRV_NCGND",
+    "footprint": "octo_tuner:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_TI-DRV_MaskedStreet",
+    "note": "jlc.py 2026-12-01: C2861750 TLV75533PDRVR TI WSON-6-EP(2x2) Extended stock 8202."
+  },
+  "tun_eeprom_m24c02": {
+    "mpn": "M24C02-WMN6TP",
+    "lcsc": "C7562",
+    "value": "M24C02",
+    "manufacturer": "STMicroelectronics",
+    "description": "I2C EEPROM 2 kbit, single address 0xA0 with E0-E2 low, SOIC-8 (DNP in the default BOM, ARCHITECTURE T6)",
+    "dnp_default": true,
+    "symbol": "Memory_EEPROM:M24C02-WMN",
+    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "note": "jlc.py 2026-12-01: C7562 M24C02-WMN6TP ST SOIC-8 Preferred Extended stock 221931."
+  },
+  "tun_xtal_28m8": {
+    "mpn": "XC32M4-28.800-F18JJHPL",
+    "lcsc": "C3034369",
+    "value": "28.8MHz",
+    "manufacturer": "HCI",
+    "description": "Crystal 28.8 MHz, CL 18 pF, +-30/+-30 ppm, -20..+70 C, ESR 40 ohm (catalogue), SMD3225-4P; pads 1/3 crystal, 2/4 lid",
+    "symbol": "octo_tuner:XTAL_TCXO_3225_4P",
+    "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    "note": "jlc.py 2026-12-01: C3034369 HCI SMD3225-4P Extended stock 418 (= 52 boards; known limit, ARCHITECTURE T3)."
+  },
+  "tun_tcxo_28m8_alt": {
+    "mpn": "8132S-Y28.800NN33DT",
+    "lcsc": "C52954961",
+    "value": "28.8MHz TCXO",
+    "manufacturer": "HCI",
+    "description": "ALTERNATE for Y1 (TCXO build only, not instantiated): TCXO 28.8 MHz 3.3 V clipped sine 0.8 Vpp, +-1 ppm, SMD3225-4P; pads 1 GND/NC, 2 GND, 3 output, 4 VCC",
+    "dnp_default": true,
+    "symbol": "octo_tuner:XTAL_TCXO_3225_4P",
+    "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    "note": "jlc.py 2026-12-01: C52954961 HCI SMD3225-4P Extended stock 239. TCXO build: fit this at Y1, R4 = 0R, C15 = 100n, R20 = 1 nF, and remove R3, C13, C14."
+  },
+  "tun_l_8n2": {
+    "mpn": "LQW15AN8N2G00D",
+    "lcsc": "C84404",
+    "value": "8.2nH",
+    "manufacturer": "Murata Electronics",
+    "description": "Inductor 8.2 nH +-2 %, wire-wound, Q >= 25 at 250 MHz, SRF >= 5.5 GHz, 0.14 ohm, 540 mA, 0402 (ARCHITECTURE T2)",
+    "symbol": "Device:L",
+    "footprint": "octo_tuner:L_Murata_LQW15AN_0402",
+    "note": "jlc.py 2026-12-01: C84404 Murata 0402 Extended stock 37009. Shared with the RF front end (parts/rf.json rf_l0402_8n2): same value string and same footprint NAME (Murata land pattern a 0.50 / b 1.2 / c 0.65) so the board BOM merges the line."
+  },
+  "tun_l_150n": {
+    "mpn": "LQW18ANR15G00D",
+    "lcsc": "C113131",
+    "value": "150nH",
+    "manufacturer": "Murata Electronics",
+    "description": "Inductor 150 nH +-2 %, wire-wound, 1.5 ohm, 160 mA, 0603 (tracking filter)",
+    "symbol": "Device:L",
+    "footprint": "octo_tuner:L_Murata_LQW18AN_0603",
+    "note": "jlc.py 2026-12-01: C113131 Murata 0603 Extended stock 19604."
+  },
+  "tun_l_4u7": {
+    "mpn": "SWPA3015S4R7MT",
+    "lcsc": "C19398",
+    "value": "4.7uH",
+    "manufacturer": "Sunlord",
+    "description": "Power inductor 4.7 uH +-20 %, shielded, Isat 1.09 A, 0.163 ohm, 3x3x1.5 mm (RTL2832U internal 1.2 V switcher)",
+    "symbol": "Device:L",
+    "footprint": "Inductor_SMD:L_Sunlord_SWPA3015S",
+    "note": "jlc.py 2026-12-01: C19398 Sunlord SMD 3x3mm Extended stock 25411."
+  },
+  "tun_fb_600r": {
+    "mpn": "BLM15PX601SN1D",
+    "lcsc": "C160977",
+    "value": "BLM15PX601SN1D",
+    "manufacturer": "Murata Electronics",
+    "description": "Ferrite bead 600 ohm at 100 MHz, 0.23 ohm, 900 mA, 0402",
+    "symbol": "Device:FerriteBead",
+    "footprint": "Inductor_SMD:L_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C160977 Murata 0402 Extended stock 83327. Shared with the USB sheet (spec 03 FB301/331/351): value string = MPN, stock 0402 inductor footprint (same convention as parts/rf.json uses for its bead)."
+  },
+  "tun_d_bav99": {
+    "mpn": "BAV99,215",
+    "lcsc": "C2500",
+    "value": "BAV99",
+    "manufacturer": "Nexperia",
+    "description": "Dual series switching diode, SOT-23; pins 1 (A1) and 2 (K2) to GND, pin 3 (K1/A2) to the RF node",
+    "symbol": "Diode:BAV99",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "note": "jlc.py 2026-12-01: C2500 Nexperia SOT-23 Basic stock 1603747."
+  },
+  "tun_led_red": {
+    "mpn": "KT-0603R",
+    "lcsc": "C2286",
+    "value": "RED",
+    "manufacturer": "Hubei KENTO Elec",
+    "description": "LED red 0603 (tuner in use, GPIO4 active low, ARCHITECTURE T7)",
+    "symbol": "Device:LED",
+    "footprint": "LED_SMD:LED_0603_1608Metric",
+    "note": "jlc.py 2026-12-01: C2286 KENTO 0603 Basic stock 8127009."
+  },
+  "tun_c_100n": {
+    "mpn": "CL05B104KO5NNNC",
+    "lcsc": "C1525",
+    "value": "100n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 100 nF 16 V X7R 10 % 0402",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 37113401."
+  },
+  "tun_c_100n_dnp": {
+    "mpn": "CL05B104KO5NNNC",
+    "lcsc": "C1525",
+    "value": "100n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 100 nF 16 V X7R 10 % 0402 (option part, not fitted)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "dnp_default": true,
+    "note": "same part as tun_c_100n; DNP sites C15 (TCXO supply decoupling) and C22 (EEPROM decoupling)."
+  },
+  "tun_c_10n": {
+    "mpn": "CL05B103KB5NNNC",
+    "lcsc": "C15195",
+    "value": "10n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 10 nF 50 V X7R 10 % 0402",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 4454820."
+  },
+  "tun_c_1u": {
+    "mpn": "CL05A105KA5NQNC",
+    "lcsc": "C52923",
+    "value": "1u",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 1 uF 25 V X5R 10 % 0402",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 10260180."
+  },
+  "tun_c_2u2": {
+    "mpn": "CC0402KRX5R6BB225",
+    "lcsc": "C326606",
+    "value": "2u2",
+    "manufacturer": "YAGEO",
+    "description": "MLCC 2.2 uF 10 V X5R 10 % 0402 (1.2 V analog rails, ARCHITECTURE T5)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Extended, stock 113684."
+  },
+  "tun_c_10u_0603": {
+    "mpn": "CL10A106KP8NNNC",
+    "lcsc": "C19702",
+    "value": "10u",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 10 uF 10 V X5R 10 % 0603",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 11637503."
+  },
+  "tun_c_10u_0805": {
+    "mpn": "CL21A106KAYNNNE",
+    "lcsc": "C15850",
+    "value": "10u",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 10 uF 25 V X5R 10 % 0805 (cell LDO input / output, spec 04)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 9669034."
+  },
+  "tun_c_22u_0805": {
+    "mpn": "CL21A226MAQNNNE",
+    "lcsc": "C45783",
+    "value": "22u",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 22 uF 25 V X5R 20 % 0805 (1.2 V switcher output)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 4107332."
+  },
+  "tun_c_330p": {
+    "mpn": "CL05C331JB5NNNC",
+    "lcsc": "C13533",
+    "value": "330p",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 330 pF 50 V C0G 5 % 0402",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Preferred Extended, stock 197340."
+  },
+  "tun_c_6n8": {
+    "mpn": "0402B682K500NT",
+    "lcsc": "C1542",
+    "value": "6n8",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 6.8 nF 50 V X7R 10 % 0402 (PLL loop filter)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Preferred Extended, stock 129267."
+  },
+  "tun_c_27p": {
+    "mpn": "0402CG270J500NT",
+    "lcsc": "C1557",
+    "value": "27p",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 27 pF 50 V C0G 5 % 0402 (crystal load)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Preferred Extended, stock 639589."
+  },
+  "tun_c_33p": {
+    "mpn": "0402CG330J500NT",
+    "lcsc": "C1562",
+    "value": "33p",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 33 pF 50 V C0G 5 % 0402 (tuner I2C edge filter)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 1495196."
+  },
+  "tun_r_0r": {
+    "mpn": "0402WGF0000TCE",
+    "lcsc": "C17168",
+    "value": "0R",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 0 ohm 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 11464758."
+  },
+  "tun_r_0r_dnp": {
+    "mpn": "0402WGF0000TCE",
+    "lcsc": "C17168",
+    "value": "0R",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 0 ohm 0402 (option link, not fitted)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "dnp_default": true,
+    "note": "same part as tun_r_0r; DNP sites R4 (TCXO supply; NEVER fit together with a crystal) and R22 (ENSWREG to GND)."
+  },
+  "tun_r_5r6": {
+    "mpn": "FRC0402F5R60TS",
+    "lcsc": "C2998082",
+    "value": "5R6",
+    "manufacturer": "FOJAN",
+    "description": "Resistor 5.6 ohm 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Extended, stock 78172."
+  },
+  "tun_r_220r": {
+    "mpn": "0402WGF2200TCE",
+    "lcsc": "C25091",
+    "value": "220R",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 220 ohm 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 1352663."
+  },
+  "tun_r_1k": {
+    "mpn": "0402WGF1001TCE",
+    "lcsc": "C11702",
+    "value": "1k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 1 k 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 26544594."
+  },
+  "tun_r_1k8": {
+    "mpn": "0402WGF1801TCE",
+    "lcsc": "C25871",
+    "value": "1k8",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 1.8 k 1 % 0402 (PLL loop filter)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Extended, stock 267439."
+  },
+  "tun_r_4k7": {
+    "mpn": "0402WGF4701TCE",
+    "lcsc": "C25900",
+    "value": "4k7",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 4.7 k 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 14614142."
+  },
+  "tun_r_10k": {
+    "mpn": "0402WGF1002TCE",
+    "lcsc": "C25744",
+    "value": "10k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 10 k 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 28403805."
+  },
+  "tun_r_1m": {
+    "mpn": "0402WGF1004TCE",
+    "lcsc": "C26083",
+    "value": "1M",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 1 M 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: Basic, stock 2822895."
+  },
+  "tun_site_0402": {
+    "mpn": "",
+    "lcsc": "",
+    "value": "NF",
+    "description": "Unpopulated 0402 tuning site (IF shunt R or C, Rafael R16 \"NC\"); no part assigned",
+    "dnp_default": true,
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "No C-number on purpose: nothing is ordered for this site. Fit only after IF level measurement."
+  }
+}

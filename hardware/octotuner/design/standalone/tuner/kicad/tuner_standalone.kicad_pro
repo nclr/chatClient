@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "filename": "tuner_standalone.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "33bc8a07-8c7d-5fb3-8fba-60e725af249c",
+      "Root"
+    ],
+    [
+      "53da9d81-5122-5ade-bdff-a965894d170d",
+      "T1"
+    ],
+    [
+      "c2850247-dcfc-5478-b847-1be2d74ec79e",
+      "T2"
+    ]
+  ],
+  "text_variables": {}
+}

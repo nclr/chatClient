@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "filename": "usb_standalone.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "9fbbadf6-937b-5ddb-bf6f-9750f9c860cd",
+      "Root"
+    ],
+    [
+      "1808992c-13d9-5393-a81a-bec4b9af163b",
+      "USB"
+    ],
+    [
+      "8d25e185-2608-5693-a8df-052598cf4d2e",
+      "Root"
+    ],
+    [
+      "d3e0fcb9-2c47-5e0a-af0f-39118cc24cc9",
+      "LeafA"
+    ],
+    [
+      "aae2d2dd-2b94-5f8e-afc1-22f8a8de7e63",
+      "LeafB"
+    ]
+  ],
+  "text_variables": {}
+}

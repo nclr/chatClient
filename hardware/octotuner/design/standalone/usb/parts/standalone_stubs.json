@@ -1,0 +1,8 @@
+{
+  "_comment": "Stand-ins used ONLY by the standalone USB build (design/standalone/usb): one test pad per interface net (the tuner cells of the real board), so that no global label is single-ended. Not part of the board catalogue, no BOM line.",
+  "sa_usb_stub_tp": {
+    "mpn": "", "lcsc": "", "value": "stand-in", "bom": false,
+    "description": "Stand-in for the tuner cell on the other side of an interface net (standalone build only)",
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+  }
+}

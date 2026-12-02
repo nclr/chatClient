@@ -1,0 +1,225 @@
+(footprint "USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020"
+	(version 20241229)
+	(generator "octo_mk_usb_lib")
+	(layer "F.Cu")
+	(descr "USB Type-C receptacle, USB 2.0, 16 contacts, HRO TYPE-C-31-M-12 (LCSC C165948). Land pattern per the HRO drawing of 2020.12.08: lands 0.30/0.60 x 1.08 at +-0.25/0.75/1.25/1.75/2.40/3.20, pegs 2 x 0.60 NPTH 5.78 apart, shell slots 0.60 x 1.70 and 0.60 x 1.40 on 8.65. Board edge 5.79 mm in front of the pegs (line on Dwgs.User). Double pads (A1+B12, A4+B9, B4+A9, B1+A12) are two coincident pads")
+	(tags "USB C Type-C receptacle USB2.0 16P HRO")
+	(property "Reference" "REF**"
+		(at 0 -5.54 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020"
+		(at 0 5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "A1" smd rect
+		(at -3.2 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B12" smd rect
+		(at -3.2 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A4" smd rect
+		(at -2.4 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B9" smd rect
+		(at -2.4 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B8" smd rect
+		(at -1.75 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A5" smd rect
+		(at -1.25 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B7" smd rect
+		(at -0.75 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A6" smd rect
+		(at -0.25 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A7" smd rect
+		(at 0.25 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B6" smd rect
+		(at 0.75 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A8" smd rect
+		(at 1.25 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B5" smd rect
+		(at 1.75 -3.7)
+		(size 0.3 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B4" smd rect
+		(at 2.4 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A9" smd rect
+		(at 2.4 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B1" smd rect
+		(at 3.2 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A12" smd rect
+		(at 3.2 -3.7)
+		(size 0.6 1.08)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "" np_thru_hole circle
+		(at -2.89 -2.6)
+		(size 0.6 0.6)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at -4.325 -3.1)
+		(size 1.2 2.3)
+		(drill oval 0.6 1.7)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at -4.325 1.08)
+		(size 1.2 2)
+		(drill oval 0.6 1.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 2.89 -2.6)
+		(size 0.6 0.6)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at 4.325 -3.1)
+		(size 1.2 2.3)
+		(drill oval 0.6 1.7)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at 4.325 1.08)
+		(size 1.2 2)
+		(drill oval 0.6 1.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_poly
+		(pts
+			(xy -4.47 -3.67) (xy 4.47 -3.67) (xy 4.47 3.68) (xy -4.47 3.68)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.47 3.19)
+		(end 5.47 3.19)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_text user "PCB edge"
+		(at 0 2.69 0)
+		(layer "Dwgs.User")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(fp_line
+		(start -4.58 -1.7)
+		(end -4.58 -0.17)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 4.58 -1.7)
+		(end 4.58 -0.17)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts
+			(xy -5.175 -4.49) (xy 5.175 -4.49) (xy 5.175 3.93) (xy -5.175 3.93)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

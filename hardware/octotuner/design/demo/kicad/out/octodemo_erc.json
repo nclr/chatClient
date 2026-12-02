@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T19:02:18+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/9af8615b-eb96-5413-b50d-874c71a6c14b",
+            "violations": []
+        },
+        {
+            "path": "/Hub/",
+            "uuid_path": "/9af8615b-eb96-5413-b50d-874c71a6c14b/585b5ca4-999b-5bef-9076-d1da413e3236",
+            "violations": []
+        },
+        {
+            "path": "/T1/",
+            "uuid_path": "/9af8615b-eb96-5413-b50d-874c71a6c14b/6138ac6d-7f5f-5b69-b4a6-e33bb1c5c681",
+            "violations": []
+        },
+        {
+            "path": "/T2/",
+            "uuid_path": "/9af8615b-eb96-5413-b50d-874c71a6c14b/382fd86c-ef98-584a-8370-1ccfac97cb8a",
+            "violations": []
+        }
+    ],
+    "source": "octodemo.kicad_sch"
+}

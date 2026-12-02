@@ -1,0 +1,101 @@
+(footprint "L_Murata_LQW18AN_0603"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Murata LQW18AN_00 wire-wound inductor 1.6x0.8 mm, land a=0.7 b=2.0 c=0.85 (spec JELF243A-0024Y-01, 11.1: a 0.6-0.8, b 1.9-2.0, c 0.7-1.0)")
+	(tags "inductor Murata wire-wound RF")
+	(property "Reference" "REF**"
+		(at 0 -1.45 0)
+		(layer "F.SilkS")
+		(uuid "64a40aac-a4fe-53fc-91ff-062cb6be166f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Murata_LQW18AN_0603"
+		(at 0 1.45 0)
+		(layer "F.Fab")
+		(uuid "e940cd95-53bd-53d5-96f3-194a27278936")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.murata.com/en-global/products/inductor/chip/overview/lineup/lqw"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dacf678a-dbb3-535f-871d-0b8ab48d926f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Murata LQW18AN_00 wire-wound inductor 1.6x0.8 mm, land a=0.7 b=2.0 c=0.85 (spec JELF243A-0024Y-01, 11.1: a 0.6-0.8, b 1.9-2.0, c 0.7-1.0)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1a4efbc2-5086-5374-821f-00d27b42df80")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -0.8 -0.4)
+		(end 0.8 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a75f99dd-ba72-5647-9dd8-20f6ce3a3876")
+	)
+	(fp_rect
+		(start -1.25 -0.7)
+		(end 1.25 0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "be9a93de-e67b-50a3-a71d-65e10722a6a3")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "be2e242c-dc4a-5a13-92ee-7db3ce58705e")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.675 0)
+		(size 0.65 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d72dee4c-76fd-5719-acc7-aa26440da04c")
+	)
+	(pad "2" smd rect
+		(at 0.675 0)
+		(size 0.65 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7aa45990-44cc-5720-ba52-41ebcddd441c")
+	)
+	(embedded_fonts no)
+)

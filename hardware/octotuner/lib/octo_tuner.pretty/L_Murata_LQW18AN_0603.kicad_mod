@@ -1,0 +1,89 @@
+(footprint "L_Murata_LQW18AN_0603"
+	(version 20241229)
+	(generator "octo_gen_lib")
+	(layer "F.Cu")
+	(descr "Murata LQW18AN_00 wire-wound inductor 1.6x0.8 mm, Murata land pattern a=0.70 b=2.0 c=0.85 (reference spec JELF243A-0024: a 0.6-0.8, b 1.9-2.0, c 0.7-1.0)")
+	(tags "inductor Murata wire-wound RF")
+	(property "Reference" "REF**"
+		(at 0 -1.45 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Murata_LQW18AN_0603"
+		(at 0 1.45 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.15 -0.585)
+		(end 0.15 -0.585)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.15 0.585)
+		(end 0.15 0.585)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts
+			(xy -1.25 -0.7) (xy 1.25 -0.7) (xy 1.25 0.7) (xy -1.25 0.7)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_poly
+		(pts
+			(xy -0.8 -0.4) (xy 0.8 -0.4) (xy 0.8 0.4) (xy -0.8 0.4)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(pad "1" smd rect
+		(at -0.675 0)
+		(size 0.65 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at 0.675 0)
+		(size 0.65 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.25 0.25)
+				(thickness 0.04)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

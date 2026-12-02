@@ -1,0 +1,8 @@
+{
+  "_comment": "Stand-ins used ONLY by the standalone RF build (design/standalone/rf): one test pad per interface net so that no global label is single-ended. Not part of the board catalogue.",
+  "sa_stub_tp": {
+    "mpn": "", "lcsc": "", "value": "stand-in", "bom": false,
+    "description": "Stand-in for the subsystem on the other side of an interface net (standalone build only)",
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "_comment": "USB subsystem (design/sheets/usb.py, references 300-399). Every C-number, MPN, package and stock figure was confirmed with tools/jlc.py on 2026-12-01 (class and stock in the note fields). Pin sources and footprint checks: docs/footprints/usb.md. Entries that share a C-number with parts/tuner.json or parts/rf.json use the same value string and footprint so the board BOM merges the line.",
+  "usb_hub_usb2514bi": {
+    "mpn": "USB2514BI-AEZG-TR",
+    "lcsc": "C58940",
+    "value": "USB2514BI",
+    "manufacturer": "Microchip Technology",
+    "description": "USB 2.0 Hi-Speed 4-port hub controller, industrial -40..85 C, 36-pin QFN 6x6 mm P0.5 mm (legacy QFN package of the -AEZG order code), exposed pad = VSS (ARCHITECTURE U1)",
+    "datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB251xB-xBi-Data-Sheet-DS00001692.pdf",
+    "symbol": "Interface_USB:USB2514B_Bi",
+    "footprint": "octo_usb:QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_Microchip_MaskedStreets",
+    "note": "jlc.py 2026-12-01: C58940 USB2514BI-AEZG-TR Microchip Tech TQFN-36-EP(6x6) Extended stock 4167. Stock KiCad symbol checked pin by pin against DS00001692E Fig. 3-3 / Table 3-1 (docs/footprints/usb.md section 3). Same-footprint alternates: C16251 USB2514B-AEZC-TR (0..85 C)."
+  },
+  "usb_conn_usbc_16p": {
+    "mpn": "TYPE-C-31-M-12",
+    "lcsc": "C165948",
+    "value": "USB-C TYPE-C-31-M-12",
+    "manufacturer": "Korean Hroparts Elec",
+    "description": "USB Type-C receptacle, USB 2.0, 16 contacts, SMT with four through-hole shell legs, right angle",
+    "symbol": "Connector:USB_C_Receptacle_USB2.0_16P",
+    "footprint": "octo_usb:USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020",
+    "note": "jlc.py 2026-12-01: C165948 TYPE-C-31-M-12 Korean Hroparts Elec SMD Extended stock 376023."
+  },
+  "usb_esd_usblc6": {
+    "mpn": "USBLC6-2SC6",
+    "lcsc": "C7519",
+    "value": "USBLC6-2SC6",
+    "manufacturer": "STMicroelectronics",
+    "description": "ESD protection array for D+/D- with VBUS clamp, 3.5 pF max, SOT-23-6L: 1+6 I/O1, 3+4 I/O2, 2 GND, 5 VBUS",
+    "symbol": "Power_Protection:USBLC6-2SC6",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+    "note": "jlc.py 2026-12-01: C7519 USBLC6-2SC6 STMicroelectronics SOT-23-6L Extended stock 22307."
+  },
+  "usb_buf_74lvc1g17": {
+    "mpn": "74LVC1G17GW,125",
+    "lcsc": "C426705",
+    "value": "74LVC1G17",
+    "manufacturer": "Nexperia",
+    "description": "Single Schmitt-trigger buffer with IOFF, TSSOP5 (SOT353-1): 1 n.c., 2 A, 3 GND, 4 Y, 5 VCC",
+    "symbol": "74xGxx:74LVC1G17",
+    "footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+    "note": "jlc.py 2026-12-01: C426705 74LVC1G17GW,125 Nexperia TSSOP-5 Extended stock 23129."
+  },
+  "usb_sup_tlv803s": {
+    "mpn": "TLV803SDBZR",
+    "lcsc": "C132016",
+    "value": "TLV803S",
+    "manufacturer": "Texas Instruments",
+    "description": "Supply supervisor 2.93 V, 200 ms, open-drain active-low reset, SOT-23 (DBZ): 1 GND, 2 RESET, 3 VDD",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tlv803.pdf",
+    "symbol": "octo_usb:TLV803S",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "note": "jlc.py 2026-12-01: C132016 TLV803SDBZR Texas Instruments SOT-23 Extended stock 30435."
+  },
+  "usb_cmc_acm2012": {
+    "mpn": "ACM2012-900-2P-T001",
+    "lcsc": "C307642",
+    "value": "ACM2012-900-2P",
+    "manufacturer": "TDK",
+    "description": "Common-mode choke 90 ohm at 100 MHz, 0.19 ohm, 400 mA, 2.0x1.2 mm; windings 1-4 and 2-3",
+    "symbol": "octo_usb:ACM2012_2P",
+    "footprint": "octo_usb:L_CommonModeChoke_TDK_ACM2012-2P",
+    "note": "jlc.py 2026-12-01: C307642 ACM2012-900-2P-T001 TDK SMD,2x1.2mm Extended stock 8497."
+  },
+  "usb_xtal_24m": {
+    "mpn": "X322524MOB4SI",
+    "lcsc": "C70590",
+    "value": "24MHz",
+    "manufacturer": "YXC Crystal Oscillators",
+    "description": "Crystal 24 MHz, CL 12 pF, +-10 ppm, ESR 50 ohm max, SMD3225-4P; pads 1 and 3 crystal, 2 and 4 lid (GND)",
+    "symbol": "Device:Crystal_GND24",
+    "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    "note": "jlc.py 2026-12-01: C70590 X322524MOB4SI YXC Crystal Oscillators SMD3225-4P Extended stock 332207 (12pF 24MHz 50 ohm +-10ppm)."
+  },
+  "usb_fb_600r": {
+    "mpn": "BLM15PX601SN1D",
+    "lcsc": "C160977",
+    "value": "BLM15PX601SN1D",
+    "manufacturer": "Murata Electronics",
+    "description": "Ferrite bead 600 ohm at 100 MHz, 900 mA, 0.23 ohm, 0402 (one per hub supply)",
+    "symbol": "Device:FerriteBead",
+    "footprint": "Inductor_SMD:L_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C160977 BLM15PX601SN1D Murata Electronics 0402 Extended stock 83327. Shared with the tuner cell (tun_fb_600r): same value and footprint."
+  },
+  "usb_tvs_pesd5v0f1bl": {
+    "mpn": "PESD5V0F1BL,315",
+    "lcsc": "C45961",
+    "value": "PESD5V0F1BL",
+    "manufacturer": "Nexperia",
+    "description": "Bidirectional ESD diode 5.5 V, 0.4 pF, DFN1006-2 (SOD-882), CC1 / CC2 protection",
+    "symbol": "Device:D_TVS",
+    "footprint": "Diode_SMD:D_SOD-882",
+    "note": "jlc.py 2026-12-01: C45961 PESD5V0F1BL,315 Nexperia DFN1006-2 Extended stock 99382. Shared with the RF front end (rf_tvs_pesd5v0f1bl)."
+  },
+  "usb_led_red": {
+    "mpn": "KT-0603R",
+    "lcsc": "C2286",
+    "value": "RED",
+    "manufacturer": "Hubei KENTO Elec",
+    "description": "LED red 0603, VF 1.8-2.4 V (status LEDs HS, HOST, A, B)",
+    "symbol": "Device:LED",
+    "footprint": "LED_SMD:LED_0603_1608Metric",
+    "note": "jlc.py 2026-12-01: C2286 KT-0603R Hubei KENTO Elec 0603 Basic stock 8126750. Shared with the tuner cell (tun_led_red)."
+  },
+  "usb_c_18p": {
+    "mpn": "0402CG180J500NT",
+    "lcsc": "C1549",
+    "value": "18p",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 18 pF 50 V C0G 5 % 0402 (hub crystal load)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C1549 FH 0402 Basic stock 864528."
+  },
+  "usb_c_100n": {
+    "mpn": "CL05B104KO5NNNC",
+    "lcsc": "C1525",
+    "value": "100n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 100 nF 16 V X7R 10 % 0402",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C1525 Samsung 0402 Basic stock 37110577. Shared with tuner / RF."
+  },
+  "usb_c_220n": {
+    "mpn": "CL05B224KO5NNNC",
+    "lcsc": "C16772",
+    "value": "220n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 220 nF 16 V X7R 10 % 0402 (PWR_EN stagger, port 3)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C16772 Samsung 0402 Basic stock 405411."
+  },
+  "usb_c_470n": {
+    "mpn": "CL05A474KP5NNNC",
+    "lcsc": "C47339",
+    "value": "470n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 470 nF 10 V X5R 10 % 0402 (PWR_EN stagger, port 4)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C47339 Samsung 0402 Preferred Extended stock 468024 (no Basic 470 nF 0402 exists)."
+  },
+  "usb_c_10u_0603": {
+    "mpn": "CL10A106KP8NNNC",
+    "lcsc": "C19702",
+    "value": "10u",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 10 uF 10 V X5R 10 % 0603 (hub bulk behind the bead)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-01: C19702 Samsung 0603 Basic stock 11637431. Shared with the tuner cell (tun_c_10u_0603)."
+  },
+  "usb_c_1u_50v_0603": {
+    "mpn": "CL10A105KB8NNNC",
+    "lcsc": "C15849",
+    "value": "1u 50V",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 1 uF 50 V X5R 10 % 0603 (on VBUS_UP)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-01: C15849 Samsung 0603 Basic stock 15847392."
+  },
+  "usb_r_1k": {
+    "mpn": "0402WGF1001TCE",
+    "lcsc": "C11702",
+    "value": "1k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 1k 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C11702 UNI-ROYAL 0402 Basic stock 26544059. Shared with the tuner cell."
+  },
+  "usb_r_5k1": {
+    "mpn": "0402WGF5101TCE",
+    "lcsc": "C25905",
+    "value": "5k1",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 5.1k 1 % 0402 (Type-C Rd)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C25905 UNI-ROYAL 0402 Basic stock 4641024."
+  },
+  "usb_r_10k": {
+    "mpn": "0402WGF1002TCE",
+    "lcsc": "C25744",
+    "value": "10k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 10k 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C25744 UNI-ROYAL 0402 Basic stock 28402890. Shared with tuner / RF."
+  },
+  "usb_r_12k": {
+    "mpn": "0402WGF1202TCE",
+    "lcsc": "C25752",
+    "value": "12k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 12.0k 1 % 0402 (hub RBIAS)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C25752 UNI-ROYAL 0402 Basic stock 809431."
+  },
+  "usb_r_22k": {
+    "mpn": "0402WGF2202TCE",
+    "lcsc": "C25768",
+    "value": "22k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 22k 1 % 0402 (VBUS bleed, ARCHITECTURE U4)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C25768 UNI-ROYAL 0402 Basic stock 1486081."
+  },
+  "usb_r_47k": {
+    "mpn": "0402WGF4702TCE",
+    "lcsc": "C25792",
+    "value": "47k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 47k 1 % 0402 (hub strap)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C25792 UNI-ROYAL 0402 Basic stock 4763780."
+  },
+  "usb_r_68k": {
+    "mpn": "0402WGF6802TCE",
+    "lcsc": "C36871",
+    "value": "68k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 68k 1 % 0402 (VBUS sense divider)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C36871 UNI-ROYAL 0402 Preferred Extended stock 963463."
+  },
+  "usb_r_100k": {
+    "mpn": "0402WGF1003TCE",
+    "lcsc": "C25741",
+    "value": "100k",
+    "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
+    "description": "Resistor 100k 1 % 0402",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-01: C25741 UNI-ROYAL 0402 Basic stock 10455378. Shared with the RF front end."
+  }
+}

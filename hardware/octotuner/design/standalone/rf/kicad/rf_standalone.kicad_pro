@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "filename": "rf_standalone.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF75",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.14,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF50",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "RF75",
+        "pattern": "/RF/RF_ANT"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "/RF/RF_B"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "/RF/HPF_N1"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "/RF/HPF_N2"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "/RF/ATT_N"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "/RF/LNA_IN"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T1"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T2"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T3"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T4"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T5"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T6"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T7"
+      },
+      {
+        "netclass": "RF75",
+        "pattern": "RF_T8"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/RF/LNA_OUT"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/RF/RF_LINK50"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/RF/LPF_1"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/RF/LPF_2"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/RF/RF_STAR"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V_RF"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/RF/+5V_LNA"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "ffc78cc3-b120-56c0-98a9-20ec2ea00916",
+      "Root"
+    ],
+    [
+      "75bf1f9c-fa4a-5863-9a37-dca314886f5d",
+      "RF"
+    ]
+  ],
+  "text_variables": {}
+}

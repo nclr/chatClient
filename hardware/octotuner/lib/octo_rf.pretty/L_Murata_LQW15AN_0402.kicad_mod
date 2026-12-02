@@ -1,0 +1,101 @@
+(footprint "L_Murata_LQW15AN_0402"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Murata LQW15AN_00 wire-wound inductor 1.0x0.5/0.6 mm, land a=0.50 b=1.2 c=0.65 (spec JELF243A-0050AE-01, 12.1)")
+	(tags "inductor Murata wire-wound RF")
+	(property "Reference" "REF**"
+		(at 0 -1.25 0)
+		(layer "F.SilkS")
+		(uuid "247564a7-79ab-5abc-bd3f-dee38e3b1edf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Murata_LQW15AN_0402"
+		(at 0 1.25 0)
+		(layer "F.Fab")
+		(uuid "36e3d181-e16f-5f6b-91c6-70dbd515c2c1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0050_PDF_INDUCTOR"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb8ffe0f-c682-53c1-b71a-2822bc69130f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Murata LQW15AN_00 wire-wound inductor 1.0x0.5/0.6 mm, land a=0.50 b=1.2 c=0.65 (spec JELF243A-0050AE-01, 12.1)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "179f2f74-28ec-5e9b-b18e-064340740b09")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -0.5 -0.3)
+		(end 0.5 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "52b76a5e-abdf-5d41-b49a-33f2f78145a2")
+	)
+	(fp_rect
+		(start -0.85 -0.5)
+		(end 0.85 0.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4316a0e8-d7f5-5969-8b49-72b62f9640ca")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "7346a025-ec62-5f86-85a7-662ac10253ff")
+		(effects
+			(font
+				(size 0.25 0.25)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.425 0)
+		(size 0.35 0.65)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "01e0dd2f-c21d-5003-be34-f36bb4350fa2")
+	)
+	(pad "2" smd rect
+		(at 0.425 0)
+		(size 0.35 0.65)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ad3ea7ab-55e1-5485-a732-43f27dfe2c9a")
+	)
+	(embedded_fonts no)
+)

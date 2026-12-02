@@ -1,0 +1,160 @@
+(footprint "TO-252-2_AOS_PO-00009"
+	(version 20241229)
+	(generator "octo_gen_lib")
+	(layer "F.Cu")
+	(descr "TO-252 (DPAK) on the Alpha & Omega recommended land pattern, document PO-00009 rev W: tab land 6.8x6.25, lead lands 3.0x1.5, pitch 4.572, tab centre to lead centre 6.60. Pad 2 = tab; tab paste in 4 apertures (91 %)")
+	(tags "TO-252 DPAK AOS AOD4185")
+	(property "Reference" "REF**"
+		(at 0 -4.6 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TO-252-2_AOS_PO-00009"
+		(at 0 4.6 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -5.75 -3.41)
+		(end 4.1 -3.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.2 3.41)
+		(end 4.1 3.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts
+			(xy -6 -3.65) (xy 6 -3.65) (xy 6 3.65) (xy -6 3.65)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_poly
+		(pts
+			(xy -2.1 -3.3) (xy 4 -3.3) (xy 4 3.3) (xy -2.1 3.3)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_poly
+		(pts
+			(xy 4 -2.67) (xy 5.02 -2.67) (xy 5.02 2.67) (xy 4 2.67)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_poly
+		(pts
+			(xy -5.02 -2.666) (xy -2.1 -2.666) (xy -2.1 -1.906) (xy -5.02 -1.906)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_poly
+		(pts
+			(xy -5.02 1.906) (xy -2.1 1.906) (xy -2.1 2.666) (xy -5.02 2.666)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(pad "1" smd roundrect
+		(at -4.25 -2.286)
+		(size 3 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+	)
+	(pad "3" smd roundrect
+		(at -4.25 2.286)
+		(size 3 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+	)
+	(pad "2" smd rect
+		(at 2.35 0)
+		(size 6.8 6.25)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "" smd rect
+		(at 0.575 -1.6375)
+		(size 3.25 2.975)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 0.575 1.6375)
+		(size 3.25 2.975)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 4.125 -1.6375)
+		(size 3.25 2.975)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 4.125 1.6375)
+		(size 3.25 2.975)
+		(layers "F.Paste")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.16)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TO-252-2.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,39 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T19:46:34+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd",
+            "violations": []
+        },
+        {
+            "path": "/USB/",
+            "uuid_path": "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b",
+            "violations": []
+        },
+        {
+            "path": "/USB/Root/",
+            "uuid_path": "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b/8d25e185-2608-5693-a8df-052598cf4d2e",
+            "violations": []
+        },
+        {
+            "path": "/USB/LeafA/",
+            "uuid_path": "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b/d3e0fcb9-2c47-5e0a-af0f-39118cc24cc9",
+            "violations": []
+        },
+        {
+            "path": "/USB/LeafB/",
+            "uuid_path": "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b/aae2d2dd-2b94-5f8e-afc1-22f8a8de7e63",
+            "violations": []
+        }
+    ],
+    "source": "usb_standalone.kicad_sch"
+}

@@ -1,0 +1,9 @@
+{
+  "_comment": "Test-fixture parts for the STANDALONE build of the tuner cell only (design/standalone/tuner/design.py). Not part of the OctoTuner BOM: \"bom\": false, no C-number.",
+  "fix_conn_1x06": {
+    "mpn": "", "lcsc": "", "value": "FIXTURE", "bom": false,
+    "description": "Standalone-build fixture: stands in for the RF star, the hub port, the port-power signal and the VMID trunk of one cell",
+    "symbol": "Connector_Generic:Conn_01x06",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+  }
+}

@@ -1,0 +1,29 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T19:32:42+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/33bc8a07-8c7d-5fb3-8fba-60e725af249c",
+            "violations": []
+        },
+        {
+            "path": "/T1/",
+            "uuid_path": "/33bc8a07-8c7d-5fb3-8fba-60e725af249c/53da9d81-5122-5ade-bdff-a965894d170d",
+            "violations": []
+        },
+        {
+            "path": "/T2/",
+            "uuid_path": "/33bc8a07-8c7d-5fb3-8fba-60e725af249c/c2850247-dcfc-5478-b847-1be2d74ec79e",
+            "violations": []
+        }
+    ],
+    "source": "tuner_standalone.kicad_sch"
+}

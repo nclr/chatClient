@@ -1,0 +1,221 @@
+(footprint "F_Amphenol_531-40047-3_Horizontal"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "F connector, female, right angle, through hole, 75 ohm, Amphenol RF 531-40047-3 (JLCPCB C3174829); thread axis along -X, 6.6 mm above the board; origin = centre contact")
+	(tags "F coax connector 75ohm Amphenol 531-40047-3")
+	(property "Reference" "REF**"
+		(at 0 -7.3 0)
+		(layer "F.SilkS")
+		(uuid "72ce1679-f4ea-59b4-9e9d-79da7aec493c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "F_Amphenol_531-40047-3_Horizontal"
+		(at 0 7.3 0)
+		(layer "F.Fab")
+		(uuid "b25e589f-2501-5425-b59b-f0f7042d3c2d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.amphenolrf.com/531-40047-3.html"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8e570a7c-311e-558b-a2b1-2f9540d7e1ba")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "F connector, female, right angle, through hole, 75 ohm, Amphenol RF 531-40047-3 (JLCPCB C3174829); thread axis along -X, 6.6 mm above the board; origin = centre contact"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b86716d-34de-585f-ab4b-c769dbc578ba")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -7.78 -5.55)
+		(end 5.56 5.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5087639d-df17-50d5-abea-800e08eac20e")
+	)
+	(fp_line
+		(start 5.56 -5.55)
+		(end 7.08 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7b0cd614-3083-5f9c-a6b8-34dbd975c335")
+	)
+	(fp_line
+		(start 7.08 -3)
+		(end 7.08 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7fcb09b8-bd8b-56c4-8693-e59d289fd7c7")
+	)
+	(fp_line
+		(start 7.08 3)
+		(end 5.56 5.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8480b8a6-6d03-5592-be54-5c6158059111")
+	)
+	(fp_rect
+		(start -27.46 -4.7625)
+		(end -7.78 4.7625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "a7f28438-b948-5a1b-97fa-8697d3532dde")
+	)
+	(fp_line
+		(start -7.78 -9)
+		(end -7.78 9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "Cmts.User")
+		(uuid "09ddfd7d-c082-5aba-96d4-d1842dbd4c04")
+	)
+	(fp_text user "body front face = panel inside; PCB edge at or behind this line"
+		(at -8.68 0 90)
+		(layer "Cmts.User")
+		(uuid "acb9e65d-f616-5b5f-b72d-98bb86afe33c")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.9 -1.9 0)
+		(layer "F.Fab")
+		(uuid "9764ec4b-68b4-5bc8-be09-d6939f7f5377")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -7.78 -5.9)
+		(end 5.91 -5.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e25aede9-963a-5e90-9b4d-c9d73dfdc6c3")
+	)
+	(fp_line
+		(start -7.78 5.9)
+		(end 5.91 5.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4ed9f444-bdc9-5bb6-be2f-d3514f35f889")
+	)
+	(fp_line
+		(start 5.91 -5.9)
+		(end 5.91 5.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e472c0b3-6c17-59d6-8022-499dee706699")
+	)
+	(fp_rect
+		(start -7.78 -6.05)
+		(end 7.58 6.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4f1ffd6f-e346-55ad-a0a0-927d0e84ea1e")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.8 1.8)
+		(drill 1.19)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ad1d4b7f-1512-5674-92d4-2165297a4c67")
+	)
+	(pad "2" thru_hole circle
+		(at -3.81 -3.81)
+		(size 3.4 3.4)
+		(drill 2.36)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b76a8f6c-0bcd-5393-b3e4-2d6894c01693")
+	)
+	(pad "3" thru_hole circle
+		(at -3.81 3.81)
+		(size 3.4 3.4)
+		(drill 2.36)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5cf0c82e-76f3-51ab-8be2-25aa6a30406d")
+	)
+	(pad "4" thru_hole circle
+		(at 3.81 3.81)
+		(size 3.4 3.4)
+		(drill 2.36)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5b9031c9-34a9-5d54-abaa-a2db046d9442")
+	)
+	(pad "5" thru_hole circle
+		(at 3.81 -3.81)
+		(size 3.4 3.4)
+		(drill 2.36)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "398304e8-c255-55ae-bd7a-6f6248bf7808")
+	)
+	(embedded_fonts no)
+)

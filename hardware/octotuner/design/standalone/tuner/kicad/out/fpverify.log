@@ -1,0 +1,68 @@
+test board: design/standalone/tuner/kicad/out/fpverify/fpverify.kicad_pcb  (rule file: section 3.3 of 05_jlcpcb_dfm.md, 156 lines)
+$ kicad-cli pcb drc ...: Found 16 violations | Found 0 unconnected items | Saved DRC Report to design/standalone/tuner/kicad/out/fpverify/drc.json
+  DRC warning: via_dangling x16  e.g. Via is not connected or connected on only one layer: Via [GND_X1] on F.Cu - B.Cu
+  [ok] DRC with the binding rule file: 16 violation(s), 0 that are not test-board artefacts (lib_footprint_issues, lib_footprint_mismatch, via_dangling); unconnected items: 0
+  [ok] every EP via is connected to its exposed pad (no ratsnest left)
+Gerbers: fpverify-F_Cu.gtl, fpverify-F_Mask.gts, fpverify-F_Paste.gtp; flashes F.Cu 101, F.Mask 92, F.Paste 92
+
+QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets  (X1)
+  [ok] F.Cu Gerber: one full-size EP land 4.3 x 4.3 mm (found [(4.3, 4.3)])
+  [ok] F.Mask Gerber: 4 windows of exactly 1.85 x 1.85 mm (found [(1.8499999999999996, 1.8499999999999979), (1.8499999999999996, 1.8499999999999996)] x4; a pad-with-copper would have been enlarged by 2 x 0.025)
+  [ok] F.Mask Gerber: no full-size opening over the exposed pad (the streets stay covered)
+  [ok] masked street width = 0.600/0.600 mm (policy 0.6)
+  [ok] windows stay on the copper land (outer edge 2.150 / 2.150 mm, land half 2.15 / 2.15)
+  [ok] F.Paste Gerber: 4 apertures 1.65 x 1.65 mm, one per window (found [(1.65, 1.65)] x4)
+  [ok] paste coverage 58.9 % of the land (policy: 50-65 %, spec figure 59 %)
+  [ok] every paste aperture is centred in a mask window and not larger than it
+  [ok] EP_VIAS field: 9 via positions (policy 9)
+  [ok] via pad (0.45 mm) to nearest mask window: 0.075 mm of mask beyond the via pad (policy 0.075)
+  [ok] no via pad under a paste aperture
+  [ok] every via pad lies inside the copper land
+  [ok] via hole to via hole: min 0.600 mm (JLCPCB / rule file: 0.20)
+  [ok] pin 1 at (-2.9500, -2.2000): top-left, numbering counter-clockwise (top view)
+  [ok] mask expansion as KiCad computes it: lands [0.025] mm, aperture pads [0.0] mm
+  [ok] solder-mask web between adjacent lands: pitch 0.40 - land 0.20 - 2 x 0.025 = 0.150 mm (JLCPCB minimum 0.10)
+  [ok] copper gap exposed pad to nearest land: 0.400 mm (Default net-class clearance 0.15)
+  [ok] EP pad itself is copper only (mask and paste come from the aperture pads)
+
+QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_MaskedStreets  (X2)
+  [ok] F.Cu Gerber: one full-size EP land 2.7 x 2.7 mm (found [(2.7, 2.7)])
+  [ok] F.Mask Gerber: 4 windows of exactly 1.05 x 1.05 mm (found [(1.0500000000000007, 1.049999999999999), (1.0500000000000007, 1.0500000000000007)] x4; a pad-with-copper would have been enlarged by 2 x 0.025)
+  [ok] F.Mask Gerber: no full-size opening over the exposed pad (the streets stay covered)
+  [ok] masked street width = 0.600/0.600 mm (policy 0.6)
+  [ok] windows stay on the copper land (outer edge 1.350 / 1.350 mm, land half 1.35 / 1.35)
+  [ok] F.Paste Gerber: 4 apertures 1.0 x 1.0 mm, one per window (found [(1.0, 1.0)] x4)
+  [ok] paste coverage 54.9 % of the land (policy: 50-65 %, spec figure 55 %)
+  [ok] every paste aperture is centred in a mask window and not larger than it
+  [ok] EP_VIAS field: 5 via positions (policy 5)
+  [ok] via pad (0.45 mm) to nearest mask window: 0.075 mm of mask beyond the via pad (policy 0.075)
+  [ok] no via pad under a paste aperture
+  [ok] every via pad lies inside the copper land
+  [ok] via hole to via hole: min 0.625 mm (JLCPCB / rule file: 0.20)
+  [ok] pin 1 at (-1.9625, -1.2500): top-left, numbering counter-clockwise (top view)
+  [ok] mask expansion as KiCad computes it: lands [0.025] mm, aperture pads [0.0] mm
+  [ok] solder-mask web between adjacent lands: pitch 0.50 - land 0.25 - 2 x 0.025 = 0.200 mm (JLCPCB minimum 0.10)
+  [ok] copper gap exposed pad to nearest land: 0.200 mm (Default net-class clearance 0.15)
+  [ok] EP pad itself is copper only (mask and paste come from the aperture pads)
+
+WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_TI-DRV_MaskedStreet  (X3)
+  [ok] F.Cu Gerber: one full-size EP land 1.0 x 1.6 mm (found [(1.0, 1.6)])
+  [ok] F.Mask Gerber: 2 windows of exactly 1.0 x 0.5 mm (found [(1.0, 0.5)] x2; a pad-with-copper would have been enlarged by 2 x 0.025)
+  [ok] F.Mask Gerber: no full-size opening over the exposed pad (the streets stay covered)
+  [ok] masked street width = 0.600 mm (policy 0.6)
+  [ok] windows stay on the copper land (outer edge 0.500 / 0.800 mm, land half 0.5 / 0.8)
+  [ok] F.Paste Gerber: 2 apertures 0.95 x 0.45 mm, one per window (found [(0.95, 0.45)] x2)
+  [ok] paste coverage 53.4 % of the land (policy: 50-65 %, spec figure 53 %)
+  [ok] every paste aperture is centred in a mask window and not larger than it
+  [ok] EP_VIAS field: 2 via positions (policy 2)
+  [ok] via pad (0.45 mm) to nearest mask window: 0.075 mm of mask beyond the via pad (policy 0.075)
+  [ok] no via pad under a paste aperture
+  [ok] every via pad lies inside the copper land
+  [ok] via hole to via hole: min 0.300 mm (JLCPCB / rule file: 0.20)
+  [ok] pin 1 at (-0.9750, -0.6500): top-left, numbering counter-clockwise (top view)
+  [ok] mask expansion as KiCad computes it: lands [0.025] mm, aperture pads [0.0] mm
+  [ok] solder-mask web between adjacent lands: pitch 0.65 - land 0.30 - 2 x 0.025 = 0.300 mm (JLCPCB minimum 0.10)
+  [ok] copper gap exposed pad to nearest land: 0.250 mm (Default net-class clearance 0.15)
+  [ok] EP pad itself is copper only (mask and paste come from the aperture pads)
+
+ALL CHECKS PASSED

@@ -1,0 +1,7 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "octo_power")(type "KiCad")(uri "${KIPRJMOD}/../lib/octo_power.pretty")(options "")(descr "OctoTuner project library"))
+  (lib (name "octo_rf")(type "KiCad")(uri "${KIPRJMOD}/../lib/octo_rf.pretty")(options "")(descr "OctoTuner project library"))
+  (lib (name "octo_tuner")(type "KiCad")(uri "${KIPRJMOD}/../lib/octo_tuner.pretty")(options "")(descr "OctoTuner project library"))
+  (lib (name "octo_usb")(type "KiCad")(uri "${KIPRJMOD}/../lib/octo_usb.pretty")(options "")(descr "OctoTuner project library"))
+)

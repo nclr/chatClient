@@ -143,7 +143,10 @@ def separation(item, s, same_net):
         return None
     sep = max(item.clr, rules.CLASS.get(s.cls, rules.CLASS['Default'])['clearance'])
     if k in ('track', 'neck'):
-        if item.kind == 'track':                           # a neck is not a "track" for these rules
+        # item.kind 'neck' = pin-width copper planned as a pin escape: the track-to-track rules of
+        # RF75 / USB90 are not applied to it here.  Block._necks decides, segment by segment,
+        # whether it can be written as an ordinary track (README "Neck-downs and pin escapes").
+        if item.kind == 'track':
             if s.cls == 'RF75':
                 sep = max(sep, rules.RF75_GND_GAP if item.gnd else rules.RF75_OTHER_GAP)
             elif s.cls == 'USB90' and not item.gnd:
@@ -268,12 +271,21 @@ def track_shapes(t, cls_of):
     if li is None:
         return []
     hw = TO_MM(t.GetWidth()) / 2
+    # Ruling L2: Power necks are ordinary tracks on the board.  For the router they stay what they
+    # were while they were net-tied copper lines: 'neck' shapes (a full-width wire never hangs on
+    # one, and a pin that owns one is continued at neck width).
+    kind = 'neck' if is_power_neck(cls, 2 * hw) else 'track'
     if c == 'PCB_ARC':
         pts = arc_points(_xy(t.GetStart()), _xy(t.GetMid()), _xy(t.GetEnd()))
-        return [Shape('track', li, net, ('capsule', a[0], a[1], b[0], b[1], hw), cls=cls, tag='arc')
+        return [Shape(kind, li, net, ('capsule', a[0], a[1], b[0], b[1], hw), cls=cls, tag='arc')
                 for a, b in zip(pts, pts[1:])]
     a, b = _xy(t.GetStart()), _xy(t.GetEnd())
-    return [Shape('track', li, net, ('capsule', a[0], a[1], b[0], b[1], hw), cls=cls, tag='track')]
+    return [Shape(kind, li, net, ('capsule', a[0], a[1], b[0], b[1], hw), cls=cls, tag=kind)]
+
+
+def is_power_neck(cls, width):
+    """True for Power-class copper narrower than a full Power track (rules.POWER_MIN_W)."""
+    return cls == 'Power' and width < rules.POWER_MIN_W - 1e-9
 
 
 def _xy(v):

@@ -1,9 +1,10 @@
 """Board setup, net classes and rule file of the OctoTuner board.
 
 Sources (binding): docs/research/05_jlcpcb_dfm.md section 3.1 (stack-up, constraints, mask/paste, zones),
-3.2 (net classes), 3.3 (custom rules, copied verbatim into <board>.kicad_dru), 3.5 (via sizes);
+3.2 (net classes), 3.3 (custom rules: the text of <board>.kicad_dru, changed only by DRU_PATCHES and
+DRU_ADDITIONS below, each of which is a ruling of docs/ARCHITECTURE.md section 10), 3.5 (via sizes);
 docs/ARCHITECTURE.md M2 (RF50 = 0.35 mm), S10 (patterns of the RF sheet), 7.1 (layout vias 0.45/0.20,
-power vias 0.60/0.30).
+power vias 0.60/0.30), L1-L4 (rule file).
 
 Nothing here is tunable by a block author: change the spec first.
 """
@@ -109,7 +110,10 @@ RF50_W = 0.35
 USB_W, USB_GAP = 0.28, 0.20
 USB_NECK_W, USB_NECK_GAP = 0.20, 0.15       # <= 2 mm at IC pins (spec 05 2.3)
 USB_OTHER_GAP = 0.50            # rule "USB90 to other nets" (track to track)
-POWER_MIN_W = 0.30              # rule "Power track width"
+POWER_MIN_W = 0.30              # full width of a Power track; anything narrower is a neck (ruling L2)
+POWER_NECK_MIN_W = 0.20         # rule "Power track width": the floor, = the width of a 0.4 mm pitch land
+POWER_NECK_MAX_LEN = 3.0        # ruling L2: at most this much Power copper below POWER_MIN_W per pin (stats)
+POUR_GAP = 0.40                 # ruling L3: copper pours to RF75 / RF50 / USB90 tracks
 ALLOWED_WIDTHS = {'RF75': {0.14}, 'RF50': {0.35}, 'USB90': {0.28, 0.20}}
 
 # Extra distance a ROUTER track keeps from a track of these classes (track-to-track custom rules).
@@ -162,16 +166,51 @@ def expected_class(name, patterns=None):
 
 
 # ------------------------------------------------------------------ rule file (spec 05 section 3.3)
-# Deviations from the verbatim text of spec 05 section 3.3.  Each entry: (text in the spec,
-# replacement, reason).  Keep this list as short as possible; every entry is reported by the build
-# ("python3 -m octopcb.build dru") and listed in design/pcb/README.md.
+# Deviations from the verbatim text of spec 05 section 3.3.  Each one is a ruling of
+# docs/ARCHITECTURE.md section 10 and is reported by the build ("python3 -m octopcb.build dru")
+# and listed in design/pcb/README.md.  Keep both lists as short as possible.
+#
+# DRU_PATCHES: (text in the spec, replacement, reason) - each must match the spec text exactly once.
 DRU_PATCHES = [
     ('(constraint skew (max 0.25mm))',
      '(constraint skew (max 0.25mm) (within_diff_pairs))',
-     'KiCad 9.0.9 treats a skew rule without "within_diff_pairs" as ONE group of all nets that match the '
-     'condition: every USB90 net is compared with the longest USB90 net on the board (proved on the demo: '
-     '10 errors "skew ... target net length 40.4 mm (from USB_T1_N)" on the pins of the other eight pairs). '
-     'With the option the rule tests P against N of each pair, which is what its name says.'),
+     'Ruling L1.  KiCad 9.0.9 treats a skew rule without "within_diff_pairs" as ONE group of all nets that '
+     'match the condition: every USB90 net is compared with the longest USB90 net on the board (proved on the '
+     'demo: 10 errors "skew ... target net length 40.4 mm (from USB_T1_N)" on the pins of the other eight '
+     'pairs).  With the option the rule tests P against N of each pair, which is what its name says.'),
+    ('(rule "Power track width"\n'
+     '\t(condition "A.NetClass == \'Power\' && A.Type == \'track\'")\n'
+     '\t(constraint track_width (min 0.30mm)))',
+     '(rule "Power track width"\n'
+     '\t(condition "A.NetClass == \'Power\' && A.Type == \'track\'")\n'
+     '\t# ARCHITECTURE L2: neck-down to the land width at fine-pitch pins; "build stats" fails on more than\n'
+     '\t# 3 mm of Power track below 0.30 mm per pin\n'
+     '\t(constraint track_width (min 0.20mm)))',
+     'Ruling L2.  A 0.4 mm pitch land is 0.20 mm wide with 0.20 mm to its neighbours: a 0.30 mm Power track '
+     'cannot leave it.  The rule file now allows 0.20 mm; the LENGTH of such a neck is not something a KiCad '
+     'rule can limit, so "stats" measures it (more than 3 mm below 0.30 mm at one pad fails the build).'),
+]
+
+# DRU_ADDITIONS: (rule text, reason) - new rules, inserted in this order in front of DRU_ANCHOR
+# (i.e. at the end of the controlled-impedance section: a later rule wins over an earlier one).
+DRU_ANCHOR = '# ---------------------------------------------------------------- assembly (JLCPCB PCBA)\n'
+DRU_ADDITIONS = [
+    ('(rule "RF50 width"\n'
+     '\t(condition "A.NetClass == \'RF50\' && A.Type == \'track\'")\n'
+     '\t# ARCHITECTURE L4 / M2: 50 ohm microstrip on L1 over L2 (docs/research/05_jlcpcb_dfm.md section 2)\n'
+     '\t(constraint track_width (min 0.35mm) (opt 0.35mm) (max 0.35mm)))\n',
+     'Ruling L4.  Spec 05 3.3 had no RF50 rule: a 0.20 mm RF50 track passed DRC.  No layer clause: the '
+     'width holds on every layer (an RF50 track off L1 is reported by "stats").'),
+    ('(rule "Controlled-impedance tracks to copper pours"\n'
+     '\t(condition "(A.NetClass == \'RF75\' || A.NetClass == \'RF50\' || A.NetClass == \'USB90\') && '
+     'A.Type == \'track\' && B.Type == \'zone\'")\n'
+     '\t# ARCHITECTURE L3 / M2: every pour of another net keeps 0.40 mm from RF75, RF50 and USB90 tracks.\n'
+     '\t# The zone filler obeys this rule, so pours pull back by themselves.\n'
+     '\t(constraint clearance (min 0.40mm)))\n',
+     'Ruling L3.  Spec 05 3.3 kept only GND pours away from RF75 tracks ("RF75 to coplanar ground"); the '
+     'L1 ground pour came within 0.15 mm of USB pairs and RF50 lines, whose impedance is computed without '
+     'coplanar ground.  Clearance rules act between different nets only and this one names zones only: '
+     'pads, the pair partner and a pour of the track\'s own net are not affected.'),
 ]
 
 
@@ -187,13 +226,16 @@ def dru_verbatim():
 
 def dru_text():
     """The rule file written next to every board: the spec text with DRU_PATCHES applied (each
-    patch must match exactly once)."""
+    patch must match exactly once) and DRU_ADDITIONS inserted in front of DRU_ANCHOR."""
     text = dru_verbatim()
     for old, new, _ in DRU_PATCHES:
         if text.count(old) != 1:
             raise RuntimeError(f'rule file patch does not match the spec text exactly once: {old!r}')
         text = text.replace(old, new)
-    return text
+    if text.count(DRU_ANCHOR) != 1:
+        raise RuntimeError(f'rule file anchor not found exactly once in the spec text: {DRU_ANCHOR!r}')
+    added = ''.join(rule + '\n' for rule, _ in DRU_ADDITIONS)
+    return text.replace(DRU_ANCHOR, added + DRU_ANCHOR)
 
 
 # ------------------------------------------------------------------ project file

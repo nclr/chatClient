@@ -7,10 +7,10 @@
     fill         pour all zones
     drc          kicad-cli pcb drc --schematic-parity --severity-all --all-track-errors (JSON), summary, exit code
     render       PNG per layer + composites (+ 3D top view) into kicad/out/render/
-    stats        track length per class, vias, RF / USB widths, layer-changing nets
+    stats        track length per class, vias, RF / USB widths, layer-changing nets, Power neck-downs per pad
     netclasses   resolved net class of every net (as KiCad resolved it) and the pattern check
     floorplan    print the zones table, cell transforms and ports of ARCHITECTURE section 7
-    dru          show the rule file's deviations from the verbatim text of spec 05 section 3.3
+    dru          show the rule file's deviations (rulings L1-L4) from the verbatim text of spec 05 section 3.3
     all          layout fill drc stats render
     standalone BLOCK   private board with one block: design/pcb/standalone/<block>/ (build, fill,
                  drc, stats, render).  --instance N picks one of the block's instances (default 0)
@@ -287,12 +287,15 @@ def do_dru(board_path):
     verb = rules.dru_verbatim()
     want = rules.dru_text()
     have = dru.read_text() if dru.exists() else None
-    print(f'dru: spec 05 section 3.3 has {len(verb.splitlines())} lines, {verb.count("(rule ")} rules; '
-          f'{len(rules.DRU_PATCHES)} deviation(s) from the verbatim text:')
+    print(f'dru: spec 05 section 3.3 has {len(verb.splitlines())} lines, {verb.count("(rule ")} rules; the rule file has '
+          f'{want.count("(rule ")} rules: {len(rules.DRU_PATCHES)} changed line(s) / rule(s) and {len(rules.DRU_ADDITIONS)} '
+          f'added rule(s), every one a ruling of ARCHITECTURE section 10:')
     for line in difflib.unified_diff(verb.splitlines(), want.splitlines(), 'spec 05 section 3.3', dru.name, lineterm='', n=0):
         print('   ', line)
     for old_, new_, why in rules.DRU_PATCHES:
-        print(f'    reason: {why}')
+        print(f'    changed: {new_.splitlines()[0][:60]} ...: {why}')
+    for rule, why in rules.DRU_ADDITIONS:
+        print(f'    added: {rule.splitlines()[0]}: {why}')
     ok = have == want
     print(f'  {dru}: ' + ('identical to spec text + listed deviations' if ok else 'MISSING or DIFFERENT - run "new" or "layout"'))
     return ok

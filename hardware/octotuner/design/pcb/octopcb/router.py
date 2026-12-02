@@ -300,7 +300,7 @@ class Router:
                 mask = np.hypot(X - s.geom[1], Y - s.geom[2]) <= self.pitch * 0.5
             elif s.geom[0] == 'capsule':
                 d_axis = geom.np_dist_segment(X, Y, s.geom[1], s.geom[2], s.geom[3], s.geom[4])
-                if s.kind == 'neck' and s.geom[5] + 1e-9 < hw:
+                if s.kind == 'neck' and s.geom[5] + 1e-9 < hw:      # (narrow Power tracks are 'neck' shapes too)
                     continue                                   # a wide wire never hangs on a neck
                 d_axis = geom.np_dist_segment(X, Y, s.geom[1], s.geom[2], s.geom[3], s.geom[4])
                 mask = d_axis <= max(self.pitch * 0.5, s.geom[5] - hw) + 1e-9

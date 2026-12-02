@@ -1,15 +1,129 @@
 """Board statistics: track length per net class, vias, controlled-impedance widths found on the
-board versus the allowed geometry (ARCHITECTURE M2), nets that change layer."""
+board versus the allowed geometry (ARCHITECTURE M2), nets that change layer, and the length of
+Power neck-downs per pad (ARCHITECTURE L2).  Every entry of 'problems' fails the build."""
 import math
 from collections import defaultdict
 
 import pcbnew
 
-from . import rules
+from . import geom, rules, shapes
 
 TO_MM = pcbnew.ToMM
 CU_NAME = {pcbnew.F_Cu: 'F.Cu', pcbnew.In1_Cu: 'In1.Cu', pcbnew.In2_Cu: 'In2.Cu', pcbnew.B_Cu: 'B.Cu'}
 CONTROLLED = ('RF75', 'RF50', 'USB90')
+
+
+def power_necks(board, step=0.01):
+    """Ruling L2: Power-class copper may be narrower than 0.30 mm only as a short neck-down at a
+    pin.  Measured here because no KiCad rule can limit the LENGTH of a narrow track.
+
+    Narrow copper = tracks, arcs and net-tied copper lines of a Power net below rules.POWER_MIN_W.
+    Narrow segments that meet outside a pad form one piece; a junction inside a pad does not join
+    them (the pad is wide copper).  The length of a piece counts only what lies OUTSIDE the pads of
+    its net (copper on top of a land is not a constriction), sampled every ``step`` mm.
+
+    Returns (rows, problems): one row {net, pad, length, layer} per pad that has narrow copper on
+    it, and a problem for every pad with more than rules.POWER_NECK_MAX_LEN and for every narrow
+    piece that touches no pad at all."""
+    b = board.b
+    segs = defaultdict(list)                         # net -> [dict]
+    def add(net, la, pts, w, what):
+        if len(pts) >= 2:
+            segs[net].append({'layer': la, 'pts': pts, 'w': w, 'what': what})
+    for t in b.GetTracks():
+        if t.GetClass() == 'PCB_VIA':
+            continue
+        net = str(t.GetNetname())
+        w = TO_MM(t.GetWidth())
+        if not net or not shapes.is_power_neck(board.netclass(net), w):
+            continue
+        if t.GetClass() == 'PCB_ARC':
+            pts = shapes.arc_points(shapes._xy(t.GetStart()), shapes._xy(t.GetMid()), shapes._xy(t.GetEnd()))
+        else:
+            pts = [shapes._xy(t.GetStart()), shapes._xy(t.GetEnd())]
+        add(net, t.GetLayer(), pts, w, 'track')
+    for d in b.GetDrawings():
+        if d.GetClass() == 'PCB_SHAPE' and d.GetLayer() in CU_NAME and d.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+            net = str(d.GetNetname())
+            w = TO_MM(d.GetWidth())
+            if net and shapes.is_power_neck(board.netclass(net), w):
+                add(net, d.GetLayer(), [shapes._xy(d.GetStart()), shapes._xy(d.GetEnd())], w, 'copper line')
+    if not segs:
+        return [], []
+    pads = defaultdict(list)                         # net -> [(pad, name, bbox mm)]
+    for fp in b.GetFootprints():
+        for pad in fp.Pads():
+            net = str(pad.GetNetname())
+            if net in segs:
+                bb = pad.GetBoundingBox()
+                pads[net].append((pad, f'{fp.GetReference()}.{pad.GetNumber()}',
+                                  (TO_MM(bb.GetLeft()), TO_MM(bb.GetTop()), TO_MM(bb.GetRight()), TO_MM(bb.GetBottom()))))
+
+    def pad_at(net, la, x, y):
+        for pad, name, bb in pads[net]:
+            if bb[0] - 1e-6 <= x <= bb[2] + 1e-6 and bb[1] - 1e-6 <= y <= bb[3] + 1e-6 and pad.IsOnLayer(la) \
+                    and pad.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y))):
+                return name
+        return None
+    rows, problems = [], []
+    for net in sorted(segs):
+        ss = segs[net]
+        for sg in ss:                                # length outside pads, pads touched
+            out_len, touched = 0.0, set()
+            for a, c in zip(sg['pts'], sg['pts'][1:]):
+                L = math.hypot(c[0] - a[0], c[1] - a[1])
+                n = max(1, int(math.ceil(L / step)))
+                inside = []
+                for i in range(n + 1):
+                    name = pad_at(net, sg['layer'], a[0] + (c[0] - a[0]) * i / n, a[1] + (c[1] - a[1]) * i / n)
+                    inside.append(name is not None)
+                    if name:
+                        touched.add(name)
+                out_len += L * sum(1 for i in range(n) if not (inside[i] and inside[i + 1])) / n
+            sg['out'], sg['pads'] = out_len, touched
+        parent = list(range(len(ss)))                # pieces: union of segments that meet outside a pad
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        for i, si in enumerate(ss):
+            for j, sj in enumerate(ss):
+                if i == j or si['layer'] != sj['layer'] or find(i) == find(j):
+                    continue
+                for e in (si['pts'][0], si['pts'][-1]):
+                    if min(geom.seg_point_dist(e, a, c) for a, c in zip(sj['pts'], sj['pts'][1:])) <= 0.03 \
+                            and pad_at(net, si['layer'], e[0], e[1]) is None:
+                        parent[find(i)] = find(j)
+                        break
+        pieces = defaultdict(list)
+        for i in range(len(ss)):
+            pieces[find(i)].append(ss[i])
+        per_pad = {}
+        for piece in pieces.values():
+            L = sum(sg['out'] for sg in piece)
+            touched = set().union(*(sg['pads'] for sg in piece))
+            la = CU_NAME[piece[0]['layer']]
+            if not touched:
+                if L > 0.05:
+                    x, y = piece[0]['pts'][0]
+                    problems.append(f'Power net {net}: {L:.2f} mm of copper below {rules.POWER_MIN_W} mm on {la} near '
+                                    f'({x:.2f}, {y:.2f}) is not a neck-down at a pin (ARCHITECTURE L2)')
+                continue
+            for name in touched:
+                per_pad[name] = (per_pad.get(name, (0.0, la))[0] + L, la)
+        for name in sorted(per_pad, key=lambda n: (shapes_natural(n), n)):
+            L, la = per_pad[name]
+            rows.append({'net': net, 'pad': name, 'length': round(L, 2), 'layer': la})
+            if L > rules.POWER_NECK_MAX_LEN + step / 2:
+                problems.append(f'Power net {net}: {L:.2f} mm of track below {rules.POWER_MIN_W} mm at pad {name} '
+                                f'(ARCHITECTURE L2 allows {rules.POWER_NECK_MAX_LEN} mm per pin)')
+    return rows, problems
+
+
+def shapes_natural(name):
+    ref, _, num = name.partition('.')
+    return ref, int(num) if num.isdigit() else 0
 
 
 def collect(board):
@@ -21,6 +135,7 @@ def collect(board):
     net_layers = defaultdict(set)
     net_vias = defaultdict(int)
     net_len = defaultdict(float)
+    net_widths = defaultdict(lambda: defaultdict(float))   # Power net -> width -> mm
     vias = defaultdict(int)                          # (pad, drill) -> count
     via_cls = defaultdict(int)
     ntracks = 0
@@ -41,13 +156,15 @@ def collect(board):
         widths[cls][w] += L
         net_layers[net].add(la)
         net_len[net] += L
+        if cls == 'Power':
+            net_widths[net][w] += L
     necks = defaultdict(float)                       # net -> mm of net-tied copper lines
     for d in b.GetDrawings():
         if d.GetClass() == 'PCB_SHAPE' and d.GetLayer() in CU_NAME and str(d.GetNetname()):
             if d.GetShape() == pcbnew.SHAPE_T_SEGMENT:
                 s, e = d.GetStart(), d.GetEnd()
                 necks[str(d.GetNetname())] += TO_MM(math.hypot(e.x - s.x, e.y - s.y))
-    problems = []
+    neck_rows, problems = power_necks(board)
     for cls in CONTROLLED:
         ok = rules.ALLOWED_WIDTHS[cls]
         for w, L in sorted(widths.get(cls, {}).items()):
@@ -83,6 +200,10 @@ def collect(board):
                                 'layers': sorted(net_layers[n]), 'vias': net_vias.get(n, 0)}
                             for n in sorted(net_len) if n and board.netclass(n) in CONTROLLED},
         'neck_copper_by_net': {n: round(v, 3) for n, v in sorted(necks.items())},
+        'power_necks': neck_rows,
+        'power_narrow_by_net': {n: round(sum(L for w, L in ws.items() if w < rules.POWER_MIN_W - 1e-9), 3)
+                                for n, ws in sorted(net_widths.items())
+                                if any(w < rules.POWER_MIN_W - 1e-9 for w in ws)},
         'layer_changing_nets': changers,
         'zone_fill_mm2': {f'{n} {la}': round(a, 2) for (n, la), a in sorted(zones.items())},
         'footprints': b.GetFootprints().size() if hasattr(b.GetFootprints(), 'size') else len(list(b.GetFootprints())),
@@ -106,9 +227,24 @@ def text(st):
         out.append('controlled nets:')
         for n, r in st['controlled_nets'].items():
             out.append(f"  {n:22s} {r['class']:6s} {r['length']:9.3f} mm  layers {','.join(r['layers'])}  vias {r['vias']}")
-    if st['neck_copper_by_net']:
-        out.append('pin-width neck copper (net-tied copper lines, mm): ' +
-                   ', '.join(f'{n} {v}' for n, v in st['neck_copper_by_net'].items()))
+    rows = st.get('power_necks') or []
+    if rows:
+        worst = max(rows, key=lambda r: r['length'])
+        out.append(f"Power neck-downs (copper below {rules.POWER_MIN_W} mm outside the lands, per pad; limit "
+                   f"{rules.POWER_NECK_MAX_LEN} mm, ARCHITECTURE L2): {len(rows)} pad(s), longest {worst['length']} mm "
+                   f"at {worst['pad']} [{worst['net']}]")
+        by_net = {}
+        for r in rows:
+            by_net.setdefault(r['net'], []).append(r)
+        for n, rs in by_net.items():
+            out.append(f"  {n:22s} " + ', '.join(f"{r['pad']} {r['length']}" for r in rs))
+    else:
+        out.append(f'Power neck-downs (copper below {rules.POWER_MIN_W} mm at a pad): none')
+    if st.get('power_narrow_by_net'):
+        out.append(f'Power track below {rules.POWER_MIN_W} mm, total per net (mm): ' +
+                   ', '.join(f'{n} {v}' for n, v in st['power_narrow_by_net'].items()))
+    out.append('pin escapes written as net-tied copper lines (ARCHITECTURE L3; invisible to the track rules, mm per net): ' +
+               (', '.join(f'{n} {v}' for n, v in st['neck_copper_by_net'].items()) or 'none'))
     out.append(f"nets that change layer: {len(st['layer_changing_nets'])}")
     for r in st['layer_changing_nets']:
         out.append(f"  {r['net']:22s} {r['class']:8s} {','.join(r['layers'])}  vias {r['vias']}")

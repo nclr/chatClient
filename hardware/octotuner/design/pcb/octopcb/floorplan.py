@@ -19,7 +19,7 @@ ZONES = [
     dict(name='usb_a', title='USB strip A', x=(40, 200), y=(0, 13), owner='usb', l3='+3V3'),
     dict(name='usb_b', title='USB strip B', x=(40, 200), y=(92, 105), owner='usb', l3='+3V3'),
     dict(name='usb_root', title='USB root', x=(200, 240), y=(0, 34), owner='usb', l3='+3V3'),
-    dict(name='usb_corridor', title='USB corridor', x=(200, 204), y=(34, 92), owner='usb', l3='+3V3'),
+    dict(name='usb_corridor', title='USB corridor', x=(200, 204), y=(34, 105), owner='usb', l3='+3V3'),   # ruling L5
     dict(name='power', title='Power', x=(204, 240), y=(34, 105), owner='power', l3='VMID'),
 ]
 ZONE = {z['name']: z for z in ZONES}
@@ -169,9 +169,10 @@ def planes(board, box=None, l1=True, l3_inset=0.0):
     layers = (['F.Cu'] if l1 else []) + ['In1.Cu', 'B.Cu']
     blk.zone('GND', layers, full, priority=0, connect='tht_thermal', name='planes:GND')
     blk.zone('GND', 'In2.Cu', full, priority=0, connect='tht_thermal', name='planes:GND L3')
-    # one zone per connected piece of each rail: rows of the table that touch (the four +3V3 rows
-    # form one piece) are merged, because KiCad reports abutting zones of equal priority as
-    # intersecting
+    # one zone per connected piece of each rail: rows of the table that touch are merged, because
+    # KiCad reports abutting zones of equal priority as intersecting.  The four +3V3 rows (strip A,
+    # root, corridor, strip B) form ONE piece since ruling L5: the corridor x 200-204 runs down to
+    # y = 105 and meets strip B along its whole 4 mm width on the line y 92-105.
     import pcbnew
     rails = {}
     for z in ZONES:
@@ -190,8 +191,8 @@ def planes(board, box=None, l1=True, l3_inset=0.0):
                 one.Append(FROM_MM(x), FROM_MM(y))
             ps.BooleanAdd(one)
         ps.Simplify()
-        # pull every piece 0.05 mm back from the table lines: two pieces of one rail that meet in
-        # a single point (corridor and strip B at (200, 92)) would otherwise also "intersect"
+        # pull every piece 0.05 mm back from the table lines (two pieces of one rail that meet in
+        # a single point would otherwise also "intersect"; none does in the table as ruled)
         ps.Deflate(FROM_MM(0.05), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, FROM_MM(0.005))
         for i in range(ps.OutlineCount()):
             o = ps.Outline(i)

@@ -25,11 +25,23 @@ LAYERS = {
 }
 LAYER_ALIAS = {'L1': 'F.Cu', 'L2': 'In1.Cu', 'L3': 'In2.Cu', 'L4': 'B.Cu'}
 
-# How a "neck" (pin-width copper on a net whose class rule demands a wider TRACK, see README
-# "Neck-downs") is written to the board:
-#   'shape'  net-tied copper line (PCB_SHAPE on a copper layer): not a track for the rule file
-#   'track'  ordinary track (use after the rule file has got a neck-down exemption)
-NECK_MODE = 'shape'
+# How pin-width copper ("neck", README "Neck-downs and pin escapes") is written to the board.
+#
+# NECK_MODE (ruling L2)
+#   'track'  ordinary track (default).  The rule file allows Power tracks down to 0.20 mm and
+#            "build stats" fails on more than 3 mm of Power track below 0.30 mm at one pad.
+#   'shape'  net-tied copper line (PCB_SHAPE on a copper layer) for every neck: the behaviour
+#            before ruling L2.  Not a "track" for the rule file.
+# ESCAPE_MODE (ruling L3) - only looked at in NECK_MODE 'track'
+#   'shape'  a neck SEGMENT that lies nearer to an RF75 / USB90 track of another net than the
+#            track-to-track rules "RF75 to other nets" (0.60), "RF75 to coplanar ground" (0.40,
+#            GND) and "USB90 to other nets" (0.50) allow is still written as a net-tied copper
+#            line (default): the pin next to a USB or RF pin of a 0.4 / 0.5 mm pitch package
+#            cannot be left any other way, and KiCad 9.0.9 cannot waive those rules "inside the
+#            courtyard" reliably (README section 6.2).
+#   'track'  always a track (DRC then reports such escapes).
+NECK_MODE = 'track'
+ESCAPE_MODE = 'shape'
 
 
 def lname(layer):
@@ -328,6 +340,7 @@ class Block:
         self.board.b.Add(t)
         self.items.append(('track', t))
         self.intent.append(('track', t, str(ni.GetNetname())))
+        self._note_controlled(t)
         return t
 
     def _arc(self, ni, a, m, b, w, layer):
@@ -341,27 +354,73 @@ class Block:
         self.board.b.Add(t)
         self.items.append(('track', t))
         self.intent.append(('arc', t, str(ni.GetNetname())))
+        self._note_controlled(t)
         return t
 
     def arc(self, net, start, mid, end, width=None, layer='F.Cu'):
         return self._arc(self._net(net), _xy(start), _xy(mid), _xy(end), self._width(net, width), layer)
 
     def neck(self, net, pts, width=0.2, layer='F.Cu'):
-        """Pin-width copper on a net whose class forbids a track that narrow (Power: tracks >=
-        0.30 mm, but a 0.4 mm pitch land is 0.20 mm wide), or right beside a USB90 / RF75 pin
-        where the track-to-track rules cannot be met.  Written as a net-tied copper line
-        (NECK_MODE 'shape') - same copper, same connectivity, same clearance checks, but not a
-        "track" for the width rule.  Keep necks short (README: Neck-downs)."""
+        """Pin-width copper at a fine-pitch pin (local coordinates; points may be PadRef objects):
+        the neck-down of a Power net (ruling L2: a 0.4 mm pitch land is 0.20 mm wide, a full
+        Power track is >= 0.30 mm) or the escape of a pin right beside a USB90 / RF75 pin.
+
+        Written as an ordinary track; only a segment that would break the track-to-track rules
+        of an RF75 / USB90 track ALREADY ON THE BOARD is written as a net-tied copper line
+        (ruling L3, see NECK_MODE / ESCAPE_MODE).  Draw the RF and USB tracks first.
+        Keep necks short: "build stats" fails on more than 3 mm of Power copper below 0.30 mm at
+        one pad.  Returns the list of items made."""
         if width < 0.10 - 1e-9:
             # a net-tied copper line is no "track": the 0.10 mm minimum width rule would not see it
             raise ValueError(f'{self.name}: neck of {net} is {width} mm wide; minimum copper width is 0.10 mm')
         pts = geom.dedupe([_xy(p) for p in pts])
         return self._necks(self._net(net), pts, width, layer)
 
+    def _controlled(self):
+        """Shapes of every RF75 / USB90 track and arc on the board (the classes that have
+        track-to-track rules).  Scanned once per board, then kept current by _seg / _arc."""
+        brd = self.board
+        if brd.controlled is None:
+            brd.controlled = []
+            for t in brd.b.GetTracks():
+                if t.GetClass() != 'PCB_VIA':
+                    self._note_controlled(t)
+        return brd.controlled
+
+    def _note_controlled(self, t):
+        brd = self.board
+        if brd.controlled is None:
+            return
+        net = str(t.GetNetname())
+        if net and brd.netclass(net) in rules.TRACK_TO_TRACK:
+            brd.controlled += shapes.track_shapes(t, brd.netclass)
+
+    def _escape_needs_shape(self, bnet, a, b, width, layer):
+        """True if a ``width`` wide segment a-b (BOARD mm) of net ``bnet``, written as a track,
+        would be nearer to an RF75 / USB90 track of another net than the track-to-track rules
+        allow, although it keeps the plain net-class clearance (ruling L3: a pin escape)."""
+        li = rules.CU.index(lname(layer))
+        cls = self.board.netclass(bnet)
+        as_track = shapes.Item('track', bnet, cls, width / 2)
+        as_neck = shapes.Item('neck', bnet, cls, width / 2)
+        for s in self._controlled():
+            if s.layer != li or s.net == bnet:
+                continue
+            g = s.geom
+            need = shapes.separation(as_track, s, False)
+            if need <= shapes.separation(as_neck, s, False) + 1e-9:
+                continue                                   # no track-to-track rule between these two
+            if geom.seg_seg_dist(a, b, (g[1], g[2]), (g[3], g[4])) - width / 2 - g[5] < need - 2e-6:
+                return True
+        return False
+
     def _necks(self, ni, pts, width, layer):
         made = []
+        bnet = str(ni.GetNetname())
         for a, b in zip(pts, pts[1:]):
-            if NECK_MODE == 'track':
+            shape = NECK_MODE != 'track' or (
+                ESCAPE_MODE != 'track' and self._escape_needs_shape(bnet, self.tf.pt(*a), self.tf.pt(*b), width, layer))
+            if not shape:
                 made.append(self._seg(ni, a, b, width, layer))
                 continue
             s = pcbnew.PCB_SHAPE(self.board.b, pcbnew.SHAPE_T_SEGMENT)

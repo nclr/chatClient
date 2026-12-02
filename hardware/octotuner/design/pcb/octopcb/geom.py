@@ -290,6 +290,16 @@ def seg_point_dist(p, a, b):
     return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
 
 
+def seg_seg_dist(a, b, c, d):
+    """Distance between the segments a-b and c-d (0 if they cross)."""
+    def side(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    d1, d2, d3, d4 = side(c, d, a), side(c, d, b), side(a, b, c), side(a, b, d)
+    if ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0)) and d1 * d2 != 0 and d3 * d4 != 0:
+        return 0.0
+    return min(seg_point_dist(a, c, d), seg_point_dist(b, c, d), seg_point_dist(c, a, b), seg_point_dist(d, a, b))
+
+
 def poly_edge_dist(poly, x, y):
     return min(seg_point_dist((x, y), a, b) for a, b in zip(poly, poly[1:] + poly[:1]))
 

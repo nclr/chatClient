@@ -51,6 +51,7 @@ class Board:
         self.placed = {}                     # ref -> block name (who placed it)
         self.blocks = []                     # Block contexts in creation order
         self.log = []                        # free-form notes of primitives (skipped vias ...)
+        self.controlled = None               # shapes of RF75 / USB90 tracks (ctx.Block keeps it; None = not scanned)
 
     # ------------------------------------------------------------------ creation / load / save
     @classmethod

@@ -1,0 +1,4638 @@
+{
+ "basic": {
+  "C11616": {
+   "candidates": {},
+   "keyword": "510kΩ 0402"
+  },
+  "C13533": {
+   "candidates": {},
+   "keyword": "330pF 0402"
+  },
+  "C138687": {
+   "candidates": {},
+   "keyword": "10uF 1210"
+  },
+  "C1542": {
+   "candidates": {},
+   "keyword": "6.8nF 0402"
+  },
+  "C1557": {
+   "candidates": {},
+   "keyword": "27pF 0402"
+  },
+  "C1574": {
+   "candidates": {},
+   "keyword": "5.6pF 0402"
+  },
+  "C25133": {
+   "candidates": {},
+   "keyword": "75Ω 0402"
+  },
+  "C25871": {
+   "candidates": {},
+   "keyword": "1.8kΩ 0402"
+  },
+  "C2998082": {
+   "candidates": {},
+   "keyword": "5.6Ω 0402"
+  },
+  "C307441": {
+   "candidates": {
+    "C1523": {
+     "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+     "componentCode": "C1523",
+     "componentLibraryType": "base",
+     "componentModelEn": "0402B102K500NT",
+     "componentPrices": [
+      {
+       "endNumber": 999,
+       "productPrice": 0.0017,
+       "startNumber": 1
+      },
+      {
+       "endNumber": 2999,
+       "productPrice": 0.0013,
+       "startNumber": 1000
+      },
+      {
+       "endNumber": 9999,
+       "productPrice": 0.0011,
+       "startNumber": 3000
+      },
+      {
+       "endNumber": 49999,
+       "productPrice": 0.001,
+       "startNumber": 10000
+      },
+      {
+       "endNumber": 50199,
+       "productPrice": 0.0009,
+       "startNumber": 50000
+      },
+      {
+       "endNumber": -1,
+       "productPrice": 0.0009,
+       "startNumber": 50200
+      }
+     ],
+     "componentSpecificationEn": "0402",
+     "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "describe": "1nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "leastPatchNumber": 20,
+     "lossNumber": 15,
+     "noBuyReason": null,
+     "preferredComponentFlag": false,
+     "stockCount": 3320751
+    }
+   },
+   "keyword": "1nF 0402"
+  },
+  "C309495": {
+   "candidates": {
+    "C46653": {
+     "componentBrandEn": "Samsung Electro-Mechanics",
+     "componentCode": "C46653",
+     "componentLibraryType": "base",
+     "componentModelEn": "CL21B102KBCNNNC",
+     "componentPrices": [
+      {
+       "endNumber": 199,
+       "productPrice": 0.0111,
+       "startNumber": 1
+      },
+      {
+       "endNumber": 599,
+       "productPrice": 0.0085,
+       "startNumber": 200
+      },
+      {
+       "endNumber": 3999,
+       "productPrice": 0.0074,
+       "startNumber": 600
+      },
+      {
+       "endNumber": 7999,
+       "productPrice": 0.0065,
+       "startNumber": 4000
+      },
+      {
+       "endNumber": 19999,
+       "productPrice": 0.0062,
+       "startNumber": 8000
+      },
+      {
+       "endNumber": -1,
+       "productPrice": 0.006,
+       "startNumber": 20000
+      }
+     ],
+     "componentSpecificationEn": "0805",
+     "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "describe": "1nF 50V X7R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "leastPatchNumber": 20,
+     "lossNumber": 10,
+     "noBuyReason": null,
+     "preferredComponentFlag": false,
+     "stockCount": 1223404
+    }
+   },
+   "keyword": "1nF 0805"
+  },
+  "C318598": {
+   "candidates": {},
+   "keyword": "6.8pF 0402"
+  },
+  "C318599": {
+   "candidates": {},
+   "keyword": "8.2pF 0402"
+  },
+  "C326606": {
+   "candidates": {
+    "C12530": {
+     "componentBrandEn": "Samsung Electro-Mechanics",
+     "componentCode": "C12530",
+     "componentLibraryType": "base",
+     "componentModelEn": "CL05A225MQ5NSNC",
+     "componentPrices": [
+      {
+       "endNumber": 999,
+       "productPrice": 0.005,
+       "startNumber": 1
+      },
+      {
+       "endNumber": 2999,
+       "productPrice": 0.0037,
+       "startNumber": 1000
+      },
+      {
+       "endNumber": 9999,
+       "productPrice": 0.0031,
+       "startNumber": 3000
+      },
+      {
+       "endNumber": 49999,
+       "productPrice": 0.0027,
+       "startNumber": 10000
+      },
+      {
+       "endNumber": 99999,
+       "productPrice": 0.0025,
+       "startNumber": 50000
+      },
+      {
+       "endNumber": -1,
+       "productPrice": 0.0024,
+       "startNumber": 100000
+      }
+     ],
+     "componentSpecificationEn": "0402",
+     "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "describe": "2.2uF 6.3V X5R ±20% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "leastPatchNumber": 20,
+     "lossNumber": 14,
+     "noBuyReason": null,
+     "preferredComponentFlag": false,
+     "stockCount": 2564413
+    }
+   },
+   "keyword": "2.2uF 0402"
+  },
+  "C36871": {
+   "candidates": {},
+   "keyword": "68kΩ 0402"
+  },
+  "C37825": {
+   "candidates": {},
+   "keyword": "62kΩ 0402"
+  },
+  "C47339": {
+   "candidates": {},
+   "keyword": "470nF 0402"
+  }
+ },
+ "parts": {
+  "C113131": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C113131",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW18ANR15G00D",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0485,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0393,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0347,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0312,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0273,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.026,
+     "startNumber": 8000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Inductors (SMD)",
+   "describe": "1.5Ω 150nH 160mA Consumer grade Unshielded Inductor ±2% 0603 Inductors (SMD) ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 19604
+  },
+  "C11616": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C11616",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402WGF5103TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0019,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0017,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0015,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0015,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0014,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0014,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 50V 510kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 849326
+  },
+  "C11702": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C11702",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF1001TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.001,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 26519599
+  },
+  "C12891": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C12891",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL31A226KAHNNNE",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0739,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 599,
+     "productPrice": 0.059,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.0513,
+     "startNumber": 600
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0449,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0426,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0411,
+     "startNumber": 20000
+    }
+   ],
+   "componentSpecificationEn": "1206",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "22uF 25V X5R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 3373251
+  },
+  "C132016": {
+   "componentBrandEn": "Texas Instruments",
+   "componentCode": "C132016",
+   "componentLibraryType": "expand",
+   "componentModelEn": "TLV803SDBZR",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1985,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1606,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.1443,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.124,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.1025,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.097,
+     "startNumber": 6000
+    }
+   ],
+   "componentSpecificationEn": "SOT-23",
+   "componentTypeEn": "Supervisor and Reset ICs",
+   "describe": "-40℃~+125℃@(Tj) 1 1.1V~6V 2.93V 200ms 9uA Active Low No No Open Drain Voltage Monitor SOT-23 Supervisor and Reset ICs ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 2,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 30540
+  },
+  "C134820": {
+   "componentBrandEn": "Lelon",
+   "componentCode": "C134820",
+   "componentLibraryType": "expand",
+   "componentModelEn": "VZH221M1VTR-0810",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1384,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1128,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.1,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2499,
+     "productPrice": 0.0872,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0795,
+     "startNumber": 2500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0757,
+     "startNumber": 5000
+    }
+   ],
+   "componentSpecificationEn": "SMD,D8xL10mm",
+   "componentTypeEn": "Aluminum Electrolytic Capacitors - SMD",
+   "describe": "-45℃~+105℃ 10mm 220uF 35V 5000hrs@105℃ 8mm ±20% SMD,D8xL10mm Aluminum Electrolytic Capacitors - SMD ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 1,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 19974
+  },
+  "C13533": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C13533",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CL05C331JB5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0131,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0104,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0089,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.008,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0072,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0068,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "330pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 197055
+  },
+  "C138687": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C138687",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CL32B106KBJNNNE",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 0.2628,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.2047,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.1763,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.151,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.1441,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.1182,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "1210",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10uF 50V X7R ±10% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 66254
+  },
+  "C14663": {
+   "componentBrandEn": "YAGEO",
+   "componentCode": "C14663",
+   "componentLibraryType": "base",
+   "componentModelEn": "CC0603KRX7R9BB104",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0053,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0041,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0034,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 47999,
+     "productPrice": 0.003,
+     "startNumber": 8000
+    },
+    {
+     "endNumber": 99999,
+     "productPrice": 0.0026,
+     "startNumber": 48000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0024,
+     "startNumber": 100000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 36054032
+  },
+  "C151257": {
+   "componentBrandEn": "Littelfuse",
+   "componentCode": "C151257",
+   "componentLibraryType": "expand",
+   "componentModelEn": "SMBJ20A",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1893,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1486,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.1281,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.1128,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.0964,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0901,
+     "startNumber": 6000
+    }
+   ],
+   "componentSpecificationEn": "DO-214AA",
+   "componentTypeEn": "ESD and Surge Protection (TVS/ESD)",
+   "describe": "-65℃~+150℃ 18.6A@10/1000us 1uA 20V 24.5V 32.4V 600W@10/1000us IEC 61000-4-2、IEC 61000-4-4 TVS Unidirectional DO-214AA ESD and Surge Protection (TVS/ESD) ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 2,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 3186
+  },
+  "C15195": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C15195",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL05B103KB5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0043,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0033,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0028,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0025,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 99999,
+     "productPrice": 0.0023,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0022,
+     "startNumber": 100000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4432686
+  },
+  "C1525": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C1525",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL05B104KO5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0021,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0016,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0014,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0012,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0011,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0011,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 37083504
+  },
+  "C1542": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1542",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402B682K500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0024,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0019,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0016,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0014,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0012,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0012,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "50V 6.8nF X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 128777
+  },
+  "C1546": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1546",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402CG101J500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0018,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0013,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0011,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.001,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0008,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0008,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "100pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 3450990
+  },
+  "C1549": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1549",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402CG180J500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0018,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0014,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0011,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0009,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0008,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0008,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "18pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 860175
+  },
+  "C1555": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1555",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402CG220J500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0019,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0015,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0012,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.001,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0009,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0009,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "22pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1923310
+  },
+  "C1557": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1557",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402CG270J500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.002,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0016,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0013,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0011,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.001,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.001,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "27pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 639139
+  },
+  "C1562": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1562",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402CG330J500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0021,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0016,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0013,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0011,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0009,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0009,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "33pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1493484
+  },
+  "C1567": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1567",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402CG470J500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0019,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0014,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0012,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.001,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0008,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0008,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "47pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 647339
+  },
+  "C1574": {
+   "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+   "componentCode": "C1574",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402CG5R6C500NT",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0045,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0034,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0029,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0023,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.002,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.002,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "5.6pF 50V C0G 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 86817
+  },
+  "C158012": {
+   "componentBrandEn": "JST",
+   "componentCode": "C158012",
+   "componentLibraryType": "expand",
+   "componentModelEn": "B2B-XH-A(LF)(SN)",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0373,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0286,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.0247,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0219,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0207,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0199,
+     "startNumber": 20000
+    }
+   ],
+   "componentSpecificationEn": "Plugin,P=2.5mm",
+   "componentTypeEn": "Wire To Board Connector",
+   "describe": "-25℃~+85℃ 1 1x2P 2 2.5mm 250V 2P 3A 5.75mm 7.4mm 7mm Brass K Pin PA66 Through Hole Tin UL94V-0 White XH 插件,P=2.5mm Wire To Board Connector ROHS",
+   "leastPatchNumber": 2,
+   "lossNumber": 1,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 384620
+  },
+  "C15849": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C15849",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL10A105KB8NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0087,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0067,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0058,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 23999,
+     "productPrice": 0.0051,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 47999,
+     "productPrice": 0.0048,
+     "startNumber": 24000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0046,
+     "startNumber": 48000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 15711578
+  },
+  "C15850": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C15850",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL21A106KAYNNNE",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0302,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 599,
+     "productPrice": 0.0225,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.0193,
+     "startNumber": 600
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0166,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0156,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0149,
+     "startNumber": 20000
+    }
+   ],
+   "componentSpecificationEn": "0805",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10uF 25V X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 5756498
+  },
+  "C1588": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C1588",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL10B102KB8NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0053,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.004,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0034,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 23999,
+     "productPrice": 0.0029,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 47999,
+     "productPrice": 0.0028,
+     "startNumber": 24000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0026,
+     "startNumber": 48000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "-55℃~+125℃ 1nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 7205366
+  },
+  "C160977": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C160977",
+   "componentLibraryType": "expand",
+   "componentModelEn": "BLM15PX601SN1D",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0141,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0105,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0088,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0076,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0071,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0068,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Ferrite Beads",
+   "describe": "-55℃~+125℃ 1 230mΩ 600Ω@100MHz 900mA ±25% 0402 Ferrite Beads ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 12,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 83199
+  },
+  "C165948": {
+   "componentBrandEn": "Korean Hroparts Elec",
+   "componentCode": "C165948",
+   "componentLibraryType": "expand",
+   "componentModelEn": "TYPE-C-31-M-12",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1875,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1481,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.1287,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.1044,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0997,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0969,
+     "startNumber": 5000
+    }
+   ],
+   "componentSpecificationEn": "SMD",
+   "componentTypeEn": "USB Connectors",
+   "describe": "-30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS",
+   "leastPatchNumber": 2,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 374997
+  },
+  "C167223": {
+   "componentBrandEn": "cjiang (Changjiang Microelectronics Tech)",
+   "componentCode": "C167223",
+   "componentLibraryType": "expand",
+   "componentModelEn": "FXL0630-100-M",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.097,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.0778,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.068,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0504,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 4499,
+     "productPrice": 0.0476,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0457,
+     "startNumber": 4500
+    }
+   ],
+   "componentSpecificationEn": "SMD,7x6.6mm",
+   "componentTypeEn": "Molding Power Inductors",
+   "describe": "10uH 4.5A 5.5A 68mΩ Consumer grade Molded inductor ±20% SMD,7x6.6mm Molding Power Inductors ROHS",
+   "leastPatchNumber": 2,
+   "lossNumber": 1,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 392726
+  },
+  "C16772": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C16772",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL05B224KO5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0045,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0034,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0029,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0025,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0023,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0022,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "16V 220nF X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 18,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 404815
+  },
+  "C17168": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C17168",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF0000TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0011,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0009,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0008,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0007,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 0Ω 50V 62.5mW Thick Film Resistor ±1% ±800ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 11455087
+  },
+  "C17927": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C17927",
+   "componentLibraryType": "base",
+   "componentModelEn": "1206W4F1004T5E",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0034,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0025,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.002,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0018,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0016,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0016,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "1206",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 1MΩ 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 15,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2291144
+  },
+  "C19398": {
+   "componentBrandEn": "Sunlord",
+   "componentCode": "C19398",
+   "componentLibraryType": "expand",
+   "componentModelEn": "SWPA3015S4R7MT",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0488,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0403,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.036,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0304,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0279,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0266,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "SMD,3x3mm",
+   "componentTypeEn": "Power Inductors",
+   "describe": "1.09A 1.4A 163mΩ 4.7uH ±20% SMD,3x3mm Power Inductors ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 25156
+  },
+  "C19702": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C19702",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL10A106KP8NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0111,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 599,
+     "productPrice": 0.0084,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0072,
+     "startNumber": 600
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0064,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.006,
+     "startNumber": 8000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0058,
+     "startNumber": 20000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 11624894
+  },
+  "C1972473": {
+   "componentBrandEn": "BOURNS",
+   "componentCode": "C1972473",
+   "componentLibraryType": "expand",
+   "componentModelEn": "SF-1206S300-2",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.2111,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1665,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.1474,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2499,
+     "productPrice": 0.1235,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.1128,
+     "startNumber": 2500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.1064,
+     "startNumber": 5000
+    }
+   ],
+   "componentSpecificationEn": "1206",
+   "componentTypeEn": "Disposable fuses",
+   "describe": "-20℃~+105℃ 0.933 1.6mm 3.2mm 32V 3A 50A Surface Mount Fuse 1206 Disposable fuses ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4816
+  },
+  "C21117": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C21117",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL10B333KB8NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0135,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0106,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0089,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 23999,
+     "productPrice": 0.0079,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 47999,
+     "productPrice": 0.007,
+     "startNumber": 24000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0066,
+     "startNumber": 48000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "33nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 675999
+  },
+  "C22775": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C22775",
+   "componentLibraryType": "base",
+   "componentModelEn": "0603WAF1000T5E",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0016,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0013,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0011,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0009,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0008,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0008,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 100mW 100Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 12172830
+  },
+  "C2286": {
+   "componentBrandEn": "Hubei KENTO Elec",
+   "componentCode": "C2286",
+   "componentLibraryType": "base",
+   "componentModelEn": "KT-0603R",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0077,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0059,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0046,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 47999,
+     "productPrice": 0.004,
+     "startNumber": 8000
+    },
+    {
+     "endNumber": 99999,
+     "productPrice": 0.0038,
+     "startNumber": 48000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0036,
+     "startNumber": 100000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "LED Indication - Discrete",
+   "describe": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 8124067
+  },
+  "C2297": {
+   "componentBrandEn": "Hubei KENTO Elec",
+   "componentCode": "C2297",
+   "componentLibraryType": "base",
+   "componentModelEn": "KT-0805G",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0165,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0128,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.0102,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 23999,
+     "productPrice": 0.0089,
+     "startNumber": 6000
+    },
+    {
+     "endNumber": 50999,
+     "productPrice": 0.0084,
+     "startNumber": 24000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0081,
+     "startNumber": 51000
+    }
+   ],
+   "componentSpecificationEn": "0805",
+   "componentTypeEn": "LED Indication - Discrete",
+   "describe": "-40℃~+85℃ 100mW 120° 2.6V~3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0805 LED Indication - Discrete ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2720152
+  },
+  "C23162": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C23162",
+   "componentLibraryType": "base",
+   "componentModelEn": "0603WAF4701T5E",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0017,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0014,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0012,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.001,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0009,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0009,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 17626967
+  },
+  "C2500": {
+   "componentBrandEn": "Nexperia",
+   "componentCode": "C2500",
+   "componentLibraryType": "base",
+   "componentModelEn": "BAV99,215",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0108,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0082,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 23999,
+     "productPrice": 0.0061,
+     "startNumber": 6000
+    },
+    {
+     "endNumber": 50999,
+     "productPrice": 0.0057,
+     "startNumber": 24000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0055,
+     "startNumber": 51000
+    }
+   ],
+   "componentSpecificationEn": "SOT-23",
+   "componentTypeEn": "Switching Diodes",
+   "describe": "1 Pair Series Connection 1.25V@150mA 100V 125mA 250mW 4A 4ns 500nA@80V SOT-23 Switching Diodes ROHS",
+   "leastPatchNumber": 10,
+   "lossNumber": 5,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1603473
+  },
+  "C25076": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25076",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF1000TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0011,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 100Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 8244753
+  },
+  "C25077": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25077",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF100JTCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0011,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0005,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0005,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 10Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2803195
+  },
+  "C25091": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25091",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF2200TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0019,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0015,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0012,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0011,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.001,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.001,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 220Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1341555
+  },
+  "C25133": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25133",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402WGF750JTCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0012,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.001,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0008,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0007,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 50V 62.5mW 75Ω Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 873767
+  },
+  "C25741": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25741",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF1003TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0013,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.001,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0008,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0008,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0007,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0007,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 12,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 10420895
+  },
+  "C25744": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25744",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF1002TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.001,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0007,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0006,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0005,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0005,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0005,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 28364606
+  },
+  "C25752": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25752",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF1202TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0013,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.001,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0008,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0008,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 12kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 808082
+  },
+  "C25765": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25765",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF2002TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.001,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0006,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0005,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0005,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 20kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2994385
+  },
+  "C25768": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25768",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF2202TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.001,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0005,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0005,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 22kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1485791
+  },
+  "C25779": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25779",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF3302TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0032,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0024,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.002,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0018,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0015,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0015,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 33kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1853344
+  },
+  "C25792": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25792",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF4702TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0019,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0014,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0012,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0011,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0009,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0009,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 12,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4761222
+  },
+  "C25871": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25871",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402WGF1801TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.001,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0006,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0005,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0005,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 1.8kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 267519
+  },
+  "C25900": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25900",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF4701TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0016,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0012,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.001,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0009,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0008,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0008,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 14600229
+  },
+  "C25905": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C25905",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF5101TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0008,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0006,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0005,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0005,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0004,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0004,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 5.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4635520
+  },
+  "C26083": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C26083",
+   "componentLibraryType": "base",
+   "componentModelEn": "0402WGF1004TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0011,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0005,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0005,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 1MΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 15,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2810715
+  },
+  "C2861750": {
+   "componentBrandEn": "Texas Instruments",
+   "componentCode": "C2861750",
+   "componentLibraryType": "expand",
+   "componentModelEn": "TLV75533PDRVR",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.3086,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.2374,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.2068,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.1687,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.1517,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.1415,
+     "startNumber": 6000
+    }
+   ],
+   "componentSpecificationEn": "WSON-6-EP(2x2)",
+   "componentTypeEn": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+   "describe": "-40℃~+125℃@(Tj) 1 238mV@(500mA) 25uA 3.3V 46dB@(100kHz) 5.5V 500mA 71.5uVrms Fixed Over Current Protection、Short Circuit Protection、Thermal shutdown、Enable control、Input under-voltage protection、Output discharge、Built-in soft-start Positive WSON-6-EP(2x2) Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 8202
+  },
+  "C2864505": {
+   "componentBrandEn": "Texas Instruments",
+   "componentCode": "C2864505",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LM61460AANRJRR",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 1.8841,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 1.5854,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 1.3983,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 1.2079,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 1.1209,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 1.0832,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "VQFN-14-HR(3.5x4)",
+   "componentTypeEn": "DC-DC Converters",
+   "describe": "-40℃~+150℃@(TJ) 1 200kHz~2.2MHz 3V~36V 6A 7uA Adjustable Buck Buck Built-in Yes VQFN-14-HR(3.5x4) DC-DC Converters ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2461
+  },
+  "C2868428": {
+   "componentBrandEn": "Texas Instruments",
+   "componentCode": "C2868428",
+   "componentLibraryType": "expand",
+   "componentModelEn": "TLV75733PDRVR",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 0.3414,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.2676,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.2314,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.2003,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.1921,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.1855,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "WSON-6(2x2)",
+   "componentTypeEn": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+   "describe": "-40℃~+125℃@(Tj) 1 1A 25uA 3.3V 425mV@(1A) 45dB@(100kHz) 5.5V 71.5uVrms Fixed Over Current Protection、Short Circuit Protection、Thermal shutdown、Enable control、Input under-voltage protection、Output discharge、Built-in soft-start Positive WSON-6(2x2) Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2806
+  },
+  "C2872569": {
+   "componentBrandEn": "Texas Instruments",
+   "componentCode": "C2872569",
+   "componentLibraryType": "expand",
+   "componentModelEn": "TLV76750DRVR",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 0.5958,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.4727,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.4202,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.3545,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.325,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.3069,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "WSON-6(2x2)",
+   "componentTypeEn": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+   "describe": "-40℃~+125℃@(Tj) 1 1.4V@(1A) 16V 1A 5V 60uVrms 70dB@(1kHz) 80uA Fixed Over Current Protection、Over Temperature Protection、Soft Start Positive WSON-6(2x2) Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 3353
+  },
+  "C2998082": {
+   "componentBrandEn": "FOJAN",
+   "componentCode": "C2998082",
+   "componentLibraryType": "expand",
+   "componentModelEn": "FRC0402F5R60TS",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0012,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.001,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0008,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0007,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 5.6Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 78172
+  },
+  "C3008207": {
+   "componentBrandEn": "Mini-Circuits",
+   "componentCode": "C3008207",
+   "componentLibraryType": "expand",
+   "componentModelEn": "PGA-103+",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 2.7735,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 2.3616,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 2.104,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 1.8069,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 1.6871,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 1.6362,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "SOT-89-4",
+   "componentTypeEn": "RF Amplifiers",
+   "describe": "1.5dB 18dB 23.2dBm 3V、5V 50MHz~4GHz 97mA Linearization design SOT-89-4 RF Amplifiers ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 463
+  },
+  "C3034369": {
+   "componentBrandEn": "HCI",
+   "componentCode": "C3034369",
+   "componentLibraryType": "expand",
+   "componentModelEn": "XC32M4-28.800-F18JJHPL",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0772,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0614,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0536,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.0457,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 8999,
+     "productPrice": 0.0411,
+     "startNumber": 6000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0386,
+     "startNumber": 9000
+    }
+   ],
+   "componentSpecificationEn": "SMD3225-4P",
+   "componentTypeEn": "Crystals",
+   "describe": "-20℃~+70℃ 18pF 28.8MHz 40Ω Crystal Oscillator ±30ppm ±30ppm SMD3225-4P Crystals ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 418
+  },
+  "C307441": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C307441",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CL05C102JB5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0111,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0089,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0077,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0069,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0063,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0059,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "1nF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 212870
+  },
+  "C307642": {
+   "componentBrandEn": "TDK",
+   "componentCode": "C307642",
+   "componentLibraryType": "expand",
+   "componentModelEn": "ACM2012-900-2P-T001",
+   "componentPrices": [
+    {
+     "endNumber": 19,
+     "productPrice": 0.4448,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 59,
+     "productPrice": 0.3529,
+     "startNumber": 20
+    },
+    {
+     "endNumber": 199,
+     "productPrice": 0.3135,
+     "startNumber": 60
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.2659,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.2446,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.2314,
+     "startNumber": 2000
+    }
+   ],
+   "componentSpecificationEn": "SMD,2x1.2mm",
+   "componentTypeEn": "Common Mode Filters",
+   "describe": "-40℃~+105℃ 190mΩ 2 400mA 50V 90Ω@100MHz SMD,2x1.2mm Common Mode Filters ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 8439
+  },
+  "C309495": {
+   "componentBrandEn": "YAGEO",
+   "componentCode": "C309495",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CC0805KRX7RCBB102",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0362,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 599,
+     "productPrice": 0.0283,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0238,
+     "startNumber": 600
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0211,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0188,
+     "startNumber": 8000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0176,
+     "startNumber": 20000
+    }
+   ],
+   "componentSpecificationEn": "0805",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "1kV 1nF X7R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 6,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 257593
+  },
+  "C3096093": {
+   "componentBrandEn": "CUI",
+   "componentCode": "C3096093",
+   "componentLibraryType": "expand",
+   "componentModelEn": "PJ-102AH",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 1.0783,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.8731,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 199,
+     "productPrice": 0.7714,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 399,
+     "productPrice": 0.6696,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.6089,
+     "startNumber": 400
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.5777,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "Plugin",
+   "componentTypeEn": "DC Power Connectors",
+   "describe": "-25℃~+85℃ 11mm 14.4mm 24V 2mm 5A 6.5mm 9mm DC Power Jack Right Angle Plugin DC Power Connectors ROHS",
+   "leastPatchNumber": 2,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1206
+  },
+  "C3174829": {
+   "componentBrandEn": "Amphenol ICC",
+   "componentCode": "C3174829",
+   "componentLibraryType": "expand",
+   "componentModelEn": "531-40047-3",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 2.8556,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 24,
+     "productPrice": 2.4404,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 2.0974,
+     "startNumber": 25
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 1.8315,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 1.7117,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 1.6592,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "Plugin",
+   "componentTypeEn": "Coaxial Connectors (RF)",
+   "describe": "-40℃~+60℃ 1 11.1mm 3GHz 75Ω Board Side Elbow F Type Inner hole Plugin Coaxial Connectors (RF) ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1950
+  },
+  "C318598": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C318598",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CL05C6R8CB5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0144,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0119,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0105,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0097,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.009,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0086,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "50V 6.8pF C0G 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 12163
+  },
+  "C318599": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C318599",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CL05C8R2CB5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.011,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0091,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.008,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0074,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0068,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0065,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "50V 8.2pF C0G 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 11573
+  },
+  "C326606": {
+   "componentBrandEn": "YAGEO",
+   "componentCode": "C326606",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CC0402KRX5R6BB225",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0148,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0109,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0091,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.007,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0065,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0062,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10V 2.2uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 113999
+  },
+  "C32949": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C32949",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL05C100JB5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0058,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0047,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0041,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0037,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0034,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0033,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1352065
+  },
+  "C337958": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C337958",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW2BASR22J00L",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1379,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1113,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.0982,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.0882,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0803,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0764,
+     "startNumber": 4000
+    }
+   ],
+   "componentSpecificationEn": "0805",
+   "componentTypeEn": "Power Inductors",
+   "describe": "220nH 400mA 700mΩ Unshielded Inductor ±5% 0805 Power Inductors ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 2,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 7123
+  },
+  "C36871": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C36871",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402WGF6802TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0012,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0009,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0008,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0007,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 50V 62.5mW 68kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 963233
+  },
+  "C37825": {
+   "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+   "componentCode": "C37825",
+   "componentLibraryType": "expand",
+   "componentModelEn": "0402WGF6202TCE",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0011,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0008,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0007,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0006,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 50199,
+     "productPrice": 0.0006,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0006,
+     "startNumber": 50200
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Chip Resistor - Surface Mount",
+   "describe": "-55℃~+155℃ 50V 62.5mW 62kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 369484
+  },
+  "C400894": {
+   "componentBrandEn": "Alpha & Omega Semicon",
+   "componentCode": "C400894",
+   "componentLibraryType": "expand",
+   "componentModelEn": "AOD4185",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.369,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.2887,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.2497,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2499,
+     "productPrice": 0.2147,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.178,
+     "startNumber": 2500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.1722,
+     "startNumber": 5000
+    }
+   ],
+   "componentSpecificationEn": "TO-252(DPAK)",
+   "componentTypeEn": "MOSFETs",
+   "describe": "-55℃~+175℃ 1 P-Channel 15mΩ@10V 190pF 2.55nF 280pF 3V 40A 40V 55nC@10V 62.5W P-Channel TO-252(DPAK) MOSFETs ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 37093
+  },
+  "C426705": {
+   "componentBrandEn": "Nexperia",
+   "componentCode": "C426705",
+   "componentLibraryType": "expand",
+   "componentModelEn": "74LVC1G17GW,125",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.0883,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.0695,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.06,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0529,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.0462,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0434,
+     "startNumber": 6000
+    }
+   ],
+   "componentSpecificationEn": "TSSOP-5",
+   "componentTypeEn": "Buffers, Drivers, Receivers, Transceivers",
+   "describe": "-40℃~+125℃ 1 1 1.65V~5.5V 32mA 32mA 3ns@3.3V,50pF 4uA 74LVC Power-off isolation、Level shifting Push-pull Schmitt trigger Unidirectional TSSOP-5 Buffers, Drivers, Receivers, Transceivers ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 23119
+  },
+  "C45783": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C45783",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL21A226MAQNNNE",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0892,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 599,
+     "productPrice": 0.0713,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.0619,
+     "startNumber": 600
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0544,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0517,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0499,
+     "startNumber": 20000
+    }
+   ],
+   "componentSpecificationEn": "0805",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "22uF 25V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4103092
+  },
+  "C45961": {
+   "componentBrandEn": "Nexperia",
+   "componentCode": "C45961",
+   "componentLibraryType": "expand",
+   "componentModelEn": "PESD5V0F1BL,315",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0672,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0527,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0455,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0401,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0352,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.033,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "DFN1006-2",
+   "componentTypeEn": "ESD and Surge Protection (TVS/ESD)",
+   "describe": "-40℃~+125℃ 0.4pF 15V 1nA 2.5A@8/20us 5.5V 6V Bidirectional ESD IEC 61000-4-2 Single-channel DFN1006-2 ESD and Surge Protection (TVS/ESD) ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 8,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 99342
+  },
+  "C47339": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C47339",
+   "componentLibraryType": "expand",
+   "componentModelEn": "CL05A474KP5NNNC",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0133,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0108,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0095,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 19999,
+     "productPrice": 0.0084,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0077,
+     "startNumber": 20000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0073,
+     "startNumber": 50000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "10V 470nF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 12,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 467660
+  },
+  "C5151452": {
+   "componentBrandEn": "Realtek Semicon",
+   "componentCode": "C5151452",
+   "componentLibraryType": "expand",
+   "componentModelEn": "RTL2832U",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0399,
+     "startNumber": 1
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0206,
+     "startNumber": 100
+    }
+   ],
+   "componentSpecificationEn": "QFN-48",
+   "componentTypeEn": "New Arrivals",
+   "describe": "QFN-48 New Arrivals ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": "This product is no longer manufactured.",
+   "preferredComponentFlag": false,
+   "stockCount": 0
+  },
+  "C5199800": {
+   "componentBrandEn": "ronghe",
+   "componentCode": "C5199800",
+   "componentLibraryType": "expand",
+   "componentModelEn": "RH-5019",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.0969,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.0788,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0696,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 1999,
+     "productPrice": 0.0573,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0547,
+     "startNumber": 2000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0529,
+     "startNumber": 5000
+    }
+   ],
+   "componentSpecificationEn": "-",
+   "componentTypeEn": "Test Points / Test Rings",
+   "describe": "3.8mmx2.03mm Ferrite Ring (SMD) Non-Plastic - Test Points / Test Rings ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 3,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 80514
+  },
+  "C52043392": {
+   "componentBrandEn": "Rafael Micro",
+   "componentCode": "C52043392",
+   "componentLibraryType": "expand",
+   "componentModelEn": "R860",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0399,
+     "startNumber": 1
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0206,
+     "startNumber": 100
+    }
+   ],
+   "componentSpecificationEn": "QFN24",
+   "componentTypeEn": "SMT",
+   "describe": "QFN24 SMT ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 0
+  },
+  "C5219272": {
+   "componentBrandEn": "Texas Instruments",
+   "componentCode": "C5219272",
+   "componentLibraryType": "expand",
+   "componentModelEn": "TPS62933FDRLR",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 1.1275,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.9273,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.8173,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.6926,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.6368,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.6122,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "SOT-583",
+   "componentTypeEn": "DC-DC Converters",
+   "describe": "-40℃~+150℃@(TJ) 1 125uA 2.2MHz 3.8V~30V 3A 800mV~22V Adjustable Buck Buck Built-in Yes SOT-583 DC-DC Converters ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 2209
+  },
+  "C526016": {
+   "componentBrandEn": "cjiang (Changjiang Microelectronics Tech)",
+   "componentCode": "C526016",
+   "componentLibraryType": "expand",
+   "componentModelEn": "FXL1350-6R8-M",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 0.6073,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.4694,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.4087,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.3348,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.279,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.2593,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "SMD,13.5x12.6mm",
+   "componentTypeEn": "Molding Power Inductors",
+   "describe": "12A 16A 18mΩ 6.8uH Consumer grade Molded inductor ±20% SMD,13.5x12.6mm Molding Power Inductors ROHS",
+   "leastPatchNumber": 2,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 1409
+  },
+  "C52923": {
+   "componentBrandEn": "Samsung Electro-Mechanics",
+   "componentCode": "C52923",
+   "componentLibraryType": "base",
+   "componentModelEn": "CL05A105KA5NQNC",
+   "componentPrices": [
+    {
+     "endNumber": 999,
+     "productPrice": 0.0047,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0035,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.003,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 49999,
+     "productPrice": 0.0026,
+     "startNumber": 10000
+    },
+    {
+     "endNumber": 99999,
+     "productPrice": 0.0025,
+     "startNumber": 50000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0023,
+     "startNumber": 100000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+   "describe": "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 12,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 10232393
+  },
+  "C58940": {
+   "componentBrandEn": "Microchip Tech",
+   "componentCode": "C58940",
+   "componentLibraryType": "expand",
+   "componentModelEn": "USB2514BI-AEZG-TR",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 2.2353,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 1.8824,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 1.6625,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 1.436,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 1.3343,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 1.29,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "TQFN-36-EP(6x6)",
+   "componentTypeEn": "USB HUB Controllers",
+   "describe": "-40℃~+85℃ 3.3V 4 480Mbps Hub I2C、SMBus USB 2.0 TQFN-36-EP(6x6) USB HUB Controllers ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4167
+  },
+  "C70590": {
+   "componentBrandEn": "YXC Crystal Oscillators",
+   "componentCode": "C70590",
+   "componentLibraryType": "expand",
+   "componentModelEn": "X322524MOB4SI",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.0926,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.0736,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.0637,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0557,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.0478,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.046,
+     "startNumber": 6000
+    }
+   ],
+   "componentSpecificationEn": "SMD3225-4P",
+   "componentTypeEn": "Crystals",
+   "describe": "-40℃~+85℃ 12pF 24MHz 50Ω Crystal Oscillator ±10ppm ±20ppm SMD3225-4P Crystals ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 331696
+  },
+  "C719173": {
+   "componentBrandEn": "BOURNS",
+   "componentCode": "C719173",
+   "componentLibraryType": "expand",
+   "componentModelEn": "2051-09-SM-RPLF",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 0.5252,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.407,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.3578,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.2938,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.2659,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.2495,
+     "startNumber": 1000
+    }
+   ],
+   "componentSpecificationEn": "1812",
+   "componentTypeEn": "Gas Discharge Tube Arresters (GDT)",
+   "describe": "-40℃~+125℃ 0.5pF 2 2.7mm 2kA 3.2mm 4.5mm 500V 90V ±30% 1812 Gas Discharge Tube Arresters (GDT) ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 4844
+  },
+  "C7519": {
+   "componentBrandEn": "STMicroelectronics",
+   "componentCode": "C7519",
+   "componentLibraryType": "expand",
+   "componentModelEn": "USBLC6-2SC6",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1525,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.1154,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.0974,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.0813,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 5999,
+     "productPrice": 0.0769,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0742,
+     "startNumber": 6000
+    }
+   ],
+   "componentSpecificationEn": "SOT-23-6L",
+   "componentTypeEn": "ESD and Surge Protection (TVS/ESD)",
+   "describe": "-40℃~+125℃ 150nA 17V 2 3.5pF 5.25V 5A 6V ESD IEC 61000-4-2 Unidirectional SOT-23-6L ESD and Surge Protection (TVS/ESD) ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 2,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 21681
+  },
+  "C7562": {
+   "componentBrandEn": "STMicroelectronics",
+   "componentCode": "C7562",
+   "componentLibraryType": "expand",
+   "componentModelEn": "M24C02-WMN6TP",
+   "componentPrices": [
+    {
+     "endNumber": 49,
+     "productPrice": 0.1249,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 149,
+     "productPrice": 0.0985,
+     "startNumber": 50
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.0851,
+     "startNumber": 150
+    },
+    {
+     "endNumber": 2499,
+     "productPrice": 0.0739,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.07,
+     "startNumber": 2500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0673,
+     "startNumber": 5000
+    }
+   ],
+   "componentSpecificationEn": "SOIC-8",
+   "componentTypeEn": "EEPROM",
+   "describe": "-40℃~+85℃ 2.5V~5.5V 200 Years 2Kbit 4,000,000 Cycles 400kHz 5ms I2C SOIC-8 EEPROM ROHS",
+   "leastPatchNumber": 0,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": true,
+   "stockCount": 221931
+  },
+  "C76818": {
+   "componentBrandEn": "TDK",
+   "componentCode": "C76818",
+   "componentLibraryType": "expand",
+   "componentModelEn": "MPZ2012S221AT000",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0232,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0183,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.016,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0143,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0125,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0121,
+     "startNumber": 8000
+    }
+   ],
+   "componentSpecificationEn": "0805",
+   "componentTypeEn": "Ferrite Beads",
+   "describe": "-55℃~+125℃ 1 220Ω@100MHz 3A 40mΩ ±25% 0805 Ferrite Beads ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 191671
+  },
+  "C78246": {
+   "componentBrandEn": "TDK",
+   "componentCode": "C78246",
+   "componentLibraryType": "expand",
+   "componentModelEn": "ACM7060-701-2PL-TL01",
+   "componentPrices": [
+    {
+     "endNumber": 9,
+     "productPrice": 0.7779,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 29,
+     "productPrice": 0.6434,
+     "startNumber": 10
+    },
+    {
+     "endNumber": 99,
+     "productPrice": 0.5498,
+     "startNumber": 30
+    },
+    {
+     "endNumber": 499,
+     "productPrice": 0.4711,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.4464,
+     "startNumber": 500
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.4317,
+     "startNumber": 1500
+    }
+   ],
+   "componentSpecificationEn": "SMD,7x6mm",
+   "componentTypeEn": "Common Mode Filters",
+   "describe": "-40℃~+85℃ 15mΩ 2 4A 700Ω@100MHz 80V SMD,7x6mm Common Mode Filters ROHS",
+   "leastPatchNumber": 2,
+   "lossNumber": 0,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 41653
+  },
+  "C80165": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C80165",
+   "componentLibraryType": "expand",
+   "componentModelEn": "BLM18PG221SN1D",
+   "componentPrices": [
+    {
+     "endNumber": 499,
+     "productPrice": 0.0151,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 1499,
+     "productPrice": 0.0125,
+     "startNumber": 500
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.011,
+     "startNumber": 1500
+    },
+    {
+     "endNumber": 23999,
+     "productPrice": 0.0101,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": 47999,
+     "productPrice": 0.0093,
+     "startNumber": 24000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0089,
+     "startNumber": 48000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Ferrite Beads",
+   "describe": "-55℃~+125℃ 1 1.4A 100mΩ 220Ω@100MHz ±25% 0603 Ferrite Beads ROHS",
+   "leastPatchNumber": 20,
+   "lossNumber": 10,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 116763
+  },
+  "C82050": {
+   "componentBrandEn": "onsemi",
+   "componentCode": "C82050",
+   "componentLibraryType": "expand",
+   "componentModelEn": "MMSZ5242BT1G",
+   "componentPrices": [
+    {
+     "endNumber": 199,
+     "productPrice": 0.0355,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 599,
+     "productPrice": 0.0288,
+     "startNumber": 200
+    },
+    {
+     "endNumber": 2999,
+     "productPrice": 0.025,
+     "startNumber": 600
+    },
+    {
+     "endNumber": 8999,
+     "productPrice": 0.0209,
+     "startNumber": 3000
+    },
+    {
+     "endNumber": 20999,
+     "productPrice": 0.0189,
+     "startNumber": 9000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0178,
+     "startNumber": 21000
+    }
+   ],
+   "componentSpecificationEn": "SOD-123",
+   "componentTypeEn": "Zener Diodes",
+   "describe": "-55℃~+150℃ 1 Independent 11.4V~12.6V 12V 1uA@9.1V 30Ω 500mW 600Ω SOD-123 Zener Diodes ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 16630
+  },
+  "C84404": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C84404",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW15AN8N2G00D",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0632,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0526,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0472,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0432,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0399,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0368,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Power Inductors",
+   "describe": "140mΩ 540mA 8.2nH Unshielded Inductor ±2% 0402 Power Inductors ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 37000
+  },
+  "C91623": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C91623",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW15AN30NG00D",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0609,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0493,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0435,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0393,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0357,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.034,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Power Inductors",
+   "describe": "270mA 30nH 580mΩ Unshielded Inductor ±2% 0402 Power Inductors ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 5681
+  },
+  "C91625": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C91625",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW15AN4N3B00D",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0537,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0437,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0386,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0348,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0319,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0304,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Power Inductors",
+   "describe": "4.3nH 70mΩ 750mA Unshielded Inductor 0402 Power Inductors ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 50284
+  },
+  "C98096": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C98096",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW18ANR39J00D",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.048,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0386,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0339,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 3999,
+     "productPrice": 0.0302,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 7999,
+     "productPrice": 0.0275,
+     "startNumber": 4000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.026,
+     "startNumber": 8000
+    }
+   ],
+   "componentSpecificationEn": "0603",
+   "componentTypeEn": "Inductors (SMD)",
+   "describe": "390nH 6.2Ω 80mA Consumer grade Unshielded Inductor ±5% 0603 Inductors (SMD) ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 3634
+  }
+ },
+ "queried_utc": "2026-12-02 01:07"
+}

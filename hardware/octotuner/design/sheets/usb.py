@@ -37,7 +37,13 @@ R307 (22 k).  ARCHITECTURE U4 says "22 k across the VBUS sense capacitor for a f
 across C301 (VBUS_UP to GND), NOT across C302: in parallel with R304 it would turn the 68 k / 100 k divider into
 68 k / 18 k, VBUS = 5.25 V would give 1.10 V at U305, below the 74LVC1G17's minimum VT+ of 1.29 V, and the root hub
 would never leave reset.  Across C301 it does what the ruling asks: the 1 uF on VBUS_UP discharges with
-19.5 k x 1 uF = 19.5 ms instead of 168 ms.  Numbers: docs/footprints/usb.md section 6.
+19.5 k x 1 uF = 19.5 ms instead of 168 ms.  Numbers: docs/footprints/usb.md section 6
+(script design/standalone/usb/tools/usb_calc.py).
+
+Known consequence of ruling U3 (reported, not changed): the leaf PRTPWR pins are also the BC_EN straps, read when
+the leaf leaves reset.  A stagger capacitor still charged at that moment (leaf reset shorter than about 35 ms with
+the port powered) can be read as BC_EN = 1 through the 10 k series resistor; the port is then powered permanently
+until the next clean reset.  docs/footprints/usb.md section 6.5.
 """
 
 # ---- USB2514B/Bi pin list, transcribed from MCHP Fig. 3-3 and Table 3-1 (numbers) / Table 3-2 (names).
@@ -129,8 +135,7 @@ def _leaf(design, name, title, hub_ref, y_ref, base, c_en, tuners, x_tag):
             'BC_EN1-4 = 0 (internal pull-down + 110 k to GND): no battery charging\n'
             f'LED D{base + 1}: lit = this hub configured and not suspended')
 
-    sh.block('Clock and bias')
-    sh.block('Supply: +3V3 -> bead -> ' + rail, strip_width=150)
+    sh.block('Supply (+3V3 -> bead -> ' + rail + '), filter pins, bias, clock', strip_width=150)
     _hub_support(sh, rail, xi, xo, y_ref, f'FB{base + 1}', c(0), [c(n) for n in range(1, 7)], c(7), c(8),
                  c(9), c(10), r(1))
 
@@ -143,9 +148,12 @@ def _leaf(design, name, title, hub_ref, y_ref, base, c_en, tuners, x_tag):
             sh.two(f'C{380 + t}', STAGGER[k], f'PWR_EN_{t}', 'GND')          # U3: stagger
     sh.note('PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\n'
             'Stagger capacitor, ports 1..4: none / 100n / 220n / 470n.\n'
-            'High level 3.3 V x 100k / 110k = 3.0 V.\n'
-            'Hold a port off for >= 1 s when power-cycling (capacitor discharge,\n'
-            'see docs/footprints/usb.md section 6).')
+            'High level 3.3 V x 100k / 110k = 3.0 V (LDO EN needs >= 1.0 V).\n'
+            'Hold a port off for >= 1 s when power-cycling a tuner.\n'
+            'Keep a ROOT port (this whole hub) off for >= 100 ms: the PRTPWR\n'
+            'pins are BC_EN straps read when this hub leaves reset, and a\n'
+            'stagger capacitor that is still charged could read as 1\n'
+            '(docs/footprints/usb.md section 6.5).')
     return sh
 
 
@@ -197,8 +205,7 @@ def _root(design):
             'PRTPWR1/2 = reset + VBUS_DET of leaf A / B (branch enable)\n'
             'D310 "HS": lit = upstream link is High-Speed; D311 "HOST": configured')
 
-    sh.block('Clock and bias')
-    sh.block('Supply: +3V3 -> bead -> ' + rail, strip_width=150)
+    sh.block('Supply (+3V3 -> bead -> ' + rail + '), filter pins, bias, clock', strip_width=150)
     _hub_support(sh, rail, 'X0_IN', 'X0_OUT', 'Y301', 'FB301', 'C310', [f'C{n}' for n in range(311, 317)],
                  'C317', 'C318', 'C319', 'C320', 'R311')
     return sh
@@ -206,7 +213,7 @@ def _root(design):
 
 def build(design):
     """Entry point: creates the USB sheet (plus the root-hub page and the two leaf pages) and returns it."""
-    sh = design.sheet('usb', 'USB: upstream port, VBUS sense, reset chain, hub tree')
+    sh = design.sheet('usb', 'USB: upstream port, reset chain, hub tree')
 
     # ------------------------------------------------------------------ upstream port (spec 03 section 2, 3.7)
     sh.block('Upstream port: USB-C (data only), CC, ESD, common-mode choke', col_height=150)

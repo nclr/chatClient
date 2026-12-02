@@ -3244,7 +3244,7 @@
 	)
 	(rectangle
 		(start 215.9 15.24)
-		(end 292.1 129.54)
+		(end 330.2 129.54)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3301,7 +3301,7 @@
 		)
 		(uuid "c5dd1098-41f6-51a5-a002-faec69c298ef")
 	)
-	(text "Supply: +3V3 -> bead -> +3V3_HUB2"
+	(text "Supply (+3V3 -> bead -> +3V3_HUB2), filter pins, bias, clock"
 		(exclude_from_sim no)
 		(at 217.17 16.51 0)
 		(effects
@@ -3325,7 +3325,7 @@
 		)
 		(uuid "8f183ea0-51d5-5a30-9e49-a6361f3e9c38")
 	)
-	(text "PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\nStagger capacitor, ports 1..4: none / 100n / 220n / 470n.\nHigh level 3.3 V x 100k / 110k = 3.0 V.\nHold a port off for >= 1 s when power-cycling (capacitor discharge,\nsee docs/footprints/usb.md section 6)."
+	(text "PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\nStagger capacitor, ports 1..4: none / 100n / 220n / 470n.\nHigh level 3.3 V x 100k / 110k = 3.0 V (LDO EN needs >= 1.0 V).\nHold a port off for >= 1 s when power-cycling a tuner.\nKeep a ROOT port (this whole hub) off for >= 100 ms: the PRTPWR\npins are BC_EN straps read when this hub leaves reset, and a\nstagger capacitor that is still charged could read as 1\n(docs/footprints/usb.md section 6.5)."
 		(exclude_from_sim no)
 		(at 63.5 162.56 0)
 		(effects
@@ -3334,7 +3334,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "bfbcf3c5-fad3-50b1-b42d-bdd40e4a3488")
+		(uuid "d0ebc43a-cf91-5275-937d-137e47680333")
 	)
 	(label "RBIAS"
 		(at 27.94 73.66 180)

@@ -149,6 +149,45 @@ class SheetInst:
     def __init__(self, parent, sheet, name, ref_offset, ports):
         self.parent, self.sheet, self.name, self.ref_offset, self.ports = parent, sheet, name, ref_offset, ports
         self.uuid = uid(parent.name, 'sheet', name)
+        self.min_size = (0.0, 0.0)
+
+
+class Drawing:
+    """Explicitly positioned graphics for a block diagram: boxes, lines / arrows, text, and sheet symbols.
+
+    Coordinates are millimetres from the drawing's top-left corner (x right, y down).  Boxes, lines and
+    text are plain graphics with no electrical meaning.  Sheet symbols placed with
+    ``sheet.add(child, name, ..., at=(drawing, x, y), size=(w, h))`` are real hierarchical sheets; their
+    pins get the usual stub + label, so x, y, w, h must be multiples of 2.54 mm."""
+
+    def __init__(self, sheet, width, height):
+        self.sheet, self.width, self.height = sheet, float(width), float(height)
+        self.shapes = []               # ('box', ...) | ('line', ...) | ('text', ...)
+        self.sheets = []               # (SheetInst, x, y, w, h)
+
+    def box(self, x, y, w, h, *, dash=False, width=0.0):
+        """Rectangle outline."""
+        self.shapes.append(('box', x, y, w, h, dash, width))
+        return self
+
+    def line(self, *pts, head=False, tail=False, dash=False, width=0.25):
+        """Polyline through ``pts`` [(x, y), ...]; ``head`` / ``tail`` put an arrow head on the last / first point."""
+        if len(pts) < 2:
+            raise ModelError(f'{self.sheet.name}: drawing line needs at least two points')
+        self.shapes.append(('line', [tuple(map(float, p)) for p in pts], head, tail, dash, width))
+        return self
+
+    def arrow(self, *pts, both=False, **kw):
+        """Polyline with an arrow head on the last point (and on the first one if ``both``)."""
+        return self.line(*pts, head=True, tail=both, **kw)
+
+    def text(self, x, y, text, size=1.27, bold=False, justify='left'):
+        """Text with its top-left (``justify='left'``), top-centre (``'center'``) or top-right (``'right'``)
+        corner at (x, y)."""
+        if justify not in ('left', 'center', 'right'):
+            raise ModelError(f'{self.sheet.name}: drawing text justify must be left / center / right')
+        self.shapes.append(('text', x, y, text, size, bold, justify))
+        return self
 
 
 class Sheet:
@@ -266,11 +305,20 @@ class Sheet:
         """Free text note inside a block (multi-line allowed)."""
         self._block(block).items.append(Note(text, size))
 
-    def add(self, child, name, ref_offset=0, ports=None, block=None):
+    def drawing(self, width, height, block=None):
+        """Add an explicitly positioned drawing area (block diagram) of ``width`` x ``height`` mm to the
+        current block and return it (see ``Drawing``)."""
+        d = Drawing(self, width, height)
+        self._block(block).items.append(d)
+        return d
+
+    def add(self, child, name, ref_offset=0, ports=None, block=None, at=None, size=None):
         """Instantiate ``child`` as a hierarchical sheet called ``name``.
 
         ``ports`` maps each child port to a net of THIS sheet (or NC).  ``ref_offset`` is added to
-        the number of every reference inside the child (and its descendants) for this instance."""
+        the number of every reference inside the child (and its descendants) for this instance.
+        ``at=(drawing, x, y)`` places the sheet symbol at an explicit position inside a ``Drawing`` of this
+        sheet instead of flowing it into a block; ``size=(w, h)`` is a minimum symbol size in mm."""
         if child.design is not self.design or child is self.design.root:
             raise ModelError(f'{self.name}: cannot instantiate sheet "{child.name}" here')
         if any(c.name == name for c in self.children):
@@ -282,8 +330,20 @@ class Sheet:
             if n is not NC:
                 self._check_net(n)
         inst = SheetInst(self, child, name, ref_offset, ports)
+        w, h = size or (0.0, 0.0)
+        if at is not None:
+            dwg, x, y = at
+            if not isinstance(dwg, Drawing) or dwg.sheet is not self:
+                raise ModelError(f'{self.name}: sheet "{name}": at=(drawing, x, y) needs a drawing of this sheet')
+            for v in (x, y, w, h):
+                if abs(v / 2.54 - round(v / 2.54)) > 1e-6:
+                    raise ModelError(f'{self.name}: sheet "{name}": position and size must be multiples of '
+                                     f'2.54 mm (got {v})')
+            dwg.sheets.append((inst, float(x), float(y), float(w), float(h)))
+        else:
+            inst.min_size = (float(w), float(h))
+            self._block(block).items.append(inst)
         self.children.append(inst)
-        self._block(block).items.append(inst)
         return inst
 
 
@@ -329,8 +389,9 @@ class Design:
     """A whole project.  See README.md for the worked examples."""
 
     def __init__(self, name, title, *, out_dir, lib_dir, parts_dirs, rev='A', date='', company='',
-                 power=('GND',), globals=()):
+                 description='', power=('GND',), globals=()):
         self.name, self.title, self.rev, self.date, self.company = name, title, rev, date, company
+        self.description = description         # one line, title-block comment 3 of every page
         self.out_dir, self.lib_dir = Path(out_dir).resolve(), Path(lib_dir).resolve()
         self.catalog = _catalog.load([Path(p) for p in parts_dirs])
         self.libs = Libs(self.lib_dir)

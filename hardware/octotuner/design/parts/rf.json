@@ -37,7 +37,7 @@
     "note": "Extended, stock 5681 (2 per board)"
   },
   "rf_l0402_8n2": {
-    "mpn": "LQW15AN8N2G00D", "lcsc": "C84404", "value": "8.2nH", "manufacturer": "Murata",
+    "mpn": "LQW15AN8N2G00D", "lcsc": "C84404", "value": "8.2nH", "manufacturer": "Murata Electronics",
     "description": "Wire-wound RF inductor 8.2 nH 2 % 0402, 540 mA, SRF 5.5 GHz",
     "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
     "note": "Extended, stock 37009. Same C-number as the tuner cell input inductor (ARCHITECTURE T2): value string and footprint must agree with the tuner catalogue for the BOM to merge"
@@ -61,7 +61,7 @@
     "note": "Extended, stock 7123"
   },
   "rf_fb0603_220r": {
-    "mpn": "BLM18PG221SN1D", "lcsc": "C80165", "value": "BLM18PG221SN1D", "manufacturer": "Murata",
+    "mpn": "BLM18PG221SN1D", "lcsc": "C80165", "value": "BLM18PG221SN1D", "manufacturer": "Murata Electronics",
     "description": "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 0.1 ohm, 0603",
     "symbol": "Device:FerriteBead", "footprint": "Inductor_SMD:L_0603_1608Metric",
     "note": "Extended, stock 116783. Also used by the power subsystem (FB402/FB403): value string and footprint must agree"
@@ -74,13 +74,13 @@
     "note": "Basic, stock 2291740"
   },
   "rf_r0402_100k": {
-    "mpn": "0402WGF1003TCE", "lcsc": "C25741", "value": "100k", "manufacturer": "UNI-ROYAL",
+    "mpn": "0402WGF1003TCE", "lcsc": "C25741", "value": "100k", "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
     "description": "Resistor 100k 1% 0402",
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "Basic, stock 10455626"
   },
   "rf_r0402_10k": {
-    "mpn": "0402WGF1002TCE", "lcsc": "C25744", "value": "10k", "manufacturer": "UNI-ROYAL",
+    "mpn": "0402WGF1002TCE", "lcsc": "C25744", "value": "10k", "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
     "description": "Resistor 10k 1% 0402",
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "Basic, stock 28403805"
@@ -98,7 +98,7 @@
     "note": "Preferred extended, stock 874133 (8 per board)"
   },
   "rf_r0402_0r": {
-    "mpn": "0402WGF0000TCE", "lcsc": "C17168", "value": "0R", "manufacturer": "UNI-ROYAL",
+    "mpn": "0402WGF0000TCE", "lcsc": "C17168", "value": "0R", "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
     "description": "Resistor 0 ohm 0402",
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "Basic, stock 11464758"
@@ -117,10 +117,10 @@
     "note": "Extended, stock 257593"
   },
   "rf_c0402_22p": {
-    "mpn": "CL05C220JB5NNNC", "lcsc": "C70464", "value": "22p", "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "0402CG220J500NT", "lcsc": "C1555", "value": "22p", "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
     "description": "MLCC 22 pF 50 V C0G 5 % 0402",
     "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Extended, stock 218721"
+    "note": "Basic, stock 1923390 (2026-12-02). Integration: replaces Samsung CL05C220JB5NNNC C70464 (Extended), same value / dielectric / tolerance / voltage; same C-number as the power sheet's 22 pF (C418), so one BOM line"
   },
   "rf_c0402_10p": {
     "mpn": "CL05C100JB5NNNC", "lcsc": "C32949", "value": "10p", "manufacturer": "Samsung Electro-Mechanics",
@@ -129,10 +129,10 @@
     "note": "Basic, stock 1352721"
   },
   "rf_c0402_47p": {
-    "mpn": "CL05C470JB5NNNC", "lcsc": "C84706", "value": "47p", "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "0402CG470J500NT", "lcsc": "C1567", "value": "47p", "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
     "description": "MLCC 47 pF 50 V C0G 5 % 0402",
     "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Extended, stock 53941"
+    "note": "Basic, stock 647396 (2026-12-02). Integration: replaces Samsung CL05C470JB5NNNC C84706 (Extended), same value / dielectric / tolerance / voltage"
   },
   "rf_c0402_1n_c0g": {
     "mpn": "CL05C102JB5NNNC", "lcsc": "C307441", "value": "1n C0G", "manufacturer": "Samsung Electro-Mechanics",
@@ -141,10 +141,10 @@
     "note": "Extended, stock 212920"
   },
   "rf_c0402_100p": {
-    "mpn": "CL05C101JB5NNNC", "lcsc": "C26409", "value": "100p", "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "0402CG101J500NT", "lcsc": "C1546", "value": "100p", "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
     "description": "MLCC 100 pF 50 V C0G 5 % 0402",
     "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Extended, stock 805336"
+    "note": "Basic, stock 3451204 (2026-12-02). Integration: replaces Samsung CL05C101JB5NNNC C26409 (Extended), same value / dielectric / tolerance / voltage"
   },
   "rf_c0402_100n": {
     "mpn": "CL05B104KO5NNNC", "lcsc": "C1525", "value": "100n", "manufacturer": "Samsung Electro-Mechanics",

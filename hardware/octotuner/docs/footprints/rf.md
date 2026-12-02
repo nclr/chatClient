@@ -215,10 +215,10 @@ table is a note on the sheet.
 
 | Ref | VU (built) | C-number | U (UHF only) | C-number | Catalogue key (U) |
 |---|---|---|---|---|---|
-| C2 | 22 pF C0G | C70464 | 12 pF C0G, CL05C120JB5NNNC | C26406 | `rf_u_c0402_12p` |
+| C2 | 22 pF C0G | C1555 | 12 pF C0G, CL05C120JB5NNNC | C26406 | `rf_u_c0402_12p` |
 | L2, L3 | 30 nH 2 %, LQW15AN30NG00D | C91623 | 13 nH 2 %, LQW15AN13NG00D | C341684 | `rf_u_l0402_13n` |
 | C3 | 10 pF C0G | C32949 | 3.3 pF +-0.25 pF, 0402CG3R3C500NT | C1565 | `rf_u_c0402_3p3` |
-| C4 | 47 pF C0G | C84706 | 6.8 pF +-0.25 pF, CL05C6R8CB5NNNC | C318598 | `rf_c0402_6p8` (also C11) |
+| C4 | 47 pF C0G | C1567 | 6.8 pF +-0.25 pF, CL05C6R8CB5NNNC | C318598 | `rf_c0402_6p8` (also C11) |
 
 Pi-pad ATT1 (R3 shunt, R4 series, R5 shunt), default 0 dB = R4 0 ohm, R3 / R5 not fitted:
 3 dB 430 / 27 ohm; 6 dB 220 / 56 ohm; 10 dB 150 / 110 ohm; 15 dB 110 / 200 ohm (spec 02 section 7).
@@ -329,11 +329,11 @@ Each row was returned by `python3 tools/jlc.py <C-number>`; MPN and package as p
 | R11-R18 | C25133 | 0402WGF750JTCE | 0402 | preferred extended | 874 133 |
 | R19 | C25744 | 0402WGF1002TCE | 0402 | basic | 28 403 805 |
 | C1 | C309495 | CC0805KRX7RCBB102 | 0805 | extended | 257 593 |
-| C2 | C70464 | CL05C220JB5NNNC | 0402 | extended | 218 721 |
+| C2 | C1555 | 0402CG220J500NT | 0402 | basic | 1 923 390 (integration, 2026-12-02: was C70464 CL05C220JB5NNNC, extended) |
 | C3 | C32949 | CL05C100JB5NNNC | 0402 | basic | 1 352 721 |
-| C4 | C84706 | CL05C470JB5NNNC | 0402 | extended | 53 941 |
+| C4 | C1567 | 0402CG470J500NT | 0402 | basic | 647 396 (integration, 2026-12-02: was C84706 CL05C470JB5NNNC, extended) |
 | C5, C9 | C307441 | CL05C102JB5NNNC | 0402 | extended | 212 920 |
-| C6 | C26409 | CL05C101JB5NNNC | 0402 | extended | 805 336 |
+| C6 | C1546 | 0402CG101J500NT | 0402 | basic | 3 451 204 (integration, 2026-12-02: was C26409 CL05C101JB5NNNC, extended) |
 | C7 | C1525 | CL05B104KO5NNNC | 0402 | basic | 37 113 401 |
 | C8 | C15850 | CL21A106KAYNNNE | 0805 | basic | 9 669 034 |
 | C10 | C1574 | 0402CG5R6C500NT | 0402 | extended | 86 842 |

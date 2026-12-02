@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -61,12 +62,19 @@ def netlist(design):
     """kicad-cli sch export netlist -> out/<name>.net"""
     out = _out(design) / f'{design.name}.net'
     rc, _ = _kicad('sch', 'export', 'netlist', '--format', 'kicadsexpr', '-o', out, _root(design))
-    return 0 if rc == 0 and out.exists() else 2
+    if rc != 0 or not out.exists():
+        return 2
+    # KiCad writes the absolute path of the schematic into the header: keep machine paths out of the outputs
+    text = out.read_text(encoding='utf-8')
+    fixed = re.sub(r'\(source "[^"]*[/\\]([^"/\\]+\.kicad_sch)"\)', r'(source "\1")', text, count=1)
+    if fixed != text:
+        out.write_text(fixed, encoding='utf-8')
+    return 0
 
 
 def pdf(design):
-    """kicad-cli sch export pdf -> out/<name>.pdf"""
-    out = _out(design) / f'{design.name}.pdf'
+    """kicad-cli sch export pdf -> out/<name>_schematic.pdf (all pages)"""
+    out = _out(design) / f'{design.name}_schematic.pdf'
     rc, _ = _kicad('sch', 'export', 'pdf', '-o', out, _root(design))
     return 0 if rc == 0 and out.exists() else 2
 
@@ -186,13 +194,69 @@ def fpcheck(design, flat):
         if unused:
             warns.append(f'{refs}: pad(s) {",".join(unused)} of {fp} have no pin in symbol {sym_id} '
                          f'(they will be unconnected copper)')
+    dup = _duplicate_footprints(design, errs)
     for w in warns:
         print('  FPCHECK warning:', w)
     for e in errs:
         print('  FPCHECK ERROR:', e)
     print(f'fpcheck: {len(seen)} symbol/footprint pair(s) over {len(flat.comps)} components: '
-          f'{len(errs)} error(s), {len(warns)} warning(s)')
+          f'{len(errs)} error(s), {len(warns)} warning(s)'
+          + (f'; {dup} footprint name(s) exist in two project libraries with identical copper, mask and paste'
+             if dup else ''))
     return 1 if errs else 0
+
+
+def _fp_signature(path):
+    """Everything of a footprint that reaches the fabrication data: pads (number, type, shape, position,
+    size, drill, layers, mask / paste margins) and graphics on copper, mask and paste layers."""
+    import pcbnew
+    f = pcbnew.FootprintLoad(str(path.parent), path.stem)
+    fab = [pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.F_Mask, pcbnew.B_Mask, pcbnew.F_Paste, pcbnew.B_Paste]
+    sig = []
+    for pad in f.Pads():
+        layers = tuple(sorted(pad.GetLayerSet().Seq()))
+        poly = pad.GetEffectivePolygon(pcbnew.F_Cu if pcbnew.F_Cu in layers else layers[0], pcbnew.ERROR_INSIDE)
+        sig.append(('pad', pad.GetNumber(), pad.GetAttribute(), pad.GetShape(pcbnew.F_Cu),
+                    pad.GetPosition().x, pad.GetPosition().y, pad.GetSize(pcbnew.F_Cu).x, pad.GetSize(pcbnew.F_Cu).y,
+                    round(pad.GetOrientationDegrees(), 3), pad.GetDrillSize().x, pad.GetDrillSize().y, layers,
+                    pad.GetLocalSolderMaskMargin(), pad.GetLocalSolderPasteMargin(),
+                    pad.GetLocalSolderPasteMarginRatio(), round(poly.Area())))
+    for g in f.GraphicalItems():
+        if g.GetLayer() in fab and hasattr(g, 'GetShape'):
+            bb = g.GetBoundingBox()
+            sig.append(('gfx', g.GetLayer(), g.GetShape(), bb.GetX(), bb.GetY(), bb.GetWidth(), bb.GetHeight(),
+                        g.GetWidth(), bool(g.IsFilled()) if hasattr(g, 'IsFilled') else None))
+    for z in f.Zones():
+        bb = z.GetBoundingBox()
+        sig.append(('zone', tuple(sorted(z.GetLayerSet().Seq())), bb.GetX(), bb.GetY(), bb.GetWidth(),
+                    bb.GetHeight(), z.GetIsRuleArea()))
+    return sorted(sig, key=repr)
+
+
+def _duplicate_footprints(design, errs):
+    """A footprint name that exists in two project libraries (two authors drew the same land pattern) must be
+    the same footprint in both, because the BOM merges parts by footprint name.  Returns the number of such
+    names; differences are appended to ``errs``."""
+    by_name = {}
+    for f in sorted(design.lib_dir.glob('*.pretty/*.kicad_mod')):
+        by_name.setdefault(f.stem, []).append(f)
+    n = 0
+    for name, files in sorted(by_name.items()):
+        if len(files) < 2:
+            continue
+        n += 1
+        try:
+            sigs = [_fp_signature(f) for f in files]
+        except Exception as e:                                # pragma: no cover
+            errs.append(f'footprint {name}: cannot compare the copies in '
+                        f'{", ".join(f.parent.stem for f in files)}: {e}')
+            continue
+        for f, sig in zip(files[1:], sigs[1:]):
+            if sig != sigs[0]:
+                diff = sorted(set(map(repr, sig)) ^ set(map(repr, sigs[0])))
+                errs.append(f'footprint {name} differs between {files[0].parent.stem} and {f.parent.stem} '
+                            f'({len(diff)} differing item(s), first: {diff[0][:160]})')
+    return n
 
 
 def _pads(path, libs, fp):
@@ -209,7 +273,7 @@ def _pads(path, libs, fp):
 
 def bom(design, flat):
     """JLCPCB BOM: out/<name>_bom.csv (fitted parts) and out/<name>_dnp.csv (not fitted)."""
-    groups, dnp, missing, by_lcsc = {}, [], [], {}
+    groups, dnp, missing, by_lcsc, by_mpn, by_value = {}, [], [], {}, {}, {}
     for ref in sorted(flat.comps, key=natural):
         p, _ = flat.comps[ref]
         fp = p.footprint.split(':')[-1]
@@ -222,6 +286,8 @@ def bom(design, flat):
             missing.append(ref)
         else:
             by_lcsc.setdefault(p.lcsc, {}).setdefault((p.value, fp), []).append(ref)
+            by_mpn.setdefault(p.lcsc, {}).setdefault(p.mpn, []).append(ref)
+            by_value.setdefault((p.value, fp), {}).setdefault(p.lcsc, []).append(ref)
         groups.setdefault((p.value, fp, p.lcsc), []).append(ref)
     out = _out(design)
     with open(out / f'{design.name}_bom.csv', 'w', newline='') as f:
@@ -246,4 +312,13 @@ def bom(design, flat):
             print(f'  BOM ERROR: {lcsc} is used with different value/footprint ({desc}) - '
                   f'a value override needs its own catalogue entry and C-number')
             rc = 1
+    for lcsc, mpns in sorted(by_mpn.items()):
+        if len(mpns) > 1:               # two catalogue entries describe one C-number differently
+            desc = '; '.join(f'"{m}": {",".join(r[:3])}' for m, r in mpns.items())
+            print(f'  BOM ERROR: {lcsc} carries different MPN fields ({desc})')
+            rc = 1
+    for (value, fp), parts in sorted(by_value.items()):
+        if len(parts) > 1:              # the same generic part ordered under two C-numbers: one line too many
+            desc = '; '.join(f'{c}: {",".join(r[:3])}' for c, r in parts.items())
+            print(f'  BOM warning: value "{value}" on {fp} is ordered under {len(parts)} C-numbers ({desc})')
     return rc

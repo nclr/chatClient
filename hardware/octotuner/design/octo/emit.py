@@ -9,7 +9,8 @@ import math
 import os
 import sys
 
-from .model import NC, PAPER, PROJECT_LIBS, PWR_LIB, SHEETVAR, ModelError, Note, Part, SheetInst, natural, uid
+from .model import (NC, PAPER, PROJECT_LIBS, PWR_LIB, SHEETVAR, Drawing, ModelError, Note, Part, SheetInst,
+                    natural, uid)
 from .sexpr import S, Sym, dump, find, find_all, parse
 from .symlib import STOCK_SYM
 
@@ -23,6 +24,7 @@ ANG = {'R': 0, 'U': 90, 'L': 180, 'D': 270}
 JUST = {'R': 'left', 'U': 'left', 'L': 'right', 'D': 'right'}
 MARGIN, TB_W, TB_H = 15.24, 115.0, 42.0          # page margin, title-block keep-out
 BLOCK_PAD, BLOCK_GAP, COL_GAP, COL_HEIGHT, STRIP_WIDTH = 2.54, 5.08, 5.08, 110.0, 120.0
+TITLE_MAX, COMMENT_MAX = 56, 84                   # characters that fit KiCad's default title block
 
 
 def _cs(rot):
@@ -146,14 +148,19 @@ class Ctx:
         self.symbol(sym, 1, x, y, rot, ('pwr', *key), f'#PWR{self.npwr}', net, '', {},
                     {'Value': (fx, fy, hor, ext)}, dnp=False, numbers=['1'])
 
-    def attach(self, key, x, y, d, net, style='along'):
+    def label_len(self, net):
+        """Length along the stub that the label / power symbol of ``net`` occupies beyond the stub end."""
+        kind = self.sheet.kind(net)
+        return tw(net) + {'local': 0.8, 'global': 3.6, 'port': 3.2, 'power': 5.2}[kind]
+
+    def attach(self, key, x, y, d, net, style='along', stub=STUB):
         """Stub + label / power symbol / no-connect for a pin end at (x, y) facing ``d``."""
         if net is NC:
             self.out.append(S('no_connect', S('at', x, y), S('uuid', self.uid('nc', *key))))
             self.grow(x - 1.0, y - 1.0, x + 1.0, y + 1.0)
             return
         dx, dy = DV[d]
-        ex, ey = x + dx * STUB, y + dy * STUB
+        ex, ey = x + dx * stub, y + dy * stub
         self.wire(key, x, y, ex, ey)
         kind = self.sheet.kind(net)
         if os.environ.get('OCTO_SABOTAGE') == f'{key[0]}.{key[1]}':
@@ -193,11 +200,30 @@ class Ctx:
                                        for i in insts])))
         self.out.append(node)
 
-    def text(self, key, x, y, text, size=1.27, bold=False):
+    def text(self, key, x, y, text, size=1.27, bold=False, justify='left'):
+        """Text with its top-left / top-centre / top-right corner at (x, y)."""
+        just = {'left': 'left top', 'center': 'top', 'right': 'right top'}[justify]
         self.out.append(S('text', text, S('exclude_from_sim', False), S('at', x, y, 0),
-                          effects(size=size, justify='left top', bold=bold), S('uuid', self.uid('text', *key))))
+                          effects(size=size, justify=just, bold=bold), S('uuid', self.uid('text', *key))))
         lines = text.split('\n')
-        self.grow(x, y, x + max(tw(l, size) for l in lines), y + len(lines) * size * 1.62)
+        w = max(tw(l, size) for l in lines)
+        x0 = {'left': x, 'center': x - w / 2, 'right': x - w}[justify]
+        self.grow(x0, y, x0 + w, y + len(lines) * size * 1.62)
+
+    def rect(self, key, x0, y0, x1, y1, dash=True, width=0.0):
+        self.out.append(S('rectangle', S('start', x0, y0), S('end', x1, y1),
+                          S('stroke', S('width', width), S('type', Sym('dash' if dash else 'solid'))),
+                          S('fill', S('type', Sym('none'))), S('uuid', self.uid('rect', *key))))
+        self.grow(x0, y0, x1, y1)
+
+    def polyline(self, key, pts, dash=False, width=0.0, fill=False):
+        """Graphic line through ``pts`` (no electrical meaning); ``fill`` closes and fills it (arrow heads)."""
+        self.out.append(S('polyline', S('pts', *[S('xy', round(x, 4), round(y, 4)) for x, y in pts]),
+                          S('stroke', S('width', width), S('type', Sym('dash' if dash else 'solid'))),
+                          S('fill', S('type', Sym('outline' if fill else 'none'))),
+                          S('uuid', self.uid('poly', *key))))
+        for x, y in pts:
+            self.grow(x, y, x, y)
 
 
 # ---------------------------------------------------------------------------------------
@@ -225,7 +251,7 @@ class PartItem:
         p, sym, rot = self.part, self.part.sym, self.part.rot
         x0, y0, x1, y1 = _screen_bbox(sym, self.unit, rot)
         ctx.grow(ox + x0, oy + y0, ox + x1, oy + y1)
-        top_pins, numbers = False, []
+        top_pins, numbers, ends = False, [], []
         for pins, net in p.groups(self.unit):
             pn = pins[0]
             X, Y = rot_lib(pn.x, pn.y, rot)
@@ -234,8 +260,19 @@ class PartItem:
             numbers += [q.number for q in pins]
             if net is NC and all(q.hidden and q.etype == 'no_connect' for q in pins):
                 continue                       # invisible NC-type pin: nothing to draw
+            ends.append((pn, X, Y, d, net))
+        at = {(d, round(X, 3), round(Y, 3)): net for _, X, Y, d, net in ends}
+        for pn, X, Y, d, net in ends:
+            # A local label is drawn ABOVE its wire (to the left of it on a vertical pin).  If the pin one
+            # grid step that way carries a framed label or a power symbol, the two would overlap:
+            # lengthen this stub so that the local label starts beyond the neighbour's label.
+            stub = STUB
+            if net is not NC and ctx.sheet.kind(net) == 'local':
+                nb = at.get((d, round(X, 3), round(Y - G, 3)) if d in 'LR' else (d, round(X - G, 3), round(Y, 3)))
+                if nb is not None and nb is not NC and ctx.sheet.kind(nb) != 'local':
+                    stub = STUB + snap(ctx.label_len(nb) + 0.6)
             ctx.grow(ox + X, oy + Y, ox + X, oy + Y)
-            ctx.attach((p.ref, pn.number), ox + X, oy + Y, d, net)
+            ctx.attach((p.ref, pn.number), ox + X, oy + Y, d, net, stub=stub)
         fx, ext = (ox + x0 - 0.5, 'L') if top_pins else (ox + x0, 'R')
         places = {'Reference': (fx, oy + y0 - 3.4, True, ext), 'Value': (fx, oy + y0 - 1.4, True, ext)}
         ref_shown = ctx.em.insts[ctx.sheet][0].ref(p.ref) + ('A' if len(sym.units) > 1 else '')
@@ -314,15 +351,17 @@ class SheetItem:
     """Hierarchical sheet symbol with one pin (stub + label) per port of the child."""
     halign = False
 
-    def __init__(self, inst):
+    def __init__(self, inst, min_w=None, min_h=None):
         self.inst = inst
+        self.min_w, self.min_h = inst.min_size if min_w is None else (min_w, min_h)
 
     def build(self, ctx, ox, oy):
         inst, child, em = self.inst, self.inst.sheet, ctx.em
         left = [n for n, (_, side) in child.ports.items() if side == 'left']
         right = [n for n in child.ports if n not in left]
-        w = max(30.48, snap(max([tw(n) for n in left] + [0]) + max([tw(n) for n in right] + [0]) + 12.7))
-        h = (max(len(left), len(right), 2) + 1) * G
+        w = max(30.48, snap(max([tw(n) for n in left] + [0]) + max([tw(n) for n in right] + [0]) + 12.7),
+                snap(self.min_w))
+        h = max((max(len(left), len(right), 2) + 1) * G, snap(self.min_h))
         node = S('sheet', S('at', ox, oy), S('size', w, h), S('exclude_from_sim', False), S('in_bom', True),
                  S('on_board', True), S('dnp', False),
                  S('stroke', S('width', 0.1524), S('type', Sym('solid'))),
@@ -341,6 +380,46 @@ class SheetItem:
                                      *[S('path', pi.path, S('page', str(em.child_of[(pi, inst)].page)))
                                        for pi in em.insts[ctx.sheet]])))
         ctx.out.append(node)
+
+
+class DrawingItem:
+    """Explicitly positioned graphics (block diagram) with real sheet symbols inside (model.Drawing)."""
+    halign = False
+    HEAD_L, HEAD_W = 2.2, 0.8          # arrow head length and half width (mm)
+
+    def __init__(self, dwg, idx):
+        self.dwg, self.idx = dwg, idx
+
+    def _head(self, ctx, key, tip, frm):
+        (tx, ty), (fx, fy) = tip, frm
+        n = math.hypot(tx - fx, ty - fy) or 1.0
+        ux, uy = (tx - fx) / n, (ty - fy) / n
+        bx, by = tx - ux * self.HEAD_L, ty - uy * self.HEAD_L
+        pts = [(tx, ty), (bx - uy * self.HEAD_W, by + ux * self.HEAD_W),
+               (bx + uy * self.HEAD_W, by - ux * self.HEAD_W), (tx, ty)]
+        ctx.polyline(key, pts, width=0.0, fill=True)
+
+    def build(self, ctx, ox, oy):
+        d = self.dwg
+        ctx.grow(ox, oy, ox + d.width, oy + d.height)
+        for n, sh in enumerate(d.shapes):
+            key = ('dwg', self.idx, n)
+            if sh[0] == 'box':
+                _, x, y, w, h, dash, width = sh
+                ctx.rect(key, ox + x, oy + y, ox + x + w, oy + y + h, dash, width)
+            elif sh[0] == 'line':
+                _, pts, head, tail, dash, width = sh
+                pts = [(ox + x, oy + y) for x, y in pts]
+                ctx.polyline(key, pts, dash, width)
+                if head:
+                    self._head(ctx, key + ('head',), pts[-1], pts[-2])
+                if tail:
+                    self._head(ctx, key + ('tail',), pts[0], pts[1])
+            else:
+                _, x, y, text, size, bold, justify = sh
+                ctx.text(key, ox + x, oy + y, text, size, bold, justify)
+        for inst, x, y, w, h in d.sheets:
+            SheetItem(inst, w, h).build(ctx, ox + x, oy + y)
 
 
 class Strip:
@@ -380,6 +459,7 @@ class Emitter:
             if i.parent is not None:
                 self.child_of[(i.parent, i.inst)] = i
         self.used = {}
+        self.warnings = []                          # drawing remarks collected by write()
         self._write_pwr_lib()
 
     # -- power symbols ----------------------------------------------------------
@@ -457,6 +537,8 @@ class Emitter:
                 out.append(NoteItem(obj, f'{sheet.blocks.index(block)}.{n}'))
             elif isinstance(obj, SheetInst):
                 out.append(SheetItem(obj))
+            elif isinstance(obj, Drawing):
+                out.append(DrawingItem(obj, f'{sheet.blocks.index(block)}.{n}'))
         flush()
         return out
 
@@ -538,17 +620,25 @@ class Emitter:
                 ctx.text(('title', bi), bx + 1.27, by + 1.27, b.title, 2.0, bold=True)
             for it, ox, oy in placed:
                 it.build(ctx, bx + ox, by + oy)
-        order = ['no_connect', 'wire', 'rectangle', 'text', 'label', 'global_label', 'hierarchical_label',
-                 'symbol', 'sheet']
+        order = ['no_connect', 'wire', 'polyline', 'rectangle', 'text', 'label', 'global_label',
+                 'hierarchical_label', 'symbol', 'sheet']
         ctx.out.sort(key=lambda n: order.index(n[0]))
         libsyms = [s.tree for _, s in sorted(self.used[sheet].items())]
         root = sheet is d.root
+        title = d.title if root else f'{d.title} - {sheet.title}'
+        if len(title) > TITLE_MAX:
+            self.warnings.append(f'sheet "{sheet.name}": title "{title}" has {len(title)} characters and '
+                                 f'overflows the title block (limit about {TITLE_MAX})')
+        if len(d.description) > COMMENT_MAX:
+            self.warnings.append(f'design description has {len(d.description)} characters and overflows the '
+                                 f'title block (limit about {COMMENT_MAX})')
         tree = S('kicad_sch', S('version', SCH_VERSION), S('generator', 'eeschema'), S('generator_version', '9.0'),
                  S('uuid', d.root_uuid if root else uid(d.name, 'file', sheet.name)), S('paper', sheet.paper),
-                 S('title_block', S('title', d.title if root else f'{d.title} - {sheet.title}'),
+                 S('title_block', S('title', title),
                    S('date', d.date), S('rev', d.rev), S('company', d.company),
                    S('comment', 1, f'Sheet file {sheet.filename}'),
-                   S('comment', 2, 'Generated from design/ by octo.build - do not edit by hand')),
+                   S('comment', 2, 'Generated from design/ by octo.build - do not edit by hand'),
+                   *([S('comment', 3, d.description)] if d.description else [])),
                  S('lib_symbols', *libsyms), *ctx.out)
         if root:
             tree.append(S('sheet_instances', S('path', '/', S('page', '1'))))

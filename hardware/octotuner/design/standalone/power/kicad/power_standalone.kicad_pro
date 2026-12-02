@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "filename": "power_standalone.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "12ec2cb9-eade-5bac-b6da-93597fe30f71",
+      "Root"
+    ],
+    [
+      "3d4bff81-255c-533f-9c3b-d48c9e918753",
+      "Power"
+    ],
+    [
+      "fb315fd7-f4d9-55fb-99f6-aafb1c4088ce",
+      "RF5V"
+    ],
+    [
+      "f412ad14-b905-5689-9436-2bfd10b1ab3e",
+      "Mech"
+    ]
+  ],
+  "text_variables": {}
+}

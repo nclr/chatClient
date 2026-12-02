@@ -1,0 +1,270 @@
+{
+  "_comment": "Power subsystem and board-level mechanical items (design/sheets/power.py, references 400-499). Every C-number, MPN, package and stock figure was confirmed with tools/jlc.py on 2026-12-02 (library class and stock at the time of the query in each note). Pin sources and footprint checks: docs/footprints/power.md. Entries that share a C-number with parts/tuner.json, parts/usb.json or parts/rf.json use the same value and footprint strings so that the board BOM merges the lines.",
+
+  "pwr_buck_lm61460": {
+    "mpn": "LM61460AANRJRR", "lcsc": "C2864505", "manufacturer": "Texas Instruments", "value": "LM61460AAN",
+    "description": "Synchronous buck converter 3-36 V, 6 A, VQFN-HR-14 3.5x4 mm (RJR), auto mode, no spread spectrum",
+    "symbol": "octo_power:LM61460", "footprint": "octo_power:Texas_RJR0014A_VQFN-HR-14_3.5x4mm",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/lm61460.pdf",
+    "note": "jlc.py 2026-12-02: Extended, stock 2461, VQFN-14-HR(3.5x4). No exposed pad."
+  },
+  "pwr_buck_tps62933f": {
+    "mpn": "TPS62933FDRLR", "lcsc": "C5219272", "manufacturer": "Texas Instruments", "value": "TPS62933F",
+    "description": "Synchronous buck converter 3.8-30 V, 3 A, forced CCM, SOT-583 (DRL)",
+    "symbol": "octo_power:TPS62933F", "footprint": "Package_TO_SOT_SMD:SOT-583-8",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+    "note": "jlc.py 2026-12-02: Extended, stock 2209, SOT-583."
+  },
+  "pwr_ldo_tlv75733": {
+    "mpn": "TLV75733PDRVR", "lcsc": "C2868428", "manufacturer": "Texas Instruments", "value": "TLV75733P",
+    "description": "LDO 3.3 V 1 A, WSON-6 2x2 mm (DRV), thermal pad = pin 7",
+    "symbol": "octo_power:TLV75733PDRV_NCGND",
+    "footprint": "octo_power:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_TI-DRV_MaskedStreet",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
+    "note": "jlc.py 2026-12-02: Extended, stock 2806, WSON-6(2x2)."
+  },
+  "pwr_ldo_tlv76750": {
+    "mpn": "TLV76750DRVR", "lcsc": "C2872569", "manufacturer": "Texas Instruments", "value": "TLV76750",
+    "description": "LDO 5.0 V fixed 1 A, 16 V input, WSON-6 2x2 mm (DRV), thermal pad = pin 7",
+    "symbol": "octo_power:TLV76750DRV",
+    "footprint": "octo_power:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_TI-DRV_MaskedStreet",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tlv767.pdf",
+    "note": "jlc.py 2026-12-02: Extended, stock 3363, WSON-6(2x2)."
+  },
+
+  "pwr_l_6u8_fxl1350": {
+    "mpn": "FXL1350-6R8-M", "lcsc": "C526016", "manufacturer": "cjiang (Changjiang Microelectronics Tech)", "value": "6.8uH",
+    "description": "Moulded power inductor 6.8 uH 20 %, Isat 12.8 A, Irms 10 A, 18 mohm, 13.45x12.6x5.0 mm",
+    "symbol": "Device:L", "footprint": "Inductor_SMD:L_Changjiang_FXL1350",
+    "note": "jlc.py 2026-12-02: Extended, stock 1409, SMD 13.5x12.6mm. Tightest stock line of this subsystem after the jack."
+  },
+  "pwr_l_10u_fxl0630": {
+    "mpn": "FXL0630-100-M", "lcsc": "C167223", "manufacturer": "cjiang (Changjiang Microelectronics Tech)", "value": "10uH",
+    "description": "Moulded power inductor 10 uH 20 %, Isat 4.9 A, Irms 3.8 A, 68 mohm, 7.0x6.6x3.0 mm",
+    "symbol": "Device:L", "footprint": "Inductor_SMD:L_Changjiang_FXL0630",
+    "note": "jlc.py 2026-12-02: Extended, stock 392927, SMD 7x6.6mm."
+  },
+  "pwr_cmc_acm7060": {
+    "mpn": "ACM7060-701-2PL-TL01", "lcsc": "C78246", "manufacturer": "TDK", "value": "ACM7060-701-2PL",
+    "description": "Common-mode choke for power lines, 700 ohm at 100 MHz, 4 A, 15 mohm per line; windings 1-4 and 2-3",
+    "symbol": "octo_power:CMC_ACM7060", "footprint": "Inductor_SMD:L_CommonModeChoke_TDK_ACM7060",
+    "note": "jlc.py 2026-12-02: Extended, stock 41663, SMD 7x6mm. Rated -40..+85 C."
+  },
+  "pwr_fb_mpz2012": {
+    "mpn": "MPZ2012S221AT000", "lcsc": "C76818", "manufacturer": "TDK", "value": "MPZ2012S221A",
+    "description": "Chip bead 220 ohm at 100 MHz, 3 A, 40 mohm, 0805",
+    "symbol": "Device:FerriteBead", "footprint": "octo_power:L_TDK_MPZ2012_0805",
+    "note": "jlc.py 2026-12-02: Extended, stock 191671, 0805."
+  },
+  "pwr_fb_220r_0603": {
+    "mpn": "BLM18PG221SN1D", "lcsc": "C80165", "manufacturer": "Murata Electronics", "value": "BLM18PG221SN1D",
+    "description": "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 100 mohm, 0603",
+    "symbol": "Device:FerriteBead", "footprint": "Inductor_SMD:L_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Extended, stock 116763, 0603. Same line as rf_fb0603_220r."
+  },
+
+  "pwr_q_aod4185": {
+    "mpn": "AOD4185", "lcsc": "C400894", "manufacturer": "Alpha & Omega Semicon", "value": "AOD4185",
+    "description": "P-channel MOSFET -40 V, 15 mohm at -10 V, TO-252 (DPAK); 1 = G, 2/tab = D, 3 = S",
+    "symbol": "Transistor_FET:Q_PMOS_GDS", "footprint": "octo_power:TO-252-2_AOS_PO-00009",
+    "note": "jlc.py 2026-12-02: Extended, stock 37103, TO-252(DPAK)."
+  },
+  "pwr_tvs_smbj20a": {
+    "mpn": "SMBJ20A", "lcsc": "C151257", "manufacturer": "Littelfuse", "value": "SMBJ20A",
+    "description": "Unidirectional TVS 20 V stand-off, 600 W, DO-214AA (SMB); pin 1 = cathode",
+    "symbol": "Device:D_Zener", "footprint": "Diode_SMD:D_SMB",
+    "note": "jlc.py 2026-12-02: Extended, stock 3186, DO-214AA."
+  },
+  "pwr_zener_12v": {
+    "mpn": "MMSZ5242BT1G", "lcsc": "C82050", "manufacturer": "onsemi", "value": "MMSZ5242B 12V",
+    "description": "Zener diode 12 V 500 mW, SOD-123; pin 1 = cathode",
+    "symbol": "Device:D_Zener", "footprint": "Diode_SMD:D_SOD-123",
+    "note": "jlc.py 2026-12-02: Extended, stock 16664, SOD-123."
+  },
+  "pwr_fuse_3a": {
+    "mpn": "SF-1206S300-2", "lcsc": "C1972473", "manufacturer": "BOURNS", "value": "3A slow",
+    "description": "Chip fuse 3 A slow-blow, 32 V DC, 50 A interrupting, 1206",
+    "symbol": "Device:Fuse", "footprint": "octo_power:Fuse_Bourns_SF-1206S",
+    "note": "jlc.py 2026-12-02: Extended, stock 4816, 1206."
+  },
+  "pwr_led_green": {
+    "mpn": "KT-0805G", "lcsc": "C2297", "manufacturer": "Hubei KENTO Elec", "value": "GREEN",
+    "description": "LED green 0805; symbol pin 1 = cathode, pin 2 = anode",
+    "symbol": "Device:LED", "footprint": "LED_SMD:LED_0805_2012Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 2724248, 0805."
+  },
+
+  "pwr_jack_pj102ah": {
+    "mpn": "PJ-102AH", "lcsc": "C3096093", "manufacturer": "CUI", "value": "PJ-102AH",
+    "description": "DC power jack 5.5 mm, 2.0 mm centre pin, right angle, through-hole, 24 V 5 A; 1 = centre pin, 2 = sleeve, 3 = sleeve switch",
+    "symbol": "octo_power:PJ-102AH", "footprint": "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal",
+    "note": "jlc.py 2026-12-02: Extended, stock 1206, Plugin. Tightest stock line of this subsystem."
+  },
+  "pwr_conn_xh2": {
+    "mpn": "B2B-XH-A(LF)(SN)", "lcsc": "C158012", "manufacturer": "JST", "value": "FAN 12V",
+    "description": "JST XH 2-pin shrouded header, 2.5 mm pitch, through-hole, top entry",
+    "symbol": "Connector_Generic:Conn_01x02", "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+    "note": "jlc.py 2026-12-02: Extended, stock 384620, Plugin P=2.5mm."
+  },
+
+  "pwr_c_220u_35v": {
+    "mpn": "VZH221M1VTR-0810", "lcsc": "C134820", "manufacturer": "Lelon", "value": "220u 35V",
+    "description": "Aluminium electrolytic 220 uF 35 V, 8x10 mm SMD, 0.17 ohm at 100 kHz, 450 mA rms, 5000 h at 105 C; pin 1 = +",
+    "symbol": "Device:C_Polarized", "footprint": "Capacitor_SMD:CP_Elec_8x10",
+    "note": "jlc.py 2026-12-02: Extended, stock 20015, SMD D8xL10mm."
+  },
+  "pwr_c_10u_50v_1210": {
+    "mpn": "CL32B106KBJNNNE", "lcsc": "C138687", "manufacturer": "Samsung Electro-Mechanics", "value": "10u 50V",
+    "description": "MLCC 10 uF 50 V X7R 10 % 1210",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_1210_3225Metric",
+    "note": "jlc.py 2026-12-02: Extended, stock 66254, 1210."
+  },
+  "pwr_c_22u_1206": {
+    "mpn": "CL31A226KAHNNNE", "lcsc": "C12891", "manufacturer": "Samsung Electro-Mechanics", "value": "22u",
+    "description": "MLCC 22 uF 25 V X5R 10 % 1206",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 3374632, 1206."
+  },
+  "pwr_c_10u_0805": {
+    "mpn": "CL21A106KAYNNNE", "lcsc": "C15850", "manufacturer": "Samsung Electro-Mechanics", "value": "10u",
+    "description": "MLCC 10 uF 25 V X5R 10 % 0805",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 5763873, 0805. Same line as tun_c_10u_0805 / rf_c0805_10u."
+  },
+  "pwr_c_1u_50v_0603": {
+    "mpn": "CL10A105KB8NNNC", "lcsc": "C15849", "manufacturer": "Samsung Electro-Mechanics", "value": "1u 50V",
+    "description": "MLCC 1 uF 50 V X5R 10 % 0603",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 15833816, 0603. Same line as usb_c_1u_50v_0603."
+  },
+  "pwr_c_100n_50v_0603": {
+    "mpn": "CC0603KRX7R9BB104", "lcsc": "C14663", "manufacturer": "YAGEO", "value": "100n 50V",
+    "description": "MLCC 100 nF 50 V X7R 10 % 0603",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 36189200, 0603."
+  },
+  "pwr_c_100n": {
+    "mpn": "CL05B104KO5NNNC", "lcsc": "C1525", "manufacturer": "Samsung Electro-Mechanics", "value": "100n",
+    "description": "MLCC 100 nF 16 V X7R 10 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 37101773, 0402. Same line as tun_c_100n / usb_c_100n / rf_c0402_100n."
+  },
+  "pwr_c_1n_50v_0603": {
+    "mpn": "CL10B102KB8NNNC", "lcsc": "C1588", "manufacturer": "Samsung Electro-Mechanics", "value": "1n 50V",
+    "description": "MLCC 1 nF 50 V X7R 10 % 0603",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 7215832, 0603."
+  },
+  "pwr_c_33n_50v_0603": {
+    "mpn": "CL10B333KB8NNNC", "lcsc": "C21117", "manufacturer": "Samsung Electro-Mechanics", "value": "33n 50V",
+    "description": "MLCC 33 nF 50 V X7R 10 % 0603",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 676179, 0603."
+  },
+  "pwr_c_22p": {
+    "mpn": "0402CG220J500NT", "lcsc": "C1555", "manufacturer": "FH (Guangdong Fenghua Advanced Tech)", "value": "22p",
+    "description": "MLCC 22 pF 50 V C0G 5 % 0402",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 1923685, 0402. Feed-forward, tuning element 10-33 pF."
+  },
+  "pwr_c_10p_dnp": {
+    "mpn": "CL05C100JB5NNNC", "lcsc": "C32949", "manufacturer": "Samsung Electro-Mechanics", "value": "10p",
+    "description": "MLCC 10 pF 50 V C0G 5 % 0402 (option, not fitted)",
+    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric", "dnp_default": true,
+    "note": "jlc.py 2026-12-02: Basic, stock 1352353, 0402. Same line as rf_c0402_10p."
+  },
+
+  "pwr_r_0r": {
+    "mpn": "0402WGF0000TCE", "lcsc": "C17168", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "0R",
+    "description": "Resistor 0 ohm 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 11462953, 0402."
+  },
+  "pwr_r_10r": {
+    "mpn": "0402WGF100JTCE", "lcsc": "C25077", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "10R",
+    "description": "Resistor 10 ohm 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 2804234, 0402."
+  },
+  "pwr_r_1k": {
+    "mpn": "0402WGF1001TCE", "lcsc": "C11702", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "1k",
+    "description": "Resistor 1 k 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 26533575, 0402."
+  },
+  "pwr_r_10k": {
+    "mpn": "0402WGF1002TCE", "lcsc": "C25744", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "10k",
+    "description": "Resistor 10 k 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 28390483, 0402."
+  },
+  "pwr_r_20k": {
+    "mpn": "0402WGF2002TCE", "lcsc": "C25765", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "20k",
+    "description": "Resistor 20 k 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 2994849, 0402."
+  },
+  "pwr_r_33k": {
+    "mpn": "0402WGF3302TCE", "lcsc": "C25779", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "33k",
+    "description": "Resistor 33 k 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 1853551, 0402."
+  },
+  "pwr_r_62k": {
+    "mpn": "0402WGF6202TCE", "lcsc": "C37825", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "62k",
+    "description": "Resistor 62 k 1 % 0402 (BUCK2 feedback, ruling P2)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Extended (not preferred), stock 369484, 0402. No Basic or Preferred 62 k 0402 1 % was returned by the query."
+  },
+  "pwr_r_100k": {
+    "mpn": "0402WGF1003TCE", "lcsc": "C25741", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "100k",
+    "description": "Resistor 100 k 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 10425450, 0402."
+  },
+  "pwr_r_510k": {
+    "mpn": "0402WGF5103TCE", "lcsc": "C11616", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "510k",
+    "description": "Resistor 510 k 1 % 0402",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02: Preferred Extended, stock 849416, 0402."
+  },
+  "pwr_r_100r_0603": {
+    "mpn": "0603WAF1000T5E", "lcsc": "C22775", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "100R",
+    "description": "Resistor 100 ohm 1 % 0603 (RBOOT slew-rate resistor)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 12186720, 0603."
+  },
+  "pwr_r_4k7_0603": {
+    "mpn": "0603WAF4701T5E", "lcsc": "C23162", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "4k7",
+    "description": "Resistor 4.7 k 1 % 0603 100 mW (LED series resistor, 62 mW at 20 V)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "note": "jlc.py 2026-12-02: Basic, stock 16849389, 0603."
+  },
+
+  "pwr_tp_1mm5": {
+    "mpn": "", "lcsc": "", "value": "TP", "bom": false,
+    "description": "Test point, bare 1.5 mm pad, top side (docs/research/04_power.md section 8 item 10)",
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+  },
+  "pwr_tp_1mm0": {
+    "mpn": "", "lcsc": "", "value": "TP", "bom": false,
+    "description": "Test point, bare 1.0 mm pad, top side (small pad for the switch node)",
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+  },
+  "pwr_tp_loop_rh5019": {
+    "mpn": "RH-5019", "lcsc": "C5199800", "manufacturer": "ronghe", "value": "GND loop",
+    "description": "SMD loop test point 3.81x2.03 mm foot, 2.29 mm high, for a scope ground clip",
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Keystone_5019_Miniature",
+    "note": "jlc.py 2026-12-02: Extended, stock 80514."
+  },
+  "pwr_hole_m3": {
+    "mpn": "", "lcsc": "", "value": "M3", "bom": false,
+    "description": "Mounting hole M3, plated 3.2 mm, pad 6.0 mm on all layers, connected directly to GND",
+    "symbol": "Mechanical:MountingHole_Pad", "footprint": "octo_power:MountingHole_3.2mm_M3_Pad6.0mm"
+  },
+  "pwr_fiducial": {
+    "mpn": "", "lcsc": "", "value": "FID", "bom": false,
+    "description": "Global fiducial, 1 mm bare copper, 2 mm mask opening, top side",
+    "symbol": "Mechanical:Fiducial", "footprint": "Fiducial:Fiducial_1mm_Mask2mm"
+  }
+}

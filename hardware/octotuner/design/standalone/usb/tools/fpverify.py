@@ -5,7 +5,7 @@
 
  1. builds a 4-layer test board with the three octo_usb footprints (hub QFN with its nine exposed-pad vias placed
     from the EP_VIAS field, USB-C receptacle with the board edge where the drawing puts it, common-mode choke),
-    board settings of docs/research/05_jlcpcb_dfm.md (mask expansion 0.025, web 0.10);
+    a filled GND plane on L2, board settings of docs/research/05_jlcpcb_dfm.md (mask expansion 0.025, web 0.10);
  2. runs kicad-cli DRC with the binding rule file (section 3.3 of spec 05, copied verbatim into <workdir>);
  3. plots F.Cu / F.Mask / F.Paste Gerbers and measures in the Gerber data: mask windows, street width, paste
     apertures and coverage on the hub exposed pad, mask cover of the via pads;
@@ -104,6 +104,20 @@ def build_board(path):
                 v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
                 v.SetNet(net(b, 'GND'))
                 b.Add(v)
+    # L2 = unbroken ground plane, as on the real board (ARCHITECTURE M1): the nine exposed-pad vias and the four
+    # shell slots of the connector land in it, so DRC also checks their hole clearances against a real pour.
+    z = pcbnew.ZONE(b)
+    z.SetLayer(pcbnew.In1_Cu)
+    z.SetNet(net(b, 'GND'))
+    z.SetAssignedPriority(0)
+    z.SetLocalClearance(MM(0.15))
+    z.SetMinThickness(MM(0.15))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    ol = z.Outline()
+    ol.NewOutline()
+    for (zx, zy) in ((0.5, 0.5), (54.5, 0.5), (54.5, H - 0.5), (0.5, H - 0.5)):
+        ol.Append(MM(zx), MM(zy))
+    b.Add(z)
     for (x0, y0, x1, y1) in ((0, 0, 55, 0), (55, 0, 55, H), (55, H, 0, H), (0, H, 0, 0)):
         s = pcbnew.PCB_SHAPE(b)
         s.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -112,6 +126,9 @@ def build_board(path):
         s.SetLayer(pcbnew.Edge_Cuts)
         s.SetWidth(MM(0.1))
         b.Add(s)
+    pcbnew.SaveBoard(str(path), b)
+    b = pcbnew.LoadBoard(str(path))               # ZONE_FILLER crashes on a board that was never loaded from disk
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     pcbnew.SaveBoard(str(path), b)
     return pos
 
@@ -177,19 +194,24 @@ def main():
     for (sev, typ), vs in sorted(kinds.items()):
         print(f'  DRC {sev}: {typ} x{len(vs)}  e.g. {vs[0]["description"]}: '
               f'{"; ".join(i["description"] for i in vs[0]["items"])[:170]}')
-    # Artefacts of the bare test board, not of the footprints: no library table next to the board (lib_footprint_*),
-    # no ground planes on the inner / bottom layers (each EP via touches copper on F.Cu only: via_dangling).
-    artefact = {'lib_footprint_issues', 'lib_footprint_mismatch', 'via_dangling'}
+    # Artefact of the bare test board, not of the footprints: no library table next to the board (lib_footprint_*).
+    artefact = {'lib_footprint_issues', 'lib_footprint_mismatch'}
     real = [v for v in viol if v['type'] not in artefact]
     check(not real, f'DRC with the binding rule file: {len(viol)} violation(s), {len(real)} that are not test-board '
                     f'artefacts ({", ".join(sorted(artefact))})')
     for v in real:
         print(f'      {v["severity"]} {v["type"]}: {v["description"]}: {"; ".join(i["description"] for i in v["items"])[:200]}')
     un = d.get('unconnected_items', [])
-    # the double pads of the USB-C footprint and the four shell pads are joined by tracks / planes on the real board
-    un_real = [u for u in un if not all('X3' in i['description'] for i in u['items'])]
-    check(not un_real, f'unconnected items: {len(un)}, of which {len(un) - len(un_real)} are same-net pads of the USB-C '
-                       f'footprint that the bare test board does not wire (GND / VBUS / D+ / D- pairs, shell)')
+    # The SMD contact lands of the USB-C footprint (A1/B12, B1/A12 to the plane; the VBUS, D+ and D- pairs to each
+    # other) are joined by tracks on the real board; the test board has no tracks.  Everything with a hole (nine
+    # EP vias, four shell slots) must be connected through the L2 plane.
+    un_real = [u for u in un if not all('X3' in i['description'] for i in u['items'])
+               or all('PTH' in i['description'] for i in u['items'])]
+    for u in un:
+        print('      unconnected: ' + ' <-> '.join(i['description'] for i in u['items']))
+    check(not un_real, f'unconnected items: {len(un)}, of which {len(un) - len(un_real)} are SMD contact lands of the '
+                       f'USB-C footprint that the track-less test board does not wire (GND lands to the shell / plane, '
+                       f'VBUS, D+ and D- pairs); vias and shell slots are all connected through the L2 plane')
 
     # ---- Gerbers ---------------------------------------------------------------------------
     gdir = work / 'gerber'

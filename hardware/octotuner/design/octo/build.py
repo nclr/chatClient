@@ -161,6 +161,8 @@ def main(argv=None):
                 print(f'gen: wrote {len(files)} files to {design.out_dir} '
                       f'({len(em.flat.comps)} components, {len(em.flat.nets)} nets, '
                       f'{len(design.instances())} sheet instances)')
+                for w in dict.fromkeys(em.warnings):
+                    print(f'  gen warning: {w}')
                 for name in sorted(n for n, pins in em.flat.nets.items() if len(pins) == 1):
                     (ref, pin), = em.flat.nets[name]
                     print(f'  gen warning: net {name} has a single pin ({ref}.{pin}) - typo? '

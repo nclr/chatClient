@@ -1,0 +1,98 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "12ec2cb9-eade-5bac-b6da-93597fe30f71")
+	(paper "A3")
+	(title_block
+		(title "OctoTuner power subsystem - standalone build")
+		(date "2026-12-02")
+		(rev "A")
+		(company "")
+		(comment 1 "Sheet file power_standalone.kicad_sch")
+		(comment 2 "Generated from design/ by octo.build - do not edit by hand")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 15.24 15.24)
+		(end 71.12 50.8)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "6ee54a25-151f-579b-b644-705defc3da6e")
+	)
+	(text "Power sheet under test"
+		(exclude_from_sim no)
+		(at 16.51 16.51 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0a197e22-221e-56b1-b0bc-58e805c1e98e")
+	)
+	(text "The real root is design/octotuner.py."
+		(exclude_from_sim no)
+		(at 17.78 43.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "2c897a8f-dfe8-5c2d-945c-3ac6cef1fc4d")
+	)
+	(sheet
+		(at 17.78 27.94)
+		(size 30.48 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "3d4bff81-255c-533f-9c3b-d48c9e918753")
+		(property "Sheetname" "Power"
+			(at 17.78 27.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 17.78 36.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "power_standalone"
+				(path "/12ec2cb9-eade-5bac-b6da-93597fe30f71"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

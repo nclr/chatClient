@@ -49,12 +49,13 @@ def n(name):
 
 def build(design):
     """Create the cell sheet in ``design`` and return it (the root instantiates it)."""
-    sh = design.sheet('tuner_cell', 'Tuner cell: R860 + RTL2832U + 28.8 MHz crystal + 3.3 V LDO (x8)', paper='A2')
+    sh = design.sheet('tuner_cell', 'Tuner cell (x8): R860 + RTL2832U + LDO', paper='A2')
     design.add_globals(*[n(x) for x in NETS])
     sh.port('RF_IN', 'input', side='left')            # 75 ohm, DC-blocked inside the cell by C1
     sh.port('USB_DP', 'bidirectional', side='right')
     sh.port('USB_DM', 'bidirectional', side='right')
-    sh.port('PWR_EN', 'input', side='left')           # hub PRTPWR via the USB sheet's RC; high = cell on
+    sh.port('PWR_EN', 'input', side='right')          # hub PRTPWR via the USB sheet's RC; high = cell on
+    #                                                   (drawn on the USB side of the cell symbol: it comes from the hub)
     GND, VMID = 'GND', 'VMID'
     V33, VTUN, VRTL, VADC = n('+3V3'), n('+3V3_TUN'), n('+3V3_RTL'), n('+3V3_ADC')
     V12, V12A, V12P, V12U = n('+1V2'), n('+1V2_ADC'), n('+1V2_PLL'), n('+1V2_USB')

@@ -12,14 +12,18 @@ hardware/octotuner/
   design/
     README.md            this file
     octo/                the toolchain (model, emitter, checks, build CLI)
-    octotuner.py         top level: root sheet, global nets, hierarchy (default design)
+    octotuner.py         top level: project, global nets, hierarchy, integration checks (default design)
     parts/*.json         parts catalogue, one file per subsystem, merged at load
     sheets/<name>.py     one module per schematic sheet, entry point build(design)
+    sheets/root.py       the drawing of the root sheet (block diagram, notes) and the interface table
+    tools/               whole-board checks: netlist_check.py, bom_verify.py (section 10)
+    standalone/          each subsystem alone on a private root, with the author's verification tools
     demo/                self-contained proof design (not the real circuit)
   lib/                   project libraries: octo_tuner, octo_rf, octo_usb, octo_power
                          (.kicad_sym + .pretty), octo_pwr.kicad_sym (generated)
   kicad/                 GENERATED: octotuner.kicad_pro, *.kicad_sch, sym-lib-table, fp-lib-table
-    out/                 GENERATED: netlist, ERC report, BOM, PDF
+    out/                 GENERATED: netlist, ERC report, BOM, DNP list, schematic PDF, netlist check report,
+                         catalogue answers used by the BOM verification
 ```
 
 ## 1. Quick start
@@ -39,9 +43,9 @@ non-zero if any step fails. Always run from `design/`.
 | `erc` | `kicad-cli sch erc`, JSON report, every violation printed; exit 1 on errors (`--strict`: also on warnings) | `kicad/out/<name>_erc.json` |
 | `netlist` | `kicad-cli sch export netlist` | `kicad/out/<name>.net` |
 | `parity` | compare the Python model with that netlist: components (value, footprint, LCSC, MPN, DNP, sheet), every net by name, every pin, every no-connect | pass/fail |
-| `fpcheck` | every footprint resolves to a real `.kicad_mod` (loaded with pcbnew) and has a pad for every symbol pin number; pads without a pin are warned | pass/fail |
-| `bom` | JLCPCB BOM `Comment,Designator,Footprint,JLCPCB Part #`; DNP parts in a separate file; fails if a fitted part has no C-number or one C-number is used with two values/footprints | `kicad/out/<name>_bom.csv`, `_dnp.csv` |
-| `pdf` | `kicad-cli sch export pdf` (all sheets) | `kicad/out/<name>.pdf` |
+| `fpcheck` | every footprint resolves to a real `.kicad_mod` (loaded with pcbnew) and has a pad for every symbol pin number; pads without a pin are warned; a footprint name that exists in two project libraries must have identical pads and copper / mask / paste graphics in both | pass/fail |
+| `bom` | JLCPCB BOM `Comment,Designator,Footprint,JLCPCB Part #`; DNP parts in a separate file; fails if a fitted part has no C-number, if one C-number is used with two values/footprints or with two MPN fields; warns if one value + footprint is ordered under two C-numbers | `kicad/out/<name>_bom.csv`, `_dnp.csv` |
+| `pdf` | `kicad-cli sch export pdf` (all sheets) | `kicad/out/<name>_schematic.pdf` |
 
 Helper commands (not part of `all`):
 
@@ -63,16 +67,22 @@ python3 -m octo.build pintype octo_usb:XYZ 1,3=input 4=output 2,5=power_in
 Module names are fixed by `design/octotuner.py`; a module that does not exist yet is skipped
 with a note on the root sheet, so subsystems can be brought up independently:
 
-| module | sheet instance | reference numbers | ports |
+| module | sheet instance (page order) | reference numbers | ports |
 |---|---|---|---|
-| `sheets/power.py` | `Power` | 400-499 | none (global nets only) |
-| `sheets/usb.py` | `USB` | 300-399 | none |
-| `sheets/rf_frontend.py` | `RF` | 1-99 | none |
+| `sheets/rf_frontend.py` | `RF` | 1-99 | none (global nets only) |
 | `sheets/tuner_cell.py` | `T1`..`T8` (one file, 8 instances) | write 1-99; instance k adds 1000+100*k | `RF_IN`, `USB_DP`, `USB_DM`, `PWR_EN` |
+| `sheets/usb.py` | `USB` (+ `Root`, `LeafA`, `LeafB`) | 300-399 | none |
+| `sheets/power.py` | `Power` (+ `RF5V`, `Mech`) | 400-499 | none |
 
-`octotuner.py` rejects references outside these ranges. If a subsystem needs a second page,
-create a second sheet in your module and add it as a child of your first sheet with
-`first.add(second, 'Name')`.
+`octotuner.py` rejects references outside these ranges, on the subsystem's first page and on its
+child pages. If a subsystem needs a second page, create a second sheet in your module and add it
+as a child of your first sheet with `first.add(second, 'Name')`.
+
+The root sheet itself is drawn by `sheets/root.py`: a block diagram in which the boxes are the
+real sheet symbols, and three notes (first-article gates, nets that cross sheets, sheet index).
+`sheets/root.py` also holds `INTERFACE`, the list of nets that may cross a sheet boundary with the
+sheets allowed on each; `octotuner.py` compares the flattened design with it on every build
+(section 10).
 
 Global nets already declared by `octotuner.py` (ARCHITECTURE.md section 4):
 
@@ -96,7 +106,7 @@ from octo import Design, NC, ModelError
 
 | call | meaning |
 |---|---|
-| `Design(name, title, *, out_dir, lib_dir, parts_dirs, rev='A', date='', company='', power=('GND',), globals=())` | a project; `design.root` is the root sheet |
+| `Design(name, title, *, out_dir, lib_dir, parts_dirs, rev='A', date='', company='', description='', power=('GND',), globals=())` | a project; `design.root` is the root sheet. `title` is the title-block title of the root page (other pages: `title - sheet title`), `description` is printed as a comment line in every title block |
 | `design.sheet(name, title=None, paper='A3')` | new sheet = one file `<name>.kicad_sch`; name is lower-case `[a-z0-9_]`; paper `A4 A3 A2 A1` |
 | `design.add_power(*nets)` | declare global power nets. Stock symbol `power:<net>` is used when it exists, otherwise a symbol is generated into `lib/octo_pwr.kicad_sym` (ground style for names starting GND/AGND/DGND/PGND/VSS, arrow style otherwise) |
 | `design.add_globals(*nets)` | declare global signal nets (global labels) |
@@ -110,7 +120,8 @@ from octo import Design, NC, ModelError
 | `sh.part(ref, key, value=None, *, footprint=None, dnp=None, fields=None, block=None, orient=None, rot=0)` | add a part. `ref` like `U1`, `R12`; `key` is a catalogue key; `value`, `footprint`, `dnp` override the catalogue; `fields` adds symbol fields; returns the `Part` |
 | `sh.two(ref, key, net1, net2, value=None, **kw)` | two-pin shortcut: pin 1 to `net1`, pin 2 to `net2` |
 | `sh.port(name, direction='passive', side=None)` | hierarchical port (hierarchical label here, sheet pin on the parent). direction: `input output bidirectional tri_state passive`; side `left`/`right` on the sheet symbol |
-| `sh.add(child, name, ref_offset=0, ports=None, block=None)` | instantiate sheet `child` as sheet symbol `name`; `ports` maps every child port to a net of this sheet (or `NC`); `ref_offset` is added to every reference number inside the child for this instance |
+| `sh.add(child, name, ref_offset=0, ports=None, block=None, at=None, size=None)` | instantiate sheet `child` as sheet symbol `name`; `ports` maps every child port to a net of this sheet (or `NC`); `ref_offset` is added to every reference number inside the child for this instance; `at=(drawing, x, y)` puts the symbol at an explicit place inside a drawing (below), `size=(w, h)` is a minimum symbol size |
+| `sh.drawing(width, height, block=None)` | an area of explicitly positioned graphics for a block diagram, returned as a `Drawing`: `d.box(x, y, w, h, dash=False)`, `d.line(*points, head=False, tail=False, dash=False, width=0.25)`, `d.arrow(*points, both=False)`, `d.text(x, y, text, size=1.27, bold=False, justify='left')`. Millimetres from the top-left corner of the area. Graphics have no electrical meaning; sheet symbols placed with `at=` are real, their position and size must be multiples of 2.54 mm |
 | `sh.pwr_flag(net, block=None)` | PWR_FLAG on a net that ERC cannot see a source for (connector-fed rail, rail behind a ferrite bead) |
 | `sh.note(text, block=None, size=1.5)` | free text inside a block (`\n` for lines) |
 | `sh.kind(net)` | `'power' | 'global' | 'port' | 'local'` |
@@ -159,7 +170,11 @@ variables. Not allowed on the root sheet.
   wrap to a new row (`new_row=True` forces it). If a block does not fit the page `gen` stops with a
   message: split the block or sheet, change `col_height`, or use `paper='A2'`.
 - Multi-pin parts: upright, a label on every pin, reference and value at the top-left corner. All
-  units of a multi-unit symbol are placed one after the other.
+  units of a multi-unit symbol are placed one after the other. A local label is drawn above its
+  wire; if the pin one grid step above carries a framed label (global, hierarchical) or a power
+  symbol, the stub of the local label is lengthened so that its text starts beyond that label.
+- Title block: a page title longer than about 56 characters, or a design description longer than
+  about 84, overflows KiCad's default title block; `gen` prints a warning.
 - Two-pin in-line parts (R, C, L, D, ferrite ...): horizontal row `NET1 -[part]- NET2`, pin 1 on
   the left. If one net is a ground-style power net and the other a rail-style power net (a
   decoupling capacitor) the part is drawn vertically and consecutive ones form a row
@@ -409,8 +424,6 @@ variable afterwards.
 - Text widths are estimated (1.15 mm per character at 1.27 mm); very long values or net names
   only make the spacing looser. Pins closer than 2.54 mm on the top or bottom of a symbol get
   overlapping vertical labels.
-- On 2.54 mm pin pitch a hierarchical or global label directly above a local label nearly touch
-  (legible, same as any hand-drawn KiCad sheet at that pitch).
 - A global label containing `${SHEETNAME}` is plotted by KiCad with a frame sized for the
   unexpanded prefix, so the text overhangs the frame slightly. Cosmetic; the net name is right.
 - The root sheet cannot have ports. Power nets cannot contain `${SHEETNAME}`.
@@ -424,3 +437,31 @@ variable afterwards.
   from the KiCad GUI (KiCad will re-format them; the next `gen` overwrites them again).
 - KiCad itself creates a global `fp-lib-table` in the user's KiCad configuration directory the
   first time `kicad-cli sch erc` runs. The tool does not write outside `hardware/octotuner/`.
+- Arrow heads of `Drawing` lines are plotted as outlines by `kicad-cli` (hollow), not filled.
+
+## 10. Whole-board integration checks
+
+Made by `octotuner.py` on every build, before anything is written (a failure stops `gen`):
+
+- reference ranges of every subsystem including its child pages;
+- `sheets/root.py INTERFACE`: each net that crosses a sheet boundary is used by exactly the listed
+  top-level sheets (RF_Tk: RF and Tk; USB_Tk_P/N and PWR_EN_k: USB and Tk; VMID: Power and the
+  cells; +3V3: Power and USB; +5V_RF: Power and RF; VIN_JACK, VIN_PROT, VBUS_UP: one sheet); every
+  other global net is a cell net `NAME_Tk` used only inside cell k;
+- every reference designator quoted in the texts of the root sheet exists.
+
+Run after `netlist`, on the file KiCad exported (they do not read the Python model):
+
+```
+python3 tools/netlist_check.py --report ../kicad/out/octotuner_netcheck.txt   # add --list for all 2-pin nets
+python3 tools/bom_verify.py            # live JLCPCB catalogue; --offline rebuilds the report from the cache
+```
+
+- `tools/netlist_check.py`: every IC supply pin on the intended rail and each rail with a DC path
+  to its regulator; only flagged, listed pins left open; every two-pin net classified; the four
+  ports of each cell on the expected partner pins; USB D+/D- from J301 to each RTL2832U with
+  polarity; each RF_Tk from one star resistor to one cell; reference ranges, fields, DNP list,
+  eight identical cells. Exit code 1 on any failure.
+- `tools/bom_verify.py`: one catalogue query per C-number, MPN and package comparison, library
+  class, stock, cost, search for Basic alternatives; writes `docs/BOM_VERIFICATION.md` and
+  `kicad/out/octotuner_jlc.json`. Exit code 1 on a mismatch or an unreviewed Basic candidate.

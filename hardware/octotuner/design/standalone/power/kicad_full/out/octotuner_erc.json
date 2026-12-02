@@ -1,0 +1,99 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-02T00:39:05+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f",
+            "violations": []
+        },
+        {
+            "path": "/Power/RF5V/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f/fb315fd7-f4d9-55fb-99f6-aafb1c4088ce",
+            "violations": []
+        },
+        {
+            "path": "/Power/Mech/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f/f412ad14-b905-5689-9436-2bfd10b1ab3e",
+            "violations": []
+        },
+        {
+            "path": "/USB/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/fd339d50-33d5-5981-a7e3-e67cbef57005",
+            "violations": []
+        },
+        {
+            "path": "/USB/Root/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/fd339d50-33d5-5981-a7e3-e67cbef57005/8d25e185-2608-5693-a8df-052598cf4d2e",
+            "violations": []
+        },
+        {
+            "path": "/USB/LeafA/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/fd339d50-33d5-5981-a7e3-e67cbef57005/d3e0fcb9-2c47-5e0a-af0f-39118cc24cc9",
+            "violations": []
+        },
+        {
+            "path": "/USB/LeafB/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/fd339d50-33d5-5981-a7e3-e67cbef57005/aae2d2dd-2b94-5f8e-afc1-22f8a8de7e63",
+            "violations": []
+        },
+        {
+            "path": "/RF/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379",
+            "violations": []
+        },
+        {
+            "path": "/T1/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/5ef549fc-58b2-5449-9ab7-635acc03b82c",
+            "violations": []
+        },
+        {
+            "path": "/T2/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/fd090748-ccd9-56cb-87a8-f49f6c288099",
+            "violations": []
+        },
+        {
+            "path": "/T3/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/96c3b58a-9bf6-5781-aa92-b0d6c329e4d3",
+            "violations": []
+        },
+        {
+            "path": "/T4/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/284e87d9-2217-5f03-b4ea-f53228b58b55",
+            "violations": []
+        },
+        {
+            "path": "/T5/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/88bf225e-d243-57ba-a0ca-420c514a2661",
+            "violations": []
+        },
+        {
+            "path": "/T6/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/ba152f5d-b1fd-5388-824e-ba9f16fb0469",
+            "violations": []
+        },
+        {
+            "path": "/T7/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/8274a29e-f68e-57ed-87b2-2271c98e67a7",
+            "violations": []
+        },
+        {
+            "path": "/T8/",
+            "uuid_path": "/53abd6f1-1b6d-50b6-ac80-655528270ad7/fee2646a-885d-5815-9e43-60a4b658dc55",
+            "violations": []
+        }
+    ],
+    "source": "octotuner.kicad_sch"
+}

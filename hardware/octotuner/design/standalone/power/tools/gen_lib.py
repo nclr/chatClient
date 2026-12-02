@@ -22,12 +22,13 @@ Every number is traceable (files in docs/datasheets/):
   DS-767   TLV767_C2872569.pdf            Fig. 5-2 / Table 5-1 (p.3-4), DRV0006A p.37-39 (same drawing 4222173/B)
   DS-CMC   TDK_ACM7060-701-2PL_C78246.pdf p.3 (shape, land pattern, circuit diagram)
   DS-JACK  CUI_PJ-102AH_C3096093.pdf      p.2 (mechanical drawing, PCB layout, schematic)
-  AOS-PO   aosmd.com packaging document PO-00009 rev W "TO252 PACKAGE OUTLINE" (recommended land pattern;
-           fetched 2026-12-01, not stored: the AOD4185 datasheet AOD4185_C400894.pdf has no package drawing)
+  AOS-PO   AOS_TO252_PO-00009W.pdf        aosmd.com packaging document PO-00009 rev W "TO252 PACKAGE OUTLINE"
+                                          (recommended land pattern; AOD4185_C400894.pdf has no package drawing)
   DS-FUSE  Bourns_SF-1206S300-2_C1972473.pdf p.2 (product dimensions, recommended pad layout)
   DS-MPZ   TDK_MPZ2012S221AT000_C76818.pdf   p.3 (shape, recommended land pattern)
   DFM      docs/research/05_jlcpcb_dfm.md 3.5 / 3.6 (exposed pads), 6.2 (M3 holes)
-The comparison tables are in docs/footprints/power.md; tools/fpdump.py reads the generated files back.
+The comparison tables are in docs/footprints/power.md; tools/fpdump.py reads the generated files back and
+tools/fpverify.py checks them (and the stock footprints used) against the datasheet figures.
 
 Exposed-pad policy (DFM 3.6) for the two WSON LDOs: identical construction (and identical footprint name
 and geometry) to the tuner cell's regulator footprint in lib/octo_tuner.pretty - full-size copper land

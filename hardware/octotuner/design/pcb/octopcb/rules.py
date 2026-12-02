@@ -1,0 +1,300 @@
+"""Board setup, net classes and rule file of the OctoTuner board.
+
+Sources (binding): docs/research/05_jlcpcb_dfm.md section 3.1 (stack-up, constraints, mask/paste, zones),
+3.2 (net classes), 3.3 (custom rules, copied verbatim into <board>.kicad_dru), 3.5 (via sizes);
+docs/ARCHITECTURE.md M2 (RF50 = 0.35 mm), S10 (patterns of the RF sheet), 7.1 (layout vias 0.45/0.20,
+power vias 0.60/0.30).
+
+Nothing here is tunable by a block author: change the spec first.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+HW = Path(__file__).resolve().parents[3]                     # .../hardware/octotuner
+DESIGN = HW / 'design'
+KICAD = HW / 'kicad'
+LIB = HW / 'lib'
+SPEC05 = HW / 'docs' / 'research' / '05_jlcpcb_dfm.md'
+NETLIST = KICAD / 'out' / 'octotuner.net'
+PROJECT = 'octotuner'
+STOCK_FP = Path('/usr/share/kicad/footprints')
+
+# ------------------------------------------------------------------ layers
+CU = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')                    # L1 .. L4
+L1, L2, L3, L4 = CU
+
+# ------------------------------------------------------------------ stack-up (spec 05 section 3.1)
+# (layer name, type, thickness mm, material, epsilon_r, loss tangent)
+STACKUP = [
+    ('F.SilkS', 'Top Silk Screen', None, None, None, None),
+    ('F.Paste', 'Top Solder Paste', None, None, None, None),
+    ('F.Mask', 'Top Solder Mask', 0.015, 'LPI', 3.8, 0),
+    ('F.Cu', 'copper', 0.035, None, None, None),
+    ('dielectric 1', 'prepreg', 0.2104, '7628', 4.4, 0.02),
+    ('In1.Cu', 'copper', 0.0152, None, None, None),
+    ('dielectric 2', 'core', 1.0346, 'FR4', 4.6, 0.02),
+    ('In2.Cu', 'copper', 0.0152, None, None, None),
+    ('dielectric 3', 'prepreg', 0.2104, '7628', 4.4, 0.02),
+    ('B.Cu', 'copper', 0.035, None, None, None),
+    ('B.Mask', 'Bottom Solder Mask', 0.015, 'LPI', 3.8, 0),
+    ('B.Paste', 'Bottom Solder Paste', None, None, None, None),
+    ('B.SilkS', 'Bottom Silk Screen', None, None, None, None),
+]
+BOARD_THICKNESS = round(sum(t for _, _, t, _, _, _ in STACKUP if t), 4)      # 1.586 mm with mask
+COPPER_FINISH = 'ENIG'
+MASK_EXPANSION = 0.025          # per side
+MASK_MIN_WEB = 0.10
+PASTE_CLEARANCE = 0.0
+PASTE_RATIO = 0.0
+
+# ------------------------------------------------------------------ constraints (spec 05 section 3.1)
+RULES = {
+    'max_error': 0.005,
+    'min_clearance': 0.1,
+    'min_connection': 0.1,
+    'min_copper_edge_clearance': 0.3,
+    'min_groove_width': 1.0,
+    'min_hole_clearance': 0.2,
+    'min_hole_to_hole': 0.2,
+    'min_microvia_diameter': 0.2,
+    'min_microvia_drill': 0.1,
+    'min_resolved_spokes': 2,
+    'min_silk_clearance': 0.15,
+    'min_text_height': 1.0,
+    'min_text_thickness': 0.15,
+    'min_through_hole_diameter': 0.2,
+    'min_track_width': 0.1,
+    'min_via_annular_width': 0.125,
+    'min_via_diameter': 0.45,
+    'solder_mask_to_copper_clearance': 0.09,
+    'use_height_for_length_calcs': True,
+}
+
+# zone defaults (spec 05 section 3.1 "Zones")
+ZONE_CLEARANCE = 0.15
+ZONE_MIN_WIDTH = 0.15
+THERMAL_GAP = 0.25
+THERMAL_SPOKE = 0.40
+
+# ------------------------------------------------------------------ via sizes (pad, drill) mm
+VIA = (0.45, 0.20)              # layout default: dense areas, QFN escape, exposed pads, fences (ARCH 7.1)
+VIA_POWER = (0.60, 0.30)        # power vias (ARCH 7.1)
+VIA_BIG = (0.80, 0.40)          # VMID / VIN several in parallel (spec 05 3.5)
+VIA_SIZES = [VIA, VIA_POWER, VIA_BIG]
+TRACK_WIDTHS = [0.14, 0.20, 0.28, 0.30, 0.35, 0.50, 1.00]
+
+# ------------------------------------------------------------------ net classes (spec 05 3.2 + ARCH M2/S10)
+_BASE = {'clearance': 0.15, 'track_width': 0.2, 'via_diameter': 0.6, 'via_drill': 0.3,
+         'microvia_diameter': 0.3, 'microvia_drill': 0.1,
+         'diff_pair_width': 0.2, 'diff_pair_gap': 0.2, 'diff_pair_via_gap': 0.25,
+         'bus_width': 12, 'wire_width': 6, 'line_style': 0,
+         'pcb_color': 'rgba(0, 0, 0, 0.000)', 'schematic_color': 'rgba(0, 0, 0, 0.000)'}
+CLASSES = [
+    dict(_BASE, name='Default', priority=2147483647),
+    dict(_BASE, name='RF75', priority=0, track_width=0.14),
+    dict(_BASE, name='RF50', priority=1, track_width=0.35),
+    dict(_BASE, name='USB90', priority=2, track_width=0.28, diff_pair_width=0.28, diff_pair_gap=0.2),
+    dict(_BASE, name='Power', priority=3, clearance=0.2, track_width=0.5, via_diameter=0.8, via_drill=0.4),
+]
+CLASS = {c['name']: c for c in CLASSES}
+
+# Geometry the layout must use (ARCHITECTURE M2); also what "stats" compares the board against.
+RF75_W = 0.14
+RF75_GND_GAP = 0.40             # rule "RF75 to coplanar ground"
+RF75_OTHER_GAP = 0.60           # rule "RF75 to other nets" (track to track)
+RF75_RF75_GAP = 1.50
+RF50_W = 0.35
+USB_W, USB_GAP = 0.28, 0.20
+USB_NECK_W, USB_NECK_GAP = 0.20, 0.15       # <= 2 mm at IC pins (spec 05 2.3)
+USB_OTHER_GAP = 0.50            # rule "USB90 to other nets" (track to track)
+POWER_MIN_W = 0.30              # rule "Power track width"
+ALLOWED_WIDTHS = {'RF75': {0.14}, 'RF50': {0.35}, 'USB90': {0.28, 0.20}}
+
+# Extra distance a ROUTER track keeps from a track of these classes (track-to-track custom rules).
+TRACK_TO_TRACK = {'RF75': RF75_OTHER_GAP, 'USB90': USB_OTHER_GAP}
+# No-via corridor around controlled-impedance tracks (keeps anti-pads out of their L2 reference).
+NO_VIA_MARGIN = {'RF75': 0.40, 'RF50': 0.40, 'USB90': 0.30}
+
+# Patterns for nets that are not on the RF sheet.  KiCad 9.0.9 matches a pattern against the
+# WHOLE net name ("*" = any run of characters); a net that matches patterns of two classes gets a
+# composite class "A,B" on which  A.NetClass == 'A'  is false - "build netclasses" proves that no
+# net does.
+_USB90 = ['USB_T*', '/USB/HUBA_*', '/USB/HUBB_*', '/USB/USB_CONN_*', '/USB/USB_UP_*']
+_POWER = ['+*', '/*/+*', '/*/*/+*',                 # every rail whose name starts with "+"
+          'VMID', 'VMID_C_T*', 'VIN_*', '/Power/VIN_*', '/Power/VMID_H',
+          '/Power/B1_SW', '/Power/RF5V/B2_SW', 'SW_LX_T*',
+          '/Power/FAN_V', '/Power/GND_JACK']
+
+
+def rf_patterns():
+    """(class, pattern) pairs published by the RF sheet (ARCHITECTURE S10)."""
+    if str(DESIGN) not in sys.path:
+        sys.path.insert(0, str(DESIGN))
+    from sheets import rf_frontend                           # read-only use of the schematic source
+    return list(rf_frontend.netclass_patterns('RF'))
+
+
+def netclass_patterns():
+    pats, seen = [], set()
+    for cls, pat in rf_patterns() + [('USB90', p) for p in _USB90] + [('Power', p) for p in _POWER]:
+        if cls == 'Power' and any(_match(w, pat) for w in _POWER if w != pat):
+            continue                                         # RF-sheet rail already covered by a wildcard
+        if (cls, pat) not in seen:
+            seen.add((cls, pat))
+            pats.append({'netclass': cls, 'pattern': pat})
+    return pats
+
+
+def _match(pattern, name):
+    return re.fullmatch('.*'.join(re.escape(p) for p in pattern.split('*')), name) is not None
+
+
+def expected_class(name, patterns=None):
+    """Python-side resolution (whole-name wildcard match); the authority is KiCad, see build netclasses."""
+    hits = {p['netclass'] for p in (patterns or netclass_patterns()) if _match(p['pattern'], name)}
+    if not hits:
+        return 'Default'
+    return ','.join(sorted(hits, key=lambda c: CLASS[c]['priority']))
+
+
+# ------------------------------------------------------------------ rule file (spec 05 section 3.3)
+def dru_text():
+    """The custom rule file, cut verbatim out of the spec (the fenced block that starts with
+    '(version 1)' in section 3.3)."""
+    text = SPEC05.read_text()
+    m = re.search(r'^### 3\.3 .*?^```\n(\(version 1\)\n.*?)^```', text, re.S | re.M)
+    if not m:
+        raise RuntimeError(f'{SPEC05}: section 3.3 rule block not found')
+    return m.group(1)
+
+
+# ------------------------------------------------------------------ project file
+SEVERITIES = {
+    # schematic parity must fail the build, not warn
+    'duplicate_footprints': 'error', 'extra_footprint': 'error', 'missing_footprint': 'error',
+    'net_conflict': 'error', 'footprint_symbol_mismatch': 'error',
+    'hole_to_hole': 'error',
+}
+
+
+def write_project(pro_path, name=None):
+    """Create or update a .kicad_pro: only board.design_settings (rules, track/via lists, zone
+    default, severities) and net_settings are written; every other key (sheets, meta, text
+    variables, libraries ...) is kept as found."""
+    pro_path = Path(pro_path)
+    name = name or pro_path.name
+    pro = json.loads(pro_path.read_text()) if pro_path.exists() else {}
+    pro.setdefault('meta', {'filename': name, 'version': 3})
+    pro['meta']['filename'] = name
+    board = pro.setdefault('board', {})
+    ds = board.setdefault('design_settings', {})
+    ds.setdefault('meta', {'version': 2})
+    ds['rules'] = dict(RULES)
+    ds.setdefault('defaults', {}).setdefault('zones', {})['min_clearance'] = ZONE_CLEARANCE
+    ds['track_widths'] = [0.0] + TRACK_WIDTHS
+    ds['via_dimensions'] = [{'diameter': 0.0, 'drill': 0.0}] + [{'diameter': d, 'drill': h} for d, h in VIA_SIZES]
+    ds['diff_pair_dimensions'] = [{'gap': 0.0, 'via_gap': 0.0, 'width': 0.0},
+                                  {'gap': USB_GAP, 'via_gap': 0.25, 'width': USB_W},
+                                  {'gap': USB_NECK_GAP, 'via_gap': 0.25, 'width': USB_NECK_W}]
+    sev = ds.setdefault('rule_severities', {})
+    sev.update(SEVERITIES)
+    ds.setdefault('drc_exclusions', [])
+    pro['net_settings'] = {'classes': [dict(c) for c in CLASSES], 'meta': {'version': 4},
+                           'net_colors': None, 'netclass_assignments': None,
+                           'netclass_patterns': netclass_patterns()}
+    text = json.dumps(pro, indent=2, sort_keys=True) + '\n'
+    if not pro_path.exists() or pro_path.read_text() != text:
+        pro_path.write_text(text)
+    return pro
+
+
+def write_dru(dru_path):
+    dru_path = Path(dru_path)
+    text = dru_text()
+    if not dru_path.exists() or dru_path.read_text() != text:
+        dru_path.write_text(text)
+    return text
+
+
+# ------------------------------------------------------------------ empty board template
+def _num(x):
+    s = f'{x:.6f}'.rstrip('0').rstrip('.')
+    return s if s not in ('', '-0') else '0'
+
+
+def template_pcb():
+    """Text of an empty 4-layer board with the stack-up and the mask/paste setup; pcbnew loads it
+    and everything else is added through the API.  (The Python API of 9.0.9 exposes no usable
+    stack-up editor: BOARD_STACKUP has no wrapped methods.)"""
+    st = []
+    for name, typ, th, mat, er, lt in STACKUP:
+        row = f'\t\t\t(layer "{name}"\n\t\t\t\t(type "{typ}")'
+        if 'Mask' in name:
+            row += '\n\t\t\t\t(color "Green")'
+        if th is not None:
+            row += f'\n\t\t\t\t(thickness {_num(th)})'
+        if mat:
+            row += f'\n\t\t\t\t(material "{mat}")\n\t\t\t\t(epsilon_r {_num(er)})\n\t\t\t\t(loss_tangent {_num(lt)})'
+        st.append(row + '\n\t\t\t)')
+    stack = '\n'.join(st)
+    return f'''(kicad_pcb
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(general
+		(thickness {_num(BOARD_THICKNESS)})
+		(legacy_teardrops no)
+	)
+	(paper "A3")
+	(title_block
+		(title "OctoTuner")
+		(rev "A")
+		(comment 1 "Generated from design/pcb by octopcb.build - do not edit by hand")
+	)
+	(layers
+		(0 "F.Cu" signal)
+		(4 "In1.Cu" power)
+		(6 "In2.Cu" mixed)
+		(2 "B.Cu" signal)
+		(9 "F.Adhes" user "F.Adhesive")
+		(11 "B.Adhes" user "B.Adhesive")
+		(13 "F.Paste" user)
+		(15 "B.Paste" user)
+		(5 "F.SilkS" user "F.Silkscreen")
+		(7 "B.SilkS" user "B.Silkscreen")
+		(1 "F.Mask" user)
+		(3 "B.Mask" user)
+		(17 "Dwgs.User" user "User.Drawings")
+		(19 "Cmts.User" user "User.Comments")
+		(21 "Eco1.User" user "User.Eco1")
+		(23 "Eco2.User" user "User.Eco2")
+		(25 "Edge.Cuts" user)
+		(27 "Margin" user)
+		(31 "F.CrtYd" user "F.Courtyard")
+		(29 "B.CrtYd" user "B.Courtyard")
+		(35 "F.Fab" user)
+		(33 "B.Fab" user)
+		(39 "User.1" user)
+		(41 "User.2" user)
+		(43 "User.3" user)
+		(45 "User.4" user)
+	)
+	(setup
+		(stackup
+{stack}
+			(copper_finish "{COPPER_FINISH}")
+			(dielectric_constraints yes)
+		)
+		(pad_to_mask_clearance {_num(MASK_EXPANSION)})
+		(solder_mask_min_width {_num(MASK_MIN_WEB)})
+		(pad_to_paste_clearance {_num(PASTE_CLEARANCE)})
+		(pad_to_paste_clearance_ratio {_num(PASTE_RATIO)})
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting front back)
+	)
+	(net 0 "")
+	(embedded_fonts no)
+)
+'''

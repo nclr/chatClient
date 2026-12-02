@@ -1,0 +1,771 @@
+"""Grid A* maze router for the non-critical nets of a block.
+
+* Works in the LOCAL frame of its Block, so a block instantiated at another place / rotation is
+  routed identically (results are cached per identical obstacle picture).
+* Obstacle maps come from the real copper already on the board (shapes.Space): pads, tracks,
+  vias, net-tied copper, holes, rule areas, board edge - with per-net-class clearance and the
+  track-to-track rules of RF75 / USB90.  Zone fills are not obstacles (zones are poured afterwards).
+* Multi-layer (default L1 + L4, optionally L3) with through vias; 45 degree output on the grid.
+* Fine-pitch pads (QFN, WSON) are left by a straight stub along the pad axis first.
+* A pad of a plane net (a net with a zone on L2 / L3 / L4) is connected with a via beside it.
+* Net ordering with retries: nets that failed are routed first in the next pass; the best pass
+  is written to the board.
+* It never routes RF75 / RF50 / USB90 nets.
+
+See README "Router" for what it cannot do.
+"""
+import hashlib
+import heapq
+import math
+import time
+
+import numpy as np
+import pcbnew
+
+from . import geom, rules, shapes
+from .shapes import Item, Shape
+
+VERSION = 'r1'
+SQ2 = math.sqrt(2.0)
+DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+DCOST = [1.0, SQ2, 1.0, SQ2, 1.0, SQ2, 1.0, SQ2]
+NEXT = {d: ((d - 1) % 8, d, (d + 1) % 8) for d in range(8)}
+NEXT[8] = tuple(range(8))
+_CACHE = {}
+
+
+class Conn:
+    """One routed connection: polylines per layer, vias, wire style."""
+    __slots__ = ('net', 'style', 'width', 'paths', 'vias', 'length', 'shapes')
+
+    def __init__(self, net, style, width):
+        self.net, self.style, self.width = net, style, width
+        self.paths = []                      # (layer index, [(x, y), ...])
+        self.vias = []                       # (x, y, size, drill)
+        self.length = 0.0
+        self.shapes = []
+
+
+class Router:
+    def __init__(self, blk, region=None, layers=('F.Cu', 'B.Cu'), pitch=0.05, planes='auto', widths=None,
+                 via=None, via_cost=1.5, plane_via_cost=0.4, layer_cost=None, bend_cost=0.12, stub=0.30,
+                 neck_width=0.20, neck_max=3.0, max_expand=400000, passes=3, cache=True, verbose=False):
+        """blk      Block the router belongs to (its region is the default routing region)
+        region      polygon in LOCAL coordinates: nothing is routed outside it
+        layers      routing layers, first = preferred; e.g. ('F.Cu', 'B.Cu', 'In2.Cu')
+        planes      'auto' (every net with a zone on In1.Cu / In2.Cu / B.Cu that covers the pad) or a
+                    dict {local net name: layer}; pads of these nets get a via to the plane
+        widths      {class name or LOCAL net name: track width}; default Default 0.20, Power 0.30
+        via         {class name or LOCAL net name: (pad, drill)}; default Default 0.45/0.20,
+                    Power 0.60/0.30
+        via_cost    cost of a layer change, in mm of track
+        plane_via_cost  cost of a new plane via, in mm of track (lower = every pad gets its own via)
+        layer_cost  {layer: factor}, default 1.0 for outer layers, 3.0 for inner layers
+        stub        length of the straight escape stub beyond the outer end of a fine-pitch pad
+        neck_max    longest neck-down (pin-width connection of a Power net from a fine-pitch pad)
+        passes      routing passes (failed nets first in the next pass)"""
+        self.blk = blk
+        self.board = blk.board
+        self.region = [tuple(p) for p in (region or blk.region or [])]
+        if not self.region:
+            raise ValueError('Router needs a region polygon')
+        self.layers = [shapes.LAYER_IDX[blk_layer(l)] for l in layers]
+        self.pitch = pitch
+        self.planes_arg = planes
+        self.widths = {'Default': 0.20, 'Power': rules.POWER_MIN_W}
+        self.widths.update(widths or {})
+        self.vias = {'Default': rules.VIA, 'Power': rules.VIA_POWER}
+        self.vias.update(via or {})
+        self.via_cost = via_cost
+        self.plane_via_cost = plane_via_cost
+        self.layer_cost = {i: (1.0 if i in (0, 3) else 3.0) for i in range(4)}
+        for k, v in (layer_cost or {}).items():
+            self.layer_cost[shapes.LAYER_IDX[blk_layer(k)]] = v
+        self.bend_cost = bend_cost
+        self.stub = stub
+        self.neck_width = neck_width
+        self.neck_max = neck_max
+        self.max_expand = max_expand
+        self.passes = passes
+        self.cache = cache
+        self.verbose = verbose
+        self.report = None
+
+    # ------------------------------------------------------------------ parameters per net
+    def _local_name(self, bnet):
+        return self._inv_net.get(bnet, bnet)
+
+    def _width(self, bnet):
+        ln = self._local_name(bnet)
+        if ln in self.widths:
+            return self.widths[ln]
+        return self.widths.get(self.board.netclass(bnet), self.widths['Default'])
+
+    def _via(self, bnet):
+        ln = self._local_name(bnet)
+        if ln in self.vias:
+            return self.vias[ln]
+        return self.vias.get(self.board.netclass(bnet), self.vias['Default'])
+
+    # ------------------------------------------------------------------ scene
+    def _scene(self, nets, exclude):
+        blk, board = self.blk, self.board
+        tf = blk.tf
+        reg_b = tf.pts(self.region)
+        bb = geom.bbox(reg_b)
+        grow = 2.0
+        box_b = (bb[0] - grow, bb[1] - grow, bb[2] + grow, bb[3] + grow)
+        sh_b = shapes.board_shapes(board, box_b)
+        self.shapes0 = [s.xform(tf.inv) for s in sh_b]
+        lb = geom.bbox(self.region)
+        self.space = shapes.Space(None, lb, self.pitch, region=self.region, shapes=self.shapes0)
+        self.grid = self.space.grid
+        # pads inside the region
+        self.pads = {}                                  # board net -> [PadRef]
+        self.fp_pads = {}                               # board ref -> [PadRef]
+        for fp in board.b.GetFootprints():
+            fb = fp.GetBoundingBox(False)
+            if (pcbnew.ToMM(fb.GetRight()) < box_b[0] or pcbnew.ToMM(fb.GetLeft()) > box_b[2] or
+                    pcbnew.ToMM(fb.GetBottom()) < box_b[1] or pcbnew.ToMM(fb.GetTop()) > box_b[3]):
+                continue
+            ref = fp.GetReference()
+            for pad in fp.Pads():
+                if str(pad.GetNumber()) == '' or not str(pad.GetNetname()):
+                    continue
+                pr = blk._padref(fp, pad, ref)
+                self.fp_pads.setdefault(ref, []).append(pr)
+                if geom.point_in_poly(self.region, pr.x, pr.y):
+                    self.pads.setdefault(pr.net, []).append(pr)
+        # inverse net map (board -> local) for parameters and the cache signature
+        self._inv_net = {}
+        for n in board.netlist.nets:
+            try:
+                self._inv_net.setdefault(blk.net(n), n)
+            except Exception:
+                pass
+        # plane nets: board net -> list of (layer idx, local polygon)
+        self.planes = {}
+        if self.planes_arg == 'auto':
+            for z in board.b.Zones():
+                if z.GetIsRuleArea() or not str(z.GetNetname()):
+                    continue
+                for name in ('In1.Cu', 'In2.Cu', 'B.Cu'):
+                    if z.IsOnLayer(shapes.LAYER_ID[name]):
+                        for poly in shapes._poly_pts(z.Outline()):
+                            self.planes.setdefault(str(z.GetNetname()), []).append(
+                                (shapes.LAYER_IDX[name], [tf.inv(x, y) for x, y in poly]))
+        else:
+            for ln, layer in (self.planes_arg or {}).items():
+                self.planes.setdefault(blk.net(ln), []).append((shapes.LAYER_IDX[blk_layer(layer)], list(self.region)))
+        # nets to route
+        excl = {blk.net(n) for n in exclude}
+        if nets is None:
+            cand = sorted(self.pads)
+        else:
+            cand = [blk.net(n) for n in nets]
+        todo, skipped = [], {}
+        for bn in cand:
+            if bn in excl:
+                continue
+            cls = board.netclass(bn)
+            if cls in ('RF75', 'RF50', 'USB90'):
+                skipped[bn] = f'class {cls}: route by waypoints'
+                continue
+            if bn not in self.pads:
+                skipped[bn] = 'no pad inside the region'
+                continue
+            if len(self.pads[bn]) < 2 and bn not in self.planes:
+                if nets is not None:
+                    skipped[bn] = 'single pad inside the region'
+                continue
+            todo.append(bn)
+        return todo, skipped
+
+    # ------------------------------------------------------------------ clusters
+    def _clusters(self, bnet):
+        """Connected groups of the copper of one net: list of dicts
+        {'shapes': [...], 'pads': [PadRef], 'plane': bool}."""
+        sh = [s for s in self.space.by_net.get(bnet, []) if s.layer >= 0]
+        pads = self.pads.get(bnet, [])
+        n = len(sh)
+        parent = list(range(n))
+
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[rb] = ra
+
+        def anchors(s):
+            g = s.geom
+            if g[0] == 'circle':
+                return [(g[1], g[2])]
+            if g[0] == 'capsule':
+                return [(g[1], g[2]), (g[3], g[4])]
+            xs = [p[0] for p in g[1]]
+            ys = [p[1] for p in g[1]]
+            return [(sum(xs) / len(xs), sum(ys) / len(ys))]
+        key = {}
+        for i, s in enumerate(sh):
+            if s.kind in ('via',) or (s.kind == 'pad' and not s.smd):
+                g = s.geom
+                c = anchors(s)[0]
+                k = (s.kind, round(c[0], 4), round(c[1], 4))
+                if k in key:
+                    union(key[k], i)
+                else:
+                    key[k] = i
+        for i in range(n):
+            a = sh[i]
+            ab = a.bbox
+            for j in range(i + 1, n):
+                b = sh[j]
+                if a.layer != b.layer:
+                    continue
+                bb_ = b.bbox
+                if ab[2] < bb_[0] - 0.01 or bb_[2] < ab[0] - 0.01 or ab[3] < bb_[1] - 0.01 or bb_[3] < ab[1] - 0.01:
+                    continue
+                if find(i) == find(j):
+                    continue
+                touch = any(float(b.dist(np.float64(x), np.float64(y))) <= 1e-4 for x, y in anchors(a)) or \
+                    any(float(a.dist(np.float64(x), np.float64(y))) <= 1e-4 for x, y in anchors(b))
+                if touch:
+                    union(i, j)
+        groups = {}
+        for i, s in enumerate(sh):
+            groups.setdefault(find(i), []).append(s)
+        out = []
+        for g in groups.values():
+            cl = {'shapes': g, 'pads': [], 'plane': False}
+            for p in pads:
+                if any(s.kind == 'pad' and float(s.dist(np.float64(p.x), np.float64(p.y))) <= 1e-4 for s in g):
+                    cl['pads'].append(p)
+            if bnet in self.planes:
+                for s in g:
+                    if s.kind == 'via' or (s.kind == 'pad' and not s.smd):
+                        c = anchors(s)[0]
+                        if any(geom.point_in_poly(poly, c[0], c[1]) for _, poly in self.planes[bnet]):
+                            cl['plane'] = True
+                            break
+            out.append(cl)
+        # only clusters that own a pad inside the region, or copper touching the region, matter
+        out = [c for c in out if c['pads'] or any(self._in_region(s) for s in c['shapes'])]
+        out.sort(key=lambda c: (min((p.ref, p.num) for p in c['pads']) if c['pads'] else ('~', ''),
+                                min(s.bbox for s in c['shapes'])))
+        return out
+
+    def _in_region(self, s):
+        bb = s.bbox
+        return geom.point_in_poly(self.region, (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
+
+    # ------------------------------------------------------------------ terminals
+    def _terminals(self, cluster, item):
+        """Grid nodes (layer idx, i, j) where a new wire of ``item`` may start / end on a cluster."""
+        g = self.grid
+        hw = item.hw
+        out = set()
+        fine_centres = {(round(p.x, 4), round(p.y, 4)) for p in cluster['pads'] if p.fine}
+        for s in cluster['shapes']:
+            if s.layer not in self.layers:
+                continue
+            w = g.window(s.bbox, 0.0)
+            if w is None:
+                continue
+            i0, i1, j0, j1 = w
+            X, Y = self.space.X[j0:j1, i0:i1], self.space.Y[j0:j1, i0:i1]
+            if s.kind == 'pad':
+                c = _centre(s)
+                if s.smd and (round(c[0], 4), round(c[1], 4)) in fine_centres:
+                    continue                                   # fine-pitch pad: only through its stub
+                dep = s.depth(X, Y)
+                need = min(hw + 0.02, float(dep.max()) - 1e-6) if dep.size else hw
+                mask = dep >= max(need, 1e-6)
+            elif s.kind == 'via':
+                mask = np.hypot(X - s.geom[1], Y - s.geom[2]) <= self.pitch * 0.5
+            elif s.geom[0] == 'capsule':
+                d_axis = geom.np_dist_segment(X, Y, s.geom[1], s.geom[2], s.geom[3], s.geom[4])
+                mask = d_axis <= max(self.pitch * 0.5, s.geom[5] - hw) + 1e-9
+                if s.geom[5] + 1e-9 < hw:                      # do not hang a wide wire on a narrow neck
+                    ends = (np.hypot(X - s.geom[1], Y - s.geom[2]) <= self.pitch * 0.5) | \
+                           (np.hypot(X - s.geom[3], Y - s.geom[4]) <= self.pitch * 0.5)
+                    mask = ends
+            else:
+                dep = s.depth(X, Y)
+                mask = dep >= hw
+            js, is_ = np.nonzero(mask)
+            for jj, ii in zip(js.tolist(), is_.tolist()):
+                out.add((s.layer, i0 + ii, j0 + jj))
+        return out
+
+    # ------------------------------------------------------------------ A*
+    def _astar(self, item, via_item, sources, goals, via_goal=None, max_len=None, allow_layers=None):
+        """sources / goals: sets of (layer, i, j).  via_goal: bool array [ny, nx] of nodes where a
+        plane via may be dropped (terminal action).  Returns (nodes, end) with nodes a list of
+        (layer, i, j) and end 'goal' or 'via', or (None, reason)."""
+        g = self.grid
+        nx, ny = g.nx, g.ny
+        N = nx * ny
+        layers = allow_layers or self.layers
+        blk = {}
+        for l in layers:
+            blk[l] = self.space.blocked(item, l).tobytes()
+        multi = len(layers) > 1
+        vblk = self.space.via_blocked(via_item).tobytes() if (multi or via_goal is not None) else None
+        vg = None
+        if via_goal is not None:
+            vg = (via_goal & ~np.frombuffer(vblk, dtype=np.bool_).reshape(ny, nx)).tobytes()
+        goal = {l: bytearray(N) for l in layers}
+        gi0 = gj0 = 10 ** 9
+        gi1 = gj1 = -10 ** 9
+        ng = 0
+        for (l, i, j) in goals:
+            if l in goal and 0 <= i < nx and 0 <= j < ny and not blk[l][j * nx + i]:
+                goal[l][j * nx + i] = 1
+                ng += 1
+                gi0, gi1, gj0, gj1 = min(gi0, i), max(gi1, i), min(gj0, j), max(gj1, j)
+        if ng == 0 and vg is None:
+            return None, 'no reachable target terminal'
+        use_h = vg is None
+        pitch = self.pitch
+        bend = self.bend_cost / pitch
+        viac = self.via_cost / pitch
+        pvc = self.plane_via_cost / pitch
+        lcost = self.layer_cost
+        maxg = (max_len / pitch) if max_len else None
+
+        def h(i, j):
+            if not use_h:
+                return 0.0
+            dx = gi0 - i if i < gi0 else (i - gi1 if i > gi1 else 0)
+            dy = gj0 - j if j < gj0 else (j - gj1 if j > gj1 else 0)
+            return (dx + dy - 0.5858 * (dx if dx < dy else dy)) * 1.05
+        heap = []
+        best = {}
+        parent = {}
+        nsrc = 0
+        for (l, i, j) in sorted(sources):
+            if l not in blk or not (0 <= i < nx and 0 <= j < ny) or blk[l][j * nx + i]:
+                continue
+            sid = ((l * N + j * nx + i) << 4) | 8
+            best[sid] = 0.0
+            heapq.heappush(heap, (h(i, j), 0.0, sid))
+            nsrc += 1
+        if nsrc == 0:
+            return None, 'no free source terminal (pad or stub end is boxed in)'
+        expanded = 0
+        end_sid, end_kind = None, None
+        VIRT = -1
+        while heap:
+            f, gc, sid = heapq.heappop(heap)
+            if sid == VIRT:
+                end_sid, end_kind = parent[VIRT], 'via'
+                break
+            if best.get(sid, 1e18) < gc - 1e-9:
+                continue
+            d = sid & 15
+            cell = sid >> 4
+            l, idx = divmod(cell, N)
+            if goal[l][idx] and gc > 0:
+                end_sid, end_kind = sid, 'goal'
+                break
+            if goal[l][idx] and gc == 0 and (sid in best) and False:
+                pass
+            expanded += 1
+            if expanded > self.max_expand:
+                return None, f'search limit ({self.max_expand} states)'
+            j, i = divmod(idx, nx)
+            if vg is not None and vg[idx] and l == layers[0]:
+                c2 = gc + pvc
+                if best.get(VIRT, 1e18) > c2:
+                    best[VIRT] = c2
+                    parent[VIRT] = sid
+                    heapq.heappush(heap, (c2, c2, VIRT))
+            b = blk[l]
+            lc = lcost[l]
+            for nd in NEXT[d]:
+                dx, dy = DIRS[nd]
+                i2, j2 = i + dx, j + dy
+                if i2 < 0 or j2 < 0 or i2 >= nx or j2 >= ny:
+                    continue
+                idx2 = j2 * nx + i2
+                if b[idx2]:
+                    continue
+                c2 = gc + DCOST[nd] * lc + (bend if (d != 8 and nd != d) else 0.0)
+                if maxg is not None and c2 > maxg:
+                    continue
+                sid2 = ((l * N + idx2) << 4) | nd
+                if best.get(sid2, 1e18) > c2 + 1e-9:
+                    best[sid2] = c2
+                    parent[sid2] = sid
+                    heapq.heappush(heap, (c2 + h(i2, j2), c2, sid2))
+            if multi and not vblk[idx] and gc > 0:
+                for l2 in layers:
+                    if l2 == l or blk[l2][idx]:
+                        continue
+                    c2 = gc + viac
+                    if maxg is not None and c2 > maxg:
+                        continue
+                    sid2 = ((l2 * N + idx) << 4) | 8
+                    if best.get(sid2, 1e18) > c2 + 1e-9:
+                        best[sid2] = c2
+                        parent[sid2] = sid
+                        heapq.heappush(heap, (c2 + h(i, j), c2, sid2))
+        if end_sid is None:
+            return None, 'no path' + (f' within {max_len} mm' if max_len else '')
+        nodes = []
+        sid = end_sid
+        while True:
+            cell = sid >> 4
+            l, idx = divmod(cell, N)
+            j, i = divmod(idx, nx)
+            nodes.append((l, i, j))
+            if sid not in parent:
+                break
+            sid = parent[sid]
+        nodes.reverse()
+        return nodes, end_kind
+
+    # ------------------------------------------------------------------ commit / undo (virtual)
+    def _commit(self, bnet, style, width, nodes, end_kind, via_size):
+        g = self.grid
+        cls = self.board.netclass(bnet)
+        conn = Conn(bnet, style, width)
+        run = []
+        cur_l = None
+        for (l, i, j) in nodes:
+            p = g.xy(i, j)
+            if cur_l is None:
+                cur_l = l
+            if l != cur_l:
+                if len(run) > 1:
+                    conn.paths.append((cur_l, geom.simplify(run)))
+                conn.vias.append((p[0], p[1], via_size[0], via_size[1]))
+                run = [p]
+                cur_l = l
+            else:
+                run.append(p)
+        if len(run) > 1:
+            conn.paths.append((cur_l, geom.simplify(run)))
+        if end_kind == 'via':
+            p = g.xy(nodes[-1][1], nodes[-1][2])
+            conn.vias.append((p[0], p[1], via_size[0], via_size[1]))
+        for l, pts in conn.paths:
+            conn.length += geom.length(pts)
+            conn.shapes += shapes.seg_shapes(bnet, cls, l, pts, width, kind=style)
+        for (x, y, size, drill) in conn.vias:
+            conn.shapes += shapes.via_shapes(bnet, cls, x, y, size, drill)
+        for s in conn.shapes:
+            self.space.add(s)
+        return conn
+
+    def _undo(self, conns):
+        for c in conns:
+            for s in c.shapes:
+                self.space.remove(s)
+
+    # ------------------------------------------------------------------ stubs
+    def _stub(self, p, bnet, conns, notes):
+        """Escape stub of a fine-pitch pad: straight out along the pad axis (or straight in to an
+        exposed pad of the same net).  Returns True if the pad got one."""
+        cls = self.board.netclass(bnet)
+        w = min(self._width(bnet) if cls != 'Power' else self.neck_width, max(p.w, p.h), self.neck_width
+                if cls == 'Power' else 10.0)
+        w = min(w, round(min(p.w, p.h), 4))
+        g = self.grid
+        # tie to an exposed pad of the same net, straight inwards
+        for q in self.fp_pads.get(p.ref, []):
+            if q.net == bnet and q.side == 'C' and q is not p:
+                inner = p.out(-(p.length / 2))
+                gap = abs((q.x - p.x) * p.ux + (q.y - p.y) * p.uy) - p.length / 2 - \
+                    (q.w if abs(p.ux) > 0.5 else q.h) / 2
+                if 0 < gap < 1.0:
+                    tip = p.out(-(p.length / 2 + gap + 0.25))
+                    it = Item('track', bnet, cls, w / 2)
+                    pts = [p.xy, tip]
+                    if self.space.track_ok(it, 0, pts):
+                        conn = Conn(bnet, 'track', w)
+                        conn.paths.append((0, pts))
+                        conn.length = geom.length(pts)
+                        conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind='track')
+                        for s in conn.shapes:
+                            self.space.add(s)
+                        conns.append(conn)
+                        return True
+                del inner
+        # outward stub; its end is snapped to the grid
+        d = p.length / 2 + self.stub
+        tip = p.out(d)
+        i, j = g.node(*tip)
+        gx, gy = g.xy(i, j)
+        if abs(p.ux) > 0.5:
+            tip = (gx if (gx - p.x) * p.ux >= d - 1e-9 else g.xy(i + int(round(p.ux)), j)[0], p.y)
+        else:
+            tip = (p.x, gy if (gy - p.y) * p.uy >= d - 1e-9 else g.xy(i, j + int(round(p.uy)))[1])
+        if not g.on_grid(*tip):
+            notes.append(f'{p.ref}.{p.num}: pad is off the {self.pitch} mm grid, stub end not on a node')
+        pts = [p.xy, tip]
+        styles = ['neck'] if cls == 'Power' and w < rules.POWER_MIN_W - 1e-9 else ['track', 'neck']
+        for style in styles:
+            it = Item(style, bnet, cls, w / 2)
+            if self.space.track_ok(it, 0, pts):
+                conn = Conn(bnet, style, w)
+                conn.paths.append((0, pts))
+                conn.length = geom.length(pts)
+                conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind=style)
+                for s in conn.shapes:
+                    self.space.add(s)
+                conns.append(conn)
+                return True
+        notes.append(f'{p.ref}.{p.num} [{bnet}]: escape stub blocked')
+        return False
+
+    # ------------------------------------------------------------------ one net
+    def _route_net(self, bnet, conns, rep):
+        cls = self.board.netclass(bnet)
+        width = self._width(bnet)
+        via_size = self._via(bnet)
+        via_item = Item('via', bnet, cls, via_size[0] / 2, via_size[1])
+        plane = bnet in self.planes
+        failed_src = set()
+        guard = 0
+        while True:
+            guard += 1
+            if guard > 400:
+                rep['notes'].append('iteration guard hit')
+                break
+            cl = self._clusters(bnet)
+            if plane:
+                open_ = [c for c in cl if not c['plane'] and c['pads']]
+            else:
+                open_ = cl if len(cl) > 1 else []
+            open_ = [c for c in open_ if _cid(c) not in failed_src]
+            if not open_:
+                break
+            # most constrained first: clusters that hang on a neck / fine pad, then small ones
+            def rank(c):
+                neck = any(s.kind == 'neck' for s in c['shapes'])
+                fine = any(p.fine for p in c['pads'])
+                return (0 if neck else 1, 0 if fine else 1, len(c['shapes']), _cid(c))
+            src = min(open_, key=rank)
+            others = [c for c in cl if c is not src]
+            neck_src = cls == 'Power' and any(p.fine for p in src['pads']) and \
+                not any(s.kind == 'track' for s in src['shapes'])
+            if neck_src:
+                style, w, max_len = 'neck', self.neck_width, self.neck_max
+            else:
+                style, w, max_len = 'track', width, None
+            item = Item(style, bnet, cls, w / 2)
+            sources = self._terminals(src, item)
+            goals = set()
+            for c in others:
+                if plane and not c['plane']:
+                    continue
+                goals |= self._terminals(c, item)
+            via_goal = None
+            if plane:
+                via_goal = np.zeros((self.grid.ny, self.grid.nx), dtype=bool)
+                for _, poly in self.planes[bnet]:
+                    via_goal |= geom.np_inside_poly(self.space.X, self.space.Y, poly)
+                via_goal &= ~self.space.region_mask(via_size[0] / 2)
+            t0 = time.time()
+            nodes, end = self._astar(item, via_item, sources, goals, via_goal=via_goal, max_len=max_len,
+                                     allow_layers=[0] if (plane or style == 'neck') else None)
+            rep['time'] += time.time() - t0
+            if nodes is None:
+                # a neck that found nothing in reach: fall back to a plane via / report
+                failed_src.add(_cid(src))
+                who = ', '.join(f'{p.ref}.{p.num}' for p in src['pads'][:4]) or 'copper'
+                rep['failed'].append(f'{who}: {end}')
+                continue
+            conn = self._commit(bnet, style, w, nodes, end, via_size)
+            conns.append(conn)
+            rep['length'] += conn.length
+            rep['vias'] += len(conn.vias)
+            rep['connections'] += 1
+            if style == 'neck':
+                rep['neck_length'] = max(rep['neck_length'], conn.length)
+        rep['status'] = 'routed' if not rep['failed'] else ('partial' if rep['connections'] else 'failed')
+
+    # ------------------------------------------------------------------ public
+    def route(self, nets=None, exclude=(), priority=()):
+        """Route ``nets`` (LOCAL names; None = every Default / Power net that has pads inside
+        the region and is not complete), except ``exclude``.  ``priority``: nets routed first, in
+        that order.  Returns the report dict (also appended to Block.reports):
+        {'nets': {board net: {status, length, vias, connections, failed: [...], notes}}, ...}"""
+        t_start = time.time()
+        todo, skipped = self._scene(nets, exclude)
+        prio = [self.blk.net(n) for n in priority]
+        sig = self._signature(todo, prio) if self.cache else None
+        if sig is not None and sig in _CACHE:
+            result = _CACHE[sig]
+            cached = True
+        else:
+            result = self._solve(todo, prio)
+            cached = False
+            if sig is not None:
+                _CACHE[sig] = result
+        best_conns, best_rep = result
+        inv = self._inv_net
+        self._emit(best_conns, (lambda n: n) if not cached else (lambda n: self.blk.net(n)))
+        nets_rep = {}
+        for ln, r in best_rep.items():
+            nets_rep[self.blk.net(ln)] = dict(r)
+        rep = {'kind': 'router', 'block': self.blk.name, 'nets': nets_rep, 'skipped': skipped,
+               'routed': sum(1 for r in nets_rep.values() if r['status'] == 'routed'),
+               'failed': sum(1 for r in nets_rep.values() if r['status'] != 'routed'),
+               'length': round(sum(r['length'] for r in nets_rep.values()), 3),
+               'vias': sum(r['vias'] for r in nets_rep.values()),
+               'seconds': round(time.time() - t_start, 2), 'cached': cached,
+               'grid': self.pitch, 'layers': [rules.CU[l] for l in self.layers]}
+        del inv
+        self.report = rep
+        self.blk.reports.append(rep)
+        return rep
+
+    def _solve(self, todo, prio):
+        """Returns (connections with LOCAL net names, {local net: report})."""
+        def est(bn):
+            ps = self.pads.get(bn, [])
+            if len(ps) < 2:
+                return 0.0
+            xs = [p.x for p in ps]
+            ys = [p.y for p in ps]
+            return (max(xs) - min(xs)) + (max(ys) - min(ys))
+        order = [n for n in prio if n in todo] + sorted(
+            (n for n in todo if n not in prio),
+            key=lambda n: (0 if n in self.planes else 1, 0 if any(p.fine for p in self.pads[n]) else 1, est(n), n))
+        best = None
+        for pas in range(max(1, self.passes)):
+            conns, reps, notes = [], {}, []
+            # 1. escape stubs of every fine-pitch pad of every net to route
+            stub_fail = {}
+            for bn in sorted(todo):
+                for p in sorted(self.pads[bn], key=lambda p: (p.ref, int(p.num) if p.num.isdigit() else 0)):
+                    if p.fine and p.layer == 'F.Cu' and not self._has_copper(p, bn):
+                        if not self._stub(p, bn, conns, notes):
+                            stub_fail.setdefault(bn, []).append(f'{p.ref}.{p.num}: escape stub blocked')
+            # 2. nets in order
+            for bn in order:
+                rep = {'status': 'failed', 'length': 0.0, 'vias': 0, 'connections': 0, 'failed': [],
+                       'notes': [], 'neck_length': 0.0, 'time': 0.0, 'class': self.board.netclass(bn)}
+                rep['failed'] += stub_fail.get(bn, [])
+                n0 = len(conns)
+                self._route_net(bn, conns, rep)
+                rep['length'] = round(rep['length'] + sum(c.length for c in conns[:0]), 4)
+                del n0
+                reps[bn] = rep
+            # add stub lengths to their nets
+            for c in conns:
+                pass
+            nfail = sum(len(r['failed']) for r in reps.values())
+            total = sum(c.length for c in conns)
+            score = (nfail, total)
+            if self.verbose:
+                print(f'  router pass {pas + 1}: {nfail} failed connection(s), {total:.1f} mm, '
+                      f'{sum(len(c.vias) for c in conns)} via(s)')
+            keep = (conns, reps, notes)
+            if best is None or score < best[0]:
+                best = (score, keep, order[:])
+            self._undo(conns)
+            if nfail == 0:
+                break
+            failed = [n for n in order if reps[n]['failed']]
+            order = failed + [n for n in order if n not in failed]
+        (score, (conns, reps, notes), _) = best
+        # final lengths per net include stubs
+        per_net = {}
+        for c in conns:
+            per_net.setdefault(c.net, [0.0, 0])
+            per_net[c.net][0] += c.length
+            per_net[c.net][1] += len(c.vias)
+        out_rep = {}
+        for bn, r in reps.items():
+            r = dict(r)
+            r['length'] = round(per_net.get(bn, [0.0, 0])[0], 3)
+            r['vias'] = per_net.get(bn, [0.0, 0])[1]
+            r['neck_length'] = round(r['neck_length'], 3)
+            r['time'] = round(r['time'], 2)
+            out_rep[self._local_name(bn)] = r
+        local_conns = []
+        for c in conns:
+            lc = Conn(self._local_name(c.net), c.style, c.width)
+            lc.paths, lc.vias, lc.length = c.paths, c.vias, c.length
+            local_conns.append(lc)
+        if notes:
+            for n in notes:
+                self.board.log.append(f'{self.blk.name} router: {n}')
+        return local_conns, out_rep
+
+    def _has_copper(self, p, bnet):
+        """True if something other than the pad itself already sits on the pad centre (a waypoint
+        track, an earlier stub)."""
+        for s in self.space.by_net.get(bnet, []):
+            if s.kind in ('track', 'neck') and s.layer == 0 and \
+                    float(s.dist(np.float64(p.x), np.float64(p.y))) <= 1e-4:
+                return True
+        return False
+
+    def _emit(self, conns, to_board_net):
+        blk = self.blk
+        for c in conns:
+            bnet = blk.net(c.net)
+            ni = self.board.net(bnet)
+            for l, pts in c.paths:
+                layer = rules.CU[l]
+                if c.style == 'neck':
+                    blk._necks(ni, pts, c.width, layer)
+                else:
+                    for a, b in zip(pts, pts[1:]):
+                        blk._seg(ni, a, b, c.width, layer)
+            for (x, y, size, drill) in c.vias:
+                blk._via(ni, x, y, size, drill)
+
+    def _signature(self, todo, prio):
+        h = hashlib.sha256()
+        h.update(repr((VERSION, self.pitch, self.layers, sorted(self.widths.items()), sorted(self.vias.items()),
+                       self.via_cost, self.plane_via_cost, sorted(self.layer_cost.items()), self.bend_cost,
+                       self.stub, self.neck_width, self.neck_max, self.max_expand, self.passes,
+                       [(round(x, 4), round(y, 4)) for x, y in self.region])).encode())
+        inv = self._local_name
+        h.update(repr(sorted(inv(n) for n in todo)).encode())
+        h.update(repr([inv(n) for n in prio]).encode())
+        rows = []
+        for s in self.shapes0:
+            g = s.geom
+            if g[0] == 'poly':
+                gg = ('poly', tuple((round(x, 4), round(y, 4)) for x, y in g[1]))
+            else:
+                gg = (g[0],) + tuple(round(v, 4) for v in g[1:])
+            rows.append((s.kind, s.layer, inv(s.net) if s.net else '', s.cls, s.smd, s.no_tracks, s.no_vias, s.pth, gg))
+        rows.sort(key=repr)
+        h.update(repr(rows).encode())
+        pl = sorted((inv(n), [(l, tuple((round(x, 3), round(y, 3)) for x, y in poly)) for l, poly in v])
+                    for n, v in self.planes.items())
+        h.update(repr(pl).encode())
+        return h.hexdigest()
+
+
+def blk_layer(layer):
+    return {'L1': 'F.Cu', 'L2': 'In1.Cu', 'L3': 'In2.Cu', 'L4': 'B.Cu'}.get(layer, layer)
+
+
+def _centre(s):
+    g = s.geom
+    if g[0] == 'circle':
+        return (g[1], g[2])
+    if g[0] == 'capsule':
+        return ((g[1] + g[3]) / 2, (g[2] + g[4]) / 2)
+    xs = [p[0] for p in g[1]]
+    ys = [p[1] for p in g[1]]
+    return ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+
+
+def _cid(c):
+    """Stable identity of a cluster within one net (its first shape's bbox)."""
+    return min((round(s.bbox[0], 4), round(s.bbox[1], 4), round(s.bbox[2], 4), round(s.bbox[3], 4), s.layer)
+               for s in c['shapes'])

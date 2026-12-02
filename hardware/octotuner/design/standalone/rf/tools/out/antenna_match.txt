@@ -1,0 +1,155 @@
+antenna_match.py - OctoTuner antenna-side network as built (rulings S1, S18)
+PGA-103+ S-parameters: docs/datasheets/PGA-103+_S2P.zip  sha256 e897f981f5fcf59f...  nominal file PGA-103+_5V_Plus25DegC.s2p
+
+=== 1. Land capacitance (JLC04161H-7628; parallel plate + fringe from the 2-D field solution)
+  parallel plate: L1-L2 0.2104 mm Dk 4.4: 0.1852 pF/mm2;  L1-L3 through the cut-out 1.2602 mm (prepreg 0.2256 Dk 4.4 + core 1.0346 Dk 4.6): 0.0321 pF/mm2
+  solver check, RF75 0.14 mm over solid L2: C' = 77.0 pF/m; spec 05 2.3 (74.4 ohm, eeff 3.27) implies 81.1 pF/m (the solver has no solder mask)
+  solver check, RF50 0.35 mm over solid L2: C' = 119.1 pF/m; spec 05 2.3 (50.1 ohm, eeff 3.3) implies 120.9 pF/m (the solver has no solder mask)
+  fringe per mm of land edge [pF/mm] against land width [mm]:
+  land width                            0.35    0.56    0.70    1.00    1.50    2.10    4.20
+  solid L2, L1 pour at 0.5 mm         0.0272  0.0281  0.0286  0.0294  0.0305  0.0315  0.0345
+  cut-out, L2 edge and L1 pour at 0.5 mm  0.0270  0.0290  0.0300  0.0313  0.0327  0.0338  0.0367
+  cut-out, L2 edge and L1 pour at 0.75 mm  0.0241  0.0257  0.0265  0.0276  0.0288  0.0299  0.0327
+  cut-out, L2 edge and L1 pour at 1.0 mm  0.0226  0.0241  0.0247  0.0258  0.0269  0.0279  0.0308
+  cut-out, L2 edge and L1 pour at 1.5 mm  0.0214  0.0227  0.0233  0.0243  0.0253  0.0263  0.0291
+  per land [pF], cut-out margin 0.75 mm (parallel plate / with fringe):
+    land        size mm         solid L2          over the cut-out
+    GDT       1.500 x 4.200   1.167 / 1.526     0.202 / 0.542
+    R1206     1.125 x 1.750   0.365 / 0.538     0.063 / 0.227
+    C0805     1.000 x 1.450   0.268 / 0.415     0.046 / 0.184
+    R0402     0.540 x 0.640   0.064 / 0.131     0.011 / 0.072
+    C0402     0.560 x 0.620   0.064 / 0.131     0.011 / 0.072
+    SOD882    0.400 x 0.700   0.052 / 0.113     0.009 / 0.064
+    LQW15     0.350 x 0.650   0.042 / 0.097     0.007 / 0.057
+    LQW18     0.650 x 0.850   0.102 / 0.188     0.018 / 0.097
+    SOT89_1   0.711 x 1.499   0.197 / 0.326     0.034 / 0.155
+  margin study: lands of the antenna cluster (GDT1.1 + R1.1 + C1.1) over the cut-out, pF:
+    margin 0.5 mm: 1.038
+    margin 0.75 mm: 0.953
+    margin 1.0 mm: 0.911
+    margin 1.5 mm: 0.876
+  node totals [pF] = lands (+ device).  J1 pin 0.39 pF sits ahead of the 3.8 mm track and is listed apart.
+    case    circuit            antenna cluster (+0.40 GDT)   C1.2 / L9.1 node   RF_B (+0.40 TVS)
+    solid   before S18          2.48  (2.88)                   0.00               0.79  (1.19)
+    solid   with L9 (final)     2.48  (2.88)                   0.51               0.47  (0.87)
+    S1      before S18          0.95  (1.35)                   0.00               0.56  (0.96)
+    S1      with L9 (final)     0.95  (1.35)                   0.28               0.47  (0.87)
+    S18     before S18          0.95  (1.35)                   0.00               0.39  (0.79)
+    S18     with L9 (final)     0.95  (1.35)                   0.24               0.27  (0.67)
+  fixed nodes over solid L2: HPF_N1 0.36, HPF_N2 0.60, ATT_N 0.39, LNA_IN 0.65 pF
+
+=== Cross-check: this model under the assumptions of spec 02 (0.8 pF at RF_ANT, 0.5 pF at RF_B, no lands,
+    no tracks, no link, no branch line) against spec 02 section 6
+  f [MHz]                               174    200    230    470    560    650    740    862
+  return loss, this model              7.69  13.54   7.42  13.04  13.61  14.56  11.87  11.31
+  return loss, spec 02                 7.40  13.90   7.30  14.10  14.30  15.50  12.50  10.10
+  gain, this model                    10.24  11.69  11.00   8.26   6.95   5.98   5.06   3.52
+  gain, spec 02                       10.10  11.70  11.00   8.40   7.00   6.00   5.10   3.80
+
+=== 2. Circuit before S18 (no series part; C2 22p, L2 = L3 30n, C3 10p, C4 47p), 85 mm link, 60 mm branch
+  f [MHz]                                88    108    174    200    230    470    560    650    740    800    862
+  solid: return loss at J1 [dB]        0.23   0.37  12.51   7.45   8.11   4.46   2.77   3.17   3.86   3.97   3.91
+  solid: gain J1 -> tuner port [dB]  -19.72 -11.47  11.24  10.88  10.71   6.54   4.03   3.16   2.56   1.88   0.90
+  S1: return loss at J1 [dB]           0.25   0.40  12.41   8.07   8.21   6.66   4.03   4.42   5.48   5.83   6.07
+  S1: gain J1 -> tuner port [dB]     -19.42 -11.17  11.23  11.00  10.72   7.41   5.13   4.09   3.43   2.81   1.95
+  S18: return loss at J1 [dB]          0.25   0.40  12.38   8.13   8.21   6.93   4.18   4.58   5.69   6.06   6.35
+  S18: gain J1 -> tuner port [dB]    -19.40 -11.14  11.23  11.01  10.72   7.49   5.23   4.18   3.51   2.89   2.04
+  S18 cut-out, 470-862 MHz: minimum return loss 4.10 dB; 174-230 MHz: 7.61 dB
+
+=== 3. Series 0402 part: position and value (S18 cut-out, high-pass values unchanged)
+  A = J1 / GDT1 - L9 - R1 / C1;  B = C1 - L9 - D1 / R2 / C2;  B2 = C1 / D1 / R2 - L9 - C2;  0.0 = 0 ohm link
+  minimum return loss 470-862 MHz [dB]:
+  L9 [nH]                              0.0   1.5   2.4   2.7   3.0   3.9   4.3   4.7   5.1   6.2   6.8   7.5   8.2   9.1  10.0  11.0  12.0  13.0  15.0
+  position A                          4.16  4.48  4.71  4.80  4.89  5.15  5.27  5.40  5.53  5.89  6.10  6.34  6.59  6.89  7.19  7.44  7.70  7.89  7.35
+  position B                          4.17  4.52  4.78  4.88  4.97  5.25  5.38  5.52  5.67  6.08  6.34  6.64  6.96  7.40  7.87  8.40  9.00  9.72  8.56
+  position B2                         4.18  4.52  4.78  4.87  4.96  5.24  5.37  5.51  5.66  6.08  6.34  6.65  6.98  7.35  7.75  8.22  8.74  9.20  7.66
+  position B, gain relative to the circuit before S18 [dB] (minimum over 470-862 / over 174-230 MHz):
+  UHF                                -0.00  0.05  0.11  0.12  0.14  0.19  0.21  0.23  0.25  0.31  0.34  0.37  0.40  0.44  0.47  0.52  0.56  0.58  0.34
+  band III                            0.00 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.02 -0.02 -0.03 -0.03 -0.04 -0.05 -0.05 -0.06 -0.08 -0.09
+
+=== 4. High-pass values with the series part in position B (limits: gain not more than 0.2 dB below section 2
+       anywhere in UHF or band III, band III return loss >= 7.3 dB (spec 02), FM gain not more than 1 dB higher)
+  17280 sets on the stocked grid, 155 admissible (13 s).  Best 8, and the set chosen:
+    RL UHF   L9    C2    L2    L3    C3    C4     RL III  dG UHF  dG III  gain at FM (max 88-108)
+     10.29  12.0  27.0  30.0  24.0  12.0   56.0    9.04    0.66   -0.18   -10.30
+     10.21  13.0  18.0  30.0  24.0  12.0   47.0    7.61    0.55   -0.19   -11.86
+     10.16  13.0  27.0  30.0  30.0  10.0   47.0    8.44    0.60   -0.13   -10.22
+     10.08  13.0  27.0  30.0  30.0  10.0   39.0    8.06    0.56   -0.18   -10.57
+     10.06  13.0  18.0  30.0  24.0  12.0   56.0    8.06    0.53   -0.08   -11.58
+      9.94  12.0  22.0  30.0  24.0  12.0   56.0    8.63    0.69   -0.12   -10.84
+      9.92  13.0  18.0  30.0  24.0  12.0   68.0    8.51    0.51   -0.00   -11.33
+      9.91  13.0  18.0  30.0  27.0  12.0   56.0    7.48    0.57   -0.15   -10.17
+      9.72  13.0  22.0  30.0  30.0  10.0   47.0    8.44    0.58   -0.08   -10.76   <- chosen
+  unconstrained optimum of the same grid (band III given up): 12.29 dB
+  tolerance run (section 7 method, 1000 runs) of three candidates: minimum return loss 470-862 MHz, worst / 5 % / median
+    L9 13, 22p / 30n / 30n / 10p / 47p (chosen)   7.55 /  8.52 /  9.48 dB
+    L9 13, C2 27p                                 7.81 /  8.76 /  9.72 dB
+    L9 12, 27p / 30n / 24n / 12p / 56p            7.61 /  8.73 /  9.90 dB
+
+=== 5. Final values: L9 13 nH in position B, C2 22p, L2 = L3 30n, C3 10p, C4 47p; 85 mm link, 60 mm branch
+  f [MHz]                                88    108    174    200    230    470    560    650    740    800    862
+  solid: return loss at J1 [dB]        0.31   0.50  14.02   9.47   9.90   6.92   7.62  18.31  15.40  10.31   7.68
+  solid: gain J1 -> tuner port [dB]  -19.36 -11.06  11.25  11.13  10.87   7.43   6.36   5.80   4.58   3.53   2.21
+  S1: return loss at J1 [dB]           0.34   0.53  12.31   9.36   8.67  10.78   9.19  10.76  12.28  11.92  11.58
+  S1: gain J1 -> tuner port [dB]     -19.08 -10.81  11.16  11.12  10.70   8.04   6.63   5.48   4.44   3.66   2.71
+  S18: return loss at J1 [dB]          0.34   0.54  12.18   9.43   8.62  11.03   9.72  11.27  12.45  11.88  11.37
+  S18: gain J1 -> tuner port [dB]    -19.04 -10.76  11.15  11.12  10.69   8.06   6.71   5.53   4.45   3.67   2.70
+  S18: gain change against section 2   0.36   0.38  -0.08   0.11  -0.03   0.58   1.48   1.35   0.95   0.78   0.66
+  solid: minimum return loss 470-862 MHz 6.53 dB at 500 MHz; 174-230 MHz 9.04 dB
+  S1: minimum return loss 470-862 MHz 9.19 dB at 560 MHz; 174-230 MHz 8.43 dB
+  S18: minimum return loss 470-862 MHz 9.72 dB at 560 MHz; 174-230 MHz 8.44 dB
+  table for docs/footprints/rf.md (return loss / gain, dB):
+    f MHz | (a) solid L2 | (b) S1 cut-out | (c) S18 cut-out | before S18, S18 cut-out
+      174 |  14.0 / +11.2 |  12.3 / +11.2 |  12.2 / +11.2 |  12.4 / +11.2
+      230 |   9.9 / +10.9 |   8.7 / +10.7 |   8.6 / +10.7 |   8.2 / +10.7
+      470 |   6.9 /  +7.4 |  10.8 /  +8.0 |  11.0 /  +8.1 |   6.9 /  +7.5
+      650 |  18.3 /  +5.8 |  10.8 /  +5.5 |  11.3 /  +5.5 |   4.6 /  +4.2
+      800 |  10.3 /  +3.5 |  11.9 /  +3.7 |  11.9 /  +3.7 |   6.1 /  +2.9
+      862 |   7.7 /  +2.2 |  11.6 /  +2.7 |  11.4 /  +2.7 |   6.4 /  +2.0
+  for reference: gain with no link / branch line -18.47 -10.59  10.69  11.59  10.90   8.38   7.01   5.91   5.03   4.35   3.46
+  variant U (UHF only), S18 cut-out, L9 13 nH fitted:
+  U old values: return loss            0.10   0.14   0.30   0.38   0.48  10.24   4.29   4.80   6.50   7.58   8.70
+  U old values: gain                 -56.61 -49.46 -32.09 -26.47 -20.49   7.29   4.48   3.81   3.49   3.06   2.35
+    old values 12p / 13n / 13n / 3.3p / 6.8p: minimum return loss 470-862 MHz 4.19 dB, gain 88-108 MHz <= -49.5 dB
+  U new values: return loss            0.05   0.07   0.17   0.23   0.32  14.01  12.97  11.73  15.22  19.70  22.53
+  U new values: gain                 -58.37 -51.01 -32.52 -26.43 -19.89   7.72   6.71   5.52   4.55   3.88   2.96
+    new values 6.8p / 15n / 10n / 3.9p / 10p: minimum return loss 470-862 MHz 11.58 dB, gain 88-108 MHz <= -51.0 dB
+
+=== 6. Sensitivity of the final circuit (S18 cut-out): minimum return loss 470-862 MHz [dB]
+  50 ohm link length (the LNA input moves with its load: |S12 S21| = 0.57, load VSWR 1.7-2.0):
+  link [mm]                             60    65    70    75    80    85    90    95   100   105   110
+  with L9 13 nH                       6.83  7.21  7.82  8.68  9.44  9.72 10.00 10.35 10.77 11.15 11.63
+  before S18                          3.34  3.45  3.58  3.73  3.91  4.10  4.33  4.53  4.80  4.27  3.82
+  one quantity at a time (low / nominal / high):
+    land estimate, antenna cluster -0.3 / +0.3 pF    9.88   9.72   9.18
+    land estimate, RF_B -0.3 / +0.3 pF              10.27   9.72   9.01
+    gas tube 0.3 / 0.5 pF                            9.82   9.72   9.56
+    TVS 0.3 / 0.55 pF                                9.96   9.72   9.35
+    J1 pin 0.29 / 0.49 pF                            9.74   9.72   9.61
+    J1 exit track 0.5 / 1.5 nH                       9.58   9.72   9.79
+    copper between lands 0.1 / 0.6 nH                9.59   9.72   9.92
+    0402 ESL 0.3 / 0.5 nH                            9.60   9.72   9.83
+    tracks 0.5 / 1.5 mm per part                     9.65   9.72   9.74
+  the nine supply / temperature files of the LNA:  10.05 9.71 9.16 10.06 9.76 9.24 10.06 9.72 9.18
+  first-article tuning of L9: best stocked value if the lands differ from the estimate (both clusters together)
+  and for three link lengths; in brackets the minimum return loss it gives:
+    link 75 mm:  dC -0.3 pF: 12.0 nH (9.1 dB);  dC +0.0 pF: 13.0 nH (8.7 dB);  dC +0.3 pF: 13.0 nH (8.3 dB)
+    link 85 mm:  dC -0.3 pF: 13.0 nH (10.5 dB);  dC +0.0 pF: 13.0 nH (9.7 dB);  dC +0.3 pF: 13.0 nH (8.7 dB)
+    link 95 mm:  dC -0.3 pF: 13.0 nH (11.6 dB);  dC +0.0 pF: 15.0 nH (11.1 dB);  dC +0.3 pF: 15.0 nH (10.6 dB)
+
+=== 7. Tolerance run, final circuit, S18 cut-out, 2000 runs, uniform distributions (see tolerance())
+  f [MHz]                               174    230    470    650    800    862
+  return loss: worst                   8.32   7.03   8.64   8.07   7.89   7.96
+  return loss: 5 % point               9.42   7.55   9.41   9.45   9.70   9.29
+  return loss: median                 11.79   8.52  10.94  11.17  11.67  11.13
+  gain: minimum                       10.39  10.33   7.67   4.97   2.92   1.86
+  gain: median                        11.07  10.63   8.04   5.49   3.62   2.65
+  gain: maximum                       11.43  10.89   8.30   5.97   4.19   3.35
+  minimum over 470-862 MHz: worst 7.55 dB, 5 % point 8.45 dB, median 9.45 dB; runs with >= 10 dB: 20 %, with >= 8 dB: 99 %
+  minimum over 174-230 MHz: worst 6.88 dB, 5 % point 7.50 dB, median 8.34 dB
+  same run for the circuit before S18: worst 3.19 dB, 5 % point 3.61 dB, median 4.10 dB
+  final circuit on a board WITHOUT any cut-out (solid L2): worst 5.13 dB, median 6.45 dB
+
+=== 8. Stability re-check with the 85 mm link: min(mu, mu') of the 2-port LNA_IN -> tuner port, 10 MHz - 6 GHz
+  with stabiliser L4 / R6 / C5: minimum 1.336 at 1875 MHz (nine LNA files, link 60 / 85 / 110 mm); > 1 means stable for any passive source, so L9 cannot change it
+  without stabiliser L4 / R6 / C5: minimum -4.382 at 10 MHz (nine LNA files, link 60 / 85 / 110 mm); > 1 means stable for any passive source, so L9 cannot change it

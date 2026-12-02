@@ -1,5 +1,5 @@
 {
-  "_comment": "RF front end (sheet RF, references 1-99). Every C-number, MPN, package and stock figure checked with tools/jlc.py on 2026-12-01 (stock at the time of the query in each note). Variant VU is the built variant; rf_u_* entries are the UHF-only (U) alternatives and are not placed by the sheet.",
+  "_comment": "RF front end (sheet RF, references 1-99). Every C-number, MPN, package and stock figure checked with tools/jlc.py on 2026-12-01 (stock at the time of the query in each note); the entries of rulings S18 / S19 (rf_l0402_13n, rf_u_l0402_15n, rf_u_l0402_10n, rf_u_c0402_3p9, footprint of rf_lna_pga103) on 2026-12-02. Variant VU is the built variant; rf_u_* entries are the UHF-only (U) alternatives and are not placed by the sheet.",
 
   "rf_conn_f": {
     "mpn": "531-40047-3", "lcsc": "C3174829", "value": "F 531-40047-3", "manufacturer": "Amphenol RF",
@@ -26,8 +26,8 @@
     "mpn": "PGA-103+", "lcsc": "C3008207", "value": "PGA-103+", "manufacturer": "Mini-Circuits",
     "description": "E-pHEMT MMIC LNA 0.05-4 GHz, NF 0.5 dB, 5 V 97 mA, SOT-89 (case DF782)",
     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204261415_Mini-Circuits-PGA-103-_C3008207.pdf",
-    "symbol": "octo_rf:PGA-103+", "footprint": "octo_rf:SOT-89-3_MiniCircuits_DF782_GndVias",
-    "note": "Extended, SOT-89-4 in the catalogue (tab counted as pin 4), stock 467: limits a build to 467 boards"
+    "symbol": "octo_rf:PGA-103+", "footprint": "octo_rf:SOT-89-3_MiniCircuits_DF782",
+    "note": "Extended, SOT-89-4 in the catalogue (tab counted as pin 4), stock 467: limits a build to 467 boards. Ruling S19: plain three-land footprint; the seven ground vias are the footprint field EP_VIAS and are placed by the layout"
   },
 
   "rf_l0402_30n": {
@@ -35,6 +35,12 @@
     "description": "Wire-wound RF inductor 30 nH 2 % 0402, 270 mA, SRF 3.3 GHz",
     "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
     "note": "Extended, stock 5681 (2 per board)"
+  },
+  "rf_l0402_13n": {
+    "mpn": "LQW15AN13NG00D", "lcsc": "C341684", "value": "13nH", "manufacturer": "Murata Electronics",
+    "description": "Wire-wound RF inductor 13 nH 2 % 0402, 430 mA, 0.21 ohm, SRF 5.0 GHz (L9: series compensation of the antenna-side capacitance, ruling S18)",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
+    "note": "Extended, stock 5391 (2026-12-02). Value from design/standalone/rf/tools/antenna_match.py; first-article tuning part: LQW15AN10NG00D C90642, 11NG00D C113109, 12NG00D C86128, 15NG00D C98055 fit the same land (all confirmed 2026-12-02), 0 ohm = old circuit"
   },
   "rf_l0402_8n2": {
     "mpn": "LQW15AN8N2G00D", "lcsc": "C84404", "value": "8.2nH", "manufacturer": "Murata Electronics",
@@ -126,7 +132,7 @@
     "mpn": "CL05C100JB5NNNC", "lcsc": "C32949", "value": "10p", "manufacturer": "Samsung Electro-Mechanics",
     "description": "MLCC 10 pF 50 V C0G 5 % 0402",
     "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Basic, stock 1352721"
+    "note": "Basic, stock 1352721. Also the variant U value of C4"
   },
   "rf_c0402_47p": {
     "mpn": "0402CG470J500NT", "lcsc": "C1567", "value": "47p", "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
@@ -168,7 +174,7 @@
     "mpn": "CL05C6R8CB5NNNC", "lcsc": "C318598", "value": "6.8p", "manufacturer": "Samsung Electro-Mechanics",
     "description": "MLCC 6.8 pF +-0.25 pF 50 V C0G 0402",
     "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Extended, stock 12163. Also the variant U value of C4"
+    "note": "Extended, stock 12163. Also the variant U value of C2"
   },
   "rf_c0402_8p2": {
     "mpn": "CL05C8R2CB5NNNC", "lcsc": "C318599", "value": "8.2p", "manufacturer": "Samsung Electro-Mechanics",
@@ -177,22 +183,22 @@
     "note": "Extended, stock 11573"
   },
 
-  "rf_u_c0402_12p": {
-    "mpn": "CL05C120JB5NNNC", "lcsc": "C26406", "value": "12p", "manufacturer": "Samsung Electro-Mechanics",
-    "description": "MLCC 12 pF 50 V C0G 5 % 0402 (variant U: C2)",
-    "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Variant U only, not placed by the sheet. Extended, stock 52028"
-  },
-  "rf_u_l0402_13n": {
-    "mpn": "LQW15AN13NG00D", "lcsc": "C341684", "value": "13nH", "manufacturer": "Murata",
-    "description": "Wire-wound RF inductor 13 nH 2 % 0402, 430 mA, SRF 5.0 GHz (variant U: L2, L3)",
+  "rf_u_l0402_15n": {
+    "mpn": "LQW15AN15NG00D", "lcsc": "C98055", "value": "15nH", "manufacturer": "Murata Electronics",
+    "description": "Wire-wound RF inductor 15 nH 2 % 0402, 460 mA, SRF 5.0 GHz (variant U: L2)",
     "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
-    "note": "Variant U only, not placed by the sheet. Extended, stock 5415"
+    "note": "Variant U only, not placed by the sheet. Extended, stock 21559 (2026-12-02)"
   },
-  "rf_u_c0402_3p3": {
-    "mpn": "0402CG3R3C500NT", "lcsc": "C1565", "value": "3.3p", "manufacturer": "FH (Fenghua)",
-    "description": "MLCC 3.3 pF +-0.25 pF 50 V C0G 0402 (variant U: C3)",
+  "rf_u_l0402_10n": {
+    "mpn": "LQW15AN10NG00D", "lcsc": "C90642", "value": "10nH", "manufacturer": "Murata Electronics",
+    "description": "Wire-wound RF inductor 10 nH 2 % 0402, 500 mA, SRF 5.5 GHz (variant U: L3)",
+    "symbol": "Device:L", "footprint": "octo_rf:L_Murata_LQW15AN_0402",
+    "note": "Variant U only, not placed by the sheet. Extended, stock 65035 (2026-12-02)"
+  },
+  "rf_u_c0402_3p9": {
+    "mpn": "0402CG3R9C500NT", "lcsc": "C1566", "value": "3.9p", "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 3.9 pF +-0.25 pF 50 V C0G 0402 (variant U: C3)",
     "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "Variant U only, not placed by the sheet. Preferred extended, stock 90456"
+    "note": "Variant U only, not placed by the sheet. Extended, stock 138417 (2026-12-02). Variant U also uses rf_c0402_6p8 (C2) and rf_c0402_10p (C4)"
   }
 }

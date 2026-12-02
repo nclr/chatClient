@@ -1,0 +1,558 @@
+{
+ "$schema": "https://schemas.kicad.org/drc.v1.json",
+ "coordinate_units": "mm",
+ "included_severities": [
+  "error",
+  "warning",
+  "exclusion"
+ ],
+ "kicad_version": "9.0.9",
+ "ok": false,
+ "parity_ignored": 199,
+ "parity_run": true,
+ "schematic_parity": [
+  {
+   "description": "Value (C1136) doesn't match symbol value (47u).",
+   "items": [
+    {
+     "description": "Footprint C1136",
+     "pos": {
+      "x": 57.4,
+      "y": 16.7
+     },
+     "uuid": "e8d2233f-29c1-4787-8b73-5e0d9ff4fd52"
+    }
+   ],
+   "severity": "error",
+   "type": "footprint_symbol_mismatch"
+  },
+  {
+   "description": "Pad net (GND) doesn't match net given by schematic (R12K_T1).",
+   "items": [
+    {
+     "description": "Pad 1 [GND] of R1117 on F.Cu",
+     "pos": {
+      "x": 55.41,
+      "y": 18.1
+     },
+     "uuid": "74f24761-330f-40db-b5b6-9bc262b91a51"
+    }
+   ],
+   "severity": "error",
+   "type": "net_conflict"
+  },
+  {
+   "description": "Missing footprint C1543 (octopcb check: expected on this board; beyond KiCad's 199-item list)",
+   "items": [],
+   "severity": "error",
+   "type": "missing_footprint"
+  }
+ ],
+ "source": "negative.kicad_pcb",
+ "summary": {
+  "by_region": [
+   [
+    "integrate",
+    "error",
+    2
+   ],
+   [
+    "integrate",
+    "warning",
+    3
+   ],
+   [
+    "rf_demo",
+    "error",
+    2
+   ],
+   [
+    "rf_demo",
+    "warning",
+    2
+   ],
+   [
+    "rtl_demo_T1",
+    "error",
+    5
+   ],
+   [
+    "rtl_demo_T5",
+    "warning",
+    3
+   ]
+  ],
+  "by_type": [
+   [
+    "track_dangling",
+    "warning",
+    7
+   ],
+   [
+    "shorting_items",
+    "error",
+    2
+   ],
+   [
+    "solder_mask_bridge",
+    "error",
+    2
+   ],
+   [
+    "track_width",
+    "error",
+    2
+   ],
+   [
+    "clearance",
+    "error",
+    1
+   ],
+   [
+    "isolated_copper",
+    "warning",
+    1
+   ],
+   [
+    "items_not_allowed",
+    "error",
+    1
+   ],
+   [
+    "skew_out_of_range",
+    "error",
+    1
+   ]
+  ],
+  "errors": 9,
+  "parity": 3,
+  "parity_by_type": [
+   [
+    "footprint_symbol_mismatch",
+    1
+   ],
+   [
+    "missing_footprint",
+    1
+   ],
+   [
+    "net_conflict",
+    1
+   ]
+  ],
+  "unconnected": 3,
+  "unconnected_by_net": [
+   [
+    "IRRC_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "LED_A_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "RF_T1",
+    "NOT allowed",
+    1
+   ]
+  ],
+  "unconnected_by_region": [
+   [
+    "integrate",
+    1
+   ],
+   [
+    "rf_demo",
+    1
+   ],
+   [
+    "rtl_demo_T1",
+    1
+   ]
+  ],
+  "unconnected_not_allowed": 3,
+  "warnings": 8
+ },
+ "unconnected_items": [
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [IRRC_T1] on B.Cu, length 5.0000 mm",
+     "pos": {
+      "x": 98.45,
+      "y": 45.0
+     },
+     "uuid": "149cfdb4-da33-4800-a89e-ff5577777307"
+    },
+    {
+     "description": "Pad 38 [IRRC_T1] of U1102 on F.Cu",
+     "pos": {
+      "x": 61.0,
+      "y": 19.05
+     },
+     "uuid": "b7c96744-5f9b-435c-89c2-1d5c8b327eee"
+    }
+   ],
+   "nets": [
+    "IRRC_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [LED_A_T1] of R1119 on F.Cu",
+     "pos": {
+      "x": 72.01,
+      "y": 19.8
+     },
+     "uuid": "94c43efa-2fa2-4b0b-85dd-77f3775a6208"
+    },
+    {
+     "description": "Pad 2 [LED_A_T1] of D1102 on F.Cu",
+     "pos": {
+      "x": 72.2875,
+      "y": 18.0
+     },
+     "uuid": "191f441e-537b-4aec-99f1-079d974189ab"
+    }
+   ],
+   "nets": [
+    "LED_A_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [RF_T1] on B.Cu, length 1.0000 mm",
+     "pos": {
+      "x": 49.51,
+      "y": 54.5
+     },
+     "uuid": "29798b1a-1480-477e-a7a6-f4cad339c7b2"
+    },
+    {
+     "description": "Track [RF_T1] on F.Cu, length 3.0000 mm",
+     "pos": {
+      "x": 48.51,
+      "y": 54.5
+     },
+     "uuid": "5cdc9bb1-b26c-4d02-973a-d0dad860f861"
+    }
+   ],
+   "nets": [
+    "RF_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  }
+ ],
+ "violations": [
+  {
+   "description": "Skew between tracks out of range (rule 'USB90 intra-pair skew' max skew 0.2500 mm; actual -0.4000 mm; target net length 40.4069 mm (from USB_T1_P); actual 40.0069 mm)",
+   "items": [
+    {
+     "description": "Track [USB_T1_N] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 59.76,
+      "y": 18.05
+     },
+     "uuid": "e3d37de9-20dd-48e6-a828-942e1e0950ef"
+    }
+   ],
+   "severity": "error",
+   "type": "skew_out_of_range"
+  },
+  {
+   "description": "Front solder mask aperture bridges items with different nets",
+   "items": [
+    {
+     "description": "Track [R12K_T1] on F.Cu, length 1.3500 mm",
+     "pos": {
+      "x": 57.0,
+      "y": 18.35
+     },
+     "uuid": "1e87f20d-f6e9-408c-a7ab-e12674c5b5c7"
+    },
+    {
+     "description": "Pad 1 [GND] of R1117 on F.Cu",
+     "pos": {
+      "x": 55.41,
+      "y": 18.1
+     },
+     "uuid": "74f24761-330f-40db-b5b6-9bc262b91a51"
+    }
+   ],
+   "severity": "error",
+   "type": "solder_mask_bridge"
+  },
+  {
+   "description": "Front solder mask aperture bridges items with different nets",
+   "items": [
+    {
+     "description": "Track [R12K_T1] on F.Cu, length 0.1414 mm",
+     "pos": {
+      "x": 55.65,
+      "y": 18.35
+     },
+     "uuid": "7d1c187e-4d11-44d2-a670-9af8076bec84"
+    },
+    {
+     "description": "Pad 1 [GND] of R1117 on F.Cu",
+     "pos": {
+      "x": 55.41,
+      "y": 18.1
+     },
+     "uuid": "74f24761-330f-40db-b5b6-9bc262b91a51"
+    }
+   ],
+   "severity": "error",
+   "type": "solder_mask_bridge"
+  },
+  {
+   "description": "Track width (rule 'RF75 width on L1' max width 0.1400 mm; actual 0.2000 mm)",
+   "items": [
+    {
+     "description": "Track [RF_T1] on F.Cu, length 3.0000 mm",
+     "pos": {
+      "x": 48.51,
+      "y": 54.5
+     },
+     "uuid": "5cdc9bb1-b26c-4d02-973a-d0dad860f861"
+    }
+   ],
+   "severity": "error",
+   "type": "track_width"
+  },
+  {
+   "description": "Track width (board setup constraints min width 0.3000 mm; actual 0.2000 mm)",
+   "items": [
+    {
+     "description": "Track [VMID] on B.Cu, length 2.0000 mm",
+     "pos": {
+      "x": 98.0,
+      "y": 40.0
+     },
+     "uuid": "0bf474ef-d538-4fdf-9a8b-04461061e074"
+    }
+   ],
+   "severity": "error",
+   "type": "track_width"
+  },
+  {
+   "description": "Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1000 mm)",
+   "items": [
+    {
+     "description": "Track [VMID] on B.Cu, length 25.0000 mm",
+     "pos": {
+      "x": 98.0,
+      "y": 40.0
+     },
+     "uuid": "044f0d2b-710c-4ec6-aa63-982adcfa0c5d"
+    },
+    {
+     "description": "Track [IRRC_T1] on B.Cu, length 5.0000 mm",
+     "pos": {
+      "x": 98.45,
+      "y": 45.0
+     },
+     "uuid": "149cfdb4-da33-4800-a89e-ff5577777307"
+    }
+   ],
+   "severity": "error",
+   "type": "clearance"
+  },
+  {
+   "description": "Items shorting two nets (nets R12K_T1 and GND)",
+   "items": [
+    {
+     "description": "Track [R12K_T1] on F.Cu, length 1.3500 mm",
+     "pos": {
+      "x": 57.0,
+      "y": 18.35
+     },
+     "uuid": "1e87f20d-f6e9-408c-a7ab-e12674c5b5c7"
+    },
+    {
+     "description": "Pad 1 [GND] of R1117 on F.Cu",
+     "pos": {
+      "x": 55.41,
+      "y": 18.1
+     },
+     "uuid": "74f24761-330f-40db-b5b6-9bc262b91a51"
+    }
+   ],
+   "severity": "error",
+   "type": "shorting_items"
+  },
+  {
+   "description": "Items shorting two nets (nets GND and R12K_T1)",
+   "items": [
+    {
+     "description": "Pad 1 [GND] of R1117 on F.Cu",
+     "pos": {
+      "x": 55.41,
+      "y": 18.1
+     },
+     "uuid": "74f24761-330f-40db-b5b6-9bc262b91a51"
+    },
+    {
+     "description": "Track [R12K_T1] on F.Cu, length 0.1414 mm",
+     "pos": {
+      "x": 55.65,
+      "y": 18.35
+     },
+     "uuid": "7d1c187e-4d11-44d2-a670-9af8076bec84"
+    }
+   ],
+   "severity": "error",
+   "type": "shorting_items"
+  },
+  {
+   "description": "Items not allowed (rule 'RF75 only on L1')",
+   "items": [
+    {
+     "description": "Track [RF_T1] on B.Cu, length 1.0000 mm",
+     "pos": {
+      "x": 49.51,
+      "y": 54.5
+     },
+     "uuid": "29798b1a-1480-477e-a7a6-f4cad339c7b2"
+    }
+   ],
+   "severity": "error",
+   "type": "items_not_allowed"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [IRRC_T1] on B.Cu, length 5.0000 mm",
+     "pos": {
+      "x": 98.45,
+      "y": 45.0
+     },
+     "uuid": "149cfdb4-da33-4800-a89e-ff5577777307"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [RF_T1] on F.Cu, length 3.0000 mm",
+     "pos": {
+      "x": 48.51,
+      "y": 54.5
+     },
+     "uuid": "5cdc9bb1-b26c-4d02-973a-d0dad860f861"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [RF_T1] on B.Cu, length 1.0000 mm",
+     "pos": {
+      "x": 49.51,
+      "y": 54.5
+     },
+     "uuid": "29798b1a-1480-477e-a7a6-f4cad339c7b2"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [USB_T5_N] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 60.24,
+      "y": 86.95
+     },
+     "uuid": "1c37b594-826e-42f2-b6b1-afd7ab5767c8"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [USB_T5_P] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 59.76,
+      "y": 86.95
+     },
+     "uuid": "18101d18-0de1-400c-b4c6-8f2e4a479b03"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [VMID] on B.Cu, length 2.0000 mm",
+     "pos": {
+      "x": 98.0,
+      "y": 40.0
+     },
+     "uuid": "0bf474ef-d538-4fdf-9a8b-04461061e074"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [VMID_C_T5] on F.Cu, length 0.8485 mm",
+     "pos": {
+      "x": 46.1,
+      "y": 76.15
+     },
+     "uuid": "1636dd6d-64be-4a96-8acf-a8cb01e45b3d"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Isolated copper fill",
+   "items": [
+    {
+     "description": "Zone 'planes:+3V3 L3 usb_b' [+3V3] on In2.Cu, priority 1",
+     "pos": {
+      "x": 103.95,
+      "y": 92.05
+     },
+     "uuid": "1e02066d-3c16-4098-8bdd-d958ad9f6c97"
+    }
+   ],
+   "severity": "warning",
+   "type": "isolated_copper"
+  }
+ ]
+}

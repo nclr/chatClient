@@ -1,0 +1,833 @@
+{
+ "$schema": "https://schemas.kicad.org/drc.v1.json",
+ "coordinate_units": "mm",
+ "included_severities": [
+  "error",
+  "warning",
+  "exclusion"
+ ],
+ "kicad_version": "9.0.9",
+ "ok": false,
+ "parity_ignored": 199,
+ "parity_run": true,
+ "schematic_parity": [],
+ "source": "cell_stress.kicad_pcb",
+ "summary": {
+  "by_region": [
+   [
+    "cell_stress",
+    "warning",
+    7
+   ]
+  ],
+  "by_type": [
+   [
+    "track_dangling",
+    "warning",
+    7
+   ]
+  ],
+  "errors": 0,
+  "parity": 0,
+  "parity_by_type": [],
+  "unconnected": 22,
+  "unconnected_by_net": [
+   [
+    "+1V2_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+1V2_USB_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_ADC_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_TUN_T1",
+    "NOT allowed",
+    3
+   ],
+   [
+    "CP_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "IFN_F_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "IFP_F_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "RF_A_T1",
+    "allowed",
+    2
+   ],
+   [
+    "RF_B_T1",
+    "allowed",
+    1
+   ],
+   [
+    "TF1P_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "TF2N_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "TUN_RFIN_T1",
+    "allowed",
+    1
+   ],
+   [
+    "TUN_SCL_T1",
+    "NOT allowed",
+    2
+   ],
+   [
+    "TUN_SDA_T1",
+    "NOT allowed",
+    2
+   ],
+   [
+    "TUN_VCC23_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "T_SDA_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "XTAL_I_T1",
+    "NOT allowed",
+    1
+   ]
+  ],
+  "unconnected_by_region": [
+   [
+    "cell_stress",
+    22
+   ]
+  ],
+  "unconnected_not_allowed": 18,
+  "warnings": 7
+ },
+ "unconnected_items": [
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Segment [+1V2_T1] on F.Cu",
+     "pos": {
+      "x": 62.15,
+      "y": 20.6
+     },
+     "uuid": "673cbccb-32cc-4b18-a0df-493b268e9599"
+    },
+    {
+     "description": "Track [+1V2_T1] on B.Cu, length 0.6500 mm",
+     "pos": {
+      "x": 62.8,
+      "y": 20.85
+     },
+     "uuid": "29e32735-a32b-40e2-99c9-693981ced138"
+    }
+   ],
+   "nets": [
+    "+1V2_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [+1V2_USB_T1] of FB1106 on F.Cu",
+     "pos": {
+      "x": 61.185,
+      "y": 38.8
+     },
+     "uuid": "eb4e7aa0-0d7a-4006-af9e-eeae84e2ca22"
+    },
+    {
+     "description": "Segment [+1V2_USB_T1] on F.Cu",
+     "pos": {
+      "x": 59.4,
+      "y": 19.05
+     },
+     "uuid": "9c5b1795-2367-4a21-a731-2732547b2ef1"
+    }
+   ],
+   "nets": [
+    "+1V2_USB_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [+3V3_ADC_T1] of FB1103 on F.Cu",
+     "pos": {
+      "x": 58.585,
+      "y": 38.8
+     },
+     "uuid": "7124cd31-974e-44fb-9220-5502e20b13c3"
+    },
+    {
+     "description": "Pad 43 [+3V3_ADC_T1] of U1102 on F.Cu",
+     "pos": {
+      "x": 59.0,
+      "y": 19.05
+     },
+     "uuid": "fad5a79b-6a6b-48e0-a705-14fd14b2c8fb"
+    }
+   ],
+   "nets": [
+    "+3V3_ADC_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [+3V3_TUN_T1] of U1101 on F.Cu",
+     "pos": {
+      "x": 51.0375,
+      "y": 33.85
+     },
+     "uuid": "05e4b0eb-89f5-4a99-a12c-2992c35e9741"
+    },
+    {
+     "description": "Segment [+3V3_TUN_T1] on F.Cu",
+     "pos": {
+      "x": 53.75,
+      "y": 36.5625
+     },
+     "uuid": "03e4a14a-8a9e-4142-bfb6-a0aa77524979"
+    }
+   ],
+   "nets": [
+    "+3V3_TUN_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [+3V3_TUN_T1] on B.Cu, length 0.8500 mm",
+     "pos": {
+      "x": 54.7,
+      "y": 39.7
+     },
+     "uuid": "a09b7ff5-d2ff-429c-86e4-51988d44be39"
+    },
+    {
+     "description": "Segment [+3V3_TUN_T1] on F.Cu",
+     "pos": {
+      "x": 53.75,
+      "y": 36.5625
+     },
+     "uuid": "03e4a14a-8a9e-4142-bfb6-a0aa77524979"
+    }
+   ],
+   "nets": [
+    "+3V3_TUN_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 18 [+3V3_TUN_T1] of U1101 on F.Cu",
+     "pos": {
+      "x": 54.9625,
+      "y": 33.35
+     },
+     "uuid": "9bcf3758-ecfd-45d5-b9f6-a0d7678f4037"
+    },
+    {
+     "description": "Segment [+3V3_TUN_T1] on F.Cu",
+     "pos": {
+      "x": 53.75,
+      "y": 36.5625
+     },
+     "uuid": "03e4a14a-8a9e-4142-bfb6-a0aa77524979"
+    }
+   ],
+   "nets": [
+    "+3V3_TUN_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [CP_T1] of R1102 on F.Cu",
+     "pos": {
+      "x": 65.39,
+      "y": 38.8
+     },
+     "uuid": "2a77eb72-89f1-4307-abd9-1322c1ecaeaa"
+    },
+    {
+     "description": "Track [CP_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 54.9625,
+      "y": 34.85
+     },
+     "uuid": "8f7aa7bb-57fb-4aaa-bc4f-1bf637e23fd0"
+    }
+   ],
+   "nets": [
+    "CP_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [IFN_F_T1] of R1108 on F.Cu",
+     "pos": {
+      "x": 43.41,
+      "y": 41.0
+     },
+     "uuid": "5e6ece62-45a6-4a24-8103-6f142859aef0"
+    },
+    {
+     "description": "Pad 1 [IFN_F_T1] of C1118 on F.Cu",
+     "pos": {
+      "x": 68.42,
+      "y": 42.7
+     },
+     "uuid": "a5aed546-4d40-436d-b87f-9a0954aab338"
+    }
+   ],
+   "nets": [
+    "IFN_F_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [IFP_F_T1] of C1117 on F.Cu",
+     "pos": {
+      "x": 65.82,
+      "y": 42.7
+     },
+     "uuid": "ca9cbb70-db20-4d6e-bd1b-83ec50a534c3"
+    },
+    {
+     "description": "Pad 2 [IFP_F_T1] of R1106 on F.Cu",
+     "pos": {
+      "x": 74.21,
+      "y": 38.8
+     },
+     "uuid": "ef0ce72b-ae36-42d9-a8b8-e00182798180"
+    }
+   ],
+   "nets": [
+    "IFP_F_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": true,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [RF_A_T1] of C1101 on F.Cu",
+     "pos": {
+      "x": 64.18,
+      "y": 41.0
+     },
+     "uuid": "66f486fb-0933-443e-a975-4f0b1da8cc36"
+    },
+    {
+     "description": "Pad 1 [RF_A_T1] of C1102 on F.Cu",
+     "pos": {
+      "x": 65.82,
+      "y": 41.0
+     },
+     "uuid": "7d18ddee-eaa8-4377-9224-08e4a48bd2c4"
+    }
+   ],
+   "nets": [
+    "RF_A_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": true,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 3 [RF_A_T1] of D1101 on F.Cu",
+     "pos": {
+      "x": 64.4375,
+      "y": 33.7
+     },
+     "uuid": "239b6d6e-5faa-4cff-b083-527b09e6b6f2"
+    },
+    {
+     "description": "Pad 2 [RF_A_T1] of C1101 on F.Cu",
+     "pos": {
+      "x": 64.18,
+      "y": 41.0
+     },
+     "uuid": "66f486fb-0933-443e-a975-4f0b1da8cc36"
+    }
+   ],
+   "nets": [
+    "RF_A_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": true,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [RF_B_T1] of L1101 on F.Cu",
+     "pos": {
+      "x": 52.475,
+      "y": 38.8
+     },
+     "uuid": "77696f18-cc58-4cef-9319-0e6df7e506d6"
+    },
+    {
+     "description": "Pad 2 [RF_B_T1] of C1102 on F.Cu",
+     "pos": {
+      "x": 66.78,
+      "y": 41.0
+     },
+     "uuid": "e9f30b34-626a-4842-a5e8-74e14cf40d50"
+    }
+   ],
+   "nets": [
+    "RF_B_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [TF1P_T1] of L1102 on F.Cu",
+     "pos": {
+      "x": 46.225,
+      "y": 39.0
+     },
+     "uuid": "102683ae-0be8-4e43-85ad-4c8b0bae9a2f"
+    },
+    {
+     "description": "Track [TF1P_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 52.75,
+      "y": 32.6375
+     },
+     "uuid": "2acd7b1f-a4b1-4d4e-8a69-f56c1c567e71"
+    }
+   ],
+   "nets": [
+    "TF1P_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [TF2N_T1] of L1103 on F.Cu",
+     "pos": {
+      "x": 50.775,
+      "y": 39.0
+     },
+     "uuid": "13cf070b-2fe3-43a4-8508-8d9905bc0183"
+    },
+    {
+     "description": "Track [TF2N_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 54.25,
+      "y": 32.6375
+     },
+     "uuid": "a66baedf-0d4a-47f4-8b32-d19c003df301"
+    }
+   ],
+   "nets": [
+    "TF2N_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": true,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 24 [TUN_RFIN_T1] of U1101 on F.Cu",
+     "pos": {
+      "x": 51.75,
+      "y": 32.6375
+     },
+     "uuid": "11207d2b-b496-418d-8cbf-c293f78fed77"
+    },
+    {
+     "description": "Pad 2 [TUN_RFIN_T1] of L1101 on F.Cu",
+     "pos": {
+      "x": 53.325,
+      "y": 38.8
+     },
+     "uuid": "b133df2e-834d-4251-80da-a71c1aca7fe5"
+    }
+   ],
+   "nets": [
+    "TUN_RFIN_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [TUN_SCL_T1] of R1113 on F.Cu",
+     "pos": {
+      "x": 56.41,
+      "y": 41.0
+     },
+     "uuid": "254730a8-1958-42b1-b28f-7de65d6eefeb"
+    },
+    {
+     "description": "Track [TUN_SCL_T1] on B.Cu, length 0.4950 mm",
+     "pos": {
+      "x": 51.5,
+      "y": 40.45
+     },
+     "uuid": "5ec86f84-a900-4a5e-af2d-65209f2a07a2"
+    }
+   ],
+   "nets": [
+    "TUN_SCL_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [TUN_SCL_T1] of R1113 on F.Cu",
+     "pos": {
+      "x": 56.41,
+      "y": 41.0
+     },
+     "uuid": "254730a8-1958-42b1-b28f-7de65d6eefeb"
+    },
+    {
+     "description": "Pad 1 [TUN_SCL_T1] of C1120 on F.Cu",
+     "pos": {
+      "x": 73.62,
+      "y": 42.7
+     },
+     "uuid": "c44fc816-96d9-4421-9f24-8a72221d1716"
+    }
+   ],
+   "nets": [
+    "TUN_SCL_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [TUN_SDA_T1] of R1112 on F.Cu",
+     "pos": {
+      "x": 53.81,
+      "y": 41.0
+     },
+     "uuid": "c13e908e-6e86-4b76-bc16-94fbbf362db0"
+    },
+    {
+     "description": "Track [TUN_SDA_T1] on B.Cu, length 1.4142 mm",
+     "pos": {
+      "x": 52.9,
+      "y": 44.7
+     },
+     "uuid": "a4863d10-eb4f-40c5-b5e6-f94ffa540902"
+    }
+   ],
+   "nets": [
+    "TUN_SDA_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 2 [TUN_SDA_T1] of R1112 on F.Cu",
+     "pos": {
+      "x": 53.81,
+      "y": 41.0
+     },
+     "uuid": "c13e908e-6e86-4b76-bc16-94fbbf362db0"
+    },
+    {
+     "description": "Pad 2 [TUN_SDA_T1] of R1114 on F.Cu",
+     "pos": {
+      "x": 59.01,
+      "y": 41.0
+     },
+     "uuid": "a8f8bdff-0e2e-4eb5-9782-f6863c5a4ddb"
+    }
+   ],
+   "nets": [
+    "TUN_SDA_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 23 [TUN_VCC23_T1] of U1101 on F.Cu",
+     "pos": {
+      "x": 52.25,
+      "y": 32.6375
+     },
+     "uuid": "edec64a6-1838-4f0f-8ca6-f289ad4fc066"
+    },
+    {
+     "description": "Track [TUN_VCC23_T1] on B.Cu, length 1.1000 mm",
+     "pos": {
+      "x": 61.9,
+      "y": 36.95
+     },
+     "uuid": "199d7088-b5eb-4dcf-8914-d509ea2b62c4"
+    }
+   ],
+   "nets": [
+    "TUN_VCC23_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [T_SDA_T1] of R1112 on F.Cu",
+     "pos": {
+      "x": 52.79,
+      "y": 41.0
+     },
+     "uuid": "c945015e-bca2-44ed-bf97-b19c6650c17f"
+    },
+    {
+     "description": "Track [T_SDA_T1] on F.Cu, length 0.7000 mm",
+     "pos": {
+      "x": 58.6,
+      "y": 24.95
+     },
+     "uuid": "8db2d572-43bc-46d0-8470-3347ac18fdb8"
+    }
+   ],
+   "nets": [
+    "T_SDA_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [XTAL_I_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 52.25,
+      "y": 36.5625
+     },
+     "uuid": "1658a425-7363-4a41-8c72-8b9fc80df809"
+    },
+    {
+     "description": "Pad 2 [XTAL_I_T1] of R1120 on F.Cu",
+     "pos": {
+      "x": 61.61,
+      "y": 41.0
+     },
+     "uuid": "54971a3c-ae12-46d3-b003-e22893e9c643"
+    }
+   ],
+   "nets": [
+    "XTAL_I_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  }
+ ],
+ "violations": [
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [TF1P_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 52.75,
+      "y": 32.6375
+     },
+     "uuid": "2acd7b1f-a4b1-4d4e-8a69-f56c1c567e71"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [TF2N_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 54.25,
+      "y": 32.6375
+     },
+     "uuid": "a66baedf-0d4a-47f4-8b32-d19c003df301"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [TUN_VCC23_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 52.25,
+      "y": 32.6375
+     },
+     "uuid": "b6828b21-6282-464a-8129-ec3a9d7180ad"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [T_SDA_T1] on F.Cu, length 0.7000 mm",
+     "pos": {
+      "x": 58.6,
+      "y": 24.95
+     },
+     "uuid": "8db2d572-43bc-46d0-8470-3347ac18fdb8"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [USB_T1_N] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 59.76,
+      "y": 18.05
+     },
+     "uuid": "0c00933c-da0c-4a03-9057-7f62edf4da64"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [USB_T1_P] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 60.24,
+      "y": 18.05
+     },
+     "uuid": "1ddd8dfb-120e-4b87-8f2e-bb74e0b5b569"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [XTAL_I_T1] on F.Cu, length 0.7375 mm",
+     "pos": {
+      "x": 52.25,
+      "y": 36.5625
+     },
+     "uuid": "1658a425-7363-4a41-8c72-8b9fc80df809"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  }
+ ]
+}

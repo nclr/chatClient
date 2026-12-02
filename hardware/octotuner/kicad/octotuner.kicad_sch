@@ -1482,7 +1482,7 @@
 		)
 		(uuid "efb4f2fd-f672-5b99-af76-c4a7ab7d3f0b")
 	)
-	(text "J1   F connector, 75 ohm\nGDT1 R1 C1 D1 R2   protection\nC2 L2 C3 L3 C4   high-pass (VU)\nR3 R4 R5   pi-pad site, 0 dB\nU1   PGA-103+ LNA, L5 bias feed\nC9 -> RF_LINK50   50 ohm line\nC10 L6 C11 L7 C12 L8   low-pass\n     and 50 -> 18.75 ohm step\nRF_STAR   star node, R19 bleed\nR11..R18   8 x 75 ohm series\n     -> RF_T1 .. RF_T8\n\nSupply: +5V_RF (97 mA typ)\nReferences 1-99"
+	(text "J1   F connector, 75 ohm\nGDT1 R1 C1 L9 D1 R2   protection, match\nC2 L2 C3 L3 C4   high-pass (VU)\nR3 R4 R5   pi-pad site, 0 dB\nU1   PGA-103+ LNA, L5 bias feed\nC9 -> RF_LINK50   50 ohm line\nC10 L6 C11 L7 C12 L8   low-pass\n     and 50 -> 18.75 ohm step\nRF_STAR   star node, R19 bleed\nR11..R18   8 x 75 ohm series\n     -> RF_T1 .. RF_T8\n\nSupply: +5V_RF (97 mA typ)\nReferences 1-99"
 		(exclude_from_sim no)
 		(at 47.72 38.56 0)
 		(effects
@@ -1659,7 +1659,7 @@
 		)
 		(uuid "b25b53a8-0b0d-5685-8d7f-d8d844caa415")
 	)
-	(text "FIRST-ARTICLE GATES  (docs/ARCHITECTURE.md section 5)\nWhat cannot be closed on paper; measure on the first board:\n1. R860 behaves as an R820T2 under the mainline Linux\n   driver (chip ID 0x69 at I2C 0x1A, ruling T10).\n2. Tuner oscillator start-up with the chosen crystal,\n   over voltage (3.0 V) and temperature (cold).\n3. Front-end gain, noise figure, return loss; spurs from\n   the bucks, the hub crystals and USB.\n4. Eight simultaneous full multiplexes over one\n   High-Speed bus for 24 h.\n5. Thermal soak; four-cell power-on transient on VMID\n   while four cells stream.\n6. Sourcing: RTL2832U (C5151452) and R860 (C52043392)\n   are at zero stock at JLCPCB: pre-order, global\n   sourcing or consignment.\n7. The RTL2832U demodulates DVB-T only, not DVB-T2."
+	(text "FIRST-ARTICLE GATES  (docs/ARCHITECTURE.md 5, 8, 9)\nWhat cannot be closed on paper; measure on the first board:\n1. R860 behaves as an R820T2 under the mainline Linux\n   driver (chip ID 0x69 at I2C 0x1A, ruling T10).\n2. Tuner oscillator start-up with the chosen crystal,\n   over voltage (3.0 V) and temperature (cold).\n3. Front-end gain, noise figure, return loss; spurs from\n   the bucks, the hub crystals and USB.\n4. Eight simultaneous full multiplexes over one\n   High-Speed bus for 24 h.\n5. Thermal soak; four-cell power-on transient on VMID\n   while four cells stream.\n6. Sourcing: RTL2832U (C5151452) and R860 (C52043392)\n   are at zero stock at JLCPCB: pre-order, global\n   sourcing or consignment.\n7. The RTL2832U demodulates DVB-T only, not DVB-T2."
 		(exclude_from_sim no)
 		(at 314.96 22.86 0)
 		(effects

@@ -8409,6 +8409,15 @@
 				(hide yes)
 			)
 		)
+		(property "Place" "at U303 pin 12"
+			(at 38.1 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1d679fe5-78e7-5edf-b9d7-56579fb312d2")
 		)
@@ -8749,6 +8758,15 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 38.1 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Place" "at U303 pin 16"
 			(at 38.1 185.42 0)
 			(effects
 				(font
@@ -9265,6 +9283,15 @@
 				(hide yes)
 			)
 		)
+		(property "Place" "at U303 pin 18"
+			(at 38.1 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2a21bf8c-c7b9-5b83-a51d-0499e719ac52")
 		)
@@ -9765,6 +9792,15 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 83.82 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Place" "at U303 pin 20"
 			(at 83.82 147.32 0)
 			(effects
 				(font

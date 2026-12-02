@@ -1,0 +1,72 @@
+{
+ "$schema": "https://schemas.kicad.org/drc.v1.json",
+ "coordinate_units": "mm",
+ "included_severities": [
+  "error",
+  "warning",
+  "exclusion"
+ ],
+ "kicad_version": "9.0.9",
+ "ok": true,
+ "parity_ignored": 199,
+ "parity_run": true,
+ "schematic_parity": [],
+ "source": "rtl_demo.kicad_pcb",
+ "summary": {
+  "by_region": [
+   [
+    "rtl_demo_T5",
+    "warning",
+    2
+   ]
+  ],
+  "by_type": [
+   [
+    "track_dangling",
+    "warning",
+    2
+   ]
+  ],
+  "errors": 0,
+  "parity": 0,
+  "parity_by_type": [],
+  "unconnected": 0,
+  "unconnected_by_net": [],
+  "unconnected_by_region": [],
+  "unconnected_not_allowed": 0,
+  "warnings": 2
+ },
+ "unconnected_items": [],
+ "violations": [
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [USB_T5_N] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 60.24,
+      "y": 86.95
+     },
+     "uuid": "6746831e-4579-4a81-a09b-c6650838c7cd"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  },
+  {
+   "description": "Track has unconnected end",
+   "items": [
+    {
+     "description": "Track [USB_T5_P] on F.Cu, length 5.0500 mm",
+     "pos": {
+      "x": 59.76,
+      "y": 86.95
+     },
+     "uuid": "37481e1b-ba28-46b9-bf45-abedbe63d6a7"
+    }
+   ],
+   "severity": "warning",
+   "type": "track_dangling"
+  }
+ ]
+}

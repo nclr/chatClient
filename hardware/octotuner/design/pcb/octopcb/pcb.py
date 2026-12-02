@@ -56,6 +56,7 @@ class Board:
         rules.write_project(path.with_suffix('.kicad_pro'))
         rules.write_dru(path.with_suffix('.kicad_dru'))
         path.write_text(rules.template_pcb())
+        _IO.clear()                          # cold library readers: the same UUID sequence on every build
         seed_uuids(f'{seed}:{path.stem}')
         b = pcbnew.LoadBoard(str(path))
         want = list(netlist.comps) if refs is None else [r for r in netlist.comps if r in set(refs)]

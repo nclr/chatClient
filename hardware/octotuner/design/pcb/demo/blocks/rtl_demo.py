@@ -4,7 +4,7 @@ demo/layout.py (cell 1 as drawn, cell 5 rotated 180 degrees).
 
 Frame: the 40 x 33 mm cell frame of ARCHITECTURE 7.2 (y = 0 is the USB edge).
 """
-from octopcb import geom
+from octopcb import floorplan, geom
 
 NAME = 'rtl_demo'
 REGION = geom.rect(0.0, 0.0, 40.0, 20.0)            # the upper part of a cell is enough for the proof
@@ -65,9 +65,18 @@ LEFT_OUT = ['+1V2_USB_T1', '+3V3_ADC_T1', 'VCMI_T1', 'ADC_IP_T1', 'ADC_IN_T1', '
             'T_SDA_T1']
 
 
+ALLOW_UNCONNECTED = LEFT_OUT
+
+
 def parts():
     """Local references of every part this block places."""
     return ['U1102'] + sorted(AT_PIN) + sorted(AT_XY)
+
+
+def instances():
+    """Cell 1 as drawn and cell 5 rotated 180 degrees, at their real board positions
+    (ARCHITECTURE 7.2), with the reference and net maps of the cells."""
+    return floorplan.cell_instances((1, 5), prefix='rtl_demo_T')
 
 
 def build(blk, route=True, ring=True):
@@ -79,9 +88,9 @@ def build(blk, route=True, ring=True):
     for ref, (dx, dy, rot) in AT_XY.items():
         blk.place(ref, U_AT[0] + dx, U_AT[1] + dy, rot)
 
-    # ---- planes: L1 pour, L2 ground, L3 VMID, L4 ground
-    blk.zone('GND', ['F.Cu', 'In1.Cu', 'B.Cu'], REGION, priority=0, connect='tht_thermal')
-    blk.zone('VMID', 'In2.Cu', REGION, priority=0)
+    # ---- planes: the GND pours on L1 / L2 / L4 and the VMID plane on L3 under the cell come from
+    # floorplan.planes() (board level; the standalone build makes them too).  A block adds only
+    # LOCAL zones, with a priority above the board planes (>= 10).
 
     # ---- exposed pad vias (ARCHITECTURE S3)
     blk.ep_vias('U1102')
@@ -107,6 +116,9 @@ def build(blk, route=True, ring=True):
     # ---- everything else: the router
     rr = None
     if route:
-        r = blk.router(layers=('F.Cu', 'B.Cu'), neck_max=4.0, verbose=True)
+        r = blk.router(layers=('F.Cu', 'B.Cu'), neck_max=4.0)
         rr = r.route()
-    return {'usb': rep, 'router': rr}
+    # ---- ground stitching L1 - L2 - L4 on a 2.5 mm grid in the empty right-hand part of the block;
+    # every candidate that would violate a clearance, a hole rule or the region is skipped
+    st = blk.stitch(geom.rect(26.0, 1.5, 38.5, 18.5), pitch=2.5, margin=0.5)
+    return {'usb': rep, 'router': rr, 'stitch': [len(st[0]), len(st[1])]}

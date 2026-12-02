@@ -1,0 +1,391 @@
+{
+ "controlled_nets": {
+  "USB_T1_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 6.067,
+   "vias": 0
+  },
+  "USB_T1_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 6.067,
+   "vias": 0
+  }
+ },
+ "footprints": 86,
+ "layer_changing_nets": [
+  {
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T1",
+   "vias": 7
+  },
+  {
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T1",
+   "vias": 2
+  },
+  {
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T1",
+   "vias": 2
+  },
+  {
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T1",
+   "vias": 7
+  },
+  {
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T1",
+   "vias": 6
+  },
+  {
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T1",
+   "vias": 6
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ADC_IN_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ADC_IP_T1",
+   "vias": 6
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "CP_RC_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "CP_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "DET1_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "DET2_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "IFN_F_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "IFP_F_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "IF_N_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "IF_P_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "RTL_XI_T1",
+   "vias": 3
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TF1N_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TF2P_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TUN_CLK_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TUN_SCL_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TUN_SDA_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TUN_VAGC_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "TUN_VCC23_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "VCMI_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "VDD_PLL_T1",
+   "vias": 2
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "XTAL_O_T1",
+   "vias": 6
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "XTAL_YI_T1",
+   "vias": 10
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "XTAL_Y_T1",
+   "vias": 4
+  },
+  {
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T1",
+   "vias": 6
+  }
+ ],
+ "length_by_class": {
+  "Default": 1048.343,
+  "Power": 266.657,
+  "USB90": 12.133
+ },
+ "length_by_class_layer": {
+  "Default B.Cu": 581.77,
+  "Default F.Cu": 466.573,
+  "Power B.Cu": 98.968,
+  "Power F.Cu": 167.688,
+  "USB90 F.Cu": 12.133
+ },
+ "neck_copper_by_net": {
+  "+1V2_ADC_T1": 3.5,
+  "+1V2_PLL_T1": 1.0,
+  "+1V2_T1": 7.571,
+  "+1V2_USB_T1": 0.7,
+  "+3V3_ADC_T1": 0.7,
+  "+3V3_RTL_T1": 4.049,
+  "+3V3_TUN_T1": 2.213,
+  "SW_LX_T1": 1.336
+ },
+ "problems": [],
+ "tracks": 792,
+ "vias": {
+  "0.45/0.2": 239,
+  "0.6/0.3": 31
+ },
+ "vias_by_class": {
+  "Default": 239,
+  "Power": 31
+ },
+ "vias_total": 270,
+ "widths_by_class": {
+  "Default": {
+   "0.2": 916.843,
+   "1.0": 131.5
+  },
+  "Power": {
+   "0.3": 266.657
+  },
+  "USB90": {
+   "0.2": 2.033,
+   "0.28": 10.1
+  }
+ },
+ "zone_fill_mm2": {
+  "GND B.Cu": 1309.96,
+  "GND F.Cu": 1255.65,
+  "GND In1.Cu": 1673.81,
+  "GND In2.Cu": 21.69,
+  "VMID In2.Cu": 1251.24
+ }
+}

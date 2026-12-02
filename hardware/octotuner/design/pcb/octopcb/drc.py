@@ -25,6 +25,7 @@ from pathlib import Path
 
 from . import rules
 
+TYPE_LIMIT = 199          # kicad-cli reports at most 199 items per violation type (also per parity type)
 PARITY_TYPES = ('missing_footprint', 'extra_footprint', 'duplicate_footprints', 'net_conflict',
                 'footprint_symbol_mismatch')
 
@@ -87,10 +88,12 @@ def stage_board(board_path, stage):
     return _expand_sheetname(stage, rules.KICAD)
 
 
-def run(board_path, out_json=None, parity=True, expect_refs=None, quiet=False):
-    """Run kicad-cli DRC (all severities, JSON).  Returns the report dict with three extra keys:
-    'parity_ignored' (parity entries dropped because the board is a deliberate subset),
-    'summary' and 'ok'."""
+def run(board_path, out_json=None, parity=True, expect_refs=None, allow_unconnected=(), quiet=False):
+    """Run kicad-cli DRC (all severities, JSON).  Returns the report dict with extra keys:
+    'parity_ignored' (parity entries dropped because the board is a deliberate subset: "missing
+    footprint" for a reference that is not in ``expect_refs``), 'summary' and 'ok'.
+    ``allow_unconnected``: board net names that may stay open (deliberately not routed); an
+    unconnected item counts as allowed only if every net named in it is on that list."""
     board_path = Path(board_path)
     out_json = Path(out_json) if out_json else board_path.with_name(board_path.stem + '_drc.json')
     with tempfile.TemporaryDirectory(prefix='octopcb_drc_') as tmp:
@@ -127,15 +130,39 @@ def run(board_path, out_json=None, parity=True, expect_refs=None, quiet=False):
             else:
                 keep.append(v)
         rep['schematic_parity'] = keep
+    if expect_refs is not None and parity:
+        # KiCad lists at most 199 "missing footprint" entries, in netlist order; on a partial board
+        # (standalone, demo) hundreds of parts are missing on purpose, so a part that SHOULD be
+        # there can fall off that list.  Check the expected references directly.
+        on_board = set(re.findall(r'\(property "Reference" "([^"]+)"', board_path.read_text()))
+        listed = {m.group(1) for v in rep['schematic_parity']
+                  for m in [re.match(r'Missing footprint (\S+)', v.get('description', ''))] if m}
+        for ref in sorted(set(expect_refs) - on_board - listed):
+            rep['schematic_parity'].append({'type': 'missing_footprint', 'severity': 'error', 'items': [],
+                                            'description': f'Missing footprint {ref} (octopcb check: expected on '
+                                                           f'this board; beyond KiCad\'s 199-item list)'})
     rep['parity_ignored'] = len(ignored)
     rep['parity_run'] = bool(parity)
+    allow = set(allow_unconnected or ())
+    for v in rep.get('unconnected_items', []):
+        nets = unconnected_nets(v)
+        v['nets'] = sorted(nets)
+        v['allowed'] = bool(nets) and nets <= allow
     rep['summary'] = summarise(rep, board_path)
-    rep['ok'] = rep['summary']['errors'] == 0 and rep['summary']['unconnected'] == 0 and \
+    rep['ok'] = rep['summary']['errors'] == 0 and rep['summary']['unconnected_not_allowed'] == 0 and \
         rep['summary']['parity'] == 0
     out_json.write_text(json.dumps(rep, indent=1, sort_keys=True) + '\n')
     if not quiet:
         print_summary(rep, out_json)
     return rep
+
+
+def unconnected_nets(v):
+    """Net names quoted in the items of an unconnected-item entry ("... [NET] ...")."""
+    nets = set()
+    for it in v.get('items', []):
+        nets.update(re.findall(r'\[([^\]]+)\]', it.get('description', '')))
+    return nets
 
 
 # ---------------------------------------------------------------------- summary
@@ -185,13 +212,21 @@ def summarise(rep, board_path=None):
         p = _pos(v)
         by_region[(region_of(regions, *p) if p else '(no position)', v['severity'])] += 1
     unc_region = Counter()
+    unc_net = Counter()
+    not_allowed = 0
     for v in rep.get('unconnected_items', []):
         p = _pos(v)
         unc_region[region_of(regions, *p) if p else '(no position)'] += 1
+        for n in v.get('nets', sorted(unconnected_nets(v))):
+            unc_net[(n, bool(v.get('allowed')))] += 1
+        if not v.get('allowed'):
+            not_allowed += 1
     par = Counter(v['type'] for v in rep.get('schematic_parity', []))
     return {
         'errors': errors, 'warnings': warnings,
         'unconnected': len(rep.get('unconnected_items', [])),
+        'unconnected_not_allowed': not_allowed,
+        'unconnected_by_net': [[n, 'allowed' if a else 'NOT allowed', c] for (n, a), c in sorted(unc_net.items())],
         'parity': len(rep.get('schematic_parity', [])),
         'by_type': [[t, s, n] for (t, s), n in sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0]))],
         'by_region': [[r, s, n] for (r, s), n in sorted(by_region.items())],
@@ -203,14 +238,16 @@ def summarise(rep, board_path=None):
 def print_summary(rep, out_json=None):
     s = rep['summary']
     print(f"DRC {rep.get('source', '')}: {s['errors']} error(s), {s['warnings']} warning(s), "
-          f"{s['unconnected']} unconnected item(s), {s['parity']} parity difference(s)"
+          f"{s['unconnected']} unconnected item(s) ({s['unconnected_not_allowed']} not on the allow list), "
+          f"{s['parity']} parity difference(s)"
           + (f" ({rep['parity_ignored']} 'missing footprint' entries ignored: parts deliberately "
              f"not on this board)" if rep.get('parity_ignored') else '')
           + ('' if rep.get('parity_run', True) else '  [parity NOT run]'))
     if s['by_type']:
         print('  by violation type:')
         for t, sev, n in s['by_type']:
-            print(f'    {n:5d}  {sev:8s} {t}')
+            print(f'    {n:5d}{"+" if n >= TYPE_LIMIT else " "} {sev:8s} {t}'
+                  + ('   (KiCad stops reporting a type at 199 items: this is "199 or more")' if n >= TYPE_LIMIT else ''))
     if s['by_region']:
         print('  by region:')
         for r, sev, n in s['by_region']:
@@ -219,6 +256,12 @@ def print_summary(rep, out_json=None):
         print('  unconnected by region:')
         for r, n in s['unconnected_by_region']:
             print(f'    {n:5d}  {r}')
+    if s['unconnected_by_net']:
+        print('  unconnected by net:')
+        for n, a, c in s['unconnected_by_net'][:40]:
+            print(f'    {c:5d}  {a:11s} {n}')
+        if len(s['unconnected_by_net']) > 40:
+            print(f"    ... {len(s['unconnected_by_net']) - 40} more nets")
     if s['parity_by_type']:
         print('  parity:')
         for t, n in s['parity_by_type']:

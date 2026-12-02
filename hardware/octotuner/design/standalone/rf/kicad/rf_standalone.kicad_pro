@@ -88,6 +88,10 @@
       },
       {
         "netclass": "RF75",
+        "pattern": "/RF/RF_DCB"
+      },
+      {
+        "netclass": "RF75",
         "pattern": "/RF/RF_B"
       },
       {

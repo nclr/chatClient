@@ -69,8 +69,8 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
   the LDO current limit protects the board.
 - U3. (re-ruled after capture, see S2) Each leaf PRTPWRn pin has **10 k to GND directly at the
   hub pin** (this is the BC_EN strap, = 0). PRTPWRn -> series **100 k** -> PWR_EN_n, with a
-  capacitor to GND at the PWR_EN side that staggers the four cells of a leaf: none, 10 nF,
-  22 nF, 100 nF (ports 1..4). No other pull-down on PWR_EN_n. These parts live on the USB
+  capacitor to GND at the PWR_EN side that staggers the four cells of a leaf: none, 100 nF,
+  220 nF, 470 nF (ports 1..4; values per S14). No other pull-down on PWR_EN_n. These parts live on the USB
   sheet, not in the cell.
 - U4. Reset chain, VBUS sensing, USB-C connector, ESD array and common-mode choke as spec 03.
   A 22 k bleed (R307) sits from VBUS_UP to GND, across the VBUS input capacitor C301 (not
@@ -81,8 +81,8 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
 ### Power (spec 04)
 - P1. Architecture B as specified: BUCK1 LM61460 -> VMID 4.03 V; TLV75533P per cell;
   TLV75733P for the hubs (+3V3); BUCK2 TPS62933F -> TLV76750 for +5V_RF.
-- P2. BUCK2 feedback changes so the pre-regulator sits at **5.76 V** (R433 = 62 k), below the
-  6 V absolute maximum of the LNA.
+- P2. (superseded by S15/S23: 5.52 V, nets +5V5_PRE / +5V5_F) BUCK2 feedback changes so the
+  pre-regulator sits below the 6 V absolute maximum of the LNA.
 - P3. VMID gets **8 x 22 uF** output capacitor positions. The feed-forward capacitor stays as a
   tunable part.
 - P4. The VMID power-good link onto the hub reset (R420) is deleted. VMID_PG goes to a test
@@ -159,7 +159,7 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
 - S2. PRTPWR/BC_EN strap. The first U3 network could leave a tuner permanently powered after a
   short leaf reset (a charged stagger capacitor was read as BC_EN = 1). U3 above is the fix:
   a charged capacitor now puts at most 3.3 V x 10k/110k = 0.30 V on the strap pin against
-  VIL = 0.8 V. Time constants 0 / 1 / 2.2 / 10 ms, all Basic parts.
+  VIL = 0.8 V. (Capacitor values and time constants: see S14.)
 - S3. Exposed-pad vias are real GND vias placed by the layout at the positions in each
   footprint's EP_VIAS field (0.45 mm pad / 0.20 mm drill, in the masked streets). They are not
   footprint pads.
@@ -286,3 +286,31 @@ kicad/out/octotuner.net is always the truth for counts.**
   measurement wants more LDO headroom. The stagger order of ports 2-4 is typical, not
   guaranteed across the LDO enable-threshold window (first-article gate with S22). The leaf
   enable high level behind 22 k is accepted on the interpolated hub output characteristic.
+
+## 9. Schematic freeze (after the fix round and its independent verification)
+
+The schematic is **frozen for layout**: 961 components, ERC 0 errors / 0 warnings, model equal
+to the exported netlist, every ruling S11-S19 verified pin by pin by an independent engineer.
+From here on only values on existing footprints may change.
+
+- S24. Antenna match, as built and as honest as the model allows: L9 = 13 nH sits **behind C1**
+  (between C1 and the D1/R2/C2 node, net RF_DCB) - position accepted, it is where it works.
+  Modelled input return loss 9.7 dB at the worst point of 470-862 MHz, 7.5 dB worst case over
+  tolerances; the original 10 dB objective is not guaranteed. First-article gate: **>= 8 dB in
+  470-862 MHz and >= 7 dB in 174-230 MHz** measured at J1; L9 (10-15 nH on the same land) is
+  the tuning part. L9 is added to the ESD test (inductance and resistance after the strikes).
+- S25. **RF_LINK50 routed length 85-100 mm (target 90 mm), never under 80 mm** - the match
+  depends on it because the LNA input follows its load. After routing, antenna_match.py is
+  re-run with the routed length; L9 and, if it makes the match robust, the low-pass values
+  C10/L6/C11/L7/C12/L8 may be re-picked from stocked values (value-only change, authorised).
+- S26. The layer-2 cut-out is the one specified in docs/footprints/rf.md section 7: nine lands
+  (GDT1.1, R1.1, C1.1, C1.2, L9.1, L9.2, D1.1, R2.1, C2.1) each grown by 0.75 mm, no L1 pour
+  inside, L3 solid ground beneath, stitching vias around it at <= 2.5 mm pitch.
+- S27. Schematic generation and PCB generation are never run at the same time (both write
+  kicad/octotuner.kicad_pro). During layout the schematic is not regenerated except by the
+  integrator for an authorised value change.
+- S28. Further first-article gates: the S11 unplug test and a High-Speed eye check at the
+  root port (the ESD clamp rail floats); PWR_EN timing at TP381/384/385/388; LEAFA_EN /
+  LEAFB_EN high level at TP304/305; +5V_RF ripple with R436 as the headroom tuning part;
+  R403 acts as the fusible link of the fan branch.
+

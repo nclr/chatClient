@@ -207,8 +207,10 @@ class Block:
             f.SetVisible(False)
             return
         f.SetLayer(pcbnew.F_Fab)
-        f.SetTextSize(pcbnew.VECTOR2I(FROM_MM(0.5), FROM_MM(0.5)))
-        f.SetTextThickness(FROM_MM(0.08))
+        bb = fp.GetBoundingBox(False)
+        h = max(0.25, min(0.8, 0.45 * min(TO_MM(bb.GetWidth()), TO_MM(bb.GetHeight()))))
+        f.SetTextSize(pcbnew.VECTOR2I(FROM_MM(h), FROM_MM(h)))
+        f.SetTextThickness(FROM_MM(max(0.04, h * 0.15)))
         f.SetPosition(fp.GetPosition())
         f.SetTextAngleDegrees(0)
         f.SetKeepUpright(True)
@@ -384,30 +386,37 @@ class Block:
             drill = {0.45: 0.2, 0.6: 0.3, 0.8: 0.4}[round(size, 2)]
         return self._via(self._net(net), x, y, size, drill)
 
-    def ep_vias(self, ref, net=None):
-        """Real vias (0.45 / 0.20) at the positions of the footprint field EP_VIAS (ARCHITECTURE
-        S3).  The net is the net of the pad under the first position unless given."""
+    def ep_vias(self, ref, net=None, positions=None):
+        """Real GND vias (0.45 / 0.20) at the positions held in the footprint field EP_VIAS
+        (ARCHITECTURE S3; text "x,y;x,y;..." in millimetres in the FOOTPRINT frame, i.e. before
+        the footprint's own rotation).  ``positions``: explicit list [(x, y), ...] in the same
+        frame for a footprint that has no such field (ruling S19).  The net of each via is the
+        net of the copper pad under it unless ``net`` is given.  Returns the local positions."""
         bref = self.ref(ref)
         fp = self.board.fp(bref)
-        if not fp.HasFieldByName('EP_VIAS'):
-            raise KeyError(f'{bref}: footprint has no EP_VIAS field')
-        txt = str(fp.GetFieldByName('EP_VIAS').GetText())
+        if bref not in self.board.placed:
+            raise ValueError(f'{self.name}: ep_vias({bref}) before the part is placed')
+        if positions is None:
+            if not fp.HasFieldByName('EP_VIAS'):
+                raise KeyError(f'{bref}: footprint has no EP_VIAS field (pass positions=[...])')
+            txt = str(fp.GetFieldByName('EP_VIAS').GetText())
+            positions = [tuple(float(v) for v in item.split(',')) for item in txt.split(';') if item.strip()]
         pos = fp.GetPosition()
         ang = fp.GetOrientationDegrees()
         out = []
-        for item in txt.split(';'):
-            item = item.strip()
-            if not item:
-                continue
-            fx, fy = (float(v) for v in item.split(','))
+        for fx, fy in positions:
             dx, dy = geom.rot_vec(fx, fy, ang)
             bx, by = TO_MM(pos.x) + dx, TO_MM(pos.y) + dy
             if net is None:
                 hit = [p for p in fp.Pads() if p.GetLayerSet().Contains(pcbnew.F_Cu) and
                        p.HitTest(V(bx, by))]
-                if not hit:
-                    raise ValueError(f'{bref}: EP_VIAS position ({fx},{fy}) is not on a copper pad')
-                bnet = str(hit[0].GetNetname())
+                if hit:
+                    bnet = str(hit[0].GetNetname())
+                elif any(str(p.GetNetname()) == 'GND' for p in fp.Pads()):
+                    bnet = 'GND'                          # beside the lands (ruling S19): a GND via
+                else:
+                    raise ValueError(f'{bref}: EP_VIAS position ({fx},{fy}) is not on a copper pad and the '
+                                     f'part has no GND pad: pass net=')
             else:
                 bnet = self.net(net)
             v = pcbnew.PCB_VIA(self.board.b)
@@ -455,6 +464,7 @@ class Block:
         lines = {'p': left if p_left else right, 'n': right if p_left else left}
         sign = {'p': +1 if p_left else -1, 'n': -1 if p_left else +1}     # which side of the centre line
         necks = {'p': [[], []], 'n': [[], []]}
+        entries = {'p': [[], []], 'n': [[], []]}             # full-width run into a pad (no neck needed)
         for which, pads in ((0, start), (1, end)):
             if pads is None:
                 continue
@@ -462,12 +472,16 @@ class Block:
                 line = lines[key]
                 tip = line[0] if which == 0 else line[-1]
                 nxt = line[1] if which == 0 else line[-2]
-                necks[key][which] = self._fan(pad, tip, nxt, neck_w)
+                pts_, is_full = self._fan(pad, tip, nxt, neck_w, w)
+                if is_full:
+                    entries[key][which] = pts_
+                else:
+                    necks[key][which] = pts_
         # skew compensation on the full-width part
         full = {k: list(v) for k, v in lines.items()}
 
         def total(k):
-            return geom.length(full[k]) + sum(geom.length(n) for n in necks[k] if n)
+            return geom.length(full[k]) + sum(geom.length(n) for n in necks[k] + entries[k] if n)
         bumps = 0
         if compensate:
             for _ in range(12):
@@ -486,6 +500,9 @@ class Block:
             for nk in necks[k]:
                 if nk:
                     self.track(ni[k], nk, neck_w, layer)
+            for en in entries[k]:
+                if en:
+                    self.track(ni[k], en, w, layer)
         lp, ln = total('p'), total('n')
         neck_len = max(sum(geom.length(n) for n in necks[k] if n) for k in ('p', 'n'))
         rep = {'kind': 'diffpair', 'block': self.name, 'net_p': self.net(net_p), 'net_n': self.net(net_n),
@@ -496,10 +513,15 @@ class Block:
         self.reports.append(rep)
         return rep
 
-    def _fan(self, pad, tip, nxt, neck_w):
-        """Neck from a pad centre to the start of a pair track: straight out along the pad axis,
-        then one 45 degree jog onto the track.  tip = first point of the offset line, nxt = the
-        next one (gives the direction of travel)."""
+    def _fan(self, pad, tip, nxt, neck_w, full_w):
+        """Connection from a pad to the start of a pair track.  tip = first point of the offset
+        line, nxt = the next one (direction of travel).  Returns (points, is_full):
+
+        * the offset line itself runs through the pad (pad pitch = pair pitch within the pad
+          width, e.g. 0.5 mm pitch lands) and a full-width track keeps the class clearance to the
+          neighbouring lands: the track simply continues into the pad at full width (is_full);
+        * otherwise a neck: straight out of the pad along its axis at ``neck_w``, then one 45
+          degree jog onto the track (0.4 mm pitch lands)."""
         ux, uy = pad.ux, pad.uy
         if (ux, uy) == (0.0, 0.0):
             raise ValueError(f'diffpair: {pad.ref}.{pad.num} has no escape direction')
@@ -509,10 +531,30 @@ class Block:
         if along < pad.length / 2 + 0.12 + abs(lat):
             raise ValueError(f'diffpair: centre line starts {along:.3f} mm from {pad.ref}.{pad.num}; '
                              f'needs >= {pad.length / 2 + 0.12 + abs(lat):.3f} mm (pad end + 0.12 + jog)')
+        short = min(pad.w, pad.h)
+        if abs(lat) <= short / 2 - 0.02:
+            inside = (round(tip[0] - ux * along, 6), round(tip[1] - uy * along, 6))   # on the offset line
+            clr = rules.CLASS.get(self.board.netclass(pad.net), rules.CLASS['Default'])['clearance']
+            ok = True
+            for q in self.pads(pad.ref):
+                if q.net == pad.net or q.layer != 'F.Cu' and q.layer != '*':
+                    continue
+                for t in range(0, 21):
+                    x = inside[0] + (tip[0] - inside[0]) * t / 20
+                    y = inside[1] + (tip[1] - inside[1]) * t / 20
+                    ex = max(abs(x - q.x) - q.w / 2, 0.0)
+                    ey = max(abs(y - q.y) - q.h / 2, 0.0)
+                    if math.hypot(ex, ey) < full_w / 2 + clr + 0.005:
+                        ok = False
+                        break
+                if not ok:
+                    break
+            if ok:
+                return [inside, tip], True
         if abs(lat) < 1e-6:
-            return [pad.xy, tip]
+            return [pad.xy, tip], False
         knee = (pad.x + ux * (along - abs(lat)), pad.y + uy * (along - abs(lat)))
-        return [pad.xy, knee, tip]
+        return [pad.xy, knee, tip], False
 
     # ------------------------------------------------------------------ via helpers
     def _space(self, box_local, margin=1.0, pitch=0.05):
@@ -701,7 +743,7 @@ class Block:
         z.SetIsRuleArea(True)
         z.SetDoNotAllowTracks(bool(tracks))
         z.SetDoNotAllowVias(bool(vias))
-        z.SetDoNotAllowZoneFills(bool(copper))
+        z.SetDoNotAllowCopperPour(bool(copper))
         z.SetDoNotAllowPads(bool(pads))
         z.SetDoNotAllowFootprints(bool(footprints))
         self._outline(z, polygon)
@@ -723,6 +765,17 @@ class Block:
         s = pcbnew.PCB_SHAPE(self.board.b, pcbnew.SHAPE_T_SEGMENT)
         s.SetStart(V(*self.tf.pt(*_xy(a))))
         s.SetEnd(V(*self.tf.pt(*_xy(b))))
+        s.SetWidth(FROM_MM(width))
+        s.SetLayer(lid(layer))
+        self.board.b.Add(s)
+        self.items.append(('graphic', s))
+        return s
+
+    def graphic_circle(self, centre, radius, layer, width=0.1):
+        s = pcbnew.PCB_SHAPE(self.board.b, pcbnew.SHAPE_T_CIRCLE)
+        c = self.tf.pt(*_xy(centre))
+        s.SetCenter(V(*c))
+        s.SetEnd(V(c[0] + radius, c[1]))
         s.SetWidth(FROM_MM(width))
         s.SetLayer(lid(layer))
         self.board.b.Add(s)

@@ -26,6 +26,10 @@ Checks
   8  the audit rulings S11-S17 of docs/ARCHITECTURE.md section 8, pin by pin: ESD clamp rail off VBUS_UP, root
      strap network 2.2 k / 22 k, root OCS_N pull-ups, stagger capacitors and the 1 nF at every LDO EN pin,
      BUCK2 feedback = 5.50 V +-0.05 V, fan link and silkscreen text, the nine 1.0 mm test pads
+  9  the RF rulings S18 / S19: series site L9 (13 nH, Murata land) between C1 and the D1 / R2 / C2 node, the three
+     antenna-side nets pin by pin, high-pass values unchanged, U1 on the plain three-land footprint.  For S19 the
+     check also opens the footprint file the netlist names for U1 (lib/octo_rf.pretty): the EP_VIAS field with
+     seven positions lives there, not in the netlist
 """
 import argparse
 import collections
@@ -492,15 +496,64 @@ def check_rf(nl, rp):
                  and nl.func(u1, '24') == 'RF_In', f'T{k}: C2 - L1 - R860 pin 24 RF_In')
     rp.check(nl.net('R19', '2') == 'GND' and nl.comp['R19']['value'] == '10k', 'R19 10k bleeds RF_STAR to GND (ruling R3)')
     # chain from the connector to the star: no shorts between stages, antenna DC feed absent
-    chain = [('J1', '1'), ('C1', '1'), ('C1', '2'), ('C2', '1'), ('C4', '2'), ('U1', '1'), ('U1', '3'), ('C9', '1'),
-             ('C9', '2'), ('L6', '1'), ('L8', '2')]
+    # (ruling S18: the series site L9 sits between C1 and C2, so the chain has one more stage)
+    chain = [('J1', '1'), ('C1', '1'), ('C1', '2'), ('L9', '1'), ('L9', '2'), ('C2', '1'), ('C4', '2'), ('U1', '1'),
+             ('U1', '3'), ('C9', '1'), ('C9', '2'), ('L6', '1'), ('L8', '2')]
     nets = [nl.net(*p) for p in chain]
-    rp.check(nets[0] == nets[1] and nets[2] == nets[3] and nets[4] == nets[5] and nets[6] == nets[7]
-             and nets[8] == nets[9] and nets[10] == star, 'RF chain J1 - C1 - C2 .. C4 - U1 - C9 - L6 .. L8 - star',
-             str(nets))
-    rp.check(len(set(nets)) == 6, 'RF chain stages are distinct nets', str(nets))
+    rp.check(all(nets[i] == nets[i + 1] for i in range(0, 12, 2)) and nets[12] == star,
+             'RF chain J1 - C1 - L9 - C2 .. C4 - U1 - C9 - L6 .. L8 - star', str(nets))
+    rp.check(len(set(nets)) == 7 and None not in nets, 'RF chain stages are distinct nets', str(nets))
     rp.info('RF_STAR carries L8, R19 and R11..R18 only; each RF_Tk = one 75R star resistor + C1 of cell k; '
             'inside each cell C1 - BAV99 - C2 - L1 - R860 pin 24')
+
+
+def check_rf_rulings(nl, rp):
+    """Rulings S18 (series compensation site in the antenna path) and S19 (U1 footprint, ground vias as a field)."""
+    rp.head('9  RF rulings S18 / S19 (docs/ARCHITECTURE.md section 8)')
+    c = nl.comp
+    murata = 'octo_rf:L_Murata_LQW15AN_0402'
+    # ---- S18: J1 / GDT1 / R1 / C1 | C1 - L9 | L9 / D1 / R2 / C2
+    ant, dcb, b = nl.net('J1', '1'), nl.net('C1', '2'), nl.net('L9', '2')
+    want = {('J1', '1'), ('GDT1', '1'), ('R1', '1'), ('C1', '1')}
+    rp.check(nl.pins(ant) == want, 'S18: the antenna net carries J1.1, GDT1.1, R1.1 and C1.1 only', str(sorted(nl.pins(ant) ^ want)))
+    rp.check(nl.pins(dcb) == {('C1', '2'), ('L9', '1')}, 'S18: L9 pin 1 is alone with C1 pin 2 (series site right after the DC block)',
+             str(sorted(nl.pins(dcb))))
+    want = {('L9', '2'), ('D1', '1'), ('R2', '1'), ('C2', '1')}
+    rp.check(nl.pins(b) == want, 'S18: L9 pin 2 feeds D1, R2 and C2 only', str(sorted(nl.pins(b) ^ want)))
+    rp.check(len({ant, dcb, b}) == 3 and 'GND' not in (ant, dcb, b), 'S18: three distinct nets, none of them GND', str((ant, dcb, b)))
+    rp.check(all(nl.net(r, '2') == 'GND' for r in ('GDT1', 'R1', 'D1', 'R2')), 'S18: GDT1, R1, D1 and R2 return to GND')
+    l9 = c.get('L9', {'value': '', 'footprint': '', 'dnp': True, 'fields': {}, 'sheet': ''})
+    rp.check(l9['sheet'] == '/RF/' and not l9['dnp'], 'S18: L9 exists on the RF sheet and is fitted')
+    rp.check(l9['footprint'] == murata, 'S18: L9 sits on the Murata LQW15AN land (a wire-wound 0402 fits)', l9['footprint'])
+    rp.check(l9['value'] == '13nH' and l9['fields'].get('LCSC') == 'C341684' and l9['fields'].get('MPN') == 'LQW15AN13NG00D',
+             'S18: L9 = 13 nH LQW15AN13NG00D, C341684 (value from antenna_match.py)',
+             f"{l9['value']} {l9['fields'].get('MPN')} {l9['fields'].get('LCSC')}")
+    hp = {'C2': '22p', 'L2': '30nH', 'C3': '10p', 'L3': '30nH', 'C4': '47p'}
+    rp.check(all(c[r]['value'] == v and not c[r]['dnp'] for r, v in hp.items()),
+             'S18: high-pass values of variant VU unchanged (22p / 30nH / 10p / 30nH / 47p)', str({r: c[r]['value'] for r in hp}))
+    rp.check(c['R4']['value'] == '0R' and not c['R4']['dnp'] and c['R3']['dnp'] and c['R5']['dnp'],
+             'S18: pi-pad at 0 dB (R4 link fitted, R3 / R5 not fitted), as simulated')
+    # ---- S19: plain three-land footprint, vias as a field of the footprint
+    fpn = c['U1']['footprint']
+    rp.check(fpn == 'octo_rf:SOT-89-3_MiniCircuits_DF782', 'S19: U1 uses the plain three-land DF782 footprint', fpn)
+    gv = sorted(r for r, v in c.items() if 'GndVias' in v['footprint'])
+    rp.check(not gv, 'S19: no part uses a footprint with ground vias as pads', str(gv))
+    rp.check({p for r, p in nl.at if r == 'U1'} == {'1', '2', '3'} and nl.net('U1', '2') == 'GND',
+             'S19: U1 has pins 1, 2, 3; pin 2 (lead + tab) on GND')
+    lib = HERE.parent.parent / 'lib' / 'octo_rf.pretty'
+    mod = lib / (fpn.split(':')[-1] + '.kicad_mod')
+    txt = mod.read_text(encoding='utf-8') if mod.exists() else ''
+    m = re.search(r'\(property "EP_VIAS" "([^"]*)"', txt)
+    vias = [tuple(float(v) for v in xy.split(',')) for xy in m.group(1).split(';')] if m else []
+    rp.check(len(vias) == 7 and len(set(vias)) == 7, 'S19: the footprint file carries EP_VIAS with seven distinct positions',
+             m.group(1) if m else 'no EP_VIAS field')
+    rp.check(len(re.findall(r'\(pad "', txt)) == 3, 'S19: the footprint file has three pad objects (no via pads)',
+             str(len(re.findall(r'\(pad "', txt))))
+    rp.check(not (lib / 'SOT-89-3_MiniCircuits_DF782_GndVias.kicad_mod').exists(), 'S19: the GndVias footprint is gone from the library')
+    rp.info(f'{ant} = ' + ', '.join(f'{r}.{p}' for r, p in sorted(nl.pins(ant))) + f';  {dcb} = '
+            + ', '.join(f'{r}.{p}' for r, p in sorted(nl.pins(dcb))) + f';  {b} = ' + ', '.join(f'{r}.{p}' for r, p in sorted(nl.pins(b))))
+    rp.info(f"L9 {l9['value']} {l9['fields'].get('MPN')} {l9['fields'].get('LCSC')} on {l9['footprint']};  U1 on {fpn}, "
+            f"EP_VIAS = {m.group(1) if m else '-'}")
 
 
 def check_books(nl, rp):
@@ -703,6 +756,7 @@ def main(argv=None):
     check_rf(nl, rp)
     check_books(nl, rp)
     check_rulings(nl, rp)
+    check_rf_rulings(nl, rp)
     rp.lines.append('')
     rp.lines.append(f'{rp.ok} checks ok, {rp.failed} failed: ' + ('ALL CHECKS PASSED' if not rp.failed else 'FAILED'))
     text = '\n'.join(rp.lines) + '\n'

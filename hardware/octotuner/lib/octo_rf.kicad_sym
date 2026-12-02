@@ -440,7 +440,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "octo_rf:SOT-89-3_MiniCircuits_DF782_GndVias"
+		(property "Footprint" "octo_rf:SOT-89-3_MiniCircuits_DF782"
 			(at 0 0 0)
 			(effects
 				(font

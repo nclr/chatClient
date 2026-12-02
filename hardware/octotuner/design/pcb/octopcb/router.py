@@ -25,7 +25,7 @@ import pcbnew
 from . import geom, rules, shapes
 from .shapes import Item, Shape
 
-VERSION = 'r1'
+VERSION = 'r2'
 SQ2 = math.sqrt(2.0)
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 DCOST = [1.0, SQ2, 1.0, SQ2, 1.0, SQ2, 1.0, SQ2]
@@ -36,10 +36,10 @@ _CACHE = {}
 
 class Conn:
     """One routed connection: polylines per layer, vias, wire style."""
-    __slots__ = ('net', 'style', 'width', 'paths', 'vias', 'length', 'shapes')
+    __slots__ = ('net', 'style', 'width', 'paths', 'vias', 'length', 'shapes', 'stub')
 
-    def __init__(self, net, style, width):
-        self.net, self.style, self.width = net, style, width
+    def __init__(self, net, style, width, stub=False):
+        self.net, self.style, self.width, self.stub = net, style, width, stub
         self.paths = []                      # (layer index, [(x, y), ...])
         self.vias = []                       # (x, y, size, drill)
         self.length = 0.0
@@ -49,7 +49,8 @@ class Conn:
 class Router:
     def __init__(self, blk, region=None, layers=('F.Cu', 'B.Cu'), pitch=0.05, planes='auto', widths=None,
                  via=None, via_cost=1.5, plane_via_cost=0.4, layer_cost=None, bend_cost=0.12, stub=0.30,
-                 neck_width=0.20, neck_max=3.0, fanout_max=4.0, max_expand=150000, passes=4, cache=True, verbose=False):
+                 neck_width=0.20, neck_max=3.0, fanout_max=4.0, max_expand=400000, passes=2, rip_limit=3,
+                 rip_cost=4.0, cache=True, verbose=False):
         """blk      Block the router belongs to (its region is the default routing region)
         region      polygon in LOCAL coordinates: nothing is routed outside it
         layers      routing layers, first = preferred; e.g. ('F.Cu', 'B.Cu', 'In2.Cu')
@@ -64,7 +65,10 @@ class Router:
         stub        length of the straight escape stub beyond the outer end of a fine-pitch pad
         neck_max    longest neck-down (pin-width connection of a Power net from a fine-pitch pad)
         fanout_max  longest track from a pad to its plane via
-        passes      routing passes (failed nets first in the next pass)"""
+        max_expand  search limit of one connection (grid cells expanded)
+        passes      routing passes; a later pass starts with the nets that failed, hardest first
+        rip_limit   how often one net may be ripped up to let another net through (0 = no rip-up)
+        rip_cost    cost factor of a grid step through the copper of a rippable net"""
         self.blk = blk
         self.board = blk.board
         self.region = [tuple(p) for p in (region or blk.region or [])]
@@ -89,6 +93,10 @@ class Router:
         self.fanout_max = fanout_max
         self.max_expand = max_expand
         self.passes = passes
+        self.rip_limit = rip_limit
+        self.rip_cost = rip_cost
+        self._conns = []
+        self._rips = {}
         self.cache = cache
         self.verbose = verbose
         self.report = None
@@ -310,10 +318,16 @@ class Router:
 
     # ------------------------------------------------------------------ A*
     def _astar(self, item, via_item, sources, goals, via_goal=None, max_len=None, allow_layers=None,
-               max_expand=None):
+               max_expand=None, soft=None, soft_via=None):
         """sources / goals: sets of (layer, i, j).  via_goal: bool array [ny, nx] of nodes where a
-        plane via may be dropped (terminal action).  Returns (nodes, end) with nodes a list of
-        (layer, i, j) and end 'goal' or 'via', or (None, reason)."""
+        plane via may be dropped (terminal action).  soft: {layer: bytes}, soft_via: bytes - cells
+        that are passable at ``rip_cost`` (copper of nets that may be ripped up).
+        Returns (nodes, end) with nodes a list of (layer, i, j) and end 'goal' or 'via', or
+        (None, reason).
+
+        The search state is the grid cell (layer, i, j); the direction of arrival of the best
+        path to a cell is remembered with it, and a wire may turn by at most 45 degrees per grid
+        step, so the output has no acute corners."""
         g = self.grid
         nx, ny = g.nx, g.ny
         N = nx * ny
@@ -346,6 +360,8 @@ class Router:
         pvc = self.plane_via_cost / pitch
         lcost = self.layer_cost
         maxg = (max_len / pitch) if max_len else None
+        softc = self.rip_cost
+        limit = max_expand or self.max_expand
 
         def h(i, j):
             if not use_h:
@@ -355,13 +371,15 @@ class Router:
             return (dx + dy - 0.5858 * (dx if dx < dy else dy)) * 1.2
         heap = []
         best = {}
+        dirof = {}
         parent = {}
         nsrc = 0
         for (l, i, j) in sorted(sources):
             if l not in blk or not (0 <= i < nx and 0 <= j < ny) or blk[l][j * nx + i]:
                 continue
-            sid = ((l * N + j * nx + i) << 4) | 8
+            sid = l * N + j * nx + i
             best[sid] = 0.0
+            dirof[sid] = 8
             heapq.heappush(heap, (h(i, j), 0.0, sid))
             nsrc += 1
         if nsrc == 0:
@@ -374,25 +392,25 @@ class Router:
             if sid == VIRT:
                 end_sid, end_kind = parent[VIRT], 'via'
                 break
-            if best.get(sid, 1e18) < gc - 1e-9:
+            if best[sid] < gc - 1e-9:
                 continue
-            d = sid & 15
-            cell = sid >> 4
-            l, idx = divmod(cell, N)
+            l, idx = divmod(sid, N)
             if goal[l][idx] and gc > 0:
                 end_sid, end_kind = sid, 'goal'
                 break
             expanded += 1
-            if expanded > (max_expand or self.max_expand):
-                return None, f'search limit ({max_expand or self.max_expand} states)'
+            if expanded > limit:
+                return None, f'search limit ({limit} cells)'
+            d = dirof[sid]
             j, i = divmod(idx, nx)
             if vg is not None and vg[idx] and l == layers[0]:
-                c2 = gc + pvc
+                c2 = gc + pvc + (softc * 8 if (soft_via is not None and soft_via[idx]) else 0.0)
                 if best.get(VIRT, 1e18) > c2:
                     best[VIRT] = c2
                     parent[VIRT] = sid
                     heapq.heappush(heap, (c2, c2, VIRT))
             b = blk[l]
+            sf = soft[l] if soft is not None else None
             lc = lcost[l]
             for nd in NEXT[d]:
                 dx, dy = DIRS[nd]
@@ -403,23 +421,27 @@ class Router:
                 if b[idx2]:
                     continue
                 c2 = gc + DCOST[nd] * lc + (bend if (d != 8 and nd != d) else 0.0)
+                if sf is not None and sf[idx2]:
+                    c2 += softc
                 if maxg is not None and c2 > maxg:
                     continue
-                sid2 = ((l * N + idx2) << 4) | nd
+                sid2 = l * N + idx2
                 if best.get(sid2, 1e18) > c2 + 1e-9:
                     best[sid2] = c2
+                    dirof[sid2] = nd
                     parent[sid2] = sid
                     heapq.heappush(heap, (c2 + h(i2, j2), c2, sid2))
             if multi and not vblk[idx] and gc > 0:
                 for l2 in layers:
                     if l2 == l or blk[l2][idx]:
                         continue
-                    c2 = gc + viac
+                    c2 = gc + viac + (softc * 8 if (soft_via is not None and soft_via[idx]) else 0.0)
                     if maxg is not None and c2 > maxg:
                         continue
-                    sid2 = ((l2 * N + idx) << 4) | 8
+                    sid2 = l2 * N + idx
                     if best.get(sid2, 1e18) > c2 + 1e-9:
                         best[sid2] = c2
+                        dirof[sid2] = 8
                         parent[sid2] = sid
                         heapq.heappush(heap, (c2 + h(i, j), c2, sid2))
         if end_sid is None:
@@ -427,8 +449,7 @@ class Router:
         nodes = []
         sid = end_sid
         while True:
-            cell = sid >> 4
-            l, idx = divmod(cell, N)
+            l, idx = divmod(sid, N)
             j, i = divmod(idx, nx)
             nodes.append((l, i, j))
             if sid not in parent:
@@ -539,7 +560,7 @@ class Router:
                     it = Item('track', bnet, cls, w / 2)
                     pts = [p.xy, tip]
                     if self.space.clear(it, 0, pts):
-                        conn = Conn(bnet, 'track', w)
+                        conn = Conn(bnet, 'track', w, stub=True)
                         conn.paths.append((0, pts))
                         conn.length = geom.length(pts)
                         conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind='track')
@@ -567,7 +588,7 @@ class Router:
                 if self.space.clear(it, 0, pts):
                     if not g.on_grid(*tip):
                         notes.append(f'{p.ref}.{p.num}: pad is off the {self.pitch} mm grid, stub end not on a node')
-                    conn = Conn(bnet, style, w)
+                    conn = Conn(bnet, style, w, stub=True)
                     conn.paths.append((0, pts))
                     conn.length = geom.length(pts)
                     conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind=style)
@@ -580,7 +601,10 @@ class Router:
         return False
 
     # ------------------------------------------------------------------ one net
-    def _route_net(self, bnet, conns, rep):
+    def _route_net(self, bnet, rep):
+        """Connect everything of one net; returns the list of nets that were ripped up for it."""
+        conns = self._conns
+        ripped = []
         cls = self.board.netclass(bnet)
         width = self._width(bnet)
         via_size = self._via(bnet)
@@ -644,7 +668,7 @@ class Router:
                 dist = sorted(((i - sx) ** 2 + (j - sy) ** 2, (l, i, j)) for (l, i, j) in goals)
                 dmin = math.sqrt(dist[0][0]) * g.pitch
                 tried = 0
-                for window, limit in ((1.0, self.max_expand // 2), (6.0, self.max_expand), (1e9, 2 * self.max_expand)):
+                for window, limit in ((1.0, self.max_expand // 4), (6.0, self.max_expand // 2), (1e9, self.max_expand)):
                     lim2 = ((dmin + window) / g.pitch) ** 2
                     sub = {n for d2, n in dist if d2 <= lim2}
                     if len(sub) == tried:
@@ -654,6 +678,11 @@ class Router:
                                              allow_layers=layers_ok, max_expand=limit)
                     if nodes is not None or end.startswith('no free source') or end.startswith('no path'):
                         break
+            if nodes is None and self.rip_limit > 0 and not end.startswith('no reachable target'):
+                r = self._rip_search(bnet, item, via_item, sources, goals, via_goal, max_len, layers_ok)
+                if r is not None:
+                    nodes, end, victims = r
+                    ripped += [v for v in victims if v not in ripped]
             rep['time'] += time.time() - t0
             if nodes is None:
                 # a neck that found nothing in reach: fall back to a plane via / report
@@ -669,6 +698,61 @@ class Router:
             if style == 'neck':
                 rep['neck_length'] = max(rep['neck_length'], conn.length)
         rep['status'] = 'routed' if not rep['failed'] else ('partial' if rep['connections'] else 'failed')
+        return ripped
+
+    def _rip_search(self, bnet, item, via_item, sources, goals, via_goal, max_len, layers_ok):
+        """A connection of ``bnet`` found no way: search again with the routed copper of the
+        other nets (this router's own work only, never their escape stubs, never copper that was
+        on the board before) passable at a price, rip up the nets the best path crosses and
+        return (nodes, end, [ripped nets]); None if there is no way even then."""
+        others = [c for c in self._conns if c.net != bnet and not c.stub and
+                  self._rips.get(c.net, 0) < self.rip_limit]
+        if not others:
+            return None
+        layers = layers_ok or self.layers
+        with_all = {l: self.space.blocked(item, l) for l in layers}
+        v_with = self.space.via_blocked(via_item)
+        for c in others:
+            for sh in c.shapes:
+                self.space.remove(sh)
+        soft = {l: (with_all[l] & ~self.space.blocked(item, l)).tobytes() for l in layers}
+        soft_via = (v_with & ~self.space.via_blocked(via_item)).tobytes()
+        nodes, end = self._astar(item, via_item, sources, goals, via_goal=via_goal, max_len=max_len,
+                                 allow_layers=layers_ok, soft=soft, soft_via=soft_via)
+        by_net = {}
+        for c in others:
+            by_net.setdefault(c.net, []).append(c)
+        if nodes is None:
+            for c in others:
+                for sh in c.shapes:
+                    self.space.add(sh)
+            return None
+        via_nodes = [(i, j) for (l0, i0, j0), (l, i, j) in zip(nodes, nodes[1:]) if l != l0]
+        if end == 'via':
+            via_nodes.append((nodes[-1][1], nodes[-1][2]))
+        victims = []
+        for net2 in sorted(by_net):
+            for c in by_net[net2]:
+                for sh in c.shapes:
+                    self.space.add(sh)
+            hit = False
+            maps = {l: self.space.blocked(item, l) for l in layers}
+            for (l, i, j) in nodes:
+                if maps[l][j, i]:
+                    hit = True
+                    break
+            if not hit and via_nodes:
+                vm = self.space.via_blocked(via_item)
+                hit = any(vm[j, i] for i, j in via_nodes)
+            if hit:
+                for c in by_net[net2]:
+                    for sh in c.shapes:
+                        self.space.remove(sh)
+                victims.append(net2)
+        for v in victims:
+            self._rips[v] = self._rips.get(v, 0) + 1
+        self._conns[:] = [c for c in self._conns if c.net not in victims or c.stub]
+        return nodes, end, victims
 
     # ------------------------------------------------------------------ public
     def route(self, nets=None, exclude=(), priority=()):
@@ -713,13 +797,19 @@ class Router:
             xs = [p.x for p in ps]
             ys = [p.y for p in ps]
             return (max(xs) - min(xs)) + (max(ys) - min(ys))
+
+        def new_rep(bn):
+            return {'status': 'failed', 'length': 0.0, 'vias': 0, 'connections': 0, 'failed': [],
+                    'notes': [], 'neck_length': 0.0, 'time': 0.0, 'class': self.board.netclass(bn), 'ripped': 0}
         order = [n for n in prio if n in todo] + sorted(
             (n for n in todo if n not in prio),
             key=lambda n: (0 if (self.board.netclass(n) == 'Power' and any(p.fine for p in self.pads[n])) else
                            1 if n in self.planes else 2 if any(p.fine for p in self.pads[n]) else 3, est(n), n))
         best = None
         for pas in range(max(1, self.passes)):
-            conns, reps, notes = [], {}, []
+            self._conns = conns = []
+            self._rips = {}
+            reps, notes = {}, []
             self._stub_len = {}
             # 1. escape stubs of every fine-pitch pad of every net to route
             stub_fail = {}
@@ -728,26 +818,44 @@ class Router:
                     if p.fine and p.layer == 'F.Cu' and not self._has_copper(p, bn):
                         if not self._stub(p, bn, conns, notes):
                             stub_fail.setdefault(bn, []).append(f'{p.ref}.{p.num}: escape stub blocked')
-            # 2. nets in order
-            for bn in order:
-                rep = {'status': 'failed', 'length': 0.0, 'vias': 0, 'connections': 0, 'failed': [],
-                       'notes': [], 'neck_length': 0.0, 'time': 0.0, 'class': self.board.netclass(bn)}
+            # 2. nets in order; a net that was ripped up for another one is routed again right
+            #    after it
+            queue = list(order)
+            times = {}
+            guard = 0
+            while queue:
+                guard += 1
+                if guard > 8 * len(order) + 50:
+                    notes.append('rip-up guard hit')
+                    break
+                bn = queue.pop(0)
+                rep = new_rep(bn)
                 rep['failed'] += stub_fail.get(bn, [])
-                self._route_net(bn, conns, rep)
+                victims = self._route_net(bn, rep)
+                times[bn] = times.get(bn, 0.0) + rep['time']
+                rep['time'] = times[bn]
                 reps[bn] = rep
+                for v in victims:
+                    if v in queue:
+                        queue.remove(v)
+                for v in reversed(victims):
+                    queue.insert(0, v)
+            for bn in order:
+                reps.setdefault(bn, new_rep(bn))
+                reps[bn]['ripped'] = self._rips.get(bn, 0)
             nfail = sum(len(r['failed']) for r in reps.values())
             total = sum(c.length for c in conns)
             score = (nfail, total)
             if self.verbose:
                 print(f'  router pass {pas + 1}: {nfail} failed connection(s), {total:.1f} mm, '
-                      f'{sum(len(c.vias) for c in conns)} via(s)')
-            keep = (conns, reps, notes)
+                      f'{sum(len(c.vias) for c in conns)} via(s), {sum(self._rips.values())} rip-up(s)')
+            keep = (list(conns), reps, notes)
             if best is None or score < best[0]:
                 best = (score, keep, order[:])
             self._undo(conns)
             if nfail == 0:
                 break
-            failed = [n for n in order if reps[n]['failed']]
+            failed = sorted((n for n in order if reps[n]['failed']), key=lambda n: (-len(reps[n]['failed']), n))
             order = failed + [n for n in order if n not in failed]
         (score, (conns, reps, notes), _) = best
         # final lengths per net include stubs
@@ -766,7 +874,7 @@ class Router:
             out_rep[self._local_name(bn)] = r
         local_conns = []
         for c in conns:
-            lc = Conn(self._local_name(c.net), c.style, c.width)
+            lc = Conn(self._local_name(c.net), c.style, c.width, c.stub)
             lc.paths, lc.vias, lc.length = c.paths, c.vias, c.length
             local_conns.append(lc)
         if notes:
@@ -801,7 +909,7 @@ class Router:
         h = hashlib.sha256()
         h.update(repr((VERSION, self.pitch, self.layers, sorted(self.widths.items()), sorted(self.vias.items()),
                        self.via_cost, self.plane_via_cost, sorted(self.layer_cost.items()), self.bend_cost,
-                       self.stub, self.neck_width, self.neck_max, self.max_expand, self.passes,
+                       self.stub, self.neck_width, self.neck_max, self.max_expand, self.passes, self.rip_limit, self.rip_cost,
                        [(round(x, 4), round(y, 4)) for x, y in self.region])).encode())
         inv = self._local_name
         h.update(repr(sorted(inv(n) for n in todo)).encode())

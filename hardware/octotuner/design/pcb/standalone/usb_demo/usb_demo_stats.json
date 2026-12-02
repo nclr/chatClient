@@ -1,0 +1,64 @@
+{
+ "controlled_nets": {
+  "USB_T1_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 33.94,
+   "vias": 0
+  },
+  "USB_T1_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 33.94,
+   "vias": 0
+  }
+ },
+ "footprints": 9,
+ "layer_changing_nets": [],
+ "length_by_class": {
+  "Default": 6.57,
+  "Power": 25.472,
+  "USB90": 67.881
+ },
+ "length_by_class_layer": {
+  "Default F.Cu": 6.57,
+  "Power F.Cu": 25.472,
+  "USB90 F.Cu": 67.881
+ },
+ "neck_copper_by_net": {
+  "/USB/LeafA/+3V3_HUB1": 6.3
+ },
+ "problems": [],
+ "tracks": 50,
+ "vias": {
+  "0.45/0.2": 28,
+  "0.6/0.3": 1
+ },
+ "vias_by_class": {
+  "Default": 28,
+  "Power": 1
+ },
+ "vias_total": 29,
+ "widths_by_class": {
+  "Default": {
+   "0.2": 6.57
+  },
+  "Power": {
+   "0.3": 25.472
+  },
+  "USB90": {
+   "0.28": 67.881
+  }
+ },
+ "zone_fill_mm2": {
+  "+3V3 In2.Cu": 776.69,
+  "GND B.Cu": 1005.86,
+  "GND F.Cu": 924.08,
+  "GND In1.Cu": 1005.86,
+  "GND In2.Cu": 4.87
+ }
+}

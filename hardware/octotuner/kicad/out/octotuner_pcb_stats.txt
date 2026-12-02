@@ -1,0 +1,11 @@
+footprints 961, track segments 0, vias 0
+track length per net class (mm):
+vias (pad/drill: count): 
+vias per net class: 
+controlled-impedance widths found (allowed: RF75 0.14, RF50 0.35, USB90 0.28 with 0.20 neck-down):
+  RF75   (no tracks)
+  RF50   (no tracks)
+  USB90  (no tracks)
+nets that change layer: 0
+zone fill area (mm2): +3V3 In2.Cu: 5479.43, GND B.Cu: 24990.51, GND F.Cu: 24979.07, GND In1.Cu: 24990.51, GND In2.Cu: 6270.23, VMID In2.Cu: 12986.85
+PROBLEMS: none

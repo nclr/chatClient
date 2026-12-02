@@ -1,0 +1,31 @@
+footprints 71, track segments 346, vias 274
+track length per net class (mm):
+  Default     332.439   (B.Cu 31.608, F.Cu 300.83)
+  Power       234.158   (B.Cu 81.071, F.Cu 153.087)
+  RF75         39.995   (F.Cu 39.995)
+  USB90        92.147   (F.Cu 92.147)
+vias (pad/drill: count): 0.45/0.2: 251, 0.6/0.3: 23
+vias per net class: Default: 251, Power: 23
+controlled-impedance widths found (allowed: RF75 0.14, RF50 0.35, USB90 0.28 with 0.20 neck-down):
+  RF75   0.14 mm: 39.995 mm
+  RF50   (no tracks)
+  USB90  0.2 mm: 4.066 mm, 0.28 mm: 88.081 mm
+controlled nets:
+  RF_T1                  RF75      39.995 mm  layers F.Cu  vias 0
+  USB_T1_N               USB90     40.007 mm  layers F.Cu  vias 0
+  USB_T1_P               USB90     40.007 mm  layers F.Cu  vias 0
+  USB_T5_N               USB90      6.067 mm  layers F.Cu  vias 0
+  USB_T5_P               USB90      6.067 mm  layers F.Cu  vias 0
+pin-width neck copper (net-tied copper lines, mm): +1V2_ADC_T1 3.5, +1V2_ADC_T5 3.5, +1V2_PLL_T1 1.0, +1V2_PLL_T5 1.0, +1V2_T1 9.813, +1V2_T5 9.813, +3V3_RTL_T1 4.349, +3V3_RTL_T5 4.349, /USB/LeafA/+3V3_HUB1 6.3, SW_LX_T1 1.336, SW_LX_T5 1.336
+nets that change layer: 9
+  +1V2_T1                Power    B.Cu,F.Cu  vias 4
+  +1V2_T5                Power    B.Cu,F.Cu  vias 4
+  +3V3_RTL_T1            Power    B.Cu,F.Cu  vias 5
+  +3V3_RTL_T5            Power    B.Cu,F.Cu  vias 5
+  EE_SCL_T1              Default  B.Cu,F.Cu  vias 2
+  EE_SCL_T5              Default  B.Cu,F.Cu  vias 2
+  LED_K_T1               Default  B.Cu,F.Cu  vias 2
+  LED_K_T5               Default  B.Cu,F.Cu  vias 2
+  VMID                   Power    B.Cu,F.Cu  vias 4
+zone fill area (mm2): +3V3 In2.Cu: 1013.77, GND B.Cu: 6337.56, GND F.Cu: 6047.96, GND In1.Cu: 6404.17, GND In2.Cu: 1179.64, VMID In2.Cu: 4061.05
+PROBLEMS: none

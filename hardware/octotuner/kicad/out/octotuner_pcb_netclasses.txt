@@ -1,0 +1,696 @@
+net                                class    matching pattern(s)
++1V2_ADC_T1                        Power    +*
++1V2_ADC_T2                        Power    +*
++1V2_ADC_T3                        Power    +*
++1V2_ADC_T4                        Power    +*
++1V2_ADC_T5                        Power    +*
++1V2_ADC_T6                        Power    +*
++1V2_ADC_T7                        Power    +*
++1V2_ADC_T8                        Power    +*
++1V2_PLL_T1                        Power    +*
++1V2_PLL_T2                        Power    +*
++1V2_PLL_T3                        Power    +*
++1V2_PLL_T4                        Power    +*
++1V2_PLL_T5                        Power    +*
++1V2_PLL_T6                        Power    +*
++1V2_PLL_T7                        Power    +*
++1V2_PLL_T8                        Power    +*
++1V2_T1                            Power    +*
++1V2_T2                            Power    +*
++1V2_T3                            Power    +*
++1V2_T4                            Power    +*
++1V2_T5                            Power    +*
++1V2_T6                            Power    +*
++1V2_T7                            Power    +*
++1V2_T8                            Power    +*
++1V2_USB_T1                        Power    +*
++1V2_USB_T2                        Power    +*
++1V2_USB_T3                        Power    +*
++1V2_USB_T4                        Power    +*
++1V2_USB_T5                        Power    +*
++1V2_USB_T6                        Power    +*
++1V2_USB_T7                        Power    +*
++1V2_USB_T8                        Power    +*
++3V3                               Power    +*
++3V3_ADC_T1                        Power    +*
++3V3_ADC_T2                        Power    +*
++3V3_ADC_T3                        Power    +*
++3V3_ADC_T4                        Power    +*
++3V3_ADC_T5                        Power    +*
++3V3_ADC_T6                        Power    +*
++3V3_ADC_T7                        Power    +*
++3V3_ADC_T8                        Power    +*
++3V3_RTL_T1                        Power    +*
++3V3_RTL_T2                        Power    +*
++3V3_RTL_T3                        Power    +*
++3V3_RTL_T4                        Power    +*
++3V3_RTL_T5                        Power    +*
++3V3_RTL_T6                        Power    +*
++3V3_RTL_T7                        Power    +*
++3V3_RTL_T8                        Power    +*
++3V3_T1                            Power    +*
++3V3_T2                            Power    +*
++3V3_T3                            Power    +*
++3V3_T4                            Power    +*
++3V3_T5                            Power    +*
++3V3_T6                            Power    +*
++3V3_T7                            Power    +*
++3V3_T8                            Power    +*
++3V3_TUN_T1                        Power    +*
++3V3_TUN_T2                        Power    +*
++3V3_TUN_T3                        Power    +*
++3V3_TUN_T4                        Power    +*
++3V3_TUN_T5                        Power    +*
++3V3_TUN_T6                        Power    +*
++3V3_TUN_T7                        Power    +*
++3V3_TUN_T8                        Power    +*
++5V_RF                             Power    +*
+/Power/B1_BIAS                     Default  
+/Power/B1_CBOOT                    Default  
+/Power/B1_EN                       Default  
+/Power/B1_FB                       Default  
+/Power/B1_FF                       Default  
+/Power/B1_RBOOT                    Default  
+/Power/B1_RT                       Default  
+/Power/B1_SW                       Power    /Power/B1_SW
+/Power/B1_VCC                      Default  
+/Power/FAN_V                       Power    /Power/FAN_V
+/Power/GND_JACK                    Power    /Power/GND_JACK
+/Power/LED_A                       Default  
+/Power/RF5V/+5V5_F                 Power    /*/+*
+/Power/RF5V/+5V5_PRE               Power    /*/+*
+/Power/RF5V/B2_BST                 Default  
+/Power/RF5V/B2_BSTC                Default  
+/Power/RF5V/B2_EN                  Default  
+/Power/RF5V/B2_FB                  Default  
+/Power/RF5V/B2_FBT                 Default  
+/Power/RF5V/B2_SS                  Default  
+/Power/RF5V/B2_SW                  Power    /Power/RF5V/B2_SW
+/Power/RP_GATE                     Default  
+/Power/VIN_CM                      Power    /Power/VIN_*
+/Power/VIN_FUSED                   Power    /Power/VIN_*
+/Power/VIN_RP                      Power    /Power/VIN_*
+/Power/VMID_H                      Power    /Power/VMID_H
+/Power/VMID_PG                     Default  
+/RF/+5V_LNA                        Power    /*/+*
+/RF/ATT_N                          RF75     /RF/ATT_N
+/RF/HPF_N1                         RF75     /RF/HPF_N1
+/RF/HPF_N2                         RF75     /RF/HPF_N2
+/RF/LNA_IN                         RF75     /RF/LNA_IN
+/RF/LNA_OUT                        RF50     /RF/LNA_OUT
+/RF/LPF_1                          RF50     /RF/LPF_1
+/RF/LPF_2                          RF50     /RF/LPF_2
+/RF/RF_ANT                         RF75     /RF/RF_ANT
+/RF/RF_B                           RF75     /RF/RF_B
+/RF/RF_DCB                         RF75     /RF/RF_DCB
+/RF/RF_LINK50                      RF50     /RF/RF_LINK50
+/RF/RF_STAR                        RF50     /RF/RF_STAR
+/RF/STAB_A                         Default  
+/RF/STAB_B                         Default  
+/USB/CC1                           Default  
+/USB/CC2                           Default  
+/USB/ESD_VCLAMP                    Default  
+/USB/HUBA_N                        USB90    /USB/HUBA_*
+/USB/HUBA_P                        USB90    /USB/HUBA_*
+/USB/HUBB_N                        USB90    /USB/HUBB_*
+/USB/HUBB_P                        USB90    /USB/HUBB_*
+/USB/HUB_RST_N                     Default  
+/USB/LEAFA_EN                      Default  
+/USB/LEAFB_EN                      Default  
+/USB/LeafA/+3V3_HUB1               Power    /*/+*
+/USB/LeafA/CFG_SEL0                Default  
+/USB/LeafA/CFG_SEL1                Default  
+/USB/LeafA/CRFILT                  Default  
+/USB/LeafA/LED_K                   Default  
+/USB/LeafA/NON_REM1                Default  
+/USB/LeafA/OCS_N1                  Default  
+/USB/LeafA/OCS_N2                  Default  
+/USB/LeafA/OCS_N3                  Default  
+/USB/LeafA/OCS_N4                  Default  
+/USB/LeafA/PLLFILT                 Default  
+/USB/LeafA/PRTPWR1                 Default  
+/USB/LeafA/PRTPWR2                 Default  
+/USB/LeafA/PRTPWR3                 Default  
+/USB/LeafA/PRTPWR4                 Default  
+/USB/LeafA/RBIAS                   Default  
+/USB/LeafA/SUSP_IND                Default  
+/USB/LeafA/X1_IN                   Default  
+/USB/LeafA/X1_OUT                  Default  
+/USB/LeafB/+3V3_HUB2               Power    /*/+*
+/USB/LeafB/CFG_SEL0                Default  
+/USB/LeafB/CFG_SEL1                Default  
+/USB/LeafB/CRFILT                  Default  
+/USB/LeafB/LED_K                   Default  
+/USB/LeafB/NON_REM1                Default  
+/USB/LeafB/OCS_N1                  Default  
+/USB/LeafB/OCS_N2                  Default  
+/USB/LeafB/OCS_N3                  Default  
+/USB/LeafB/OCS_N4                  Default  
+/USB/LeafB/PLLFILT                 Default  
+/USB/LeafB/PRTPWR1                 Default  
+/USB/LeafB/PRTPWR2                 Default  
+/USB/LeafB/PRTPWR3                 Default  
+/USB/LeafB/PRTPWR4                 Default  
+/USB/LeafB/RBIAS                   Default  
+/USB/LeafB/SUSP_IND                Default  
+/USB/LeafB/X2_IN                   Default  
+/USB/LeafB/X2_OUT                  Default  
+/USB/Root/+3V3_HUB0                Power    /*/+*
+/USB/Root/CFG_SEL0                 Default  
+/USB/Root/CRFILT                   Default  
+/USB/Root/HS_IND                   Default  
+/USB/Root/LEAFA_PWR                Default  
+/USB/Root/LEAFB_PWR                Default  
+/USB/Root/LED_HOST_A               Default  
+/USB/Root/LED_HS_A                 Default  
+/USB/Root/NON_REM1                 Default  
+/USB/Root/OCS_N1                   Default  
+/USB/Root/OCS_N2                   Default  
+/USB/Root/PLLFILT                  Default  
+/USB/Root/PRT_DIS_M3               Default  
+/USB/Root/PRT_DIS_M4               Default  
+/USB/Root/PRT_DIS_P3               Default  
+/USB/Root/PRT_DIS_P4               Default  
+/USB/Root/RBIAS                    Default  
+/USB/Root/SUSP_IND                 Default  
+/USB/Root/X0_IN                    Default  
+/USB/Root/X0_OUT                   Default  
+/USB/USB_CONN_N                    USB90    /USB/USB_CONN_*
+/USB/USB_CONN_P                    USB90    /USB/USB_CONN_*
+/USB/USB_UP_N                      USB90    /USB/USB_UP_*
+/USB/USB_UP_P                      USB90    /USB/USB_UP_*
+/USB/VBUS_OK                       Default  
+/USB/VBUS_SENSE                    Default  
+ADC_IN_T1                          Default  
+ADC_IN_T2                          Default  
+ADC_IN_T3                          Default  
+ADC_IN_T4                          Default  
+ADC_IN_T5                          Default  
+ADC_IN_T6                          Default  
+ADC_IN_T7                          Default  
+ADC_IN_T8                          Default  
+ADC_IP_T1                          Default  
+ADC_IP_T2                          Default  
+ADC_IP_T3                          Default  
+ADC_IP_T4                          Default  
+ADC_IP_T5                          Default  
+ADC_IP_T6                          Default  
+ADC_IP_T7                          Default  
+ADC_IP_T8                          Default  
+AGC_OD_T1                          Default  
+AGC_OD_T2                          Default  
+AGC_OD_T3                          Default  
+AGC_OD_T4                          Default  
+AGC_OD_T5                          Default  
+AGC_OD_T6                          Default  
+AGC_OD_T7                          Default  
+AGC_OD_T8                          Default  
+CP_RC_T1                           Default  
+CP_RC_T2                           Default  
+CP_RC_T3                           Default  
+CP_RC_T4                           Default  
+CP_RC_T5                           Default  
+CP_RC_T6                           Default  
+CP_RC_T7                           Default  
+CP_RC_T8                           Default  
+CP_T1                              Default  
+CP_T2                              Default  
+CP_T3                              Default  
+CP_T4                              Default  
+CP_T5                              Default  
+CP_T6                              Default  
+CP_T7                              Default  
+CP_T8                              Default  
+DET1_T1                            Default  
+DET1_T2                            Default  
+DET1_T3                            Default  
+DET1_T4                            Default  
+DET1_T5                            Default  
+DET1_T6                            Default  
+DET1_T7                            Default  
+DET1_T8                            Default  
+DET2_T1                            Default  
+DET2_T2                            Default  
+DET2_T3                            Default  
+DET2_T4                            Default  
+DET2_T5                            Default  
+DET2_T6                            Default  
+DET2_T7                            Default  
+DET2_T8                            Default  
+EE_SCL_T1                          Default  
+EE_SCL_T2                          Default  
+EE_SCL_T3                          Default  
+EE_SCL_T4                          Default  
+EE_SCL_T5                          Default  
+EE_SCL_T6                          Default  
+EE_SCL_T7                          Default  
+EE_SCL_T8                          Default  
+EE_SDA_T1                          Default  
+EE_SDA_T2                          Default  
+EE_SDA_T3                          Default  
+EE_SDA_T4                          Default  
+EE_SDA_T5                          Default  
+EE_SDA_T6                          Default  
+EE_SDA_T7                          Default  
+EE_SDA_T8                          Default  
+ENSWREG_T1                         Default  
+ENSWREG_T2                         Default  
+ENSWREG_T3                         Default  
+ENSWREG_T4                         Default  
+ENSWREG_T5                         Default  
+ENSWREG_T6                         Default  
+ENSWREG_T7                         Default  
+ENSWREG_T8                         Default  
+GND                                Default  
+IFN_F_T1                           Default  
+IFN_F_T2                           Default  
+IFN_F_T3                           Default  
+IFN_F_T4                           Default  
+IFN_F_T5                           Default  
+IFN_F_T6                           Default  
+IFN_F_T7                           Default  
+IFN_F_T8                           Default  
+IFP_F_T1                           Default  
+IFP_F_T2                           Default  
+IFP_F_T3                           Default  
+IFP_F_T4                           Default  
+IFP_F_T5                           Default  
+IFP_F_T6                           Default  
+IFP_F_T7                           Default  
+IFP_F_T8                           Default  
+IF_N_T1                            Default  
+IF_N_T2                            Default  
+IF_N_T3                            Default  
+IF_N_T4                            Default  
+IF_N_T5                            Default  
+IF_N_T6                            Default  
+IF_N_T7                            Default  
+IF_N_T8                            Default  
+IF_P_T1                            Default  
+IF_P_T2                            Default  
+IF_P_T3                            Default  
+IF_P_T4                            Default  
+IF_P_T5                            Default  
+IF_P_T6                            Default  
+IF_P_T7                            Default  
+IF_P_T8                            Default  
+IRRC_T1                            Default  
+IRRC_T2                            Default  
+IRRC_T3                            Default  
+IRRC_T4                            Default  
+IRRC_T5                            Default  
+IRRC_T6                            Default  
+IRRC_T7                            Default  
+IRRC_T8                            Default  
+LED_A_T1                           Default  
+LED_A_T2                           Default  
+LED_A_T3                           Default  
+LED_A_T4                           Default  
+LED_A_T5                           Default  
+LED_A_T6                           Default  
+LED_A_T7                           Default  
+LED_A_T8                           Default  
+LED_K_T1                           Default  
+LED_K_T2                           Default  
+LED_K_T3                           Default  
+LED_K_T4                           Default  
+LED_K_T5                           Default  
+LED_K_T6                           Default  
+LED_K_T7                           Default  
+LED_K_T8                           Default  
+PWR_EN_1                           Default  
+PWR_EN_2                           Default  
+PWR_EN_3                           Default  
+PWR_EN_4                           Default  
+PWR_EN_5                           Default  
+PWR_EN_6                           Default  
+PWR_EN_7                           Default  
+PWR_EN_8                           Default  
+R12K_T1                            Default  
+R12K_T2                            Default  
+R12K_T3                            Default  
+R12K_T4                            Default  
+R12K_T5                            Default  
+R12K_T6                            Default  
+R12K_T7                            Default  
+R12K_T8                            Default  
+RF_A_T1                            RF75     RF_A_T*
+RF_A_T2                            RF75     RF_A_T*
+RF_A_T3                            RF75     RF_A_T*
+RF_A_T4                            RF75     RF_A_T*
+RF_A_T5                            RF75     RF_A_T*
+RF_A_T6                            RF75     RF_A_T*
+RF_A_T7                            RF75     RF_A_T*
+RF_A_T8                            RF75     RF_A_T*
+RF_B_T1                            RF75     RF_B_T*
+RF_B_T2                            RF75     RF_B_T*
+RF_B_T3                            RF75     RF_B_T*
+RF_B_T4                            RF75     RF_B_T*
+RF_B_T5                            RF75     RF_B_T*
+RF_B_T6                            RF75     RF_B_T*
+RF_B_T7                            RF75     RF_B_T*
+RF_B_T8                            RF75     RF_B_T*
+RF_T1                              RF75     RF_T1
+RF_T2                              RF75     RF_T2
+RF_T3                              RF75     RF_T3
+RF_T4                              RF75     RF_T4
+RF_T5                              RF75     RF_T5
+RF_T6                              RF75     RF_T6
+RF_T7                              RF75     RF_T7
+RF_T8                              RF75     RF_T8
+RTL_XI_T1                          Default  
+RTL_XI_T2                          Default  
+RTL_XI_T3                          Default  
+RTL_XI_T4                          Default  
+RTL_XI_T5                          Default  
+RTL_XI_T6                          Default  
+RTL_XI_T7                          Default  
+RTL_XI_T8                          Default  
+RTL_XO_T1                          Default  
+RTL_XO_T2                          Default  
+RTL_XO_T3                          Default  
+RTL_XO_T4                          Default  
+RTL_XO_T5                          Default  
+RTL_XO_T6                          Default  
+RTL_XO_T7                          Default  
+RTL_XO_T8                          Default  
+SW_LX_T1                           Power    SW_LX_T*
+SW_LX_T2                           Power    SW_LX_T*
+SW_LX_T3                           Power    SW_LX_T*
+SW_LX_T4                           Power    SW_LX_T*
+SW_LX_T5                           Power    SW_LX_T*
+SW_LX_T6                           Power    SW_LX_T*
+SW_LX_T7                           Power    SW_LX_T*
+SW_LX_T8                           Power    SW_LX_T*
+TF1N_T1                            Default  
+TF1N_T2                            Default  
+TF1N_T3                            Default  
+TF1N_T4                            Default  
+TF1N_T5                            Default  
+TF1N_T6                            Default  
+TF1N_T7                            Default  
+TF1N_T8                            Default  
+TF1P_T1                            Default  
+TF1P_T2                            Default  
+TF1P_T3                            Default  
+TF1P_T4                            Default  
+TF1P_T5                            Default  
+TF1P_T6                            Default  
+TF1P_T7                            Default  
+TF1P_T8                            Default  
+TF2N_T1                            Default  
+TF2N_T2                            Default  
+TF2N_T3                            Default  
+TF2N_T4                            Default  
+TF2N_T5                            Default  
+TF2N_T6                            Default  
+TF2N_T7                            Default  
+TF2N_T8                            Default  
+TF2P_T1                            Default  
+TF2P_T2                            Default  
+TF2P_T3                            Default  
+TF2P_T4                            Default  
+TF2P_T5                            Default  
+TF2P_T6                            Default  
+TF2P_T7                            Default  
+TF2P_T8                            Default  
+TUN_CLK_T1                         Default  
+TUN_CLK_T2                         Default  
+TUN_CLK_T3                         Default  
+TUN_CLK_T4                         Default  
+TUN_CLK_T5                         Default  
+TUN_CLK_T6                         Default  
+TUN_CLK_T7                         Default  
+TUN_CLK_T8                         Default  
+TUN_RFIN_T1                        RF75     TUN_RFIN_T*
+TUN_RFIN_T2                        RF75     TUN_RFIN_T*
+TUN_RFIN_T3                        RF75     TUN_RFIN_T*
+TUN_RFIN_T4                        RF75     TUN_RFIN_T*
+TUN_RFIN_T5                        RF75     TUN_RFIN_T*
+TUN_RFIN_T6                        RF75     TUN_RFIN_T*
+TUN_RFIN_T7                        RF75     TUN_RFIN_T*
+TUN_RFIN_T8                        RF75     TUN_RFIN_T*
+TUN_SCL_T1                         Default  
+TUN_SCL_T2                         Default  
+TUN_SCL_T3                         Default  
+TUN_SCL_T4                         Default  
+TUN_SCL_T5                         Default  
+TUN_SCL_T6                         Default  
+TUN_SCL_T7                         Default  
+TUN_SCL_T8                         Default  
+TUN_SDA_T1                         Default  
+TUN_SDA_T2                         Default  
+TUN_SDA_T3                         Default  
+TUN_SDA_T4                         Default  
+TUN_SDA_T5                         Default  
+TUN_SDA_T6                         Default  
+TUN_SDA_T7                         Default  
+TUN_SDA_T8                         Default  
+TUN_VAGC_T1                        Default  
+TUN_VAGC_T2                        Default  
+TUN_VAGC_T3                        Default  
+TUN_VAGC_T4                        Default  
+TUN_VAGC_T5                        Default  
+TUN_VAGC_T6                        Default  
+TUN_VAGC_T7                        Default  
+TUN_VAGC_T8                        Default  
+TUN_VCC23_T1                       Default  
+TUN_VCC23_T2                       Default  
+TUN_VCC23_T3                       Default  
+TUN_VCC23_T4                       Default  
+TUN_VCC23_T5                       Default  
+TUN_VCC23_T6                       Default  
+TUN_VCC23_T7                       Default  
+TUN_VCC23_T8                       Default  
+T_SCL_T1                           Default  
+T_SCL_T2                           Default  
+T_SCL_T3                           Default  
+T_SCL_T4                           Default  
+T_SCL_T5                           Default  
+T_SCL_T6                           Default  
+T_SCL_T7                           Default  
+T_SCL_T8                           Default  
+T_SDA_T1                           Default  
+T_SDA_T2                           Default  
+T_SDA_T3                           Default  
+T_SDA_T4                           Default  
+T_SDA_T5                           Default  
+T_SDA_T6                           Default  
+T_SDA_T7                           Default  
+T_SDA_T8                           Default  
+USB_T1_N                           USB90    USB_T*
+USB_T1_P                           USB90    USB_T*
+USB_T2_N                           USB90    USB_T*
+USB_T2_P                           USB90    USB_T*
+USB_T3_N                           USB90    USB_T*
+USB_T3_P                           USB90    USB_T*
+USB_T4_N                           USB90    USB_T*
+USB_T4_P                           USB90    USB_T*
+USB_T5_N                           USB90    USB_T*
+USB_T5_P                           USB90    USB_T*
+USB_T6_N                           USB90    USB_T*
+USB_T6_P                           USB90    USB_T*
+USB_T7_N                           USB90    USB_T*
+USB_T7_P                           USB90    USB_T*
+USB_T8_N                           USB90    USB_T*
+USB_T8_P                           USB90    USB_T*
+VBUS_UP                            Default  
+VCMI_T1                            Default  
+VCMI_T2                            Default  
+VCMI_T3                            Default  
+VCMI_T4                            Default  
+VCMI_T5                            Default  
+VCMI_T6                            Default  
+VCMI_T7                            Default  
+VCMI_T8                            Default  
+VDD_PLL_T1                         Default  
+VDD_PLL_T2                         Default  
+VDD_PLL_T3                         Default  
+VDD_PLL_T4                         Default  
+VDD_PLL_T5                         Default  
+VDD_PLL_T6                         Default  
+VDD_PLL_T7                         Default  
+VDD_PLL_T8                         Default  
+VIN_JACK                           Power    VIN_*
+VIN_PROT                           Power    VIN_*
+VMID                               Power    VMID
+VMID_C_T1                          Power    VMID_C_T*
+VMID_C_T2                          Power    VMID_C_T*
+VMID_C_T3                          Power    VMID_C_T*
+VMID_C_T4                          Power    VMID_C_T*
+VMID_C_T5                          Power    VMID_C_T*
+VMID_C_T6                          Power    VMID_C_T*
+VMID_C_T7                          Power    VMID_C_T*
+VMID_C_T8                          Power    VMID_C_T*
+XTAL_I_T1                          Default  
+XTAL_I_T2                          Default  
+XTAL_I_T3                          Default  
+XTAL_I_T4                          Default  
+XTAL_I_T5                          Default  
+XTAL_I_T6                          Default  
+XTAL_I_T7                          Default  
+XTAL_I_T8                          Default  
+XTAL_O_T1                          Default  
+XTAL_O_T2                          Default  
+XTAL_O_T3                          Default  
+XTAL_O_T4                          Default  
+XTAL_O_T5                          Default  
+XTAL_O_T6                          Default  
+XTAL_O_T7                          Default  
+XTAL_O_T8                          Default  
+XTAL_YI_T1                         Default  
+XTAL_YI_T2                         Default  
+XTAL_YI_T3                         Default  
+XTAL_YI_T4                         Default  
+XTAL_YI_T5                         Default  
+XTAL_YI_T6                         Default  
+XTAL_YI_T7                         Default  
+XTAL_YI_T8                         Default  
+XTAL_Y_T1                          Default  
+XTAL_Y_T2                          Default  
+XTAL_Y_T3                          Default  
+XTAL_Y_T4                          Default  
+XTAL_Y_T5                          Default  
+XTAL_Y_T6                          Default  
+XTAL_Y_T7                          Default  
+XTAL_Y_T8                          Default  
+Y_P4_T1                            Default  
+Y_P4_T2                            Default  
+Y_P4_T3                            Default  
+Y_P4_T4                            Default  
+Y_P4_T5                            Default  
+Y_P4_T6                            Default  
+Y_P4_T7                            Default  
+Y_P4_T8                            Default  
+unconnected-(J301-SBU1-PadA8)      Default  
+unconnected-(J301-SBU2-PadB8)      Default  
+unconnected-(U1101-LT-Pad3)        Default  
+unconnected-(U1101-NC-Pad1)        Default  
+unconnected-(U1102-AGC_RF-Pad15)   Default  
+unconnected-(U1102-GPIO0-Pad37)    Default  
+unconnected-(U1102-GPIO1-Pad32)    Default  
+unconnected-(U1102-GPIO2-Pad31)    Default  
+unconnected-(U1102-GPIO3-Pad36)    Default  
+unconnected-(U1102-GPIO5-Pad29)    Default  
+unconnected-(U1102-GPIO6-Pad22)    Default  
+unconnected-(U1102-GPIO7-Pad21)    Default  
+unconnected-(U1102-M_ERR-Pad35)    Default  
+unconnected-(U1102-TP_CKO-Pad9)    Default  
+unconnected-(U1102-VINR-Pad6)      Default  
+unconnected-(U1102-VQN-Pad5)       Default  
+unconnected-(U1102-VQP-Pad4)       Default  
+unconnected-(U1201-LT-Pad3)        Default  
+unconnected-(U1201-NC-Pad1)        Default  
+unconnected-(U1202-AGC_RF-Pad15)   Default  
+unconnected-(U1202-GPIO0-Pad37)    Default  
+unconnected-(U1202-GPIO1-Pad32)    Default  
+unconnected-(U1202-GPIO2-Pad31)    Default  
+unconnected-(U1202-GPIO3-Pad36)    Default  
+unconnected-(U1202-GPIO5-Pad29)    Default  
+unconnected-(U1202-GPIO6-Pad22)    Default  
+unconnected-(U1202-GPIO7-Pad21)    Default  
+unconnected-(U1202-M_ERR-Pad35)    Default  
+unconnected-(U1202-TP_CKO-Pad9)    Default  
+unconnected-(U1202-VINR-Pad6)      Default  
+unconnected-(U1202-VQN-Pad5)       Default  
+unconnected-(U1202-VQP-Pad4)       Default  
+unconnected-(U1301-LT-Pad3)        Default  
+unconnected-(U1301-NC-Pad1)        Default  
+unconnected-(U1302-AGC_RF-Pad15)   Default  
+unconnected-(U1302-GPIO0-Pad37)    Default  
+unconnected-(U1302-GPIO1-Pad32)    Default  
+unconnected-(U1302-GPIO2-Pad31)    Default  
+unconnected-(U1302-GPIO3-Pad36)    Default  
+unconnected-(U1302-GPIO5-Pad29)    Default  
+unconnected-(U1302-GPIO6-Pad22)    Default  
+unconnected-(U1302-GPIO7-Pad21)    Default  
+unconnected-(U1302-M_ERR-Pad35)    Default  
+unconnected-(U1302-TP_CKO-Pad9)    Default  
+unconnected-(U1302-VINR-Pad6)      Default  
+unconnected-(U1302-VQN-Pad5)       Default  
+unconnected-(U1302-VQP-Pad4)       Default  
+unconnected-(U1401-LT-Pad3)        Default  
+unconnected-(U1401-NC-Pad1)        Default  
+unconnected-(U1402-AGC_RF-Pad15)   Default  
+unconnected-(U1402-GPIO0-Pad37)    Default  
+unconnected-(U1402-GPIO1-Pad32)    Default  
+unconnected-(U1402-GPIO2-Pad31)    Default  
+unconnected-(U1402-GPIO3-Pad36)    Default  
+unconnected-(U1402-GPIO5-Pad29)    Default  
+unconnected-(U1402-GPIO6-Pad22)    Default  
+unconnected-(U1402-GPIO7-Pad21)    Default  
+unconnected-(U1402-M_ERR-Pad35)    Default  
+unconnected-(U1402-TP_CKO-Pad9)    Default  
+unconnected-(U1402-VINR-Pad6)      Default  
+unconnected-(U1402-VQN-Pad5)       Default  
+unconnected-(U1402-VQP-Pad4)       Default  
+unconnected-(U1501-LT-Pad3)        Default  
+unconnected-(U1501-NC-Pad1)        Default  
+unconnected-(U1502-AGC_RF-Pad15)   Default  
+unconnected-(U1502-GPIO0-Pad37)    Default  
+unconnected-(U1502-GPIO1-Pad32)    Default  
+unconnected-(U1502-GPIO2-Pad31)    Default  
+unconnected-(U1502-GPIO3-Pad36)    Default  
+unconnected-(U1502-GPIO5-Pad29)    Default  
+unconnected-(U1502-GPIO6-Pad22)    Default  
+unconnected-(U1502-GPIO7-Pad21)    Default  
+unconnected-(U1502-M_ERR-Pad35)    Default  
+unconnected-(U1502-TP_CKO-Pad9)    Default  
+unconnected-(U1502-VINR-Pad6)      Default  
+unconnected-(U1502-VQN-Pad5)       Default  
+unconnected-(U1502-VQP-Pad4)       Default  
+unconnected-(U1601-LT-Pad3)        Default  
+unconnected-(U1601-NC-Pad1)        Default  
+unconnected-(U1602-AGC_RF-Pad15)   Default  
+unconnected-(U1602-GPIO0-Pad37)    Default  
+unconnected-(U1602-GPIO1-Pad32)    Default  
+unconnected-(U1602-GPIO2-Pad31)    Default  
+unconnected-(U1602-GPIO3-Pad36)    Default  
+unconnected-(U1602-GPIO5-Pad29)    Default  
+unconnected-(U1602-GPIO6-Pad22)    Default  
+unconnected-(U1602-GPIO7-Pad21)    Default  
+unconnected-(U1602-M_ERR-Pad35)    Default  
+unconnected-(U1602-TP_CKO-Pad9)    Default  
+unconnected-(U1602-VINR-Pad6)      Default  
+unconnected-(U1602-VQN-Pad5)       Default  
+unconnected-(U1602-VQP-Pad4)       Default  
+unconnected-(U1701-LT-Pad3)        Default  
+unconnected-(U1701-NC-Pad1)        Default  
+unconnected-(U1702-AGC_RF-Pad15)   Default  
+unconnected-(U1702-GPIO0-Pad37)    Default  
+unconnected-(U1702-GPIO1-Pad32)    Default  
+unconnected-(U1702-GPIO2-Pad31)    Default  
+unconnected-(U1702-GPIO3-Pad36)    Default  
+unconnected-(U1702-GPIO5-Pad29)    Default  
+unconnected-(U1702-GPIO6-Pad22)    Default  
+unconnected-(U1702-GPIO7-Pad21)    Default  
+unconnected-(U1702-M_ERR-Pad35)    Default  
+unconnected-(U1702-TP_CKO-Pad9)    Default  
+unconnected-(U1702-VINR-Pad6)      Default  
+unconnected-(U1702-VQN-Pad5)       Default  
+unconnected-(U1702-VQP-Pad4)       Default  
+unconnected-(U1801-LT-Pad3)        Default  
+unconnected-(U1801-NC-Pad1)        Default  
+unconnected-(U1802-AGC_RF-Pad15)   Default  
+unconnected-(U1802-GPIO0-Pad37)    Default  
+unconnected-(U1802-GPIO1-Pad32)    Default  
+unconnected-(U1802-GPIO2-Pad31)    Default  
+unconnected-(U1802-GPIO3-Pad36)    Default  
+unconnected-(U1802-GPIO5-Pad29)    Default  
+unconnected-(U1802-GPIO6-Pad22)    Default  
+unconnected-(U1802-GPIO7-Pad21)    Default  
+unconnected-(U1802-M_ERR-Pad35)    Default  
+unconnected-(U1802-TP_CKO-Pad9)    Default  
+unconnected-(U1802-VINR-Pad6)      Default  
+unconnected-(U1802-VQN-Pad5)       Default  
+unconnected-(U1802-VQP-Pad4)       Default  
+unconnected-(U301-OCS_N3-Pad19)    Default  
+unconnected-(U301-OCS_N4-Pad21)    Default  
+unconnected-(U301-PRTPWR3{slash}BC_EN3-Pad18) Default  
+unconnected-(U301-PRTPWR4{slash}BC_EN4-Pad20) Default  
+unconnected-(U305-NC-Pad1)         Default  
+unconnected-(U402-RT-Pad1)         Default  
+
+nets per class: Default: 524, Power: 99, RF50: 5, RF75: 39, USB90: 24  (total 691, of which 128 single-pin "unconnected-" nets)
+patterns: RF75=/RF/RF_ANT; RF75=/RF/RF_DCB; RF75=/RF/RF_B; RF75=/RF/HPF_N1; RF75=/RF/HPF_N2; RF75=/RF/ATT_N; RF75=/RF/LNA_IN; RF75=RF_T1; RF75=RF_T2; RF75=RF_T3; RF75=RF_T4; RF75=RF_T5; RF75=RF_T6; RF75=RF_T7; RF75=RF_T8; RF50=/RF/LNA_OUT; RF50=/RF/RF_LINK50; RF50=/RF/LPF_1; RF50=/RF/LPF_2; RF50=/RF/RF_STAR; RF75=RF_A_T*; RF75=RF_B_T*; RF75=TUN_RFIN_T*; USB90=USB_T*; USB90=/USB/HUBA_*; USB90=/USB/HUBB_*; USB90=/USB/USB_CONN_*; USB90=/USB/USB_UP_*; Power=+*; Power=/*/+*; Power=VMID; Power=VMID_C_T*; Power=VIN_*; Power=/Power/VIN_*; Power=/Power/VMID_H; Power=/Power/B1_SW; Power=/Power/RF5V/B2_SW; Power=SW_LX_T*; Power=/Power/FAN_V; Power=/Power/GND_JACK
+RESULT: PASS

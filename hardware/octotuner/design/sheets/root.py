@@ -45,7 +45,7 @@ for _k in CELLS:
 # ---------------------------------------------------------------------------------------------------------
 RF_TEXT = (
     'J1   F connector, 75 ohm\n'
-    'GDT1 R1 C1 D1 R2   protection\n'
+    'GDT1 R1 C1 L9 D1 R2   protection, match\n'
     'C2 L2 C3 L3 C4   high-pass (VU)\n'
     'R3 R4 R5   pi-pad site, 0 dB\n'
     'U1   PGA-103+ LNA, L5 bias feed\n'
@@ -100,7 +100,7 @@ CELL_TEXT = (
     'Nets inside cell k end in _Tk  (+3V3_T1, IF_P_T1 ...).')
 
 GATES_NOTE = (
-    'FIRST-ARTICLE GATES  (docs/ARCHITECTURE.md section 5)\n'
+    'FIRST-ARTICLE GATES  (docs/ARCHITECTURE.md 5, 8, 9)\n'
     'What cannot be closed on paper; measure on the first board:\n'
     '1. R860 behaves as an R820T2 under the mainline Linux\n'
     '   driver (chip ID 0x69 at I2C 0x1A, ruling T10).\n'

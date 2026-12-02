@@ -82,7 +82,7 @@
      "lossNumber": 15,
      "noBuyReason": null,
      "preferredComponentFlag": false,
-     "stockCount": 3306130
+     "stockCount": 3266815
     }
    },
    "keyword": "1nF 0402"
@@ -133,7 +133,7 @@
      "lossNumber": 10,
      "noBuyReason": null,
      "preferredComponentFlag": false,
-     "stockCount": 1212983
+     "stockCount": 1197002
     }
    },
    "keyword": "1nF 0805"
@@ -192,7 +192,7 @@
      "lossNumber": 14,
      "noBuyReason": null,
      "preferredComponentFlag": false,
-     "stockCount": 2554506
+     "stockCount": 2415492
     }
    },
    "keyword": "2.2uF 0402"
@@ -251,7 +251,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 19595
+   "stockCount": 19538
   },
   "C11616": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -297,7 +297,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 848506
+   "stockCount": 846950
   },
   "C11702": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -343,7 +343,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 26408673
+   "stockCount": 25766465
   },
   "C12891": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -389,7 +389,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3365904
+   "stockCount": 3356586
   },
   "C132016": {
    "componentBrandEn": "Texas Instruments",
@@ -435,7 +435,7 @@
    "lossNumber": 2,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 30523
+   "stockCount": 29885
   },
   "C134820": {
    "componentBrandEn": "Lelon",
@@ -481,7 +481,7 @@
    "lossNumber": 1,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 19945
+   "stockCount": 19669
   },
   "C13533": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -491,32 +491,32 @@
    "componentPrices": [
     {
      "endNumber": 499,
-     "productPrice": 0.0131,
+     "productPrice": 0.0174,
      "startNumber": 1
     },
     {
      "endNumber": 1499,
-     "productPrice": 0.0104,
+     "productPrice": 0.0138,
      "startNumber": 500
     },
     {
      "endNumber": 9999,
-     "productPrice": 0.0089,
+     "productPrice": 0.0118,
      "startNumber": 1500
     },
     {
      "endNumber": 19999,
-     "productPrice": 0.008,
+     "productPrice": 0.0106,
      "startNumber": 10000
     },
     {
      "endNumber": 49999,
-     "productPrice": 0.0072,
+     "productPrice": 0.0096,
      "startNumber": 20000
     },
     {
      "endNumber": -1,
-     "productPrice": 0.0068,
+     "productPrice": 0.009,
      "startNumber": 50000
     }
    ],
@@ -527,7 +527,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 196144
+   "stockCount": 294792
   },
   "C138687": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -573,7 +573,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 65989
+   "stockCount": 65803
   },
   "C14663": {
    "componentBrandEn": "YAGEO",
@@ -583,32 +583,32 @@
    "componentPrices": [
     {
      "endNumber": 999,
-     "productPrice": 0.0053,
+     "productPrice": 0.0051,
      "startNumber": 1
     },
     {
      "endNumber": 3999,
-     "productPrice": 0.004,
+     "productPrice": 0.0039,
      "startNumber": 1000
     },
     {
      "endNumber": 7999,
-     "productPrice": 0.0034,
+     "productPrice": 0.0033,
      "startNumber": 4000
     },
     {
      "endNumber": 47999,
-     "productPrice": 0.003,
+     "productPrice": 0.0029,
      "startNumber": 8000
     },
     {
      "endNumber": 99999,
-     "productPrice": 0.0026,
+     "productPrice": 0.0025,
      "startNumber": 48000
     },
     {
      "endNumber": -1,
-     "productPrice": 0.0024,
+     "productPrice": 0.0023,
      "startNumber": 100000
     }
    ],
@@ -619,7 +619,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 35371120
+   "stockCount": 34759624
   },
   "C151257": {
    "componentBrandEn": "Littelfuse",
@@ -665,7 +665,7 @@
    "lossNumber": 2,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3179
+   "stockCount": 3132
   },
   "C15195": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -711,7 +711,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 7410431
+   "stockCount": 7295065
   },
   "C1523": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -757,7 +757,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3306130
+   "stockCount": 3266890
   },
   "C1525": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -803,7 +803,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 36840039
+   "stockCount": 36098556
   },
   "C1542": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -849,7 +849,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 127813
+   "stockCount": 127783
   },
   "C1546": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -895,7 +895,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3416215
+   "stockCount": 3350450
   },
   "C1549": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -941,7 +941,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 856399
+   "stockCount": 854865
   },
   "C1555": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -987,7 +987,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1907456
+   "stockCount": 1875247
   },
   "C1557": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -1033,7 +1033,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 639379
+   "stockCount": 618604
   },
   "C1562": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -1079,7 +1079,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1415304
+   "stockCount": 1407441
   },
   "C1567": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -1125,7 +1125,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 644752
+   "stockCount": 644172
   },
   "C1574": {
    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
@@ -1171,7 +1171,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 86407
+   "stockCount": 86317
   },
   "C158012": {
    "componentBrandEn": "JST",
@@ -1217,7 +1217,7 @@
    "lossNumber": 1,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 383946
+   "stockCount": 379236
   },
   "C15849": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -1263,7 +1263,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 15632387
+   "stockCount": 15260085
   },
   "C15850": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -1283,7 +1283,7 @@
     },
     {
      "endNumber": 1999,
-     "productPrice": 0.0192,
+     "productPrice": 0.0191,
      "startNumber": 600
     },
     {
@@ -1309,7 +1309,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 5713773
+   "stockCount": 5578497
   },
   "C1588": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -1319,7 +1319,7 @@
    "componentPrices": [
     {
      "endNumber": 499,
-     "productPrice": 0.0053,
+     "productPrice": 0.0054,
      "startNumber": 1
     },
     {
@@ -1334,7 +1334,7 @@
     },
     {
      "endNumber": 23999,
-     "productPrice": 0.0029,
+     "productPrice": 0.003,
      "startNumber": 4000
     },
     {
@@ -1344,7 +1344,7 @@
     },
     {
      "endNumber": -1,
-     "productPrice": 0.0026,
+     "productPrice": 0.0027,
      "startNumber": 48000
     }
    ],
@@ -1355,7 +1355,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 7150509
+   "stockCount": 7542689
   },
   "C160977": {
    "componentBrandEn": "Murata Electronics",
@@ -1401,7 +1401,7 @@
    "lossNumber": 12,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 82808
+   "stockCount": 81612
   },
   "C165948": {
    "componentBrandEn": "Korean Hroparts Elec",
@@ -1447,7 +1447,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 374136
+   "stockCount": 369469
   },
   "C167223": {
    "componentBrandEn": "cjiang (Changjiang Microelectronics Tech)",
@@ -1493,7 +1493,7 @@
    "lossNumber": 1,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 391316
+   "stockCount": 384397
   },
   "C16772": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -1539,7 +1539,7 @@
    "lossNumber": 18,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 397697
+   "stockCount": 383286
   },
   "C17168": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -1585,7 +1585,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 11362300
+   "stockCount": 10966912
   },
   "C17477": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -1631,7 +1631,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 4460079
+   "stockCount": 4399192
   },
   "C17927": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -1677,7 +1677,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2276539
+   "stockCount": 2271243
   },
   "C19398": {
    "componentBrandEn": "Sunlord",
@@ -1723,7 +1723,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 25513
+   "stockCount": 25401
   },
   "C19702": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -1769,7 +1769,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 11478406
+   "stockCount": 11150109
   },
   "C1972473": {
    "componentBrandEn": "BOURNS",
@@ -1815,7 +1815,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 4816
+   "stockCount": 4811
   },
   "C21117": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -1861,7 +1861,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 671500
+   "stockCount": 656978
   },
   "C22775": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -1907,7 +1907,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 12981694
+   "stockCount": 12913425
   },
   "C2286": {
    "componentBrandEn": "Hubei KENTO Elec",
@@ -1953,7 +1953,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 8081960
+   "stockCount": 8026751
   },
   "C2297": {
    "componentBrandEn": "Hubei KENTO Elec",
@@ -1999,7 +1999,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2689448
+   "stockCount": 2681273
   },
   "C23162": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2045,7 +2045,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 17517764
+   "stockCount": 17218039
   },
   "C2500": {
    "componentBrandEn": "Nexperia",
@@ -2091,7 +2091,7 @@
    "lossNumber": 5,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1587405
+   "stockCount": 1561281
   },
   "C25076": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2137,7 +2137,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 8200678
+   "stockCount": 8104255
   },
   "C25077": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2183,7 +2183,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2664095
+   "stockCount": 2616890
   },
   "C25091": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2229,7 +2229,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1314088
+   "stockCount": 1136019
   },
   "C25133": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2275,7 +2275,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 873086
+   "stockCount": 867101
   },
   "C25741": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2321,7 +2321,7 @@
    "lossNumber": 12,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 10332451
+   "stockCount": 10159505
   },
   "C25744": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2367,7 +2367,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 28078153
+   "stockCount": 27392124
   },
   "C25752": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2413,7 +2413,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 783101
+   "stockCount": 792925
   },
   "C25765": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2459,7 +2459,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2971937
+   "stockCount": 2953205
   },
   "C25768": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2505,7 +2505,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1475572
+   "stockCount": 1436799
   },
   "C25779": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2551,7 +2551,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1851177
+   "stockCount": 1847909
   },
   "C25792": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2561,32 +2561,32 @@
    "componentPrices": [
     {
      "endNumber": 999,
-     "productPrice": 0.0019,
+     "productPrice": 0.0017,
      "startNumber": 1
     },
     {
      "endNumber": 2999,
-     "productPrice": 0.0014,
+     "productPrice": 0.0013,
      "startNumber": 1000
     },
     {
      "endNumber": 9999,
-     "productPrice": 0.0012,
+     "productPrice": 0.001,
      "startNumber": 3000
     },
     {
      "endNumber": 49999,
-     "productPrice": 0.0011,
+     "productPrice": 0.0009,
      "startNumber": 10000
     },
     {
      "endNumber": 50199,
-     "productPrice": 0.0009,
+     "productPrice": 0.0008,
      "startNumber": 50000
     },
     {
      "endNumber": -1,
-     "productPrice": 0.0009,
+     "productPrice": 0.0008,
      "startNumber": 50200
     }
    ],
@@ -2597,7 +2597,7 @@
    "lossNumber": 12,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 4753619
+   "stockCount": 4733237
   },
   "C25871": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2643,7 +2643,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 267179
+   "stockCount": 146694
   },
   "C25879": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2689,7 +2689,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3703892
+   "stockCount": 3677695
   },
   "C25900": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2735,7 +2735,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 14428418
+   "stockCount": 14344823
   },
   "C25905": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2781,7 +2781,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 4611403
+   "stockCount": 4497057
   },
   "C26083": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
@@ -2806,7 +2806,7 @@
     },
     {
      "endNumber": 49999,
-     "productPrice": 0.0006,
+     "productPrice": 0.0007,
      "startNumber": 10000
     },
     {
@@ -2827,7 +2827,7 @@
    "lossNumber": 15,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2702011
+   "stockCount": 2697229
   },
   "C2861750": {
    "componentBrandEn": "Texas Instruments",
@@ -2873,7 +2873,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 8202
+   "stockCount": 8192
   },
   "C2864505": {
    "componentBrandEn": "Texas Instruments",
@@ -2919,7 +2919,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2302
+   "stockCount": 2141
   },
   "C2868428": {
    "componentBrandEn": "Texas Instruments",
@@ -2965,7 +2965,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2784
+   "stockCount": 2664
   },
   "C2872569": {
    "componentBrandEn": "Texas Instruments",
@@ -3011,7 +3011,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3353
+   "stockCount": 3303
   },
   "C2998082": {
    "componentBrandEn": "FOJAN",
@@ -3057,7 +3057,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 68082
+   "stockCount": 67582
   },
   "C3008207": {
    "componentBrandEn": "Mini-Circuits",
@@ -3195,7 +3195,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 212810
+   "stockCount": 212400
   },
   "C307642": {
    "componentBrandEn": "TDK",
@@ -3241,7 +3241,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 8324
+   "stockCount": 8020
   },
   "C309495": {
    "componentBrandEn": "YAGEO",
@@ -3287,7 +3287,7 @@
    "lossNumber": 6,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 257125
+   "stockCount": 256819
   },
   "C3096093": {
    "componentBrandEn": "CUI",
@@ -3333,7 +3333,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1201
+   "stockCount": 1202
   },
   "C3174829": {
    "componentBrandEn": "Amphenol ICC",
@@ -3425,7 +3425,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 11273
+   "stockCount": 10933
   },
   "C318599": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -3471,7 +3471,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 11573
+   "stockCount": 11553
   },
   "C326606": {
    "componentBrandEn": "YAGEO",
@@ -3517,7 +3517,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 113559
+   "stockCount": 62991
   },
   "C32949": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -3563,7 +3563,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 1345816
+   "stockCount": 1324123
   },
   "C337958": {
    "componentBrandEn": "Murata Electronics",
@@ -3611,6 +3611,52 @@
    "preferredComponentFlag": false,
    "stockCount": 7123
   },
+  "C341684": {
+   "componentBrandEn": "Murata Electronics",
+   "componentCode": "C341684",
+   "componentLibraryType": "expand",
+   "componentModelEn": "LQW15AN13NG00D",
+   "componentPrices": [
+    {
+     "endNumber": 99,
+     "productPrice": 0.0405,
+     "startNumber": 1
+    },
+    {
+     "endNumber": 299,
+     "productPrice": 0.0325,
+     "startNumber": 100
+    },
+    {
+     "endNumber": 999,
+     "productPrice": 0.0286,
+     "startNumber": 300
+    },
+    {
+     "endNumber": 4999,
+     "productPrice": 0.0256,
+     "startNumber": 1000
+    },
+    {
+     "endNumber": 9999,
+     "productPrice": 0.0232,
+     "startNumber": 5000
+    },
+    {
+     "endNumber": -1,
+     "productPrice": 0.0218,
+     "startNumber": 10000
+    }
+   ],
+   "componentSpecificationEn": "0402",
+   "componentTypeEn": "Power Inductors",
+   "describe": "13nH 210mΩ 430mA ±2% 0402 Power Inductors ROHS",
+   "leastPatchNumber": 5,
+   "lossNumber": 4,
+   "noBuyReason": null,
+   "preferredComponentFlag": false,
+   "stockCount": 5391
+  },
   "C36871": {
    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
    "componentCode": "C36871",
@@ -3655,7 +3701,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 962873
+   "stockCount": 956767
   },
   "C400894": {
    "componentBrandEn": "Alpha & Omega Semicon",
@@ -3701,7 +3747,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 36993
+   "stockCount": 36548
   },
   "C426705": {
    "componentBrandEn": "Nexperia",
@@ -3747,7 +3793,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 23093
+   "stockCount": 23107
   },
   "C45783": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -3793,7 +3839,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 4065329
+   "stockCount": 4556115
   },
   "C45961": {
    "componentBrandEn": "Nexperia",
@@ -3803,32 +3849,32 @@
    "componentPrices": [
     {
      "endNumber": 99,
-     "productPrice": 0.0671,
+     "productPrice": 0.0631,
      "startNumber": 1
     },
     {
      "endNumber": 299,
-     "productPrice": 0.0526,
+     "productPrice": 0.0495,
      "startNumber": 100
     },
     {
      "endNumber": 999,
-     "productPrice": 0.0454,
+     "productPrice": 0.0428,
      "startNumber": 300
     },
     {
      "endNumber": 4999,
-     "productPrice": 0.04,
+     "productPrice": 0.0377,
      "startNumber": 1000
     },
     {
      "endNumber": 9999,
-     "productPrice": 0.0351,
+     "productPrice": 0.0331,
      "startNumber": 5000
     },
     {
      "endNumber": -1,
-     "productPrice": 0.033,
+     "productPrice": 0.0312,
      "startNumber": 10000
     }
    ],
@@ -3839,7 +3885,7 @@
    "lossNumber": 8,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 99150
+   "stockCount": 98298
   },
   "C47339": {
    "componentBrandEn": "Samsung Electro-Mechanics",
@@ -3885,7 +3931,7 @@
    "lossNumber": 12,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 466707
+   "stockCount": 462263
   },
   "C5151452": {
    "componentBrandEn": "Realtek Semicon",
@@ -3957,7 +4003,7 @@
    "lossNumber": 3,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 80411
+   "stockCount": 78409
   },
   "C52043392": {
    "componentBrandEn": "Rafael Micro",
@@ -4029,7 +4075,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 2209
+   "stockCount": 1985
   },
   "C526016": {
    "componentBrandEn": "cjiang (Changjiang Microelectronics Tech)",
@@ -4121,7 +4167,7 @@
    "lossNumber": 12,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 10171179
+   "stockCount": 9756531
   },
   "C58940": {
    "componentBrandEn": "Microchip Tech",
@@ -4213,7 +4259,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 330900
+   "stockCount": 328734
   },
   "C719173": {
    "componentBrandEn": "BOURNS",
@@ -4259,7 +4305,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 4844
+   "stockCount": 3741
   },
   "C7519": {
    "componentBrandEn": "STMicroelectronics",
@@ -4305,7 +4351,7 @@
    "lossNumber": 2,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 14337
+   "stockCount": 12630
   },
   "C7562": {
    "componentBrandEn": "STMicroelectronics",
@@ -4351,7 +4397,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": true,
-   "stockCount": 221727
+   "stockCount": 221557
   },
   "C76818": {
    "componentBrandEn": "TDK",
@@ -4397,7 +4443,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 191653
+   "stockCount": 189269
   },
   "C78246": {
    "componentBrandEn": "TDK",
@@ -4443,7 +4489,7 @@
    "lossNumber": 0,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 41250
+   "stockCount": 41090
   },
   "C80165": {
    "componentBrandEn": "Murata Electronics",
@@ -4489,7 +4535,7 @@
    "lossNumber": 10,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 115978
+   "stockCount": 92294
   },
   "C82050": {
    "componentBrandEn": "onsemi",
@@ -4535,7 +4581,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 16576
+   "stockCount": 16528
   },
   "C84404": {
    "componentBrandEn": "Murata Electronics",
@@ -4581,7 +4627,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 37007
+   "stockCount": 36942
   },
   "C91623": {
    "componentBrandEn": "Murata Electronics",
@@ -4627,7 +4673,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 5681
+   "stockCount": 5672
   },
   "C91625": {
    "componentBrandEn": "Murata Electronics",
@@ -4673,7 +4719,7 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 50275
+   "stockCount": 50234
   },
   "C98096": {
    "componentBrandEn": "Murata Electronics",
@@ -4719,8 +4765,8 @@
    "lossNumber": 4,
    "noBuyReason": null,
    "preferredComponentFlag": false,
-   "stockCount": 3634
+   "stockCount": 3264
   }
  },
- "queried_utc": "2026-12-02 04:08"
+ "queried_utc": "2026-12-02 12:39"
 }

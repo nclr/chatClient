@@ -89,8 +89,37 @@ class FP:
         p.append(self._u())
         self.body.append(p)
 
+    def ep_vias(self, vias, copper=None, note=None):
+        """Ground-via positions for the layout (ARCHITECTURE S3 / S19): hidden field EP_VIAS "x,y;x,y;..." in mm,
+        footprint coordinates, the same format as the octo_tuner / octo_usb / octo_power footprints, plus the
+        same picture on Cmts.User (0.45 mm pad and 0.20 mm hole of each via).  ``copper`` = (x0, y0, x1, y1) of
+        ground copper the layout has to provide (drawn on Cmts.User, not a pad).  UUID keys are separate from
+        the running counter so that adding the field does not renumber the other items."""
+        def num(v):
+            t = f'{v:.4f}'.rstrip('0').rstrip('.')
+            return '0' if t in ('-0', '') else t
+        self.t.append(S('property', 'EP_VIAS', ';'.join(f'{num(x)},{num(y)}' for x, y in vias), S('at', 0, 0, 0),
+                        S('layer', 'Cmts.User'), S('hide', True), S('uuid', uid(self.name, 'EP_VIAS')),
+                        S('effects', S('font', S('size', 0.3, 0.3), S('thickness', 0.045)))))
+        extra = []
+        for i, (x, y) in enumerate(vias):
+            for r in (0.225, 0.1):
+                extra.append(S('fp_circle', S('center', x, y), S('end', x + r, y),
+                               S('stroke', S('width', 0.05), S('type', Sym('solid'))), S('fill', False),
+                               S('layer', 'Cmts.User'), S('uuid', uid(self.name, 'EP_VIAS', i, r))))
+        if copper:
+            x0, y0, x1, y1 = copper
+            extra.append(S('fp_rect', S('start', x0, y0), S('end', x1, y1),
+                           S('stroke', S('width', 0.05), S('type', Sym('solid'))), S('fill', False),
+                           S('layer', 'Cmts.User'), S('uuid', uid(self.name, 'EP_VIAS', 'copper'))))
+        if note:
+            extra.append(S('fp_text', Sym('user'), note, S('at', (copper[0] + copper[2]) / 2, copper[3] + 0.35, 0),
+                           S('layer', 'Cmts.User'), S('uuid', uid(self.name, 'EP_VIAS', 'note')),
+                           S('effects', S('font', S('size', 0.3, 0.3), S('thickness', 0.045)))))
+        self.tail = extra
+
     def write(self):
-        t = self.t + [S('attr', Sym(self.attr))] + self.body + [S('embedded_fonts', False)]
+        t = self.t + [S('attr', Sym(self.attr))] + self.body + getattr(self, 'tail', []) + [S('embedded_fonts', False)]
         PRETTY.mkdir(parents=True, exist_ok=True)
         (PRETTY / f'{self.name}.kicad_mod').write_text(dump(t), encoding='utf-8')
 
@@ -178,41 +207,55 @@ def footprints():
     poly = [(x0, -stem), (x0 + full - fl, -stem), (x0 + full, -wide), (x0 + total - fl, -wide),
             (x0 + total, -stem), (x0 + total, stem), (x0 + total - fl, wide), (x0 + full, wide),
             (x0 + full - fl, stem), (x0, stem)]
-    for name, vias in (('SOT-89-3_MiniCircuits_DF782', False), ('SOT-89-3_MiniCircuits_DF782_GndVias', True)):
-        d = ('SOT-89, Mini-Circuits case style DF782 (PGA-103+), land pattern per Mini-Circuits 98-DF rev G; '
-             'pad 2 = centre lead + tab')
-        if vias:
-            d += ('; with solder-mask-covered ground copper and seven 0.45/0.20 mm ground vias beside and '
-                  'beyond the tab (after Mini-Circuits PL-313, no via in a pasted land)')
-        fp = FP(name, d, 'SOT-89 DF782 Mini-Circuits PGA-103+', 'smd')
-        std_props(fp, -3.4, 3.4, 'https://www.minicircuits.com/case_style/DF782.pdf', d)
-        bx, by = 2.44 / 2, 4.50 / 2
-        fp.line(-bx, -by + 0.6, -bx + 0.6, -by, 'F.Fab')                   # body, chamfer at pin 1
-        fp.line(-bx + 0.6, -by, bx, -by, 'F.Fab')
-        fp.line(bx, -by, bx, by, 'F.Fab')
-        fp.line(bx, by, -bx, by, 'F.Fab')
-        fp.line(-bx, by, -bx, -by + 0.6, 'F.Fab')
-        fp.rect(bx, -0.825, bx + 0.61, 0.825, 'F.Fab')                     # tab
-        for y in (-pitch, 0, pitch):
-            fp.rect(-bx - 1.04, y - 0.22, -bx, y + 0.22, 'F.Fab')          # leads
-        fp.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.8, rot=90)
-        for s in (-1, 1):                                                  # silk: body ends
-            fp.line(-bx, s * (by + 0.12), bx + 0.12, s * (by + 0.12), 'F.SilkS')
-            fp.line(bx + 0.12, s * (by + 0.12), bx + 0.12, s * 1.75, 'F.SilkS')
-        fp.line(x0, -by - 0.12, -bx, -by - 0.12, 'F.SilkS')                # pin-1 mark: line over pad 1
-        fp.circle(x0 - 0.35, -pitch, 0.1, 'F.SilkS', w=0.2)                # and a dot left of pad 1
-        right = 3.45 if vias else x0 + total + 0.25
-        fp.rect(x0 - 0.25, -by - 0.25, right, by + 0.25, 'F.CrtYd')
-        fp.smd(1, x0 + pl / 2, -pitch, pl, pw)
-        sx = (full - fl) / 2                                               # anchor = middle of the stem
-        fp.smd(2, x0 + sx, 0, 2 * sx, 2 * stem, poly=poly, solid=True)
-        fp.smd(3, x0 + pl / 2, pitch, pl, pw)
-        if vias:
-            wx0, wx1, wy = -1.05, 3.30, 2.30                               # masked ground copper (F.Cu only)
-            fp.smd(2, (wx0 + wx1) / 2, 0, wx1 - wx0, 2 * wy, layers=('F.Cu',), solid=True)
-            for vx, vy in ((0, -1.3), (0, 1.3), (1.27, -1.3), (1.27, 1.3), (2.9, -1.3), (2.9, 0), (2.9, 1.3)):
-                fp.tht(2, vx, vy, 0.45, 0.20, layers=('*.Cu',), solid=True)
-        fp.write()
+    # Ground vias (ARCHITECTURE S19, S3): NOT footprint pads.  The layout places real 0.45 / 0.20 mm GND vias at
+    # the positions of the field EP_VIAS, in ground copper that it pours itself under the solder mask.
+    # Positions against Mini-Circuits PL-313 ("7X dia .020 PTH for ground"; drawing origin = lead-side edge of
+    # the masked ground copper, which is .010 in clear of lands 1 and 3, i.e. x = -1.3114 + 0.254 = -1.057):
+    #   PL-313                                              footprint x, y       EP_VIAS
+    #   2 side vias  .041 from that edge, +-.050 off axis   -0.016, +-1.27       0,    +-1.30
+    #   2 side vias  .041 + .050,         +-.050            +1.254, +-1.27       1.27, +-1.30
+    #   1 end via    .041 + .114,          0                +2.880,  0           2.90,  0
+    #   2 end vias   .041 + .100,         +-.100            +2.524, +-2.54       2.90, +-1.30
+    # The side vias are 0.03 further out than PL-313 so that the via pad keeps 0.0975 mm of solder mask to the
+    # tab-land opening (rule: >= 0.075; with 1.27 it would be 0.0675).  The two outer end vias are drawn in at
+    # the tab end (PL-313 has them 1.24 mm further out in a .240 in wide copper flag): closer to the heat and
+    # inside a ground window that fits the courtyard.  No position is inside a pasted land.
+    VIAS = ((0, -1.3), (0, 1.3), (1.27, -1.3), (1.27, 1.3), (2.9, -1.3), (2.9, 0), (2.9, 1.3))
+    GND_CU = (-1.05, -2.30, 3.30, 2.30)                  # masked ground copper window, footprint coordinates
+    name = 'SOT-89-3_MiniCircuits_DF782'
+    d = ('SOT-89, Mini-Circuits case style DF782 (PGA-103+), land pattern per Mini-Circuits 98-DF rev G; '
+         'pad 2 = centre lead + tab. Three lands only. LAYOUT (ARCHITECTURE S19, after Mini-Circuits PL-313): '
+         'seven 0.45/0.20 mm GND vias at the positions of the field EP_VIAS (also drawn on Cmts.User), none in a '
+         'pasted land; they sit in solder-mask-covered GND copper that the layout pours on F.Cu over at least '
+         'x -1.05..+3.30, y -2.30..+2.30 (footprint coordinates), joined solidly to pad 2 and 0.25 mm clear of '
+         'lands 1 and 3. The positions are beside and beyond the tab land, not on a pad: place them with net GND.')
+    fp = FP(name, d, 'SOT-89 DF782 Mini-Circuits PGA-103+', 'smd')
+    std_props(fp, -3.4, 3.4, 'https://www.minicircuits.com/case_style/DF782.pdf', d)
+    bx, by = 2.44 / 2, 4.50 / 2
+    fp.line(-bx, -by + 0.6, -bx + 0.6, -by, 'F.Fab')                       # body, chamfer at pin 1
+    fp.line(-bx + 0.6, -by, bx, -by, 'F.Fab')
+    fp.line(bx, -by, bx, by, 'F.Fab')
+    fp.line(bx, by, -bx, by, 'F.Fab')
+    fp.line(-bx, by, -bx, -by + 0.6, 'F.Fab')
+    fp.rect(bx, -0.825, bx + 0.61, 0.825, 'F.Fab')                         # tab
+    for y in (-pitch, 0, pitch):
+        fp.rect(-bx - 1.04, y - 0.22, -bx, y + 0.22, 'F.Fab')              # leads
+    fp.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.8, rot=90)
+    for s in (-1, 1):                                                      # silk: body ends
+        fp.line(-bx, s * (by + 0.12), bx + 0.12, s * (by + 0.12), 'F.SilkS')
+        fp.line(bx + 0.12, s * (by + 0.12), bx + 0.12, s * 1.75, 'F.SilkS')
+    fp.line(x0, -by - 0.12, -bx, -by - 0.12, 'F.SilkS')                    # pin-1 mark: line over pad 1
+    fp.circle(x0 - 0.35, -pitch, 0.1, 'F.SilkS', w=0.2)                    # and a dot left of pad 1
+    fp.rect(x0 - 0.25, -by - 0.25, 3.45, by + 0.25, 'F.CrtYd')             # includes the via / ground window
+    fp.smd(1, x0 + pl / 2, -pitch, pl, pw)
+    sx = (full - fl) / 2                                                   # anchor = middle of the stem
+    fp.smd(2, x0 + sx, 0, 2 * sx, 2 * stem, poly=poly, solid=True)
+    fp.smd(3, x0 + pl / 2, pitch, pl, pw)
+    fp.ep_vias(VIAS, copper=GND_CU, note='GND copper under mask + 7 GND vias (EP_VIAS): by the layout')
+    fp.write()
+    stale = PRETTY / 'SOT-89-3_MiniCircuits_DF782_GndVias.kicad_mod'      # S19: the variant with vias as pads is gone
+    if stale.exists():
+        stale.unlink()
 
     # ---- Murata wire-wound RF inductors: lands from the reference specifications ----
     chip_inductor('L_Murata_LQW15AN_0402',
@@ -274,7 +317,7 @@ def symbols():
         S('on_board', True),
         prop('Reference', 'U', -12.7, 6.35, justify='left'),
         prop('Value', n, 2.54, 6.35, justify='left'),
-        prop('Footprint', 'octo_rf:SOT-89-3_MiniCircuits_DF782_GndVias', 0, 0, hide=True),
+        prop('Footprint', 'octo_rf:SOT-89-3_MiniCircuits_DF782', 0, 0, hide=True),
         prop('Datasheet', 'https://www.minicircuits.com/pdfs/PGA-103+.pdf', 0, 0, hide=True),
         prop('Description', 'E-pHEMT MMIC gain block 0.05-4 GHz, NF 0.5 dB, OIP3 +39 dBm, 5 V 97 mA, SOT-89 '
              '(DF782); pin 3 is RF output and DC supply; pin 2 = centre lead + tab', 0, 0, hide=True),
@@ -356,6 +399,50 @@ def report():
             print(f'   pad {p.GetNumber():>2s} centre ({mm(p.GetPosition().x):7.4f},{mm(p.GetPosition().y):7.4f}) '
                   f'bbox x {mm(bb.GetLeft()):7.4f}..{mm(bb.GetRight()):7.4f} y {mm(bb.GetTop()):7.4f}..'
                   f'{mm(bb.GetBottom()):7.4f} drill {mm(dr.x):.2f} {"+".join(lay)}')
+        if fp.HasFieldByName('EP_VIAS'):
+            check_ep_vias(fp, f.stem)
+
+
+def _seg_dist(px, py, ax, ay, bx, by):
+    dx, dy = bx - ax, by - ay
+    t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return ((px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2) ** 0.5
+
+
+def check_ep_vias(fp, name, via_pad=0.45, via_hole=0.20, mask_exp=0.025):
+    """EP_VIAS against the pads as pcbnew sees them (docs/research/05_jlcpcb_dfm.md 3.6): no via in a pasted land,
+    >= 0.075 mm solder mask between the via pad and a land opening, hole edge >= 0.20 mm from a land opening."""
+    import pcbnew
+    mm = pcbnew.ToMM
+    txt = fp.GetFieldByName('EP_VIAS').GetText()
+    vias = [tuple(float(v) for v in xy.split(',')) for xy in txt.split(';')]
+    lands = []
+    for pad in fp.Pads():
+        if not pad.IsOnLayer(pcbnew.F_Mask):
+            continue
+        ps = pcbnew.SHAPE_POLY_SET()
+        pad.TransformShapeToPolygon(ps, pcbnew.F_Cu, 0, pcbnew.FromMM(0.001), pcbnew.ERROR_INSIDE)
+        o = ps.Outline(0)
+        lands.append((pad, [(mm(o.CPoint(i).x), mm(o.CPoint(i).y)) for i in range(o.PointCount())]))
+    print(f'   EP_VIAS "{txt}": {len(vias)} positions, via {via_pad}/{via_hole} mm, mask expansion {mask_exp} mm')
+    ok = True
+    for x, y in vias:
+        best = None
+        for pad, pts in lands:
+            inside = pad.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+            d = min(_seg_dist(x, y, *pts[i], *pts[(i + 1) % len(pts)]) for i in range(len(pts)))
+            d = -d if inside else d
+            if best is None or d < best[0]:
+                best = (d, pad.GetNumber())
+        web = best[0] - via_pad / 2 - mask_exp               # solder mask between via pad and land opening
+        hole = best[0] - via_hole / 2 - mask_exp             # hole edge to land opening
+        good = best[0] > 0 and web >= 0.075 - 1e-9 and hole >= 0.20 - 1e-9
+        ok &= good
+        print(f'     via ({x:5.2f},{y:5.2f}): nearest land = pad {best[1]}, centre to copper {best[0]:.3f}, '
+              f'mask web {web:.3f} (>= 0.075), hole to opening {hole:.3f} (>= 0.20)  {"ok" if good else "FAIL"}')
+    print(f'   EP_VIAS check: {"PASS" if ok else "FAIL"} (no position inside a pasted land)')
+    if not ok:
+        raise SystemExit(f'{name}: EP_VIAS violates the via policy')
 
 
 if __name__ == '__main__':

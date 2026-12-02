@@ -1,0 +1,461 @@
+{
+ "allow_unconnected": [],
+ "blocks": [
+  {
+   "items": {
+    "zone": 3
+   },
+   "name": "planes",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "parts": 0,
+   "rot": 0
+  },
+  {
+   "items": {
+    "neck": 12,
+    "track": 50,
+    "via": 29
+   },
+   "name": "usb_demo",
+   "origin": [
+    40.0,
+    0.0
+   ],
+   "parts": 9,
+   "rot": 0
+  }
+ ],
+ "board": "usb_demo.kicad_pcb",
+ "layout_result": {
+  "router": {
+   "block": "usb_demo",
+   "failed": 0,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 38.342,
+   "nets": {
+    "+3V3": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "/USB/LEAFA_EN": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "/USB/LeafA/+3V3_HUB1": {
+     "class": "Power",
+     "connections": 13,
+     "failed": [],
+     "length": 31.172,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 7,
+     "failed": [],
+     "length": 4.57,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 7
+    }
+   },
+   "routed": 4,
+   "skipped": {
+    "/USB/HUBA_N": "class USB90: route by waypoints",
+    "/USB/HUBA_P": "class USB90: route by waypoints",
+    "USB_T1_N": "class USB90: route by waypoints",
+    "USB_T1_P": "class USB90: route by waypoints",
+    "USB_T2_N": "class USB90: route by waypoints",
+    "USB_T2_P": "class USB90: route by waypoints",
+    "USB_T3_N": "class USB90: route by waypoints",
+    "USB_T3_P": "class USB90: route by waypoints",
+    "USB_T4_N": "class USB90: route by waypoints",
+    "USB_T4_P": "class USB90: route by waypoints"
+   },
+   "vias": 8
+  },
+  "usb": {
+   "block": "usb_demo",
+   "bumps": 4,
+   "centre_length": 32.4926,
+   "gap": 0.2,
+   "kind": "diffpair",
+   "length_n": 33.9403,
+   "length_p": 33.9403,
+   "neck_length": 0,
+   "net_n": "USB_T1_N",
+   "net_p": "USB_T1_P",
+   "ok": true,
+   "skew": 0.0,
+   "width": 0.28
+  }
+ },
+ "log": [],
+ "ports": [
+  {
+   "block": "usb_demo",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "T1_N",
+   "net": "USB_T1_N",
+   "x": 59.76,
+   "y": 13.0
+  },
+  {
+   "block": "usb_demo",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "T1_P",
+   "net": "USB_T1_P",
+   "x": 60.24,
+   "y": 13.0
+  }
+ ],
+ "refs_on_board": [
+  "C330",
+  "C331",
+  "C332",
+  "C333",
+  "C334",
+  "C335",
+  "C336",
+  "FB331",
+  "U302"
+ ],
+ "region_check": [],
+ "regions": [
+  {
+   "name": "usb_demo",
+   "polygon": [
+    [
+     40.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     100.0,
+     13.0
+    ],
+    [
+     40.0,
+     13.0
+    ]
+   ]
+  },
+  {
+   "name": "zone:rf",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     40,
+     105
+    ],
+    [
+     0,
+     105
+    ]
+   ]
+  },
+  {
+   "name": "zone:spine",
+   "polygon": [
+    [
+     40,
+     46
+    ],
+    [
+     200,
+     46
+    ],
+    [
+     200,
+     59
+    ],
+    [
+     40,
+     59
+    ]
+   ]
+  },
+  {
+   "name": "zone:cells_top",
+   "polygon": [
+    [
+     40,
+     13
+    ],
+    [
+     200,
+     13
+    ],
+    [
+     200,
+     46
+    ],
+    [
+     40,
+     46
+    ]
+   ]
+  },
+  {
+   "name": "zone:cells_bottom",
+   "polygon": [
+    [
+     40,
+     59
+    ],
+    [
+     200,
+     59
+    ],
+    [
+     200,
+     92
+    ],
+    [
+     40,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_a",
+   "polygon": [
+    [
+     40,
+     0
+    ],
+    [
+     200,
+     0
+    ],
+    [
+     200,
+     13
+    ],
+    [
+     40,
+     13
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_b",
+   "polygon": [
+    [
+     40,
+     92
+    ],
+    [
+     200,
+     92
+    ],
+    [
+     200,
+     105
+    ],
+    [
+     40,
+     105
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_root",
+   "polygon": [
+    [
+     200,
+     0
+    ],
+    [
+     240,
+     0
+    ],
+    [
+     240,
+     34
+    ],
+    [
+     200,
+     34
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_corridor",
+   "polygon": [
+    [
+     200,
+     34
+    ],
+    [
+     204,
+     34
+    ],
+    [
+     204,
+     92
+    ],
+    [
+     200,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "zone:power",
+   "polygon": [
+    [
+     204,
+     34
+    ],
+    [
+     240,
+     34
+    ],
+    [
+     240,
+     105
+    ],
+    [
+     204,
+     105
+    ]
+   ]
+  }
+ ],
+ "reports": [
+  {
+   "block": "usb_demo",
+   "bumps": 4,
+   "centre_length": 32.4926,
+   "gap": 0.2,
+   "kind": "diffpair",
+   "length_n": 33.9403,
+   "length_p": 33.9403,
+   "neck_length": 0,
+   "net_n": "USB_T1_N",
+   "net_p": "USB_T1_P",
+   "ok": true,
+   "skew": 0.0,
+   "width": 0.28
+  },
+  {
+   "block": "usb_demo",
+   "kind": "fence",
+   "net": "GND",
+   "placed": 12,
+   "skipped": 0
+  },
+  {
+   "block": "usb_demo",
+   "failed": 0,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 38.342,
+   "nets": {
+    "+3V3": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "/USB/LEAFA_EN": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "/USB/LeafA/+3V3_HUB1": {
+     "class": "Power",
+     "connections": 13,
+     "failed": [],
+     "length": 31.172,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 7,
+     "failed": [],
+     "length": 4.57,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 7
+    }
+   },
+   "routed": 4,
+   "skipped": {
+    "/USB/HUBA_N": "class USB90: route by waypoints",
+    "/USB/HUBA_P": "class USB90: route by waypoints",
+    "USB_T1_N": "class USB90: route by waypoints",
+    "USB_T1_P": "class USB90: route by waypoints",
+    "USB_T2_N": "class USB90: route by waypoints",
+    "USB_T2_P": "class USB90: route by waypoints",
+    "USB_T3_N": "class USB90: route by waypoints",
+    "USB_T3_P": "class USB90: route by waypoints",
+    "USB_T4_N": "class USB90: route by waypoints",
+    "USB_T4_P": "class USB90: route by waypoints"
+   },
+   "vias": 8
+  }
+ ],
+ "unplaced": []
+}

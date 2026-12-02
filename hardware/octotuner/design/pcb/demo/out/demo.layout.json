@@ -1,0 +1,1696 @@
+{
+ "allow_unconnected": [
+  "+1V2_USB_T1",
+  "+1V2_USB_T5",
+  "+3V3_ADC_T1",
+  "+3V3_ADC_T5",
+  "ADC_IN_T1",
+  "ADC_IN_T5",
+  "ADC_IP_T1",
+  "ADC_IP_T5",
+  "AGC_OD_T1",
+  "AGC_OD_T5",
+  "T_SCL_T1",
+  "T_SCL_T5",
+  "T_SDA_T1",
+  "T_SDA_T5",
+  "VCMI_T1",
+  "VCMI_T5"
+ ],
+ "blocks": [
+  {
+   "items": {
+    "zone": 6
+   },
+   "name": "planes",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "parts": 0,
+   "rot": 0
+  },
+  {
+   "items": {
+    "graphic": 5,
+    "neck": 28,
+    "track": 145,
+    "via": 103
+   },
+   "name": "rtl_demo_T1",
+   "origin": [
+    40.0,
+    13.0
+   ],
+   "parts": 30,
+   "rot": 0
+  },
+  {
+   "items": {
+    "graphic": 5,
+    "neck": 28,
+    "track": 145,
+    "via": 103
+   },
+   "name": "rtl_demo_T5",
+   "origin": [
+    80.0,
+    92.0
+   ],
+   "parts": 30,
+   "rot": 180
+  },
+  {
+   "items": {
+    "neck": 12,
+    "track": 50,
+    "via": 29
+   },
+   "name": "usb_demo",
+   "origin": [
+    40.0,
+    0.0
+   ],
+   "parts": 9,
+   "rot": 0
+  },
+  {
+   "items": {
+    "keepout": 1,
+    "text": 2,
+    "track": 5,
+    "via": 37,
+    "zone": 1
+   },
+   "name": "rf_demo",
+   "origin": [
+    40.0,
+    46.0
+   ],
+   "parts": 2,
+   "rot": 0
+  },
+  {
+   "items": {
+    "track": 1,
+    "via": 2
+   },
+   "name": "integrate",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "parts": 0,
+   "rot": 0
+  }
+ ],
+ "board": "demo.kicad_pcb",
+ "layout_result": {
+  "rf_demo": {
+   "centre_line_length": 40.167,
+   "fence": [
+    32,
+    0
+   ],
+   "stitch": [
+    5,
+    0
+   ]
+  },
+  "rtl_demo_T1": {
+   "router": {
+    "block": "rtl_demo_T1",
+    "failed": 0,
+    "grid": 0.05,
+    "kind": "router",
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "length": 157.825,
+    "nets": {
+     "+1V2_ADC_T1": {
+      "class": "Power",
+      "connections": 5,
+      "failed": [],
+      "length": 11.376,
+      "neck_length": 1.05,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "+1V2_PLL_T1": {
+      "class": "Power",
+      "connections": 3,
+      "failed": [],
+      "length": 5.676,
+      "neck_length": 0.3,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "+1V2_T1": {
+      "class": "Power",
+      "connections": 12,
+      "failed": [],
+      "length": 44.061,
+      "neck_length": 2.304,
+      "notes": [],
+      "ripped": 3,
+      "status": "routed",
+      "vias": 4
+     },
+     "+3V3_RTL_T1": {
+      "class": "Power",
+      "connections": 13,
+      "failed": [],
+      "length": 38.8,
+      "neck_length": 0.424,
+      "notes": [],
+      "ripped": 3,
+      "status": "routed",
+      "vias": 5
+     },
+     "EE_SCL_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.433,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 2
+     },
+     "EE_SDA_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.611,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "ENSWREG_T1": {
+      "class": "Default",
+      "connections": 2,
+      "failed": [],
+      "length": 6.371,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "GND": {
+      "class": "Default",
+      "connections": 17,
+      "failed": [],
+      "length": 12.974,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 1,
+      "status": "routed",
+      "vias": 15
+     },
+     "IRRC_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 1.054,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "LED_A_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 1.3,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "LED_K_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 15.253,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 2
+     },
+     "R12K_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 2.191,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "RTL_XI_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.666,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "RTL_XO_T1": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.583,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "SW_LX_T1": {
+      "class": "Power",
+      "connections": 0,
+      "failed": [],
+      "length": 0.0,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "VMID": {
+      "class": "Power",
+      "connections": 1,
+      "failed": [],
+      "length": 0.6,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 1
+     },
+     "VMID_C_T1": {
+      "class": "Power",
+      "connections": 1,
+      "failed": [],
+      "length": 3.876,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     }
+    },
+    "routed": 17,
+    "skipped": {
+     "USB_T1_N": "class USB90: route by waypoints",
+     "USB_T1_P": "class USB90: route by waypoints"
+    },
+    "vias": 29
+   },
+   "stitch": [
+    23,
+    12
+   ],
+   "usb": {
+    "block": "rtl_demo_T1",
+    "bumps": 0,
+    "centre_length": 5.05,
+    "gap": 0.2,
+    "kind": "diffpair",
+    "length_n": 6.0666,
+    "length_p": 6.0666,
+    "neck_length": 1.0166,
+    "net_n": "USB_T1_N",
+    "net_p": "USB_T1_P",
+    "ok": true,
+    "skew": 0.0,
+    "width": 0.28
+   }
+  },
+  "rtl_demo_T5": {
+   "router": {
+    "block": "rtl_demo_T5",
+    "failed": 0,
+    "grid": 0.05,
+    "kind": "router",
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "length": 157.825,
+    "nets": {
+     "+1V2_ADC_T5": {
+      "class": "Power",
+      "connections": 5,
+      "failed": [],
+      "length": 11.376,
+      "neck_length": 1.05,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "+1V2_PLL_T5": {
+      "class": "Power",
+      "connections": 3,
+      "failed": [],
+      "length": 5.676,
+      "neck_length": 0.3,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "+1V2_T5": {
+      "class": "Power",
+      "connections": 12,
+      "failed": [],
+      "length": 44.061,
+      "neck_length": 2.304,
+      "notes": [],
+      "ripped": 3,
+      "status": "routed",
+      "vias": 4
+     },
+     "+3V3_RTL_T5": {
+      "class": "Power",
+      "connections": 13,
+      "failed": [],
+      "length": 38.8,
+      "neck_length": 0.424,
+      "notes": [],
+      "ripped": 3,
+      "status": "routed",
+      "vias": 5
+     },
+     "EE_SCL_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.433,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 2
+     },
+     "EE_SDA_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.611,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "ENSWREG_T5": {
+      "class": "Default",
+      "connections": 2,
+      "failed": [],
+      "length": 6.371,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "GND": {
+      "class": "Default",
+      "connections": 17,
+      "failed": [],
+      "length": 12.974,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 1,
+      "status": "routed",
+      "vias": 15
+     },
+     "IRRC_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 1.054,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "LED_A_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 1.3,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "LED_K_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 15.253,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 2
+     },
+     "R12K_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 2.191,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "RTL_XI_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.666,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "RTL_XO_T5": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 3.583,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "SW_LX_T5": {
+      "class": "Power",
+      "connections": 0,
+      "failed": [],
+      "length": 0.0,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "VMID": {
+      "class": "Power",
+      "connections": 1,
+      "failed": [],
+      "length": 0.6,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 1
+     },
+     "VMID_C_T5": {
+      "class": "Power",
+      "connections": 1,
+      "failed": [],
+      "length": 3.876,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     }
+    },
+    "routed": 17,
+    "skipped": {
+     "USB_T5_N": "class USB90: route by waypoints",
+     "USB_T5_P": "class USB90: route by waypoints"
+    },
+    "vias": 29
+   },
+   "stitch": [
+    23,
+    12
+   ],
+   "usb": {
+    "block": "rtl_demo_T5",
+    "bumps": 0,
+    "centre_length": 5.05,
+    "gap": 0.2,
+    "kind": "diffpair",
+    "length_n": 6.0666,
+    "length_p": 6.0666,
+    "neck_length": 1.0166,
+    "net_n": "USB_T5_N",
+    "net_p": "USB_T5_P",
+    "ok": true,
+    "skew": 0.0,
+    "width": 0.28
+   }
+  },
+  "usb_demo": {
+   "router": {
+    "block": "usb_demo",
+    "failed": 0,
+    "grid": 0.05,
+    "kind": "router",
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "length": 38.342,
+    "nets": {
+     "+3V3": {
+      "class": "Power",
+      "connections": 1,
+      "failed": [],
+      "length": 0.6,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 1
+     },
+     "/USB/LEAFA_EN": {
+      "class": "Default",
+      "connections": 1,
+      "failed": [],
+      "length": 2.0,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "/USB/LeafA/+3V3_HUB1": {
+      "class": "Power",
+      "connections": 13,
+      "failed": [],
+      "length": 31.172,
+      "neck_length": 0.3,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 0
+     },
+     "GND": {
+      "class": "Default",
+      "connections": 7,
+      "failed": [],
+      "length": 4.57,
+      "neck_length": 0.0,
+      "notes": [],
+      "ripped": 0,
+      "status": "routed",
+      "vias": 7
+     }
+    },
+    "routed": 4,
+    "skipped": {
+     "/USB/HUBA_N": "class USB90: route by waypoints",
+     "/USB/HUBA_P": "class USB90: route by waypoints",
+     "USB_T1_N": "class USB90: route by waypoints",
+     "USB_T1_P": "class USB90: route by waypoints",
+     "USB_T2_N": "class USB90: route by waypoints",
+     "USB_T2_P": "class USB90: route by waypoints",
+     "USB_T3_N": "class USB90: route by waypoints",
+     "USB_T3_P": "class USB90: route by waypoints",
+     "USB_T4_N": "class USB90: route by waypoints",
+     "USB_T4_P": "class USB90: route by waypoints"
+    },
+    "vias": 8
+   },
+   "usb": {
+    "block": "usb_demo",
+    "bumps": 4,
+    "centre_length": 32.4926,
+    "gap": 0.2,
+    "kind": "diffpair",
+    "length_n": 33.9403,
+    "length_p": 33.9403,
+    "neck_length": 0,
+    "net_n": "USB_T1_N",
+    "net_p": "USB_T1_P",
+    "ok": true,
+    "skew": 0.0,
+    "width": 0.28
+   }
+  }
+ },
+ "log": [],
+ "ports": [
+  {
+   "block": "rtl_demo_T1",
+   "dir": "N",
+   "layer": "F.Cu",
+   "name": "USB_N",
+   "net": "USB_T1_N",
+   "x": 59.76,
+   "y": 13.0
+  },
+  {
+   "block": "rtl_demo_T1",
+   "dir": "N",
+   "layer": "F.Cu",
+   "name": "USB_P",
+   "net": "USB_T1_P",
+   "x": 60.24,
+   "y": 13.0
+  },
+  {
+   "block": "rtl_demo_T5",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "USB_N",
+   "net": "USB_T5_N",
+   "x": 60.24,
+   "y": 92.0
+  },
+  {
+   "block": "rtl_demo_T5",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "USB_P",
+   "net": "USB_T5_P",
+   "x": 59.76,
+   "y": 92.0
+  },
+  {
+   "block": "usb_demo",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "T1_N",
+   "net": "USB_T1_N",
+   "x": 59.76,
+   "y": 13.0
+  },
+  {
+   "block": "usb_demo",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "T1_P",
+   "net": "USB_T1_P",
+   "x": 60.24,
+   "y": 13.0
+  }
+ ],
+ "refs_on_board": [
+  "C1101",
+  "C1123",
+  "C1124",
+  "C1125",
+  "C1126",
+  "C1129",
+  "C1130",
+  "C1131",
+  "C1132",
+  "C1133",
+  "C1134",
+  "C1135",
+  "C1136",
+  "C1137",
+  "C1138",
+  "C1143",
+  "C1523",
+  "C1524",
+  "C1525",
+  "C1526",
+  "C1529",
+  "C1530",
+  "C1531",
+  "C1532",
+  "C1533",
+  "C1534",
+  "C1535",
+  "C1536",
+  "C1537",
+  "C1538",
+  "C1543",
+  "C330",
+  "C331",
+  "C332",
+  "C333",
+  "C334",
+  "C335",
+  "C336",
+  "D1102",
+  "D1502",
+  "FB1102",
+  "FB1104",
+  "FB1105",
+  "FB1107",
+  "FB1502",
+  "FB1504",
+  "FB1505",
+  "FB1507",
+  "FB331",
+  "L1104",
+  "L1504",
+  "R11",
+  "R1105",
+  "R1115",
+  "R1116",
+  "R1117",
+  "R1118",
+  "R1119",
+  "R1121",
+  "R1122",
+  "R1505",
+  "R1515",
+  "R1516",
+  "R1517",
+  "R1518",
+  "R1519",
+  "R1521",
+  "R1522",
+  "U1102",
+  "U1502",
+  "U302"
+ ],
+ "region_check": [],
+ "regions": [
+  {
+   "name": "rtl_demo_T1",
+   "polygon": [
+    [
+     40.0,
+     13.0
+    ],
+    [
+     80.0,
+     13.0
+    ],
+    [
+     80.0,
+     33.0
+    ],
+    [
+     40.0,
+     33.0
+    ]
+   ]
+  },
+  {
+   "name": "rtl_demo_T5",
+   "polygon": [
+    [
+     80.0,
+     92.0
+    ],
+    [
+     40.0,
+     92.0
+    ],
+    [
+     40.0,
+     72.0
+    ],
+    [
+     80.0,
+     72.0
+    ]
+   ]
+  },
+  {
+   "name": "usb_demo",
+   "polygon": [
+    [
+     40.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     100.0,
+     13.0
+    ],
+    [
+     40.0,
+     13.0
+    ]
+   ]
+  },
+  {
+   "name": "rf_demo",
+   "polygon": [
+    [
+     40.0,
+     46.0
+    ],
+    [
+     100.0,
+     46.0
+    ],
+    [
+     100.0,
+     59.0
+    ],
+    [
+     40.0,
+     59.0
+    ]
+   ]
+  },
+  {
+   "name": "integrate",
+   "polygon": [
+    [
+     36.0,
+     0.0
+    ],
+    [
+     104.0,
+     0.0
+    ],
+    [
+     104.0,
+     96.0
+    ],
+    [
+     36.0,
+     96.0
+    ]
+   ]
+  },
+  {
+   "name": "zone:rf",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     40,
+     105
+    ],
+    [
+     0,
+     105
+    ]
+   ]
+  },
+  {
+   "name": "zone:spine",
+   "polygon": [
+    [
+     40,
+     46
+    ],
+    [
+     200,
+     46
+    ],
+    [
+     200,
+     59
+    ],
+    [
+     40,
+     59
+    ]
+   ]
+  },
+  {
+   "name": "zone:cells_top",
+   "polygon": [
+    [
+     40,
+     13
+    ],
+    [
+     200,
+     13
+    ],
+    [
+     200,
+     46
+    ],
+    [
+     40,
+     46
+    ]
+   ]
+  },
+  {
+   "name": "zone:cells_bottom",
+   "polygon": [
+    [
+     40,
+     59
+    ],
+    [
+     200,
+     59
+    ],
+    [
+     200,
+     92
+    ],
+    [
+     40,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_a",
+   "polygon": [
+    [
+     40,
+     0
+    ],
+    [
+     200,
+     0
+    ],
+    [
+     200,
+     13
+    ],
+    [
+     40,
+     13
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_b",
+   "polygon": [
+    [
+     40,
+     92
+    ],
+    [
+     200,
+     92
+    ],
+    [
+     200,
+     105
+    ],
+    [
+     40,
+     105
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_root",
+   "polygon": [
+    [
+     200,
+     0
+    ],
+    [
+     240,
+     0
+    ],
+    [
+     240,
+     34
+    ],
+    [
+     200,
+     34
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_corridor",
+   "polygon": [
+    [
+     200,
+     34
+    ],
+    [
+     204,
+     34
+    ],
+    [
+     204,
+     92
+    ],
+    [
+     200,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "zone:power",
+   "polygon": [
+    [
+     204,
+     34
+    ],
+    [
+     240,
+     34
+    ],
+    [
+     240,
+     105
+    ],
+    [
+     204,
+     105
+    ]
+   ]
+  }
+ ],
+ "reports": [
+  {
+   "block": "rtl_demo_T1",
+   "bumps": 0,
+   "centre_length": 5.05,
+   "gap": 0.2,
+   "kind": "diffpair",
+   "length_n": 6.0666,
+   "length_p": 6.0666,
+   "neck_length": 1.0166,
+   "net_n": "USB_T1_N",
+   "net_p": "USB_T1_P",
+   "ok": true,
+   "skew": 0.0,
+   "width": 0.28
+  },
+  {
+   "block": "rtl_demo_T1",
+   "kind": "ring vias",
+   "net": "GND",
+   "placed": 42,
+   "skipped": 0
+  },
+  {
+   "block": "rtl_demo_T1",
+   "closed": [
+    0.0,
+    0.0
+   ],
+   "gaps": 1,
+   "kind": "ring",
+   "mask_segments": 5,
+   "segments": 5,
+   "vias": 42,
+   "vias_skipped": 0
+  },
+  {
+   "block": "rtl_demo_T1",
+   "failed": 0,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 157.825,
+   "nets": {
+    "+1V2_ADC_T1": {
+     "class": "Power",
+     "connections": 5,
+     "failed": [],
+     "length": 11.376,
+     "neck_length": 1.05,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_PLL_T1": {
+     "class": "Power",
+     "connections": 3,
+     "failed": [],
+     "length": 5.676,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_T1": {
+     "class": "Power",
+     "connections": 12,
+     "failed": [],
+     "length": 44.061,
+     "neck_length": 2.304,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "+3V3_RTL_T1": {
+     "class": "Power",
+     "connections": 13,
+     "failed": [],
+     "length": 38.8,
+     "neck_length": 0.424,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 5
+    },
+    "EE_SCL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.433,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 2
+    },
+    "EE_SDA_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.611,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "ENSWREG_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 6.371,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 17,
+     "failed": [],
+     "length": 12.974,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "routed",
+     "vias": 15
+    },
+    "IRRC_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.054,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_A_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.3,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_K_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 15.253,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 2
+    },
+    "R12K_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.191,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "RTL_XI_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.666,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "RTL_XO_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.583,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "SW_LX_T1": {
+     "class": "Power",
+     "connections": 0,
+     "failed": [],
+     "length": 0.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "VMID": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "VMID_C_T1": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 3.876,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    }
+   },
+   "routed": 17,
+   "skipped": {
+    "USB_T1_N": "class USB90: route by waypoints",
+    "USB_T1_P": "class USB90: route by waypoints"
+   },
+   "vias": 29
+  },
+  {
+   "block": "rtl_demo_T1",
+   "kind": "stitch",
+   "net": "GND",
+   "placed": 23,
+   "skipped": 12
+  },
+  {
+   "block": "rtl_demo_T5",
+   "bumps": 0,
+   "centre_length": 5.05,
+   "gap": 0.2,
+   "kind": "diffpair",
+   "length_n": 6.0666,
+   "length_p": 6.0666,
+   "neck_length": 1.0166,
+   "net_n": "USB_T5_N",
+   "net_p": "USB_T5_P",
+   "ok": true,
+   "skew": 0.0,
+   "width": 0.28
+  },
+  {
+   "block": "rtl_demo_T5",
+   "kind": "ring vias",
+   "net": "GND",
+   "placed": 42,
+   "skipped": 0
+  },
+  {
+   "block": "rtl_demo_T5",
+   "closed": [
+    0.0,
+    0.0
+   ],
+   "gaps": 1,
+   "kind": "ring",
+   "mask_segments": 5,
+   "segments": 5,
+   "vias": 42,
+   "vias_skipped": 0
+  },
+  {
+   "block": "rtl_demo_T5",
+   "failed": 0,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 157.825,
+   "nets": {
+    "+1V2_ADC_T5": {
+     "class": "Power",
+     "connections": 5,
+     "failed": [],
+     "length": 11.376,
+     "neck_length": 1.05,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_PLL_T5": {
+     "class": "Power",
+     "connections": 3,
+     "failed": [],
+     "length": 5.676,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_T5": {
+     "class": "Power",
+     "connections": 12,
+     "failed": [],
+     "length": 44.061,
+     "neck_length": 2.304,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "+3V3_RTL_T5": {
+     "class": "Power",
+     "connections": 13,
+     "failed": [],
+     "length": 38.8,
+     "neck_length": 0.424,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 5
+    },
+    "EE_SCL_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.433,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 2
+    },
+    "EE_SDA_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.611,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "ENSWREG_T5": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 6.371,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 17,
+     "failed": [],
+     "length": 12.974,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "routed",
+     "vias": 15
+    },
+    "IRRC_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.054,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_A_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.3,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_K_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 15.253,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 2
+    },
+    "R12K_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.191,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "RTL_XI_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.666,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "RTL_XO_T5": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.583,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "SW_LX_T5": {
+     "class": "Power",
+     "connections": 0,
+     "failed": [],
+     "length": 0.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "VMID": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "VMID_C_T5": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 3.876,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    }
+   },
+   "routed": 17,
+   "skipped": {
+    "USB_T5_N": "class USB90: route by waypoints",
+    "USB_T5_P": "class USB90: route by waypoints"
+   },
+   "vias": 29
+  },
+  {
+   "block": "rtl_demo_T5",
+   "kind": "stitch",
+   "net": "GND",
+   "placed": 23,
+   "skipped": 12
+  },
+  {
+   "block": "usb_demo",
+   "bumps": 4,
+   "centre_length": 32.4926,
+   "gap": 0.2,
+   "kind": "diffpair",
+   "length_n": 33.9403,
+   "length_p": 33.9403,
+   "neck_length": 0,
+   "net_n": "USB_T1_N",
+   "net_p": "USB_T1_P",
+   "ok": true,
+   "skew": 0.0,
+   "width": 0.28
+  },
+  {
+   "block": "usb_demo",
+   "kind": "fence",
+   "net": "GND",
+   "placed": 12,
+   "skipped": 0
+  },
+  {
+   "block": "usb_demo",
+   "failed": 0,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 38.342,
+   "nets": {
+    "+3V3": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "/USB/LEAFA_EN": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "/USB/LeafA/+3V3_HUB1": {
+     "class": "Power",
+     "connections": 13,
+     "failed": [],
+     "length": 31.172,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 7,
+     "failed": [],
+     "length": 4.57,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 7
+    }
+   },
+   "routed": 4,
+   "skipped": {
+    "/USB/HUBA_N": "class USB90: route by waypoints",
+    "/USB/HUBA_P": "class USB90: route by waypoints",
+    "USB_T1_N": "class USB90: route by waypoints",
+    "USB_T1_P": "class USB90: route by waypoints",
+    "USB_T2_N": "class USB90: route by waypoints",
+    "USB_T2_P": "class USB90: route by waypoints",
+    "USB_T3_N": "class USB90: route by waypoints",
+    "USB_T3_P": "class USB90: route by waypoints",
+    "USB_T4_N": "class USB90: route by waypoints",
+    "USB_T4_P": "class USB90: route by waypoints"
+   },
+   "vias": 8
+  },
+  {
+   "block": "rf_demo",
+   "kind": "fence",
+   "net": "GND",
+   "placed": 32,
+   "skipped": 0
+  },
+  {
+   "block": "rf_demo",
+   "kind": "stitch",
+   "net": "GND",
+   "placed": 5,
+   "skipped": 0
+  }
+ ],
+ "unplaced": []
+}

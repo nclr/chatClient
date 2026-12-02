@@ -183,7 +183,8 @@ def _leaf(design, name, title, hub_ref, y_ref, base, c_en, tuners, x_tag):
     for k, t in zip((1, 2, 3, 4), tuners):
         sh.two(r(11 + k), 'usb_r_10k', rail, f'OCS_N{k}')                    # U2: OCS_N inactive
         sh.two(f'R{380 + t}', 'usb_r_100k', f'PRTPWR{k}', f'PWR_EN_{t}')     # U3: series 100 k
-        sh.two(f'R{390 + t}', 'usb_r_10k', f'PRTPWR{k}', 'GND')              # U3: strap pull-down AT THE HUB PIN
+        sh.two(f'R{390 + t}', 'usb_r_10k', f'PRTPWR{k}', 'GND',              # U3: strap pull-down AT THE HUB PIN
+               fields={'Place': f'at {hub_ref} pin {HUB_PORT[k][2]}'})
         if STAGGER[k]:
             sh.two(f'C{380 + t}', STAGGER[k], f'PWR_EN_{t}', 'GND')          # S14: stagger
     st = stagger_times()

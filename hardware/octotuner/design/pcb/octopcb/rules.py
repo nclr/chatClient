@@ -121,6 +121,7 @@ NO_VIA_MARGIN = {'RF75': 0.40, 'RF50': 0.40, 'USB90': 0.30}
 # WHOLE net name ("*" = any run of characters); a net that matches patterns of two classes gets a
 # composite class "A,B" on which  A.NetClass == 'A'  is false - "build netclasses" proves that no
 # net does.
+_RF75_CELL = ['RF_A_T*', 'RF_B_T*', 'TUN_RFIN_T*']          # ARCHITECTURE S20: cell-internal 75 ohm nets
 _USB90 = ['USB_T*', '/USB/HUBA_*', '/USB/HUBB_*', '/USB/USB_CONN_*', '/USB/USB_UP_*']
 _POWER = ['+*', '/*/+*', '/*/*/+*',                 # every rail whose name starts with "+"
           'VMID', 'VMID_C_T*', 'VIN_*', '/Power/VIN_*', '/Power/VMID_H',
@@ -138,7 +139,8 @@ def rf_patterns():
 
 def netclass_patterns():
     pats, seen = [], set()
-    for cls, pat in rf_patterns() + [('USB90', p) for p in _USB90] + [('Power', p) for p in _POWER]:
+    for cls, pat in (rf_patterns() + [('RF75', p) for p in _RF75_CELL] + [('USB90', p) for p in _USB90] +
+                     [('Power', p) for p in _POWER]):
         if cls == 'Power' and any(_match(w, pat) for w in _POWER if w != pat):
             continue                                         # RF-sheet rail already covered by a wildcard
         if (cls, pat) not in seen:
@@ -160,14 +162,38 @@ def expected_class(name, patterns=None):
 
 
 # ------------------------------------------------------------------ rule file (spec 05 section 3.3)
-def dru_text():
-    """The custom rule file, cut verbatim out of the spec (the fenced block that starts with
+# Deviations from the verbatim text of spec 05 section 3.3.  Each entry: (text in the spec,
+# replacement, reason).  Keep this list as short as possible; every entry is reported by the build
+# ("python3 -m octopcb.build dru") and listed in design/pcb/README.md.
+DRU_PATCHES = [
+    ('(constraint skew (max 0.25mm))',
+     '(constraint skew (max 0.25mm) (within_diff_pairs))',
+     'KiCad 9.0.9 treats a skew rule without "within_diff_pairs" as ONE group of all nets that match the '
+     'condition: every USB90 net is compared with the longest USB90 net on the board (proved on the demo: '
+     '10 errors "skew ... target net length 40.4 mm (from USB_T1_N)" on the pins of the other eight pairs). '
+     'With the option the rule tests P against N of each pair, which is what its name says.'),
+]
+
+
+def dru_verbatim():
+    """The custom rule file exactly as printed in the spec (the fenced block that starts with
     '(version 1)' in section 3.3)."""
     text = SPEC05.read_text()
     m = re.search(r'^### 3\.3 .*?^```\n(\(version 1\)\n.*?)^```', text, re.S | re.M)
     if not m:
         raise RuntimeError(f'{SPEC05}: section 3.3 rule block not found')
     return m.group(1)
+
+
+def dru_text():
+    """The rule file written next to every board: the spec text with DRU_PATCHES applied (each
+    patch must match exactly once)."""
+    text = dru_verbatim()
+    for old, new, _ in DRU_PATCHES:
+        if text.count(old) != 1:
+            raise RuntimeError(f'rule file patch does not match the spec text exactly once: {old!r}')
+        text = text.replace(old, new)
+    return text
 
 
 # ------------------------------------------------------------------ project file

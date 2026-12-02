@@ -1,0 +1,1701 @@
+{
+ "allow_unconnected": [
+  "RF_A_T1",
+  "RF_B_T1",
+  "RF_T1",
+  "TUN_RFIN_T1"
+ ],
+ "blocks": [
+  {
+   "items": {
+    "zone": 3
+   },
+   "name": "planes",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "parts": 0,
+   "rot": 0
+  },
+  {
+   "items": {
+    "graphic": 6,
+    "neck": 30,
+    "track": 792,
+    "via": 270
+   },
+   "name": "cell_stress",
+   "origin": [
+    40.0,
+    13.0
+   ],
+   "parts": 86,
+   "rot": 0
+  }
+ ],
+ "board": "cell_stress.kicad_pcb",
+ "layout_result": {
+  "router": {
+   "block": "cell_stress",
+   "failed": 18,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 1197.119,
+   "nets": {
+    "+1V2_ADC_T1": {
+     "class": "Power",
+     "connections": 5,
+     "failed": [],
+     "length": 11.376,
+     "neck_length": 1.05,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_PLL_T1": {
+     "class": "Power",
+     "connections": 3,
+     "failed": [],
+     "length": 5.676,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_T1": {
+     "class": "Power",
+     "connections": 12,
+     "failed": [
+      "U1102.34: no path within 4.0 mm",
+      "U1102.12, U1102.20, U1102.23, U1102.28: no reachable target terminal"
+     ],
+     "length": 61.281,
+     "neck_length": 2.304,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 7
+    },
+    "+1V2_USB_T1": {
+     "class": "Power",
+     "connections": 2,
+     "failed": [
+      "U1102.42: no path within 4.0 mm",
+      "FB1106.2, C1140.1, C1139.1: no reachable target terminal"
+     ],
+     "length": 14.69,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "+3V3_ADC_T1": {
+     "class": "Power",
+     "connections": 2,
+     "failed": [
+      "U1102.43: target is boxed in (no free way out of its pad / stub end)",
+      "FB1103.2, C1128.1, C1127.1: no reachable target terminal"
+     ],
+     "length": 17.151,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "+3V3_RTL_T1": {
+     "class": "Power",
+     "connections": 14,
+     "failed": [],
+     "length": 66.081,
+     "neck_length": 0.424,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 7
+    },
+    "+3V3_T1": {
+     "class": "Power",
+     "connections": 5,
+     "failed": [],
+     "length": 41.731,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 6
+    },
+    "+3V3_TUN_T1": {
+     "class": "Power",
+     "connections": 9,
+     "failed": [
+      "U1101.2: no path within 4.0 mm",
+      "U1101.11: no path within 4.0 mm",
+      "U1101.18: no path within 4.0 mm",
+      "R1114.1, R1113.1, R1109.1, R1104.1: no reachable target terminal"
+     ],
+     "length": 52.225,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 6
+    },
+    "ADC_IN_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1102.2: search limit (100000 cells)"
+     ],
+     "length": 48.537,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "partial",
+     "vias": 4
+    },
+    "ADC_IP_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1102.1: search limit (100000 cells)"
+     ],
+     "length": 47.765,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 6
+    },
+    "AGC_OD_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 25.366,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 2
+    },
+    "CP_RC_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 23.575,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "CP_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.15, C1111.1: target is boxed in (no free way out of its pad / stub end)",
+      "R1102.1: no path"
+     ],
+     "length": 35.932,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "DET1_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 35.556,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "DET2_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 8.994,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "routed",
+     "vias": 2
+    },
+    "EE_SCL_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 19.639,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "EE_SDA_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 19.344,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 0
+    },
+    "ENSWREG_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 6.35,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 51,
+     "failed": [],
+     "length": 33.926,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 42
+    },
+    "IFN_F_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "R1108.2: no path",
+      "R1107.2, C1118.1: search limit (100000 cells)"
+     ],
+     "length": 10.525,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "partial",
+     "vias": 2
+    },
+    "IFP_F_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "C1117.1: no path",
+      "R1108.1, R1106.2: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 73.873,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "partial",
+     "vias": 4
+    },
+    "IF_N_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 24.805,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "IF_P_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 19.951,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "IRRC_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.054,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_A_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.3,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_K_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 12.053,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "PWR_EN_1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 22.33,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "routed",
+     "vias": 2
+    },
+    "R12K_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.191,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "RTL_XI_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [
+      "U1102.11, R1105.1: search limit (100000 cells)"
+     ],
+     "length": 61.993,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 3
+    },
+    "RTL_XO_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.583,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "SW_LX_T1": {
+     "class": "Power",
+     "connections": 0,
+     "failed": [],
+     "length": 0.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "TF1N_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 13.025,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "TF1P_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1101.22: no path",
+      "L1102.1: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 0.738,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "failed",
+     "vias": 0
+    },
+    "TF2N_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1101.19: no path",
+      "L1103.2: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 0.738,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 2,
+     "status": "failed",
+     "vias": 0
+    },
+    "TF2P_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 26.363,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "TUN_CLK_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 13.201,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "TUN_SCL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.6, R1111.2: search limit (400000 cells)",
+      "R1113.2: no path",
+      "C1120.1: search limit (400000 cells)"
+     ],
+     "length": 7.777,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 2,
+     "status": "partial",
+     "vias": 2
+    },
+    "TUN_SDA_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.7, C1121.1: target is boxed in (no free way out of its pad / stub end)",
+      "R1112.2: no path",
+      "R1114.2: no path"
+     ],
+     "length": 36.466,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "TUN_VAGC_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 34.942,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "TUN_VCC23_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.23: no path",
+      "R1101.2, C1103.1: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 14.191,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "partial",
+     "vias": 4
+    },
+    "T_SCL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 22.054,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "T_SDA_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1102.17: no path",
+      "R1112.1: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 0.7,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "failed",
+     "vias": 0
+    },
+    "VCMI_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1102.46: search limit (100000 cells)"
+     ],
+     "length": 37.665,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "VDD_PLL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 22.165,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "VMID": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "VMID_C_T1": {
+     "class": "Power",
+     "connections": 3,
+     "failed": [],
+     "length": 9.463,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "XTAL_I_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1101.8: target is boxed in (no free way out of its pad / stub end)",
+      "R1120.2: no path"
+     ],
+     "length": 0.738,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "failed",
+     "vias": 0
+    },
+    "XTAL_O_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 44.352,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 6
+    },
+    "XTAL_YI_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 39.922,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 10
+    },
+    "XTAL_Y_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 22.658,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "Y_P4_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 40.508,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 6
+    }
+   },
+   "routed": 33,
+   "skipped": {
+    "RF_A_T1": "class RF75: route by waypoints",
+    "RF_B_T1": "class RF75: route by waypoints",
+    "RF_T1": "class RF75: route by waypoints",
+    "TUN_RFIN_T1": "class RF75: route by waypoints",
+    "USB_T1_N": "class USB90: route by waypoints",
+    "USB_T1_P": "class USB90: route by waypoints"
+   },
+   "vias": 174
+  }
+ },
+ "log": [],
+ "ports": [
+  {
+   "block": "cell_stress",
+   "dir": "S",
+   "layer": "F.Cu",
+   "name": "RF_IN",
+   "net": "RF_T1",
+   "x": 60.0,
+   "y": 46.0
+  },
+  {
+   "block": "cell_stress",
+   "dir": "N",
+   "layer": "F.Cu",
+   "name": "USB_N",
+   "net": "USB_T1_N",
+   "x": 59.76,
+   "y": 13.0
+  },
+  {
+   "block": "cell_stress",
+   "dir": "N",
+   "layer": "F.Cu",
+   "name": "USB_P",
+   "net": "USB_T1_P",
+   "x": 60.24,
+   "y": 13.0
+  },
+  {
+   "block": "cell_stress",
+   "dir": "N",
+   "layer": "F.Cu",
+   "name": "PWR_EN",
+   "net": "PWR_EN_1",
+   "x": 63.0,
+   "y": 13.0
+  }
+ ],
+ "refs_on_board": [
+  "C1101",
+  "C1102",
+  "C1103",
+  "C1104",
+  "C1105",
+  "C1106",
+  "C1107",
+  "C1108",
+  "C1109",
+  "C1110",
+  "C1111",
+  "C1112",
+  "C1113",
+  "C1114",
+  "C1115",
+  "C1116",
+  "C1117",
+  "C1118",
+  "C1119",
+  "C1120",
+  "C1121",
+  "C1122",
+  "C1123",
+  "C1124",
+  "C1125",
+  "C1126",
+  "C1127",
+  "C1128",
+  "C1129",
+  "C1130",
+  "C1131",
+  "C1132",
+  "C1133",
+  "C1134",
+  "C1135",
+  "C1136",
+  "C1137",
+  "C1138",
+  "C1139",
+  "C1140",
+  "C1141",
+  "C1142",
+  "C1143",
+  "C1144",
+  "C1145",
+  "C1146",
+  "D1101",
+  "D1102",
+  "FB1101",
+  "FB1102",
+  "FB1103",
+  "FB1104",
+  "FB1105",
+  "FB1106",
+  "FB1107",
+  "L1101",
+  "L1102",
+  "L1103",
+  "L1104",
+  "R1101",
+  "R1102",
+  "R1103",
+  "R1104",
+  "R1105",
+  "R1106",
+  "R1107",
+  "R1108",
+  "R1109",
+  "R1110",
+  "R1111",
+  "R1112",
+  "R1113",
+  "R1114",
+  "R1115",
+  "R1116",
+  "R1117",
+  "R1118",
+  "R1119",
+  "R1120",
+  "R1121",
+  "R1122",
+  "U1101",
+  "U1102",
+  "U1103",
+  "U1104",
+  "Y1101"
+ ],
+ "region_check": [],
+ "regions": [
+  {
+   "name": "cell_stress",
+   "polygon": [
+    [
+     40.0,
+     13.0
+    ],
+    [
+     80.0,
+     13.0
+    ],
+    [
+     80.0,
+     46.0
+    ],
+    [
+     40.0,
+     46.0
+    ]
+   ]
+  },
+  {
+   "name": "zone:rf",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     40,
+     105
+    ],
+    [
+     0,
+     105
+    ]
+   ]
+  },
+  {
+   "name": "zone:spine",
+   "polygon": [
+    [
+     40,
+     46
+    ],
+    [
+     200,
+     46
+    ],
+    [
+     200,
+     59
+    ],
+    [
+     40,
+     59
+    ]
+   ]
+  },
+  {
+   "name": "zone:cells_top",
+   "polygon": [
+    [
+     40,
+     13
+    ],
+    [
+     200,
+     13
+    ],
+    [
+     200,
+     46
+    ],
+    [
+     40,
+     46
+    ]
+   ]
+  },
+  {
+   "name": "zone:cells_bottom",
+   "polygon": [
+    [
+     40,
+     59
+    ],
+    [
+     200,
+     59
+    ],
+    [
+     200,
+     92
+    ],
+    [
+     40,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_a",
+   "polygon": [
+    [
+     40,
+     0
+    ],
+    [
+     200,
+     0
+    ],
+    [
+     200,
+     13
+    ],
+    [
+     40,
+     13
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_b",
+   "polygon": [
+    [
+     40,
+     92
+    ],
+    [
+     200,
+     92
+    ],
+    [
+     200,
+     105
+    ],
+    [
+     40,
+     105
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_root",
+   "polygon": [
+    [
+     200,
+     0
+    ],
+    [
+     240,
+     0
+    ],
+    [
+     240,
+     34
+    ],
+    [
+     200,
+     34
+    ]
+   ]
+  },
+  {
+   "name": "zone:usb_corridor",
+   "polygon": [
+    [
+     200,
+     34
+    ],
+    [
+     204,
+     34
+    ],
+    [
+     204,
+     92
+    ],
+    [
+     200,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "zone:power",
+   "polygon": [
+    [
+     204,
+     34
+    ],
+    [
+     240,
+     34
+    ],
+    [
+     240,
+     105
+    ],
+    [
+     204,
+     105
+    ]
+   ]
+  }
+ ],
+ "reports": [
+  {
+   "block": "cell_stress",
+   "bumps": 0,
+   "centre_length": 5.05,
+   "gap": 0.2,
+   "kind": "diffpair",
+   "length_n": 6.0666,
+   "length_p": 6.0666,
+   "neck_length": 1.0166,
+   "net_n": "USB_T1_N",
+   "net_p": "USB_T1_P",
+   "ok": true,
+   "skew": 0.0,
+   "width": 0.28
+  },
+  {
+   "block": "cell_stress",
+   "kind": "stitch",
+   "net": "GND",
+   "placed": 27,
+   "skipped": 8
+  },
+  {
+   "block": "cell_stress",
+   "kind": "ring vias",
+   "net": "GND",
+   "placed": 53,
+   "skipped": 0
+  },
+  {
+   "block": "cell_stress",
+   "closed": [
+    0.0,
+    0.0
+   ],
+   "gaps": 2,
+   "kind": "ring",
+   "mask_segments": 6,
+   "segments": 6,
+   "vias": 53,
+   "vias_skipped": 0
+  },
+  {
+   "block": "cell_stress",
+   "failed": 18,
+   "grid": 0.05,
+   "kind": "router",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "length": 1197.119,
+   "nets": {
+    "+1V2_ADC_T1": {
+     "class": "Power",
+     "connections": 5,
+     "failed": [],
+     "length": 11.376,
+     "neck_length": 1.05,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_PLL_T1": {
+     "class": "Power",
+     "connections": 3,
+     "failed": [],
+     "length": 5.676,
+     "neck_length": 0.3,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "+1V2_T1": {
+     "class": "Power",
+     "connections": 12,
+     "failed": [
+      "U1102.34: no path within 4.0 mm",
+      "U1102.12, U1102.20, U1102.23, U1102.28: no reachable target terminal"
+     ],
+     "length": 61.281,
+     "neck_length": 2.304,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 7
+    },
+    "+1V2_USB_T1": {
+     "class": "Power",
+     "connections": 2,
+     "failed": [
+      "U1102.42: no path within 4.0 mm",
+      "FB1106.2, C1140.1, C1139.1: no reachable target terminal"
+     ],
+     "length": 14.69,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "+3V3_ADC_T1": {
+     "class": "Power",
+     "connections": 2,
+     "failed": [
+      "U1102.43: target is boxed in (no free way out of its pad / stub end)",
+      "FB1103.2, C1128.1, C1127.1: no reachable target terminal"
+     ],
+     "length": 17.151,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "+3V3_RTL_T1": {
+     "class": "Power",
+     "connections": 14,
+     "failed": [],
+     "length": 66.081,
+     "neck_length": 0.424,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 7
+    },
+    "+3V3_T1": {
+     "class": "Power",
+     "connections": 5,
+     "failed": [],
+     "length": 41.731,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 6
+    },
+    "+3V3_TUN_T1": {
+     "class": "Power",
+     "connections": 9,
+     "failed": [
+      "U1101.2: no path within 4.0 mm",
+      "U1101.11: no path within 4.0 mm",
+      "U1101.18: no path within 4.0 mm",
+      "R1114.1, R1113.1, R1109.1, R1104.1: no reachable target terminal"
+     ],
+     "length": 52.225,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 6
+    },
+    "ADC_IN_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1102.2: search limit (100000 cells)"
+     ],
+     "length": 48.537,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "partial",
+     "vias": 4
+    },
+    "ADC_IP_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1102.1: search limit (100000 cells)"
+     ],
+     "length": 47.765,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 6
+    },
+    "AGC_OD_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 25.366,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 2
+    },
+    "CP_RC_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 23.575,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "CP_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.15, C1111.1: target is boxed in (no free way out of its pad / stub end)",
+      "R1102.1: no path"
+     ],
+     "length": 35.932,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "DET1_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 35.556,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "DET2_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 8.994,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "routed",
+     "vias": 2
+    },
+    "EE_SCL_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 19.639,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "EE_SDA_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 19.344,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 0
+    },
+    "ENSWREG_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 6.35,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "GND": {
+     "class": "Default",
+     "connections": 51,
+     "failed": [],
+     "length": 33.926,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 42
+    },
+    "IFN_F_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "R1108.2: no path",
+      "R1107.2, C1118.1: search limit (100000 cells)"
+     ],
+     "length": 10.525,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "partial",
+     "vias": 2
+    },
+    "IFP_F_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "C1117.1: no path",
+      "R1108.1, R1106.2: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 73.873,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "partial",
+     "vias": 4
+    },
+    "IF_N_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 24.805,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "IF_P_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 19.951,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "IRRC_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.054,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_A_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 1.3,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "LED_K_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 12.053,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "PWR_EN_1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 22.33,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "routed",
+     "vias": 2
+    },
+    "R12K_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 2.191,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "RTL_XI_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [
+      "U1102.11, R1105.1: search limit (100000 cells)"
+     ],
+     "length": 61.993,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 3
+    },
+    "RTL_XO_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 3.583,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "SW_LX_T1": {
+     "class": "Power",
+     "connections": 0,
+     "failed": [],
+     "length": 0.0,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "TF1N_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 13.025,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "TF1P_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1101.22: no path",
+      "L1102.1: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 0.738,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "failed",
+     "vias": 0
+    },
+    "TF2N_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1101.19: no path",
+      "L1103.2: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 0.738,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 2,
+     "status": "failed",
+     "vias": 0
+    },
+    "TF2P_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 26.363,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "TUN_CLK_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 13.201,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "TUN_SCL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.6, R1111.2: search limit (400000 cells)",
+      "R1113.2: no path",
+      "C1120.1: search limit (400000 cells)"
+     ],
+     "length": 7.777,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 2,
+     "status": "partial",
+     "vias": 2
+    },
+    "TUN_SDA_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.7, C1121.1: target is boxed in (no free way out of its pad / stub end)",
+      "R1112.2: no path",
+      "R1114.2: no path"
+     ],
+     "length": 36.466,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "TUN_VAGC_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 34.942,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "TUN_VCC23_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1101.23: no path",
+      "R1101.2, C1103.1: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 14.191,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "partial",
+     "vias": 4
+    },
+    "T_SCL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 22.054,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "T_SDA_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1102.17: no path",
+      "R1112.1: target is boxed in (no free way out of its pad / stub end)"
+     ],
+     "length": 0.7,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 1,
+     "status": "failed",
+     "vias": 0
+    },
+    "VCMI_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [
+      "U1102.46: search limit (100000 cells)"
+     ],
+     "length": 37.665,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "partial",
+     "vias": 2
+    },
+    "VDD_PLL_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 22.165,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 2
+    },
+    "VMID": {
+     "class": "Power",
+     "connections": 1,
+     "failed": [],
+     "length": 0.6,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 1
+    },
+    "VMID_C_T1": {
+     "class": "Power",
+     "connections": 3,
+     "failed": [],
+     "length": 9.463,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "routed",
+     "vias": 0
+    },
+    "XTAL_I_T1": {
+     "class": "Default",
+     "connections": 0,
+     "failed": [
+      "U1101.8: target is boxed in (no free way out of its pad / stub end)",
+      "R1120.2: no path"
+     ],
+     "length": 0.738,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 0,
+     "status": "failed",
+     "vias": 0
+    },
+    "XTAL_O_T1": {
+     "class": "Default",
+     "connections": 1,
+     "failed": [],
+     "length": 44.352,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 6
+    },
+    "XTAL_YI_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 39.922,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 10
+    },
+    "XTAL_Y_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 22.658,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 4
+    },
+    "Y_P4_T1": {
+     "class": "Default",
+     "connections": 2,
+     "failed": [],
+     "length": 40.508,
+     "neck_length": 0.0,
+     "notes": [],
+     "ripped": 3,
+     "status": "routed",
+     "vias": 6
+    }
+   },
+   "routed": 33,
+   "skipped": {
+    "RF_A_T1": "class RF75: route by waypoints",
+    "RF_B_T1": "class RF75: route by waypoints",
+    "RF_T1": "class RF75: route by waypoints",
+    "TUN_RFIN_T1": "class RF75: route by waypoints",
+    "USB_T1_N": "class USB90: route by waypoints",
+    "USB_T1_P": "class USB90: route by waypoints"
+   },
+   "vias": 174
+  }
+ ],
+ "unplaced": []
+}

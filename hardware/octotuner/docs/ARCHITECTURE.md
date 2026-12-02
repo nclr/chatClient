@@ -191,7 +191,7 @@ top view. Outline 240 x 105 mm, corner radius 2 mm. All parts on the top side.
 | RF front end | 0-40 | 0-105 | rf | GND |
 | RF spine (50R link, low-pass, star, 75R branches) | 40-200 | 46-59 | rf | GND |
 | Tuner cells T1..T4 (left to right) | 40-200, 40 mm each | 13-46 | cell | VMID |
-| Tuner cells T5..T8 (left to right) | 40-200, 40 mm each | 59-92 | cell | VMID |
+| Tuner cells T8..T5 (left to right, ruling B4) | 40-200, 40 mm each | 59-92 | cell | VMID |
 | USB strip A (leaf hub A, pairs and PWR_EN to T1-T4) | 40-200 | 0-13 | usb | +3V3 |
 | USB strip B (leaf hub B, pairs and PWR_EN to T5-T8) | 40-200 | 92-105 | usb | +3V3 |
 | USB root (USB-C, ESD, choke, root hub, reset logic) | 200-240 | 0-34 | usb | +3V3 |
@@ -206,7 +206,8 @@ top view. Outline 240 x 105 mm, corner radius 2 mm. All parts on the top side.
 - Layer use: L1 parts, RF, USB, short local routes; L2 unbroken GND everywhere (the only
   openings allowed are via anti-pads and the S1 cut-out); L3 planes as in the table, split
   lines at the zone borders; L4 GND pour plus slow signals and power links. No RF75, RF50 or
-  USB90 track may cross a split in its reference plane (L2 has none) nor change layer.
+  USB90 track may cross a split in its reference plane (L2 has none) nor change layer
+  (single exception: the one twist per hub-to-hub link of ruling B3).
 - Vias: through-hole only, 0.45 mm pad / 0.20 mm drill (spec 05); power vias 0.60 / 0.30.
 
 ### 7.2 Tuner cell block (40 x 33 mm)
@@ -214,7 +215,8 @@ top view. Outline 240 x 105 mm, corner radius 2 mm. All parts on the top side.
 Cell-local frame: origin at the cell's corner, x 0..40, y 0..33, drawn for a **top-row** cell:
 local y = 0 is the USB edge (towards strip A), local y = 33 is the spine edge. Board position
 of top-row cell k (1..4): local (x, y) -> board (40*k + x, 13 + y). Bottom-row cell k (5..8) is
-the same block rotated 180 degrees: local (x, y) -> board (40*(k-4) + 40 - x, 92 - y).
+the same block rotated 180 degrees: local (x, y) -> board (400 - 40*k - x, 92 - y), so T5 sits
+at x 160-200 and T8 at x 40-80 (ruling B4; numbering runs clockwise round the board).
 
 Ports (cell-local, all on L1; the 1.0 mm stitched ground ring of ruling T9 is interrupted there):
 
@@ -324,7 +326,7 @@ From here on only values on existing footprints may change.
   tracks (visible to every track rule), not net-tied copper lines.
 - L3. Clearance of RF75 / RF50 / USB90 tracks to copper **pours** is >= 0.40 mm, in the rule
   file. Clearance of those tracks to other nets' tracks and pads is waived only inside the
-  courtyard of the IC they start or end on (pin escapes); if KiCad cannot express that, the
+  courtyard of the IC they start or end on (pin escapes; the zone is grown by 1.0 mm and bounded by ruling B1); if KiCad cannot express that, the
   escapes stay as the toolkit does them today and the reviewers measure them.
 - L4. RF50 width (0.35 mm) is enforced in the rule file like RF75.
 - L5. The USB corridor zone is x 200-204, y 34-105 (table in 7.1 corrected), so the +3V3
@@ -335,3 +337,77 @@ From here on only values on existing footprints may change.
 - L7. Generated boards and images of the standalone and demo builds are not committed; the
   block sources and the main board are.
 
+
+## 11. Rulings on the first block layouts (phase 3b: rf done, cell and USB root partial, power cut off)
+
+Accepted as delivered: the **rf block** (standalone DRC 0 errors, parity 0, RF_LINK50 routed
+90.4 mm). The match model re-run with 90.4 mm gives worst input return loss 10.03 dB over
+470-862 MHz, 8.54 dB over 174-230 MHz and 7.76 dB in the tolerance run, so **L9 stays 13 nH**
+and the low-pass values stay as they are (the S25 re-pick is not needed); 15 nH (C98055) is
+the first tuning step at the first article. The cell block's placement and replication and the
+USB root zone's placement are accepted; the rulings below unblock what is left.
+
+- B1. **Pin-escape zone** (refines L3; settles cell pin 42 and root-hub pins 5/29/32). The
+  waiver area ESCAPE_<ref> of every IC with an RF75, RF50 or USB90 pad becomes that IC's
+  courtyard **grown by 1.0 mm**. Inside it another net's track (or via) only has to meet the
+  general clearance. The waiver is bounded: per IC and per other net, the length of that net's
+  copper lying inside the zone and closer to an RF75/RF50/USB90 track than the class rule
+  must not exceed **1.5 mm**, and the toolkit's stats target fails the build above that.
+  Outside the zones, vias of other nets count like tracks in the four controlled-impedance
+  clearance rules (GND exempt, so fences and shunt vias are unaffected); a via at the zone
+  edge is no longer a way around the rule. Reason: at 0.4/0.5 mm pitch the first 0.3 mm
+  outside a courtyard cannot meet 0.5 mm, and a decoupled supply pin or a crystal pin running
+  beside a pair for at most 1.5 mm couples nothing measurable at 480 Mb/s; the package pins
+  themselves sit that close. Consequence: RTL2832U pin 42 (+1V2_USB) is connected with C1140
+  moved next to it; U301 pins 5, 29 and 32 escape as ordinary tracks.
+- B2. **Upstream path without twists** (USB F2). Authorised schematic amendment, pin
+  assignment only (exception to S27, done before any PCB generation and never at the same
+  time): L301's windings are swapped, D+ (USB_CONN_P -> USB_UP_P) on winding B (pins 2 -> 3)
+  and D- on winding A (pins 1 -> 4). Both lines still enter on the pin 1/2 side and leave on
+  the 3/4 side, so the part stays a common-mode choke (TDK: "no polarity"); a winding is never
+  connected in reverse. If the pad geometry shows that this alone does not make the path
+  J301 -> U304 -> L301 -> U301 planar, U304's two symmetric channels (I/O1 = 1/6, I/O2 = 3/4)
+  may be swapped as well. Result required: USB_CONN and USB_UP with zero vias. ERC, the netlist
+  checks (updated for the new pins), parity, BOM and the PDF are regenerated and must pass;
+  docs/footprints/usb.md and the usb.py header text follow.
+- B3. **Hub-to-hub twist** (USB F3). The chirality argument is right: every USB2514B port has
+  D- on the lower pin number, so a root-downstream to leaf-upstream link between two hubs on
+  the same side cannot be planar, and the pin-strap mode cannot swap polarity. Exactly **one
+  twist per hub-to-hub link** (HUBA, HUBB) is allowed, built per spec 03 section 6.2 rule 4:
+  both lines change layer, the same number of vias on each line (2), the L4 pieces at most
+  4 mm long with an L3 GND island beneath them, placed within 10 mm of the leaf hub. The
+  stats target whitelists exactly that on HUBA_P/N and HUBB_P/N and nothing else. Hub to cell
+  links need no twist (the cell ports were decreed in the matching order) and get none.
+- B4. **Bottom-row order** (USB F4). Ruling U5 stays (leaf B ports 1-4 = T5-T8); the cells
+  move instead of the nets: bottom-row cell k is placed at local (x, y) -> board
+  (400 - 40k - x, 92 - y), so T5 sits at x 160-200 and T8 at x 40-80, and the tuner numbers
+  run clockwise round the board (T1-T4 top row west to east, T5-T8 bottom row east to west).
+  With leaf B's downstream edge facing the cells, port 1 then leaves towards T5 without a
+  crossing. No schematic change; the rf block re-assigns RF_T5..RF_T8 to the branch ends at
+  (180, 59), (140, 59), (100, 59), (60, 59) (branch geometry unchanged, T5/T8 and T6/T7 are
+  equal pairs); silkscreen and the udev documentation follow the positions.
+- B5. **Strip space at the middle mounting holes** (USB F5). The holes stay at (120, 4.5) and
+  (120, 100.5). Each leaf hub sits east of its hole; only the two farthest pairs (T1, T2 in
+  strip A; T7, T8 in strip B) pass the hole on L1, and their PWR_EN lines may pass on L4
+  (slow enable lines; L2 GND stays between them and the pairs). Leaf-pin to RTL-pin length per
+  pair: target <= 100 mm, hard limit 130 mm (stated per pair; USB 2.0 High-Speed on this
+  stack-up tolerates far more, the limit keeps margin for the twist and the choke).
+- B6. **RF and cell node joins.** Joins between adjacent series 0402 parts of an RF chain may
+  be small net zones as wide as the smaller land and at most 1 mm long (the RF75-to-RF75 1.5 mm
+  rule cannot be met between adjacent 0402 nodes); the pour keeps 0.40 mm from them (0.75 mm
+  inside the S26 cut-out). Accepted in both blocks.
+- B7. **RF block deviations accepted**: J1 off the 0.05 mm grid with its library silk on the
+  edge (2 silk_edge_clearance warnings); SMT parts within 3 mm of J1's legs (J1 is soldered
+  after reflow; the DFM review checks access); C1's own 0805 land gap of 0.91 mm; star island
+  3.56 mm; the 1.4 mm RF_LINK50 excursion; unequal branch lengths (equal treatment, not equal
+  length). TP406, TP407 and TP421 are assigned to the rf block (free room x 24-39, y 78-96).
+- B8. **Cell deviations accepted**: ring band 0.5-1.5 mm inside the cell edge; switcher
+  feedback sensed at the pin-20 capacitor; IF pair 2.35 mm length difference (IF of a few MHz);
+  short L4 supply hops on the power via. Crystal guard: at least six GND vias within 3 mm of
+  the crystal outline; C1113/C1114 may move by up to 1 mm to make room.
+- B9. **USB root deviations accepted**: J301 centred at y = 21; its courtyard 0.78 mm beyond the
+  edge (mid-mount mouth); the 0.16 mm pair-to-pair stretch at the DN1/DN2 fan-out (inside the
+  B1 zone). Root crystal: X_OUT within 5 mm of its pin preferred, at most 6.5 mm accepted with
+  a GND guard. The long router-drawn LED lines should be redrawn short by hand.
+- B10. **Power block**: continues from the partial files of the interrupted run
+  (blocks/power.py, power_geo.py); its brief is unchanged.

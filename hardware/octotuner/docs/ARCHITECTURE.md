@@ -172,7 +172,7 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
   decoupling capacitor are DNP.
 - S7. 2.2 uF stays C326606 (10 V, +-10 %), not the 6.3 V Basic alternative.
 - S8. Mounting holes connect directly to GND. The +5V_RF LDO (TLV76750) may be placed in the RF
-  front-end zone next to the LNA, fed by the 5.76 V pre-regulator rail from the power zone.
+  front-end zone next to the LNA, fed by the pre-regulator rail (+5V5_PRE) from the power zone.
 - S9. The bottom row of cells (T5-T8) is the top-row cell layout **rotated 180 degrees**, not
   mirrored (all parts stay on the top side). Section 3's "mirror image" wording is void.
 - S10. Net classes are applied in the PCB project from the patterns printed by
@@ -237,7 +237,7 @@ Ports (cell-local, all on L1; the 1.0 mm stitched ground ring of ruling T9 is in
 ### 7.3 Block interfaces
 
 Every block module publishes a `PORTS` table (net, board x, y, layer, direction). Tracks that
-join two blocks (50R link at (40, 52.5), +5V8_PRE or +5V_RF to the RF zone, +3V3 from the hub
+join two blocks (50R link at (40, 52.5), +5V5_PRE or +5V_RF to the RF zone, +3V3 from the hub
 LDO to the USB zones, VMID plane, PWR_EN and USB pairs at the cell ports) are owned as follows:
 the usb block routes up to the cell ports; the rf block routes the spine up to the cell RF
 ports; everything else that crosses a zone border is routed by the integrator from PORTS to
@@ -281,3 +281,8 @@ kicad/out/octotuner.net is always the truth for counts.**
 - S22. Additions to the first-article gates: measure the R860 package (outline, exposed pad)
   on received parts before assembly; the PCBA order asks for a 0.10 mm stencil; VMID dip with
   four cells of one leaf switched on together.
+- S23. Accepted as built after the fix round: the pre-regulator is 5.52 V (47 k + 12 k over
+  10 k; nets +5V5_PRE / +5V5_F); R436 is the tuning part if the first-article PSRR
+  measurement wants more LDO headroom. The stagger order of ports 2-4 is typical, not
+  guaranteed across the LDO enable-threshold window (first-article gate with S22). The leaf
+  enable high level behind 22 k is accepted on the interpolated hub output characteristic.

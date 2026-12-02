@@ -144,9 +144,9 @@ def separation(item, s, same_net):
         return None
     sep = max(item.clr, rules.CLASS.get(s.cls, rules.CLASS['Default'])['clearance'])
     if k in ('track', 'neck'):
-        # item.kind 'escape' = an escape stub that lies entirely inside the courtyard of its IC
+        # item.kind 'escape' = an escape stub that lies entirely inside the escape zone of its IC (courtyard + 1 mm)
         # (Router._stub checks that): the rule file waives the track-to-track rules of RF75 /
-        # USB90 tracks that touch that courtyard (ruling L3), i.e. towards the shapes tagged
+        # USB90 tracks that touch that zone (rulings L3 / B1), i.e. towards the shapes tagged
         # 'escape' by mark_escapes().  Tracks and necks - ordinary tracks - keep them.
         if item.kind in ('track', 'neck') or (item.kind == 'escape' and s.tag != 'escape'):
             if s.cls == 'RF75':
@@ -155,6 +155,10 @@ def separation(item, s, same_net):
                 sep = max(sep, rules.USB_OTHER_GAP)
         elif item.kind == 'via':
             sep = max(sep, rules.NO_VIA_MARGIN.get(s.cls, 0.0))
+            if not item.gnd and s.cls in rules.VIA_TO_TRACK:
+                # ruling B1: a via of another net counts like a track in "RF75 to other nets" / "USB90
+                # to other nets" (GND exempt).  The router never uses the zone waiver for vias.
+                sep = max(sep, rules.VIA_TO_TRACK[s.cls])
     return sep
 
 
@@ -382,8 +386,8 @@ def board_shapes(board, box=None):
 
 def mark_escapes(board, shapes_):
     """Tag 'escape' on every straight RF75 / USB90 track shape on L1 that touches a pin-escape
-    courtyard (pcb.Board.escape_courtyards): only towards those does an 'escape' item - a stub that
-    lies entirely inside its IC's courtyard - keep the mere class clearance (ruling L3; the rule
+    zone (courtyard + 1.0 mm, pcb.Board.escape_courtyards): only towards those does an 'escape' item - a stub
+    that lies entirely inside its IC's zone - keep the mere class clearance (rulings L3 / B1; the rule
     file's A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'); see separation())."""
     polys = None
     for s in shapes_:

@@ -64,7 +64,7 @@ def table():
     t['C1106'] = (U_TUN[0] - 3.25, U_TUN[1] - 5.60, 90)    # VCC pin 11 100 nF, pad 1 below
     t['R1103'] = (U_TUN[0] + 0.10, U_TUN[1] - 3.80, 270)   # 0 R pin 9 (pad 2, below) -> XTAL_Y (pad 1)
     t['Y1101'] = (U_TUN[0] + 1.05, U_TUN[1] - 6.60, 0)     # crystal: pad 1 (XTAL_Y) above R1103
-    t['C1114'] = (U_TUN[0] - 1.65, U_TUN[1] - 5.70, 270)   # 27 pF XTAL_Y, left of crystal pad 1
+    t['C1114'] = (U_TUN[0] - 1.85, U_TUN[1] - 5.70, 270)   # 27 pF XTAL_Y, left of crystal pad 1 (B8: 0.20 left for the guard)
     t['R1120'] = (U_TUN[0] + 3.75, U_TUN[1] - 6.40, 270)   # 0 R XTAL_I (pad 2, below) -> XTAL_YI
     t['C1113'] = (U_TUN[0] + 5.15, U_TUN[1] - 6.95, 0)     # 27 pF XTAL_YI, pad 1 left, right of R1120
     t['C1116'] = (U_TUN[0] - 2.45, U_TUN[1] - 7.75, 90)    # 10 nF TUN_CLK (pad 1, below) -> RTL_XI
@@ -91,12 +91,17 @@ def table():
     t['L1103'] = (U_TUN[0] - 1.00, U_TUN[1] + 3.40, 180)   # TF1N (pad 1 <- pin 21) / TF2N (pad 2 <- pin 19)
     t['L1102'] = (U_TUN[0] - 0.40, U_TUN[1] + 5.30, 180)   # TF1P (pad 1 <- pin 22) / TF2P (pad 2 <- pin 20)
 
-    # ---- RTL2832U top: the analog rails of pins 43..48 in one row, one fan-out track each
-    ytop = U_RTL[1] - 6.05
-    for ref, x in (('C1128', 19.00), ('C1135', 17.95), ('C1141', 16.90), ('C1136', 15.85), ('R1117', 14.80),
-                   ('C1127', 13.75)):
-        t[ref] = (x, ytop, 90)                                # pad 1 below, facing the pin
-    t['C1140'] = (11.70, ytop, 90)                            # +1V2_USB 100 nF (pin 42: see report)
+    # ---- RTL2832U top (ruling B1): pin 42 straight up into C1140, which sits beside the USB pair
+    # with its pad 1 reaching into ESCAPE_U1102; pins 43 / 44 / 46 / 47 fan up-left to a row of
+    # 0402s at 0.95 mm pitch (courtyards 0.92) whose GND pads join the T9 ring; pin 48 (R12K)
+    # leaves left along the land end to R1117.  Each boxed-in supply cap is fed through a via on
+    # its pin route (L4 to the bead / bulk cap): see cell_route.draw, "RTL2832U top".
+    ytop = U_RTL[1] - 6.05                                    # 2.95: beads and bulk caps further left
+    yrow = U_RTL[1] - 6.70                                    # 2.30: the fan row (pad 2 top 0.04 from the ring)
+    for ref, dx in (('C1128', -1.20), ('C1135', -2.15), ('C1141', -3.10), ('C1136', -4.05), ('C1127', -5.00)):
+        t[ref] = (round(U_RTL[0] + dx, 4), yrow, 90)         # pad 1 below, facing the pin
+    t['C1140'] = R(-0.05, -5.00) + (90,)                      # +1V2_USB 100 nF at pin 42, pad 1 below
+    t['R1117'] = R(-4.45, -4.30) + (90,)                      # R12K 10 k: pad 1 (R12K) below, GND on top
     t['C1139'] = (10.65, ytop, 90)                            # +1V2_USB 2.2 uF
     t['FB1106'] = (9.60, ytop, 90)                            # +1V2 -> +1V2_USB
     t['FB1103'] = (12.30, ytop + 2.05, 0)                     # +3V3 -> +3V3_ADC
@@ -199,8 +204,48 @@ def draw_rf(blk):
     return rep
 
 
+USB_NECK_TOP = 4.05           # local y where the 0.20 / 0.15 neck of the pair ends (see draw_usb)
+
+
 def draw_usb(blk):
-    """USB pair from U1102 pads 40 (P) / 41 (N) straight to the decreed port (x 20.24 / 19.76)."""
+    """USB pair from U1102 pads 40 (P) / 41 (N) straight to the decreed port (x 20.24 / 19.76).
+
+    Drawn by hand (not blk.diffpair) because of ruling B1 at pin 42: the lines leave the lands as the
+    spec 05 2.3 neck-down, 0.20 mm wide with a 0.15 mm gap (centres 0.175 mm either side of x = 20.00,
+    inside the 0.20 mm lands), and stay necked up to y = USB_NECK_TOP, so that the +1V2_USB escape of
+    pin 42 (0.20 mm at x 19.40) and C1140 beside it keep the 0.20 mm Power clearance; then one 45 degree
+    jog of 0.065 mm to the 0.28 / 0.20 mm pair (centres 19.76 / 20.24) that runs straight to the port.
+    The jog and the 0.28 mm line do not touch ESCAPE_U1102 (top at y 4.405), so the rule file checks them
+    against the pin-42 track in full: 0.50 mm needs the jog at y <= 4.09.  Neck length beyond the land
+    end 1.60 mm + 0.09 mm jog (spec 05 2.3 allows 2 mm).  The two lines are mirror images: equal length,
+    skew 0."""
     dp, dm = blk.pad('U1102', 40), blk.pad('U1102', 41)
     mid_x = round((dp.x + dm.x) / 2, 6)
-    return blk.diffpair('USB_T1_P', 'USB_T1_N', [(mid_x, dp.end(0.45)[1]), (mid_x, 0.0)], start=(dp, dm))
+    half_n = (rules_neck_w() + rules_neck_gap()) / 2            # 0.175
+    half_w = 0.24                                              # (0.28 + 0.20) / 2
+    y0 = round(dm.end(0)[1] + 0.10, 4)                         # start 0.10 inside the land's outer end
+    yj = USB_NECK_TOP
+    d = round(half_w - half_n, 4)                              # 0.065: the 45 degree jog
+    rep = {'kind': 'diffpair (hand)', 'width': 0.28, 'gap': 0.20, 'neck_w': 0.20, 'neck_gap': 0.15}
+    for net, s in (('USB_T1_N', -1), ('USB_T1_P', +1)):
+        xn, xw = round(mid_x + s * half_n, 4), round(mid_x + s * half_w, 4)
+        neck = [(xn, y0), (xn, yj), (xw, round(yj - d, 4))]
+        blk.track(net, neck, 0.20)
+        blk.track(net, [(xw, round(yj - d, 4)), (xw, 0.0)], 0.28)
+        L = (y0 - yj) + d * SQ2 + (yj - d)
+        rep['length_' + ('n' if s < 0 else 'p')] = round(L, 4)
+    rep['skew'] = round(abs(rep['length_p'] - rep['length_n']), 4)
+    rep['neck_length'] = round((y0 - yj) + d * SQ2, 4)
+    rep['neck_beyond_land'] = round((y0 - 0.10 - yj) + d * SQ2, 4)
+    rep['ok'] = rep['skew'] < 0.15 and rep['neck_beyond_land'] <= 2.0
+    return rep
+
+
+def rules_neck_w():
+    from octopcb import rules
+    return rules.USB_NECK_W
+
+
+def rules_neck_gap():
+    from octopcb import rules
+    return rules.USB_NECK_GAP

@@ -1,9 +1,11 @@
 """PROOF layout (not the real board): see design/pcb/README.md "Proof".
 
   rtl_demo_T1   cell 1's RTL2832U U1102 with 29 surrounding parts, at the real cell-1 position
-  rtl_demo_T5   the same block rotated 180 degrees with the cell-5 reference / net maps
+  rtl_demo_T8   the same block rotated 180 degrees with the cell-8 reference / net maps (ruling B4:
+                T8 is the bottom-row cell at x 40-80)
   usb_demo      leaf hub A (U302) and the USB90 pair USB_T1_P/N from the hub to the cell-1 port
   rf_demo       a 40 mm RF75 line (RF_T1) between its two real end parts, with a via fence
+  twist_demo    the hub-to-hub P/N twist of ruling B3 (Block.twist) on a free piece of the HUBA pair
 
 Board: a 68 x 96 mm window of the real floorplan (same coordinates, same L3 plane table).
 """
@@ -11,12 +13,13 @@ from octopcb import blocks, floorplan
 from octopcb.ctx import Block
 
 OUTLINE = (36.0, 0.0, 104.0, 96.0)
-BLOCKS = ['rtl_demo', 'usb_demo', 'rf_demo']
+BLOCKS = ['rtl_demo', 'usb_demo', 'rf_demo', 'twist_demo']
 ZOOMS = {                                   # render boxes (board mm)
     'u1102': (53.0, 15.5, 66.0, 28.5),      # 0.4 mm pitch escapes of U1102 (cell 1)
     'cell1': (40.0, 12.0, 80.0, 34.0),
-    'cell5': (40.0, 71.0, 80.0, 93.0),
+    'cell8': (40.0, 71.0, 80.0, 93.0),
     'usb': (56.0, 0.0, 96.0, 20.0),
+    'twist': (77.0, 6.5, 87.0, 11.5),
     'rf': (44.0, 46.0, 96.0, 59.0),
 }
 

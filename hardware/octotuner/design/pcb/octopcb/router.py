@@ -25,7 +25,7 @@ import pcbnew
 from . import geom, rules, shapes
 from .shapes import Item, Shape
 
-VERSION = 'r7'                # r7: necks keep the RF75 / USB90 track-to-track gaps; 'escape' stubs (ruling L3)
+VERSION = 'r8'                # r8: vias of other nets keep the RF75 / USB90 track distance (ruling B1); r7: necks, 'escape' stubs (L3)
 TO_MM = pcbnew.ToMM
 SQ2 = math.sqrt(2.0)
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
@@ -575,7 +575,8 @@ class Router:
                         return True
         # outward stub; its end is snapped to the grid.  If the full stub does not fit, shorter
         # ones are tried (a neighbour's waypoint track may fan out right after the pad row).
-        # A stub that lies entirely inside its IC's courtyard may also be an 'escape': it keeps only
+        # A stub that lies entirely inside its IC's escape zone (courtyard + 1.0 mm, ruling B1) may also be an
+        # 'escape': it keeps only
         # the class clearance to RF75 / USB90 tracks, because the rule file waives the track-to-track
         # rules there (ruling L3).  Its copper is an ordinary track / neck all the same.
         kind = 'neck' if neck_only else 'track'
@@ -612,7 +613,7 @@ class Router:
 
     def _in_courtyard(self, p, pts, w):
         """True if the stub ``pts`` (LOCAL), ``w`` wide, lies entirely inside the pin-escape
-        courtyard of the pad's own IC (pcb.Board.escape_courtyards), with the margin the rule
+        zone (courtyard + 1.0 mm, ruling B1) of the pad's own IC (pcb.Board.escape_courtyards), with the margin the rule
         file's enclosedByArea() test needs."""
         ps = self.board.escape_courtyards(w / 2 + rules.ESCAPE_MARGIN).get(self.blk.ref(p.ref))
         if ps is None:

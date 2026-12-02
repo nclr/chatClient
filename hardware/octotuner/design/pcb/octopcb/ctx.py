@@ -28,8 +28,8 @@ LAYER_ALIAS = {'L1': 'F.Cu', 'L2': 'In1.Cu', 'L3': 'In2.Cu', 'L4': 'B.Cu'}
 # Pin-width copper ("neck", README section 6) is an ordinary track (ruling L2): the rule file allows
 # Power tracks down to 0.20 mm and "build stats" fails on more than 3 mm of Power track below
 # 0.30 mm at one pad.  Pin escapes beside RF75 / USB90 pins are ordinary tracks too (ruling L3): the
-# rule file waives the track-to-track rules for tracks that lie entirely inside the courtyard of
-# the IC (pcb.Board.escape_courtyards; _seg splits segments at that border).  The toolkit writes no
+# rule file waives the track-to-track rules for tracks that lie entirely inside the escape zone of
+# the IC (courtyard + 1.0 mm, ruling B1; pcb.Board.escape_courtyards; _seg splits segments at that border).  The toolkit writes no
 # net-tied copper lines any more; "build stats" fails on any it finds.
 
 
@@ -321,8 +321,8 @@ class Block:
 
     def _seg(self, ni, a, b, w, layer):
         """One straight track a-b (LOCAL mm).  On F.Cu it is cut where it crosses the border of a
-        pin-escape courtyard shrunk by w / 2 + ESCAPE_MARGIN (ruling L3): the piece inside then lies
-        entirely in the courtyard, which is what the rule file's waiver tests.  Returns the first
+        pin-escape zone (courtyard + 1.0 mm, ruling B1) shrunk by w / 2 + ESCAPE_MARGIN: the piece inside then
+        lies entirely in the zone, which is what the rule file's waiver tests.  Returns the first
         list of pieces."""
         pa, pb = self.tf.pt(*a), self.tf.pt(*b)
         pts = [pa, pb]
@@ -343,7 +343,7 @@ class Block:
         return made
 
     def _escape_split(self, pa, pb, w):
-        """BOARD points of the segment pa-pb with the crossings of every escape courtyard border
+        """BOARD points of the segment pa-pb with the crossings of every escape zone border
         (shrunk by w / 2 + ESCAPE_MARGIN) inserted."""
         x0, x1 = min(pa[0], pb[0]) - 1.0, max(pa[0], pb[0]) + 1.0
         y0, y1 = min(pa[1], pb[1]) - 1.0, max(pa[1], pb[1]) + 1.0
@@ -385,7 +385,7 @@ class Block:
         the neck-down of a Power net (ruling L2: a 0.4 mm pitch land is 0.20 mm wide, a full
         Power track is >= 0.30 mm; the rule file's floor for Power is 0.20 mm) or the escape of a
         pin right beside an RF75 / USB90 pin (ruling L3: the track-to-track rules are waived only
-        where both tracks lie entirely inside the IC's courtyard).  An ordinary track, visible to
+        where the other track lies entirely inside the IC's escape zone, courtyard + 1.0 mm, ruling B1).  An ordinary track, visible to
         every rule.  Keep it short: "build stats" fails on more than 3 mm of Power track below
         0.30 mm at one pad.  Returns the list of tracks made."""
         if width < 0.10 - 1e-9:
@@ -550,6 +550,54 @@ class Block:
                'ok': abs(lp - ln) <= max_skew and neck_len <= 2.0}
         self.reports.append(rep)
         return rep
+
+    def twist(self, net_p, net_n, start, direction, p_left, spread=0.55, extra_p=0.0, island=True,
+              gnd_vias=True, width=None, gap=None):
+        """The one P/N twist of a hub-to-hub link (ruling B3; octopcb/twist.py has the construction).
+        ``start``: point on the pair centre line where the twist begins, ``direction``: travel direction
+        (unit vector, LOCAL), ``p_left``: True if net_p is on the LEFT of travel before the twist (it
+        ends on the right).  ``extra_p``: how much longer net_p is than net_n in the rest of the link
+        (the twist's 45 degree bumps make the whole link equal).  Draws both lines on L1 / L4 with two
+        through vias per line, two GND stitching vias (``gnd_vias``) and an L3 GND island (zone on In2.Cu,
+        priority 12) under the whole twist (``island``).  Returns (end point on the centre line, report);
+        the report (also in Block.reports) holds the line lengths inside the twist, the L4 lengths and
+        the via counts.  Raises if an L4 piece would exceed rules.TWIST_L4_MAX (B3: 4 mm per line).
+        Only HUBA / HUBB may change layer ("build stats" fails on any other controlled net with a via);
+        place the twist within rules.TWIST_HUB_DIST (10 mm) of the leaf hub."""
+        from . import twist as tw
+        cls = rules.CLASS.get(self.netclass(net_p), rules.CLASS['Default'])
+        w = float(width if width is not None else cls['diff_pair_width'])
+        g_ = float(gap if gap is not None else cls['diff_pair_gap'])
+        g = tw.geometry(_xy(start), direction, spread=spread, half_pitch=(w + g_) / 2,
+                        extra_x=(extra_p if p_left else -extra_p))
+        if max(g['l4_x'], g['l4_y']) > rules.TWIST_L4_MAX + 1e-9:
+            raise ValueError(f'{self.name}: twist of {net_p} / {net_n}: L4 piece {max(g["l4_x"], g["l4_y"]):.2f} mm '
+                             f'(ruling B3 allows {rules.TWIST_L4_MAX} mm): reduce the spread')
+        nx, ny = (net_p, net_n) if p_left else (net_n, net_p)
+        self.track(nx, g['x_l1_in'], w)
+        self.track(nx, g['x_l4'], w, layer='B.Cu')
+        self.track(nx, g['x_l1_out'], w)
+        self.track(ny, g['y_l1_in'], w)
+        self.track(ny, g['y_l4'], w, layer='B.Cu')
+        self.track(ny, g['y_l1_out'], w)
+        for v in g['vias_x']:
+            self.via(nx, v)
+        for v in g['vias_y']:
+            self.via(ny, v)
+        if gnd_vias:
+            for v in g['gnd_vias']:
+                self.via('GND', v)
+        if island:
+            self.zone('GND', 'In2.Cu', g['box'], priority=12, name=f'{self.name}:L3 GND under twist {self.net(net_p)}')
+        lp, ln = (g['len_x'], g['len_y']) if p_left else (g['len_y'], g['len_x'])
+        l4p, l4n = (g['l4_x'], g['l4_y']) if p_left else (g['l4_y'], g['l4_x'])
+        rep = {'kind': 'twist', 'block': self.name, 'net_p': self.net(net_p), 'net_n': self.net(net_n),
+               'at': [round(v, 3) for v in self.to_board(start)], 'end': [round(v, 3) for v in self.to_board(g['end'])],
+               'length': round(g['length'], 4), 'len_p': round(lp, 4), 'len_n': round(ln, 4),
+               'l4_p': round(l4p, 4), 'l4_n': round(l4n, 4), 'vias_p': 2, 'vias_n': 2, 'bumps': g['bumps'],
+               'island': bool(island), 'ok': max(l4p, l4n) <= rules.TWIST_L4_MAX}
+        self.reports.append(rep)
+        return g['end'], rep
 
     def _fan(self, pad, tip, nxt, neck_w, full_w):
         """Connection from a pad to the start of a pair track.  tip = first point of the offset

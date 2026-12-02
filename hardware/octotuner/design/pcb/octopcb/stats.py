@@ -121,60 +121,258 @@ def power_necks(board, step=0.01):
     return rows, problems
 
 
-def waived_escapes(board):
-    """Ruling L3: the rule file waives the track-to-track rules of RF75 / USB90 between a track of
-    those classes that touches an ESCAPE_<ref> rule area (an IC courtyard) and a track of another net
-    that lies ENTIRELY inside it (a pin escape).  List every such pair that is nearer than the waived
-    rule asks, with the edge-to-edge gap, so that a reviewer sees what DRC no longer checks.
-    Returns {'areas': [...], 'pairs': [...]}."""
+def waive_rule(ctrl_cls, other_net, other_cls, other_kind):
+    """(rule name, distance) the rule file would apply between a controlled track of class ``ctrl_cls``
+    and copper of another net, or None if no track-to-track rule applies (rulings L3, B1)."""
+    if ctrl_cls == 'RF75':
+        if other_cls == 'RF75':
+            return 'RF75 to RF75', rules.RF75_RF75_GAP
+        if other_net == 'GND':
+            return ('RF75 to coplanar ground', rules.RF75_GND_GAP) if other_kind != 'via' else None   # GND vias exempt
+        return 'RF75 to other nets', rules.RF75_OTHER_GAP
+    if ctrl_cls == 'USB90':
+        if other_cls == 'USB90' or other_net == 'GND':
+            return None
+        return 'USB90 to other nets', rules.USB_OTHER_GAP
+    return None                                       # RF50: no track-to-track rule (class clearance only)
+
+
+def _centreline(t):
+    if t.GetClass() == 'PCB_ARC':
+        return shapes.arc_points(shapes._xy(t.GetStart()), shapes._xy(t.GetMid()), shapes._xy(t.GetEnd()))
+    return [shapes._xy(t.GetStart()), shapes._xy(t.GetEnd())]
+
+
+def _poly_dist(p, pts):
+    return min(geom.seg_point_dist(p, a, c) for a, c in zip(pts, pts[1:]))
+
+
+def waived_escapes(board, step=0.01):
+    """Rulings L3 / B1, measured.  The rule file waives "RF75 to other nets", "RF75 to coplanar ground"
+    (GND tracks), "RF75 to RF75" and "USB90 to other nets" between an RF75 / USB90 track A that touches
+    a pin-escape zone ESCAPE_<ref> (intersectsArea) and a track or via B of another net that lies
+    entirely inside one (enclosedByArea).  Ruling B1 bounds it: per IC (zone) and per other net, the
+    length of that net's copper inside the zone that lies closer to such a track than the rule asks
+    must not exceed rules.ESCAPE_MAX_WAIVED (1.5 mm).
+
+    Measured: B = F.Cu tracks and arcs and all vias of every net, enclosed by a zone's outline (the same
+    polygon test KiCad makes); A = F.Cu RF75 / USB90 tracks and arcs that touch any escape zone.  Along
+    B's centre line, sampled every ``step`` mm, a point counts when its edge-to-edge distance to some A
+    is below the rule A and B would get; a via counts with its diameter.  B inside two zones counts
+    for both ICs.  Returns {'areas', 'pairs': one row per (zone, other net, rule) with the waived length,
+    the smallest gap and the controlled nets, 'problems'}."""
     b = board.b
     areas = [z for z in b.Zones() if z.GetIsRuleArea() and str(z.GetZoneName()).startswith(rules.ESCAPE_PREFIX)]
-    out = {'areas': sorted(str(z.GetZoneName()) for z in areas), 'pairs': []}
+    out = {'areas': sorted(str(z.GetZoneName()) for z in areas), 'pairs': [], 'problems': []}
     if not areas:
         return out
-    tracks = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetLayer() == pcbnew.F_Cu and str(t.GetNetname())]
+    err = pcbnew.FromMM(0.005)
+
+    def shape_of(t, layer=pcbnew.F_Cu):
+        ps = pcbnew.SHAPE_POLY_SET()
+        t.TransformShapeToPolygon(ps, layer, 0, err, pcbnew.ERROR_OUTSIDE)
+        return ps
+    copper = [t for t in b.GetTracks() if str(t.GetNetname()) and
+              (t.GetClass() == 'PCB_VIA' or t.GetLayer() == pcbnew.F_Cu)]
+    ctrl = []                                          # A: (net, class, half width, centre line, bbox)
+    for t in copper:
+        if t.GetClass() == 'PCB_VIA':
+            continue
+        n = str(t.GetNetname())
+        c = board.netclass(n)
+        if c not in rules.TRACK_TO_TRACK:
+            continue
+        ps = shape_of(t)
+        touch = False
+        for z in areas:
+            if not z.GetBoundingBox().Intersects(t.GetBoundingBox()):
+                continue
+            cut = pcbnew.SHAPE_POLY_SET(ps)
+            cut.BooleanIntersection(z.Outline())
+            if not cut.IsEmpty():
+                touch = True
+                break
+        if touch:
+            pts = _centreline(t)
+            bb = t.GetBoundingBox()
+            ctrl.append((n, c, TO_MM(t.GetWidth()) / 2, pts,
+                         (TO_MM(bb.GetLeft()), TO_MM(bb.GetTop()), TO_MM(bb.GetRight()), TO_MM(bb.GetBottom()))))
+    if not ctrl:
+        return out
+    rows = {}
     for z in sorted(areas, key=lambda z: str(z.GetZoneName())):
+        zname = str(z.GetZoneName())
         zb = z.GetBoundingBox()
-        inside, touching = [], []
-        for t in tracks:
+        for t in copper:
+            nb = str(t.GetNetname())
             if not zb.Intersects(t.GetBoundingBox()):
                 continue
-            ps = pcbnew.SHAPE_POLY_SET()
-            t.TransformShapeToPolygon(ps, pcbnew.F_Cu, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
-            rest = pcbnew.SHAPE_POLY_SET(ps)
+            rest = shape_of(t)
             rest.BooleanSubtract(z.Outline())
-            if rest.IsEmpty():
-                inside.append(t)
-            if board.netclass(str(t.GetNetname())) in rules.TRACK_TO_TRACK:
-                cut = pcbnew.SHAPE_POLY_SET(ps)
-                cut.BooleanIntersection(z.Outline())
-                if not cut.IsEmpty():
-                    touching.append(t)
-        for a in touching:
-            na = str(a.GetNetname())
-            ca = board.netclass(na)
-            for o in inside:
-                no = str(o.GetNetname())
-                if no == na:
+            if not rest.IsEmpty():
+                continue                               # not enclosed: DRC checks it in full
+            cb = board.netclass(nb)
+            is_via = t.GetClass() == 'PCB_VIA'
+            kind = 'via' if is_via else 'track'
+            hb = TO_MM(t.GetWidth(pcbnew.F_Cu) if is_via else t.GetWidth()) / 2
+            pts = [shapes._xy(t.GetPosition())] * 2 if is_via else _centreline(t)
+            reach = hb + max(rules.RF75_RF75_GAP, rules.RF75_OTHER_GAP, rules.USB_OTHER_GAP) + 0.2
+            bx0, by0 = min(q[0] for q in pts) - reach, min(q[1] for q in pts) - reach
+            bx1, by1 = max(q[0] for q in pts) + reach, max(q[1] for q in pts) + reach
+            cands = []
+            for na, ca, ha, apts, abb in ctrl:
+                if na == nb or abb[0] > bx1 or abb[2] < bx0 or abb[1] > by1 or abb[3] < by0:
                     continue
-                co = board.netclass(no)
-                if ca == 'RF75':
-                    rule, need = (('RF75 to RF75', rules.RF75_RF75_GAP) if co == 'RF75' else
-                                  ('RF75 to coplanar ground', rules.RF75_GND_GAP) if no == 'GND' else
-                                  ('RF75 to other nets', rules.RF75_OTHER_GAP))
-                else:
-                    if co == 'USB90' or no == 'GND':
-                        continue
-                    rule, need = 'USB90 to other nets', rules.USB_OTHER_GAP
-                d = geom.seg_seg_dist(shapes._xy(a.GetStart()), shapes._xy(a.GetEnd()),
-                                      shapes._xy(o.GetStart()), shapes._xy(o.GetEnd())) \
-                    - TO_MM(a.GetWidth()) / 2 - TO_MM(o.GetWidth()) / 2
-                if d < need - 1e-6:
-                    out['pairs'].append({'area': str(z.GetZoneName()), 'controlled': na, 'other': no,
-                                         'gap': round(d, 3), 'rule': f'"{rule}"', 'min': need,
-                                         'len_c': round(TO_MM(a.GetLength()), 3), 'len_o': round(TO_MM(o.GetLength()), 3)})
-    out['pairs'].sort(key=lambda r: (r['area'], r['controlled'], r['other'], r['gap']))
+                r = waive_rule(ca, nb, cb, kind)
+                if r:
+                    cands.append((na, ha, apts, r))
+            if not cands:
+                continue
+            # sample B's centre line; a point is "closer than the rule" if any A is nearer than its rule
+            hits = {}                                  # rule -> [length, min gap, set of A nets]
+            if is_via:
+                samples = [(pts[0], 2 * hb)]
+            else:
+                samples = []
+                for a, c in zip(pts, pts[1:]):
+                    L = geom.dist(a, c)
+                    n = max(1, int(math.ceil(L / step)))
+                    for i in range(n):
+                        f = (i + 0.5) / n
+                        samples.append(((a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f), L / n))
+            for q, dl in samples:
+                counted = set()
+                for na, ha, apts, (rname, need) in cands:
+                    gap = _poly_dist(q, apts) - ha - hb
+                    if gap < need - 1e-6:
+                        h = hits.setdefault(rname, [0.0, 9.9, set(), need])
+                        if rname not in counted:
+                            h[0] += dl
+                            counted.add(rname)
+                        h[1] = min(h[1], gap)
+                        h[2].add(na)
+            for rname, (L, g, nets, need) in hits.items():
+                key = (zname, nb, rname)
+                r = rows.setdefault(key, {'area': zname, 'ic': zname[len(rules.ESCAPE_PREFIX):], 'other': nb,
+                                          'rule': f'"{rname}"', 'min': need, 'length': 0.0, 'gap': 9.9,
+                                          'controlled': set(), 'items': 0, 'vias': 0})
+                r['length'] += L
+                r['gap'] = min(r['gap'], g)
+                r['controlled'] |= nets
+                r['items'] += 1
+                r['vias'] += 1 if is_via else 0
+    per = defaultdict(float)
+    for r in rows.values():
+        per[(r['area'], r['other'])] += r['length']
+    for key in sorted(rows):
+        r = rows[key]
+        r['length'] = round(r['length'], 3)
+        r['gap'] = round(r['gap'], 3)
+        r['controlled'] = sorted(r['controlled'])
+        out['pairs'].append(r)
+    for (area, net), L in sorted(per.items()):
+        if L > rules.ESCAPE_MAX_WAIVED + 1e-6:
+            ctrl_nets = sorted(set().union(*(set(r['controlled']) for r in out['pairs']
+                                             if r['area'] == area and r['other'] == net)))
+            out['problems'].append(
+                f'{area[len(rules.ESCAPE_PREFIX):]} / net {net}: {L:.2f} mm of copper inside {area} lies closer to '
+                f'{", ".join(ctrl_nets)} than the rule (ARCHITECTURE B1 allows {rules.ESCAPE_MAX_WAIVED} mm per IC and net)')
     return out
+
+
+def hub_twists(board, net_vias, net_layer_len):
+    """Ruling B3: the hub-to-hub links HUBA and HUBB may each carry exactly one P/N twist: per line 0 or
+    exactly rules.TWIST_VIAS vias, the same number on P and N, at most rules.TWIST_L4_MAX mm of track on
+    L4 and none on L2 / L3, every L4 piece over L3 GND copper (the island of the twist; grown by
+    rules.TWIST_ISLAND_MARGIN; needs filled zones), every via within rules.TWIST_HUB_DIST of the leaf
+    hub's pad of the same net (U302 / U303 pins 31 = P, 30 = N; skipped while the hub is not placed).
+    Returns (rows, problems); every other controlled-impedance net keeps 0 vias and L1 only."""
+    b = board.b
+    rows, problems = [], []
+    gnd_l3 = pcbnew.SHAPE_POLY_SET()
+    filled = True
+    for z in b.Zones():
+        if not z.GetIsRuleArea() and str(z.GetNetname()) == 'GND' and z.IsOnLayer(pcbnew.In2_Cu):
+            if z.IsFilled():
+                gnd_l3.Append(z.GetFilledPolysList(pcbnew.In2_Cu))
+            else:
+                filled = False
+    tracks = defaultdict(list)
+    vias = defaultdict(list)
+    for t in b.GetTracks():
+        n = str(t.GetNetname())
+        if t.GetClass() == 'PCB_VIA':
+            vias[n].append(t)
+        elif t.GetLayer() == pcbnew.B_Cu:
+            tracks[n].append(t)
+    for (np_, nn), hub in sorted(rules.TWIST_LINKS.items()):
+        counts = {}
+        for net, pin in ((np_, '31'), (nn, '30')):
+            nv = net_vias.get(net, 0)
+            counts[net] = nv
+            l4 = net_layer_len.get((net, 'B.Cu'), 0.0)
+            inner = [la for la in ('In1.Cu', 'In2.Cu') if net_layer_len.get((net, la), 0.0) > 0]
+            island = 'n/a'
+            if tracks[net]:
+                bad = []
+                # the fill necessarily keeps its clearance around the twist's own vias (both lines pass
+                # through L3 there): the disc of via radius + zone clearance + margin around each via of
+                # the link is not tested
+                holes = pcbnew.SHAPE_POLY_SET()
+                for v in vias[np_] + vias[nn]:
+                    r = pcbnew.ToMM(v.GetWidth(pcbnew.F_Cu)) / 2 + rules.ZONE_CLEARANCE + rules.TWIST_ISLAND_MARGIN + 0.02
+                    c = shapes._xy(v.GetPosition())
+                    holes.NewOutline()
+                    for k in range(32):
+                        a = 2 * math.pi * k / 32
+                        holes.Append(pcbnew.FromMM(c[0] + r * math.cos(a) / math.cos(math.pi / 32)),
+                                     pcbnew.FromMM(c[1] + r * math.sin(a) / math.cos(math.pi / 32)))
+                for t in tracks[net]:
+                    ps = pcbnew.SHAPE_POLY_SET()
+                    t.TransformShapeToPolygon(ps, pcbnew.B_Cu, pcbnew.FromMM(rules.TWIST_ISLAND_MARGIN),
+                                              pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
+                    if holes.OutlineCount():
+                        ps.BooleanSubtract(holes)
+                    ps.BooleanSubtract(gnd_l3)
+                    if not ps.IsEmpty():
+                        bad.append(t)
+                island = 'yes' if not bad else ('NOT FILLED' if not filled else f'NO ({len(bad)} piece(s))')
+                if bad:
+                    problems.append(f'B3: {net}: {len(bad)} L4 piece(s) not over L3 GND (+{rules.TWIST_ISLAND_MARGIN} mm)'
+                                    + (' - zones not filled' if not filled else ''))
+            via_dist = None
+            if vias[net] and (hub in board.placed or _placed_on_board(board, hub)):
+                pad = [q for q in board.fp(hub).Pads() if str(q.GetNumber()) == pin][0]
+                pp = shapes._xy(pad.GetPosition())
+                via_dist = round(max(geom.dist(pp, shapes._xy(v.GetPosition())) for v in vias[net]), 2)
+                if via_dist > rules.TWIST_HUB_DIST + 1e-6:
+                    problems.append(f'B3: {net}: a twist via is {via_dist} mm from {hub}.{pin} '
+                                    f'(the twist sits within {rules.TWIST_HUB_DIST} mm of the leaf hub)')
+            rows.append({'net': net, 'hub': f'{hub}.{pin}', 'vias': nv, 'l4': round(l4, 3), 'island': island,
+                         'via_dist': via_dist if via_dist is not None else 'n/a'})
+            if nv not in (0, rules.TWIST_VIAS):
+                problems.append(f'B3: {net} has {nv} via(s); a hub-to-hub twist has exactly {rules.TWIST_VIAS} per line')
+            if l4 > rules.TWIST_L4_MAX + 1e-6:
+                problems.append(f'B3: {net} has {l4:.2f} mm of track on B.Cu (a twist allows {rules.TWIST_L4_MAX} mm per line)')
+            if inner:
+                problems.append(f'B3: {net} has tracks on {inner} (a twist uses L1 and L4 only)')
+            if nv and not l4:
+                problems.append(f'B3: {net} has vias but no L4 piece')
+        if counts[np_] != counts[nn]:
+            problems.append(f'B3: {np_} has {counts[np_]} via(s), {nn} has {counts[nn]}: a twist needs the same number '
+                            f'on both lines')
+    return rows, problems
+
+
+def _placed_on_board(board, ref):
+    """True if a footprint sits inside the board outline (loaded boards have no 'placed' record)."""
+    if ref not in board.fps:
+        return False
+    box = board.edge_bbox()
+    if box is None:
+        return False
+    x, y = shapes._xy(board.fps[ref].GetPosition())
+    return box[0] <= x <= box[2] and box[1] <= y <= box[3]
 
 
 def shapes_natural(name):
@@ -191,6 +389,7 @@ def collect(board):
     net_layers = defaultdict(set)
     net_vias = defaultdict(int)
     net_len = defaultdict(float)
+    net_layer_len = defaultdict(float)               # (net, layer) -> mm
     net_widths = defaultdict(lambda: defaultdict(float))   # Power net -> width -> mm
     vias = defaultdict(int)                          # (pad, drill) -> count
     via_cls = defaultdict(int)
@@ -212,6 +411,7 @@ def collect(board):
         widths[cls][w] += L
         net_layers[net].add(la)
         net_len[net] += L
+        net_layer_len[(net, la)] += L
         if cls == 'Power':
             net_widths[net][w] += L
     necks = defaultdict(float)                       # net -> mm of net-tied copper lines
@@ -225,21 +425,26 @@ def collect(board):
         problems.append(f'net {n}: {L:.2f} mm of net-tied copper line (a PCB_SHAPE with a net on a copper layer): no '
                         f'track rule sees it - draw a track (ARCHITECTURE L2 / L3)')
     escapes = waived_escapes(board)
+    problems += escapes['problems']
     for cls in CONTROLLED:
         ok = rules.ALLOWED_WIDTHS[cls]
         for w, L in sorted(widths.get(cls, {}).items()):
             if not any(abs(w - a) < 1e-6 for a in ok):
                 problems.append(f'{cls}: {L:.2f} mm of track is {w} mm wide (allowed: {sorted(ok)})')
     changers = []
-    for net in sorted(net_layers):
+    twists, twist_problems = hub_twists(board, net_vias, net_layer_len)
+    problems += twist_problems
+    whitelisted = {r['net'] for r in twists}
+    for net in sorted(set(net_layers) | {n for n in net_vias if n}):
         cls = board.netclass(net) if net else 'Default'
         if len(net_layers[net]) > 1 or (net_vias.get(net) and cls in CONTROLLED):
-            changers.append({'net': net, 'class': cls, 'layers': sorted(net_layers[net]), 'vias': net_vias.get(net, 0)})
-            if cls in CONTROLLED:
+            changers.append({'net': net, 'class': cls, 'layers': sorted(net_layers[net]), 'vias': net_vias.get(net, 0),
+                             'b3_twist': net in whitelisted})
+            if cls in CONTROLLED and net not in whitelisted:
                 problems.append(f'{cls} net {net} changes layer / has vias (ARCHITECTURE 7.1 forbids it)')
     for net, ls in sorted(net_layers.items()):
         cls = board.netclass(net) if net else 'Default'
-        if cls in CONTROLLED and ls - {'F.Cu'}:
+        if cls in CONTROLLED and ls - {'F.Cu'} and not (net in whitelisted and ls - {'F.Cu'} == {'B.Cu'}):
             problems.append(f'{cls} net {net} has tracks on {sorted(ls - {"F.Cu"})}')
         if 'In1.Cu' in ls:
             # no rule of the rule file forbids it
@@ -270,6 +475,7 @@ def collect(board):
                                 for n, ws in sorted(net_widths.items())
                                 if any(w < rules.POWER_MIN_W - 1e-9 for w in ws)},
         'layer_changing_nets': changers,
+        'hub_twists': twists,
         'zone_fill_mm2': {f'{n} {la}': round(a, 2) for (n, la), a in sorted(zones.items())},
         'footprints': b.GetFootprints().size() if hasattr(b.GetFootprints(), 'size') else len(list(b.GetFootprints())),
         'problems': problems,
@@ -311,14 +517,26 @@ def text(st):
     out.append('net-tied copper lines (invisible to the track rules; each one is a PROBLEM): ' +
                (', '.join(f'{n} {v} mm' for n, v in st['neck_copper_by_net'].items()) or 'none'))
     pairs = st.get('waived_escapes') or []
-    out.append(f"pin-escape areas (IC courtyards, ARCHITECTURE L3): {', '.join(st.get('escape_areas') or []) or 'none'}; "
-               f"{len(pairs)} pin-escape pair(s) nearer than an RF75 / USB90 track-to-track rule "
-               f"(waived by the rule file; listed for review)")
+    out.append(f"pin-escape zones (IC courtyard + {rules.ESCAPE_GROW} mm, ARCHITECTURE L3 / B1): "
+               f"{', '.join(st.get('escape_areas') or []) or 'none'}")
+    out.append(f"waived pin escapes (copper of another net inside a zone, closer to an RF75 / USB90 track than the "
+               f"rule; B1 limit {rules.ESCAPE_MAX_WAIVED} mm per IC and net): {len(pairs)}")
     for r in pairs:
-        out.append(f"  {r['area']:14s} {r['controlled']:22s} - {r['other']:22s} {r['gap']:.3f} mm (rule {r['rule']} {r['min']} mm)")
+        out.append(f"  {r['ic']:8s} {r['other']:24s} {r['length']:6.3f} mm, min gap {r['gap']:.3f} mm "
+                   f"(rule {r['rule']} {r['min']} mm; {r['items']} item(s), {r['vias']} via(s)) beside "
+                   f"{', '.join(r['controlled'])}")
     out.append(f"nets that change layer: {len(st['layer_changing_nets'])}")
     for r in st['layer_changing_nets']:
-        out.append(f"  {r['net']:22s} {r['class']:8s} {','.join(r['layers'])}  vias {r['vias']}")
+        out.append(f"  {r['net']:22s} {r['class']:8s} {','.join(r['layers'])}  vias {r['vias']}"
+                   + ('  (hub-to-hub twist, ruling B3)' if r.get('b3_twist') else ''))
+    tw = st.get('hub_twists') or []
+    out.append(f"hub-to-hub twists (ARCHITECTURE B3: per line 0 or {rules.TWIST_VIAS} vias, <= {rules.TWIST_L4_MAX} mm on L4 "
+               f"over L3 GND, vias within {rules.TWIST_HUB_DIST} mm of the leaf hub): "
+               + ('none' if not any(r['vias'] for r in tw) else ''))
+    for r in tw:
+        if r['vias'] or r['l4']:
+            out.append(f"  {r['net']:16s} vias {r['vias']}, L4 {r['l4']:.3f} mm, L4 over L3 GND: {r['island']}, "
+                       f"farthest via {r['via_dist']} mm from {r['hub']}")
     if st['zone_fill_mm2']:
         out.append('zone fill area (mm2): ' + ', '.join(f'{k}: {v}' for k, v in st['zone_fill_mm2'].items()))
     out.append('PROBLEMS: ' + ('none' if not st['problems'] else ''))

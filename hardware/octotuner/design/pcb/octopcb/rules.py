@@ -2,9 +2,9 @@
 
 Sources (binding): docs/research/05_jlcpcb_dfm.md section 3.1 (stack-up, constraints, mask/paste, zones),
 3.2 (net classes), 3.3 (custom rules: the text of <board>.kicad_dru, changed only by DRU_PATCHES and
-DRU_ADDITIONS below, each of which is a ruling of docs/ARCHITECTURE.md section 10), 3.5 (via sizes);
+DRU_ADDITIONS below, each of which is a ruling of docs/ARCHITECTURE.md sections 10 and 11), 3.5 (via sizes);
 docs/ARCHITECTURE.md M2 (RF50 = 0.35 mm), S10 (patterns of the RF sheet), 7.1 (layout vias 0.45/0.20,
-power vias 0.60/0.30), L1-L4 (rule file).
+power vias 0.60/0.30), L1-L4 and B1 (rule file), B3 (the hub-to-hub twist, checked by stats).
 
 Nothing here is tunable by a block author: change the spec first.
 """
@@ -115,23 +115,44 @@ POWER_NECK_MIN_W = 0.20         # rule "Power track width": the floor, = the wid
 POWER_NECK_MAX_LEN = 3.0        # ruling L2: at most this much Power copper below POWER_MIN_W per pin (stats)
 POUR_GAP = 0.40                 # ruling L3: copper pours to RF75 / RF50 / USB90 tracks
 ALLOWED_WIDTHS = {'RF75': {0.14}, 'RF50': {0.35}, 'USB90': {0.28, 0.20}}
-# Ruling L3, pin escapes: the track-to-track rules of RF75 / USB90 are waived between an RF75 / USB90
-# track that touches the courtyard of an IC it starts or ends on and a track of another net that lies
-# ENTIRELY inside that courtyard (the escape of a neighbouring pin).  The toolkit marks the courtyards
-# of the ICs with a pad of these classes with rule areas ESCAPE_<ref> (pcb.Board.add_escape_areas) and
-# splits every F.Cu segment where it crosses a courtyard shrunk by half its width + ESCAPE_MARGIN
-# (ctx.Block._seg): the piece inside qualifies, the piece outside is checked in full.
+# Rulings L3 / B1, pin escapes: the track-to-track rules of RF75 / USB90 are waived between an RF75 /
+# USB90 track that touches the pin-escape zone of an IC and a track or via of another net that lies
+# ENTIRELY inside such a zone.  The zone ESCAPE_<ref> of an IC with a pad of these classes is its
+# courtyard grown by ESCAPE_GROW (ruling B1); the toolkit writes it as a rule area
+# (pcb.Board.add_escape_areas) and splits every F.Cu segment where it crosses the zone shrunk by half
+# its width + ESCAPE_MARGIN (ctx.Block._seg): the piece inside qualifies, the piece outside is checked
+# in full.  Outside the zones vias of other nets count like tracks (GND exempt, ruling B1).  The waiver
+# is bounded by "build stats": per IC and per other net, at most ESCAPE_MAX_WAIVED mm of that net's
+# copper inside the zone may lie closer to an RF75 / USB90 track than the rule.
 ESCAPE_CLASSES = ('RF75', 'RF50', 'USB90')
 ESCAPE_PREFIX = 'ESCAPE_'
-ESCAPE_MARGIN = 0.015           # mm: > KiCad's 0.005 mm polygon error + the 0.002 mm courtyard approximation
+ESCAPE_GROW = 1.0               # mm: ruling B1, the zone is the courtyard grown by this much (round corners)
+ESCAPE_MAX_WAIVED = 1.5         # mm per IC and other net (ruling B1; "build stats" fails above it)
+ESCAPE_MARGIN = 0.015           # mm: > KiCad's 0.005 mm polygon error + the 0.002 mm zone approximation
 _WAIVE = "A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*')"
-_WAIVE_NOTE = ('\t# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A\n'
-               '\t# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)\n')
+_WAIVE_NOTE = ('\t# ARCHITECTURE L3 / B1: waived for a pin escape: B lies entirely inside the pin-escape zone of an\n'
+               '\t# IC (rule areas ESCAPE_<ref> = IC courtyard grown by 1.0 mm, written by the toolkit) and A\n'
+               '\t# touches one; the waived length is bounded by "build stats" (1.5 mm per IC and net)\n')
+_VIA_NOTE = ('\t# ARCHITECTURE B1: vias of other nets count like tracks (GND exempt: fences, shunt vias)\n')
+
+# Ruling B3, hub-to-hub twist: the only controlled-impedance nets that may change layer.  Per link
+# (P net, N net) -> the leaf hub whose upstream pins (31 = P, 30 = N) the link ends on.  Per line:
+# 0 or exactly TWIST_VIAS vias (the same on P and N), at most TWIST_L4_MAX mm of track on L4 and none on
+# L2 / L3, every L4 piece over L3 GND (grown by TWIST_ISLAND_MARGIN), every via within TWIST_HUB_DIST of
+# the leaf hub's pad of the same net.  "build stats" checks and reports it (stats.hub_twists).
+TWIST_LINKS = {('/USB/HUBA_P', '/USB/HUBA_N'): 'U302', ('/USB/HUBB_P', '/USB/HUBB_N'): 'U303'}
+TWIST_VIAS = 2
+TWIST_L4_MAX = 4.0
+TWIST_HUB_DIST = 10.0
+TWIST_ISLAND_MARGIN = 0.20      # mm around each L4 piece that L3 GND must cover (about the L3-L4 prepreg, 0.21 mm)
 
 # Extra distance a ROUTER track keeps from a track of these classes (track-to-track custom rules).
 TRACK_TO_TRACK = {'RF75': RF75_OTHER_GAP, 'USB90': USB_OTHER_GAP}
-# No-via corridor around controlled-impedance tracks (keeps anti-pads out of their L2 reference).
+# No-via corridor around controlled-impedance tracks (keeps anti-pads out of their L2 reference): the
+# distance for a GND via (fences, shunt vias; exempt from the track-to-track rules, ruling B1).  A via
+# of another net keeps the track-to-track distance of the rule file as well (VIA_TO_TRACK, ruling B1).
 NO_VIA_MARGIN = {'RF75': 0.40, 'RF50': 0.40, 'USB90': 0.30}
+VIA_TO_TRACK = {'RF75': RF75_OTHER_GAP, 'USB90': USB_OTHER_GAP}
 
 # Patterns for nets that are not on the RF sheet.  KiCad 9.0.9 matches a pattern against the
 # WHOLE net name ("*" = any run of characters); a net that matches patterns of two classes gets a
@@ -179,7 +200,7 @@ def expected_class(name, patterns=None):
 
 # ------------------------------------------------------------------ rule file (spec 05 section 3.3)
 # Deviations from the verbatim text of spec 05 section 3.3.  Each one is a ruling of
-# docs/ARCHITECTURE.md section 10 and is reported by the build ("python3 -m octopcb.build dru")
+# docs/ARCHITECTURE.md section 10 or 11 and is reported by the build ("python3 -m octopcb.build dru")
 # and listed in design/pcb/README.md.  Keep both lists as short as possible.
 #
 # DRU_PATCHES: (text in the spec, replacement, reason) - each must match the spec text exactly once.
@@ -203,22 +224,33 @@ DRU_PATCHES = [
      'rule can limit, so "stats" measures it (more than 3 mm below 0.30 mm at one pad fails the build).'),
 ] + [
     (f'\t(condition "{cond}")\n',
-     _WAIVE_NOTE + f'\t(condition "{cond} && !({pre}{_WAIVE})")\n',
-     f'Ruling L3 ("{rule}").  The clearance of an RF75 / USB90 track to the tracks of other nets is waived only '
-     'inside the courtyard of the IC it starts or ends on.  KiCad 9.0.9 cannot test "inside a courtyard" for a '
-     'part of a track: intersectsCourtyard() is true for a whole segment that merely touches one (on both tracks '
-     'it hid every violation up to 0.3 mm outside the courtyard in the test), so the toolkit draws each such '
-     'courtyard as a rule area and splits tracks at its edge; the rule waives the pair only if the other net\'s '
-     'track lies entirely inside (enclosedByArea) and the RF75 / USB90 track touches one (intersectsArea).')
-    for rule, pre, cond in (
+     _WAIVE_NOTE + (_VIA_NOTE if new != cond else '') + f'\t(condition "{new} && !({pre}{_WAIVE})")\n',
+     f'Rulings L3 and B1 ("{rule}").  The clearance of an RF75 / USB90 track to the copper of other nets is '
+     'waived only inside the pin-escape zone of an IC: its courtyard grown by 1.0 mm (B1).  KiCad 9.0.9 cannot '
+     'test "inside a courtyard" for a part of a track: intersectsCourtyard() is true for a whole segment that '
+     'merely touches one (on both tracks it hid every violation up to 0.3 mm outside the courtyard in the test), '
+     'so the toolkit draws each zone as a rule area and splits tracks at its edge; the rule waives the pair only '
+     'if the other net\'s track or via lies entirely inside (enclosedByArea) and the RF75 / USB90 track touches '
+     'one (intersectsArea).  The waived length is bounded by "build stats" (B1: 1.5 mm per IC and net).'
+     + (' Ruling B1: vias of other nets count like tracks (B.Type == \'via\'), so a via at the zone edge is no '
+        'way around the rule; GND stays exempt (fences, shunt vias).' if new != cond else
+        ' Unchanged by B1 apart from the zone size: this rule concerns GND only, and GND vias are exempt.'))
+    for rule, pre, cond, new in (
         ('RF75 to other nets', '',
-         "A.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'RF75' && B.NetName != 'GND'"),
+         "A.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'RF75' && B.NetName != 'GND'",
+         "A.NetClass == 'RF75' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && B.NetClass != 'RF75' "
+         "&& B.NetName != 'GND'"),
         ('RF75 to coplanar ground', "B.Type == 'track' && ",
+         "A.NetClass == 'RF75' && A.Type == 'track' && B.NetName == 'GND' && (B.Type == 'zone' || B.Type == 'track')",
          "A.NetClass == 'RF75' && A.Type == 'track' && B.NetName == 'GND' && (B.Type == 'zone' || B.Type == 'track')"),
         ('RF75 to RF75', '',
-         "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && A.NetName != B.NetName"),
+         "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && A.NetName != B.NetName",
+         "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') "
+         "&& A.NetName != B.NetName"),
         ('USB90 to other nets', '',
-         "A.NetClass == 'USB90' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'USB90' && B.NetName != 'GND'"),
+         "A.NetClass == 'USB90' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'USB90' && B.NetName != 'GND'",
+         "A.NetClass == 'USB90' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && B.NetClass != 'USB90' "
+         "&& B.NetName != 'GND'"),
     )
 ]
 

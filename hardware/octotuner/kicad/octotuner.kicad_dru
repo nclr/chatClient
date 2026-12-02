@@ -113,23 +113,28 @@
 	(constraint disallow track))
 
 (rule "RF75 to other nets"
-	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
-	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
-	(condition "A.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'RF75' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
+	# ARCHITECTURE L3 / B1: waived for a pin escape: B lies entirely inside the pin-escape zone of an
+	# IC (rule areas ESCAPE_<ref> = IC courtyard grown by 1.0 mm, written by the toolkit) and A
+	# touches one; the waived length is bounded by "build stats" (1.5 mm per IC and net)
+	# ARCHITECTURE B1: vias of other nets count like tracks (GND exempt: fences, shunt vias)
+	(condition "A.NetClass == 'RF75' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && B.NetClass != 'RF75' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	# >= 4 w to foreign signals
 	(constraint clearance (min 0.60mm)))
 
 (rule "RF75 to coplanar ground"
-	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
-	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
+	# ARCHITECTURE L3 / B1: waived for a pin escape: B lies entirely inside the pin-escape zone of an
+	# IC (rule areas ESCAPE_<ref> = IC courtyard grown by 1.0 mm, written by the toolkit) and A
+	# touches one; the waived length is bounded by "build stats" (1.5 mm per IC and net)
 	(condition "A.NetClass == 'RF75' && A.Type == 'track' && B.NetName == 'GND' && (B.Type == 'zone' || B.Type == 'track') && !(B.Type == 'track' && A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	# GCPW gap of the 75 ohm geometry
 	(constraint clearance (min 0.40mm)))
 
 (rule "RF75 to RF75"
-	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
-	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
-	(condition "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && B.Type == 'track' && A.NetName != B.NetName && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
+	# ARCHITECTURE L3 / B1: waived for a pin escape: B lies entirely inside the pin-escape zone of an
+	# IC (rule areas ESCAPE_<ref> = IC courtyard grown by 1.0 mm, written by the toolkit) and A
+	# touches one; the waived length is bounded by "build stats" (1.5 mm per IC and net)
+	# ARCHITECTURE B1: vias of other nets count like tracks (GND exempt: fences, shunt vias)
+	(condition "A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && A.NetName != B.NetName && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	# room for a stitched ground guard between branches
 	(constraint clearance (min 1.50mm)))
 
@@ -145,9 +150,11 @@
 	(constraint skew (max 0.25mm) (within_diff_pairs)))
 
 (rule "USB90 to other nets"
-	# ARCHITECTURE L3: waived for a pin escape: B lies entirely inside the courtyard of an IC that A
-	# touches (rule areas ESCAPE_<ref> = IC courtyards, written by the toolkit)
-	(condition "A.NetClass == 'USB90' && A.Type == 'track' && B.Type == 'track' && B.NetClass != 'USB90' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
+	# ARCHITECTURE L3 / B1: waived for a pin escape: B lies entirely inside the pin-escape zone of an
+	# IC (rule areas ESCAPE_<ref> = IC courtyard grown by 1.0 mm, written by the toolkit) and A
+	# touches one; the waived length is bounded by "build stats" (1.5 mm per IC and net)
+	# ARCHITECTURE B1: vias of other nets count like tracks (GND exempt: fences, shunt vias)
+	(condition "A.NetClass == 'USB90' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && B.NetClass != 'USB90' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*'))")
 	(constraint clearance (min 0.50mm)))
 
 (rule "USB90 via count"

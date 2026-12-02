@@ -1,6 +1,7 @@
 """PROOF block (not the real layout): the RTL2832U of a tuner cell with its decoupling, beads,
 1.2 V switcher inductor and straps.  Written for cell 1 names; instantiated twice by
-demo/layout.py (cell 1 as drawn, cell 5 rotated 180 degrees).
+demo/layout.py (cell 1 as drawn, cell 8 rotated 180 degrees: since ruling B4 the bottom-row cell
+below cell 1 is T8, x 40-80).
 
 Frame: the 40 x 33 mm cell frame of ARCHITECTURE 7.2 (y = 0 is the USB edge).
 """
@@ -74,9 +75,10 @@ def parts():
 
 
 def instances():
-    """Cell 1 as drawn and cell 5 rotated 180 degrees, at their real board positions
-    (ARCHITECTURE 7.2), with the reference and net maps of the cells."""
-    return floorplan.cell_instances((1, 5), prefix='rtl_demo_T')
+    """Cell 1 as drawn and cell 8 rotated 180 degrees, at their real board positions
+    (ARCHITECTURE 7.2 / ruling B4: T8 is the bottom-row cell at x 40-80, inside the demo window), with
+    the reference and net maps of the cells."""
+    return floorplan.cell_instances((1, 8), prefix='rtl_demo_T')
 
 
 def build(blk, route=True, ring=True):

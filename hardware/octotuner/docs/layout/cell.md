@@ -2,222 +2,268 @@
 
 Zone (ARCHITECTURE 7.1 / 7.2): one 40 x 33 mm cell, laid out once for cell 1 in the cell-local frame
 (x 0..40, y 0..33 down, y = 0 the USB edge, y = 33 the spine edge) and replicated by the toolkit to
-the eight positions (top row as drawn, bottom row rotated 180 degrees, ruling S9). Rulings applied:
-S9, T9, L2, L3, L6, L7, M2.
+the eight positions (top row as drawn; bottom row rotated 180 degrees, ruling S9, at the positions of
+ruling B4: T5 at x 160-200 ... T8 at x 40-80). Rulings applied: S9, T9, L2, L3, L6, L7, M2 and, in this
+round, B1, B4 and B8 (section 2).
 
 | file | what |
 |---|---|
-| `design/pcb/blocks/cell.py` | the block: NAME / REGION / PORTS, placement call, silk reference positions, EP vias, T9 ring, keep-outs, guard and fence vias, router call |
-| `design/pcb/blocks/cell_geo.py` | placement table (two anchors: RTL2832U centre (19.20, 9.00), R860 centre (16.75, 23.00), RF line x = 20.00), RF input chain, USB pair |
-| `design/pcb/blocks/cell_route.py` | every other hand-drawn net: R860 and RTL2832U escapes, crystal / clock, tracking filter, IF pair, 1.2 V switcher, LDO, supply trunks, the L4 hops |
-| `design/pcb/standalone/cell/replicate.py`, `pair_layout.py`, `eight_layout.py` | replication proof: cells 1 + 5, and all eight cells, at their real board positions with the floorplan planes |
-| `design/pcb/standalone/cell/` | generated boards, DRC / stats reports, `render/` images (not for commit, ruling L7) |
+| `design/pcb/blocks/cell.py` | the block: NAME / REGION / PORTS, placement call, silk reference positions, EP vias, T9 ring, keep-outs, crystal guard and RF fence, router call |
+| `design/pcb/blocks/cell_geo.py` | placement table (anchors: RTL2832U centre (19.20, 9.00), R860 centre (16.75, 23.00), RF line x = 20.00), RF input chain, USB pair (hand-drawn since this round) |
+| `design/pcb/blocks/cell_route.py` | every other hand-drawn net: `draw_rtl_top` (RTL2832U pins 42..48, new), R860 and RTL2832U escapes, crystal / clock, tracking filter, IF pair, 1.2 V switcher, LDO, supply trunks, L4 hops |
+| `design/pcb/standalone/cell/replicate.py`, `pair_layout.py`, `eight_layout.py` | replication proof: cells 1 + 5 and all eight cells at their real board positions with the floorplan planes; prints every port against `floorplan.cell_port` and a tally |
+| `design/pcb/standalone/cell/cell_check.py` | measurement script (new): crystal guard count, nearest via of another net / of GND beside every RF75 / USB90 track, crystal-to-pin gaps, switcher distances, critical-net lengths, per cell instance |
+| `design/pcb/standalone/cell/` | generated boards, logs (`cell_build.log`, `pair/pair_build.log`, `eight/eight_build.log`, `eight/eight_check.txt`), DRC / stats reports, `render/` images (not for commit, ruling L7) |
 
-Reproduce (from `design/pcb`):
+Reproduce (from `design/pcb`; times measured in this round):
 
 ```
-python3 -m octopcb.build standalone cell                                       # about 65 s (router 30 s)
-python3 -m octopcb.build --board standalone/cell/pair/pair.kicad_pcb --layout standalone/cell/pair_layout.py layout fill drc stats render
-python3 -m octopcb.build --board standalone/cell/eight/eight.kicad_pcb --layout standalone/cell/eight_layout.py layout fill drc stats   # about 5 min
+python3 -m octopcb.build standalone cell                                       # 47 s (layout 32 s, router 31 s)
+python3 -m octopcb.build --board standalone/cell/pair/pair.kicad_pcb --layout standalone/cell/pair_layout.py layout fill drc stats render     # about 1.5 min
+python3 -m octopcb.build --board standalone/cell/eight/eight.kicad_pcb --layout standalone/cell/eight_layout.py layout fill drc stats render   # about 4.5 min
+python3 standalone/cell/cell_check.py standalone/cell/cell.kicad_pcb standalone/cell/eight/eight.kicad_pcb
 ```
 
-Nothing was committed; the schematic, the netlist, the toolkit core and `kicad/octotuner.kicad_pcb` were
-not touched.
+Nothing was committed; the schematic, the netlist, the toolkit core (`octopcb/`) and
+`kicad/octotuner.kicad_pcb` were not touched. Only my own files changed (table above, plus this report).
 
-## 1. Result
+## 1. Result (last runs, all three boards built from the same block source)
 
-| check | result (last run, all three boards built from the same block source) |
-|---|---|
-| DRC single cell | **0 errors**, 5 warnings (4 `track_dangling`: the open port ends RF_T1, USB_T1_N/P, PWR_EN_1; 1 `silk_over_copper`: the U1102 library pin-1 silk polygon at local (15.59, 6.80)), **1 unconnected item: +1V2_USB_T1, U1102 pin 42 (see 6.1)**, 0 parity differences |
-| DRC pair (cells 1 + 5) | 0 errors, 10 warnings (8 `track_dangling` port ends, 2 `silk_over_copper` U1102 / U1502), unconnected: +1V2_USB_T1, +1V2_USB_T5 (pin 42) and VMID (top / bottom plane pieces, allowed), 0 parity |
-| DRC eight cells | 0 errors, 40 warnings (32 `track_dangling` port ends, 8 `silk_over_copper` U1x02 pin-1 polygon), unconnected: 8 x +1V2_USB_Tk (pin 42) and VMID (allowed), 0 parity |
-| build verdict | the build prints `RESULT: FAIL` / `BUILD FAILED` on all three only because of the +1V2_USB pin-42 item (not on the allow list on purpose) |
-| region check / net check | PASS / PASS on all three boards |
-| ports | all 32 decreed ports of the eight instances land exactly on `floorplan.cell_port` (net, x, y, direction): 32 x OK, 0 MISMATCH (table in 3) |
-| `stats` (single cell) | PROBLEMS none; 86 footprints, 501 track segments, 172 vias (144 x 0.45 / 0.20, 28 x 0.60 / 0.30); RF75 4.298 mm and USB90 12.133 mm, all on F.Cu, widths 0.14 / 0.28 + 0.20 neck only, no via on any controlled net; Power necks: 29 pads, longest 2.6 mm (C1136.1, limit 3.0); net-tied copper none; 1 waived pin-escape pair (6.4) |
-| router | 51 nets offered, 48 complete; 253.766 mm, 73 vias, about 30 s; identical result in every instance of the pair and eight builds; the 3 "partial" are +1V2_USB_T1 (pin 42, open), +3V3_RTL_T1 (pin 26 stub, joined by hand to pin 25: connected) and GND (Y1101.2, joined by the L1 pour: connected) |
-| L1 GND pour to controlled copper (measured on the fill) | RF_T1, TUN_RFIN_T1, USB_T1_N/P tracks 0.400 mm; RF_A / RF_B node copper 0.401 mm |
-| T9 ring | 6 segments, 2 gaps exactly as decreed, 51 stitching vias (pitch 2.5 mm, 0 skipped), 0.4 mm mask opening on the outer half (L6) |
+| check | single cell | pair (cells 1 + 5) | eight cells |
+|---|---|---|---|
+| DRC errors | **0** | **0** | **0** |
+| unconnected items | **0** | 1 (VMID, on the allow list) | 1 (VMID, on the allow list) |
+| schematic parity differences | **0** | **0** | **0** |
+| warnings | 9: 4 `silk_overlap` (0402 row, 2.3), 4 `track_dangling` (open port ends), 1 `silk_over_copper` (U1102 library pin-1 polygon) | 18 (8 / 8 / 2, same causes) | 72 (32 / 32 / 8, same causes) |
+| region check / net check | PASS / PASS | PASS / PASS | PASS / PASS |
+| `stats` PROBLEMS | **none** | **none** | **none** |
+| build verdict | `BUILD OK` | `BUILD OK` | `BUILD OK` |
+| ports vs `floorplan.cell_port` | 4 / 4 OK | 8 OK, 0 MISMATCH | **32 OK, 0 MISMATCH** (table in 4) |
+| router | 50 nets routed, 1 "partial" (see below), 254.231 mm, 74 vias, 31.5 s | identical in both instances | identical in all eight (254.231 mm, 74 vias, 24.7-31.5 s each) |
 
-## 2. Placement rationale
+Single-cell `stats`: 86 footprints, 501 track segments, 180 vias (152 x 0.45 / 0.20, 28 x 0.60 / 0.30);
+RF75 4.298 mm and USB90 11.554 mm, all on F.Cu, widths 0.14 / 0.28 and the 0.20 neck only, no via on any
+controlled net; Power necks on 28 pads, longest 2.90 mm (U1102.44, limit 3.0); no net-tied copper;
+two waived pin escapes (2.4). L3 under the cell: one VMID piece of 1298.65 mm2 (cell 1320 mm2 minus via
+anti-pads; no L3 track, checked in `render/cell_L3_In2.Cu.png`).
 
-All positions in `cell_geo.py` derive from the two IC anchors and the RF line x = 20.00; passives are on the
-0.05 mm grid, with 1.0 mm between QFN bodies and the nearest part body (spec 05 4.6). Positions below are
-cell-local mm.
+The router's one "partial" (`+3V3_RTL_T1: U1102.26: escape stub blocked`) is cosmetic: pin 26 is joined
+to pin 25 by a hand-drawn neck at the outer land ends (`cell_route.py`), and DRC reports 0 unconnected.
+
+## 2. What changed in this round
+
+### 2.1 Ruling B1: U1102 pin 42 (+1V2_USB) connected, C1140 at the pin
+
+Geometry at the RTL2832U top edge (cell-local mm; lands end at y 5.65; pins at 0.40 mm pitch:
+48 at x 17.00 ... 42 at 19.40, 41 / 40 = USB N / P at 19.80 / 20.20; ESCAPE_U1102 = courtyard + 1.0 mm,
+top edge at y 4.405):
+
+- **USB pair** (`cell_geo.draw_usb`, now hand-drawn): the lines leave pads 41 / 40 as the spec 05 2.3
+  neck-down, **0.20 mm wide with a 0.15 mm gap** (centres x 19.825 / 20.175, inside the 0.20 mm lands),
+  stay necked up to y 4.05, jog 0.065 mm at 45 degrees to the 0.28 / 0.20 mm pair at x 19.76 / 20.24 and
+  run straight to the port. Neck length 1.69 mm beyond the land end (spec allows 2 mm); both lines
+  5.777 mm, skew 0.000, no via. (Before: `blk.diffpair`'s 0.20 mm neck at the land centres, i.e. a
+  0.20 / 0.20 neck, which spec 05 2.3 lists as "do not use", 0.45 mm long.)
+- **Pin 42**: one 0.20 mm track straight up from the pad centre at x 19.40 to y 4.65, ending inside the
+  bottom-right corner of **C1140 pad 1**, 0.225 mm from the USB_N neck. All of it lies inside
+  ESCAPE_U1102, so only the class clearance applies; `stats` counts it: **U1102 / +1V2_USB_T1 1.400 mm,
+  min gap 0.225 mm (limit 1.5 mm): pass**. It starts at the pad centre on purpose: otherwise the router
+  adds its own escape stub on the pin and the waived length doubles (measured 1.90 mm, a PROBLEM).
+- **C1140** (100 nF) moved from (11.70, 2.95) to **(19.15, 4.00)**, vertical, pad 1 down, its pad 1
+  reaching into the escape zone: track pin 42 -> C1140 = 1.40 mm (land end to pad edge 0.89 mm). It is
+  fed through a +1V2_USB via left of pad 1 at (18.55, 4.05) (0.30 mm stub); L4 to C1139 / FB1106 (router).
+  Its GND pad goes through a GND via at (18.85, 2.55) into C1128's GND pad and the ring.
+- **Pins 43, 44, 46, 47** fan up-left on parallel 45 degree lines (x - y = 13.70, 13.13, 12.55, 11.90,
+  >= 0.40 mm centre to centre, 0.20 mm gaps) into a new row of 0402s at y 2.30 and **0.95 mm pitch**
+  (courtyards 0.92 mm): C1128 (pin 43) 18.00, C1135 (44) 17.05, C1141 (46 VCMI) 16.10, C1136 (47) 15.15,
+  C1127 (+3V3_ADC 1 uF) 14.20. The row's GND pads sit on a 0.5 mm GND bus that overlaps the inner edge
+  of the T9 ring. **Pin 48** (R12K) leaves the land end to the left at y 5.70 and climbs 45 degrees into
+  R1117, now vertical at (14.75, 4.70).
+- Every boxed-in supply capacitor is fed through a via on its own pin route, the rail continuing on L4
+  to its bead / bulk capacitor (router): +3V3_ADC at (17.95, 3.40) on pin 43's route, +1V2_ADC at
+  (17.05, 3.40) on pin 44's and (15.30, 3.40) on pin 47's. So each 100 nF sits between its pin and the
+  via that brings the supply.
+- Pin-to-capacitor track lengths, pad centre to pad centre (old layout in brackets): pin 42 1.40 (open),
+  43 3.70 (2.62), 44 3.91 (2.89), 46 3.97, 47 4.20, 48 -> R1117 2.80. The fan is about 1 mm longer than
+  before: one more slot had to fit between the pair and the left end of the row. The Power necks stay
+  within ruling L2: U1102.44 2.90 mm, .43 1.99, .47 0.58, .42 0.92 (limit 3.0 mm per pin).
+
+### 2.2 Ruling B8: crystal guard
+
+Seven GND vias placed by hand relative to the crystal pads (`cell.py` `guards()`), every one within
+1.3 mm of the crystal body outline (the 3.2 x 2.5 mm F.Fab rectangle):
+
+| where | vias (cell-local) | distance to the outline |
+|---|---|---|
+| below the pad row, on a 0.30 mm GND track joined straight to the crystal's GND pad 2 (lid) | (17.60, 18.60), (18.35, 18.60), (19.35, 18.60) | 0.90, 0.90, 0.90 mm |
+| left, between the crystal and C1114 | (15.60, 16.05) between the Y_P4 and XTAL_Y links; (15.60, 17.78), which also takes C1114's GND pad | 0.55, 0.56 mm |
+| above (hand-drawn GND vias of C1125 / C1131) | (15.75, 13.95), (20.40, 15.00) | 1.22, 0.96 mm |
+
+C1114 moved 0.20 mm left (allowed up to 1 mm by B8) to make room on the left; C1113 did not move.
+`cell_check.py` on the eight-cell board: **every cell has 9 GND vias within 3 mm of the outline, 7 of
+them within 1.5 mm** (the other two are router vias of C1121 / C1113 at 1.99 and 2.80 mm). Under the
+crystal: no L1 copper of any net (rule area), no L4 track (rule area), solid L2 GND.
+
+### 2.3 Rule-file change of ruling B1: other-net vias beside RF75 / USB90 tracks
+
+Nothing fired: the baseline run of the unchanged block under the new rule file already had 0 errors, and
+every run since has 0 errors. Measured with `cell_check.py` on all eight cells (identical in every cell):
+
+| controlled net | nearest via of another net (rule outside the zones) | nearest GND via (guideline) |
+|---|---|---|
+| RF_Tk | 6.886 mm, +3V3_TUN (0.60) | 0.705 mm, RF fence (0.40) |
+| TUN_RFIN_Tk | 2.233 mm, +3V3_TUN (0.60) | 0.713 mm, RF fence (0.40) |
+| USB_Tk_N | 0.847 mm, the C1140 feed via (0.50) | 0.545 mm, C1140 GND via (0.30) |
+| USB_Tk_P | 1.300 mm (0.50) | 1.025 mm (0.30) |
+
+64 of 64 checks OK. The two `silk_overlap` warnings per pair of row neighbours are the library silk bars
+of adjacent 0402s at 0.95 mm pitch (0.11 mm apart, JLC asks 0.15): moving those bars to F.Fab removes them
+but turns into 6 `lib_footprint_mismatch` warnings, so the library footprints were left as they are.
+
+### 2.4 Ruling B4: bottom-row transform
+
+The block needed no change (`instances()` is `floorplan.cell_instances()`). `pair_layout.py` had the
+old outline (x 37-83, cell 5 under cell 1); it now spans x 37-203 because cell 5 sits at x 160-200.
+`replicate.py` prints each instance's origin, rotation and box and a port tally.
+
+Waived pin escapes (`stats`, single cell; the same in every instance): U1102 / +1V2_USB 1.400 mm at
+0.225 mm beside USB_Tk_N; U1101 / TUN_VCC23 0.449 mm at 0.350 mm beside TUN_RFIN (pins 23 / 24 are
+neighbours). Both within 1.5 mm.
+
+## 3. Placement rationale
+
+All positions in `cell_geo.py` derive from the two IC anchors and the RF line x = 20.00; passives are on
+the 0.05 mm grid, with 1.0 mm between QFN bodies and the nearest part body (spec 05 4.6). Cell-local mm.
 
 **RF input (spine edge).** RF_IN enters at (20.00, 33.0) and runs straight up x = 20.00: C1101 (31.05),
-BAV99 D1101 beside the line at (22.5, 30.05) with its common pad bridged to the RF_A node, C1102 (29.10),
-L1101 (27.25), then one 45 degree segment into R860 pin 24. Two GND vias sit at the BAV99 GND pads (pads 1 / 2,
-the shunt element). RF fence: GND vias 1.0 mm either side of the line, pitch 1.2 mm (8 + 7 placed).
-L4 under the RF input is a rule area without tracks or vias (GND pour only).
+BAV99 D1101 beside the line at (22.5, 30.05) with its common pad on the RF_A node, C1102 (29.10), L1101
+(27.25), then one 45 degree segment into R860 pin 24. The two internal nodes RF_A / RF_B are small net
+zones (ruling B6). Two GND vias at the BAV99 GND pads (the only shunt element). RF fence: GND vias 1.0 mm
+either side of the line, pitch 1.2 mm (8 + 7). L4 under the RF input: rule area without tracks.
 
 **R860 U1101** at (16.75, 23.00), rotation 180, left of the RF line: pins 19-24 (tracking filter, RF in)
-face the spine edge, pins 6-12 (I2C, crystal, clock out, IF) face the RTL2832U. The tracking-filter
-inductors L1103 / L1102 sit directly under pins 19-22 (TF1N 1.44, TF2N 1.54, TF1P 3.34, TF2P 3.44 mm).
-The VAGC / CP networks (C1119, R1110, R1109 at pin 14; C1111, R1102, C1112 at pin 15) are a column on the
-left at x 6.85-10.55; the IF_P series resistor R1106 (pin 13) and the VDD_PLL / supply caps C1108 / C1104
-(pins 17 / 18) at x 12.6; DET1 / DET2 / VCC caps C1109 / C1110 / C1105 right of pins 2-5; C1103 under pin 23.
+face the spine edge, pins 6-12 (I2C, crystal, clock out, IF) face the RTL2832U. Tracking-filter inductors
+L1103 / L1102 directly under pins 19-22 (1.44 / 1.54 / 3.34 / 3.44 mm). VAGC / CP networks in a column on
+the left; VDD_PLL / VCC caps at pins 17 / 18; DET1 / DET2 / VCC caps right of pins 2-5; C1103 under pin 23.
 
-**Crystal Y1101** (28.8 MHz, 3225) at (17.80, 16.40), above R860 pins 8 / 9: pad-edge gap from pins 8 / 9 to
-crystal pad 1 is 2.77 mm (within 3 mm), XTAL_O 1.33 mm, XTAL_I 6.46 mm (pin 8 has to go round pin 9's
-series resistor). Load caps C1114 / C1113 and series parts R1103 / R1120 sit at the pads. Nothing runs under
-the crystal body on L1 (rule area) and no track or via of any net runs under the crystal and its two links on
-L4 (rule area, GND pour kept). Guard: 4 GND vias within 3 mm of the crystal centre, L2 solid GND under it;
-the guard fence placed only 2 of 19 candidates (6.5).
+**Crystal Y1101** (28.8 MHz, 3225) at (17.80, 16.40), above R860 pins 8 / 9: pad-edge gap 2.77 mm to
+both pins (within 3 mm); load caps C1114 / C1113 and the series 0 R R1103 / R1120 at its pads; guard as
+in 2.2.
 
-**RTL2832U U1102** at (19.20, 9.00), rotation 0, USB edge: USB pads 40 / 41 on x = 20.0, so the pair goes
-straight to the USB port with no via. Pins 43-48 (+3V3_ADC, +1V2_ADC, VCMI, +1V2_ADC, R12K) get
-one part each in a row at y 2.95, fanned out with nested 45 degree tracks; the 28.8 MHz clock from R860 CLK_OUT (pin 10) runs on L1 through
-C1116 and R1105 into RTL XI (pin 11): TUN_CLK 6.22 mm + RTL_XI 5.71 mm, on the left side, away from the
-RF input and the IF pair. The IF pair leaves R860 pins 12 / 13 (IF_N / IF_P) through the 220 R series resistors R1107 / R1106, runs
-up the left side as a 0.5 mm pitch pair (IFN_F / IFP_F) to the coupling caps C1118 / C1117 and R1108 (DNP)
-at the RTL ADC pins 2 / 1, on the side away from the switcher.
+**RTL2832U U1102** at (19.20, 9.00), rotation 0, at the USB edge: pads 40 / 41 centred on x = 20.0, so the
+pair goes straight to the port; top row as in 2.1. Clock from R860 CLK_OUT (pin 10) on L1 through C1116
+and R1105 into XI (pin 11), on the left side away from the RF input and the IF pair. IF pair from R860
+pins 12 / 13 through R1107 / R1106 up the left side as a 0.5 mm pitch pair to C1118 / C1117 at the ADC
+pins 2 / 1.
 
-**1.2 V switcher** (RTL internal buck): L1104 (3 x 3 mm) at local (25.50, 14.00) bottom-right of the
-RTL2832U, C1129 output and C1123 input caps next to it, SW_LX 3.95 mm (pin 24 to L1104). L1104 is 8.07 mm
-from the crystal centre and 13.3 mm from R860 pin 24. FB (pin 23) is sensed at C1131 on pin 20's cap.
+**1.2 V switcher**: L1104 (3 x 3 mm) at (25.50, 14.00), bottom-right of the RTL2832U, C1129 and C1123
+next to it, SW_LX 3.95 mm. L1104 is 8.07 mm from the crystal centre and 13.28 mm from R860 pin 24.
 
-**LDO U1104** (TLV755) at (25.50, 3.60) at the USB edge right of the pair, EN cap C1146 (1 nF) beside PWR_EN
-at (23.6, 4.95), FB1107 (FB7) at (28.2, 4.6) with the two VMID power vias at (29.50, 4.65) / (29.50, 5.45)
-from its input to the L3 VMID plane; EP on the masked-street via pattern (`ep_vias`). The +3V3_T1 output
-feeds a 0.5 mm trunk at x 32.60 down to FB1101 (tuner rail) and FB1102 (RTL rail).
+**LDO U1104** (TLV755) at (25.50, 3.60) at the USB edge right of the pair: C1146 (1 nF, EN, ruling S14)
+at (23.60, 4.95) on the PWR_EN line, FB1107 at (28.2, 4.6) with two 0.60 / 0.30 VMID vias at
+(29.50, 4.65) / (29.50, 5.45) into the L3 VMID plane, C1143 / C1142 at the input, C1145 / C1144 at the
+output; +3V3_T1 trunk at x 32.60 to FB1101 / FB1102. LED D1102 at (35.5, 3.0). EEPROM U1103 and the TCXO
+options (DNP) in the free areas.
 
-**LED D1102** on GPIO4 at (35.5, 3.0), USB edge, silk reference beside it. **EEPROM U1103** (SOIC-8) and the
-TCXO / clock options (R1104, C1115, R1108, C1122: DNP) sit in the right / left free areas away from the
-RF and crystal.
+**Silkscreen**: silk references only on ICs, crystal, BAV99, LED and the 3 x 3 mm inductor, at explicit
+positions clear of pads; all 0402 / 0603 references on F.Fab.
 
-**Silkscreen**: silk references on ICs, crystal, BAV99, LED, the 3 x 3 mm inductor (U1101-U1104, Y1101,
-D1101, D1102, L1104) at explicit positions clear of pads; all 0402 / 0603 references on the fab layer.
-
-## 3. PORTS
+## 4. PORTS
 
 Published by `blocks/cell.py` (cell-local; the toolkit maps them per instance):
 
 | port | net (cell 1) | local x, y | layer | direction | geometry |
 |---|---|---|---|---|---|
-| RF_IN | RF_T1 | 20.00, 33.00 | F.Cu | S (+y) | RF75 0.14 mm track, ends at the cell edge; ring gap x 18.5-21.5 |
+| RF_IN | RF_T1 | 20.00, 33.00 | F.Cu | S (+y) | RF75 0.14 mm track ends at the cell edge; ring gap x 18.5-21.5 |
 | USB_N | USB_T1_N | 19.76, 0.00 | F.Cu | N (-y) | USB90 0.28 mm, gap 0.20, centred on x 20.00 |
 | USB_P | USB_T1_P | 20.24, 0.00 | F.Cu | N (-y) | as USB_N |
 | PWR_EN | PWR_EN_1 | 23.00, 0.00 | F.Cu | N (-y) | 0.20 mm track; ring gap x 18.5-24.0 (shared with the pair) |
-| VMID | VMID | 29.50, 4.65 | In2.Cu | plane | first of two 0.60 / 0.30 vias from FB1107 input to the L3 VMID plane (second at 29.50, 5.45) |
+| VMID | VMID | 29.50, 4.65 | In2.Cu | plane | first of two 0.60 / 0.30 vias from FB1107's input to the L3 VMID plane (second at 29.50, 5.45) |
 | GND | GND | everywhere | all | - | L2 plane, ring, stitching and EP vias |
 
-Board positions measured on the eight-cell board (all `OK` against `floorplan.cell_port`):
+Board positions printed by `replicate.py` on the eight-cell board (every decreed port compared with
+`floorplan.cell_port(k, name)`: net, x, y, direction; **32 OK, 0 MISMATCH**):
 
-| cell | RF_IN | USB_N | USB_P | PWR_EN | VMID via |
-|---|---|---|---|---|---|
-| 1 | (60.00, 46.00) S | (59.76, 13.00) N | (60.24, 13.00) N | (63.00, 13.00) N | (69.50, 17.65) |
-| 2 | (100.00, 46.00) S | (99.76, 13.00) N | (100.24, 13.00) N | (103.00, 13.00) N | (109.50, 17.65) |
-| 3 | (140.00, 46.00) S | (139.76, 13.00) N | (140.24, 13.00) N | (143.00, 13.00) N | (149.50, 17.65) |
-| 4 | (180.00, 46.00) S | (179.76, 13.00) N | (180.24, 13.00) N | (183.00, 13.00) N | (189.50, 17.65) |
-| 5 | (60.00, 59.00) N | (60.24, 92.00) S | (59.76, 92.00) S | (57.00, 92.00) S | (50.50, 87.35) |
-| 6 | (100.00, 59.00) N | (100.24, 92.00) S | (99.76, 92.00) S | (97.00, 92.00) S | (90.50, 87.35) |
-| 7 | (140.00, 59.00) N | (140.24, 92.00) S | (139.76, 92.00) S | (137.00, 92.00) S | (130.50, 87.35) |
-| 8 | (180.00, 59.00) N | (180.24, 92.00) S | (179.76, 92.00) S | (177.00, 92.00) S | (170.50, 87.35) |
+| cell | origin, rotation | RF_IN | USB_N | USB_P | PWR_EN | VMID via |
+|---|---|---|---|---|---|---|
+| 1 | (40, 13), 0 | (60.00, 46.00) S | (59.76, 13.00) N | (60.24, 13.00) N | (63.00, 13.00) N | (69.50, 17.65) |
+| 2 | (80, 13), 0 | (100.00, 46.00) S | (99.76, 13.00) N | (100.24, 13.00) N | (103.00, 13.00) N | (109.50, 17.65) |
+| 3 | (120, 13), 0 | (140.00, 46.00) S | (139.76, 13.00) N | (140.24, 13.00) N | (143.00, 13.00) N | (149.50, 17.65) |
+| 4 | (160, 13), 0 | (180.00, 46.00) S | (179.76, 13.00) N | (180.24, 13.00) N | (183.00, 13.00) N | (189.50, 17.65) |
+| 5 | (200, 92), 180 | (180.00, 59.00) N | (180.24, 92.00) S | (179.76, 92.00) S | (177.00, 92.00) S | (170.50, 87.35) |
+| 6 | (160, 92), 180 | (140.00, 59.00) N | (140.24, 92.00) S | (139.76, 92.00) S | (137.00, 92.00) S | (130.50, 87.35) |
+| 7 | (120, 92), 180 | (100.00, 59.00) N | (100.24, 92.00) S | (99.76, 92.00) S | (97.00, 92.00) S | (90.50, 87.35) |
+| 8 | (80, 92), 180 | (60.00, 59.00) N | (60.24, 92.00) S | (59.76, 92.00) S | (57.00, 92.00) S | (50.50, 87.35) |
 
-## 4. Critical nets (cell 1, measured on the board)
+These equal README 4.2 and the rf block's branch ends (180, 59) ... (60, 59) for RF_T5..RF_T8.
 
-Lengths are total copper of the net (pad centre to pad centre). Width: L1 controlled nets per M2.
+## 5. Critical nets (cell 1; `cell_check.py`, identical in all eight cells)
+
+Lengths are the summed track length of the net. Controlled nets per ruling M2.
 
 | net | layer | width (mm) | length (mm) | vias | note |
 |---|---|---|---|---|---|
 | RF_T1 | F.Cu | 0.14 | 1.470 | 0 | port to C1101 |
-| RF_A_T1 / RF_B_T1 | F.Cu | zone, 0.50 wide | 0.98 / 0.52 mm2 | 0 + 2 GND at BAV99 | C1101-BAV99-C1102 and C1102-L1101 nodes (6.3) |
+| RF_A_T1 / RF_B_T1 | F.Cu | node zones 0.50 wide | 0.98 / 0.52 mm2 | 0 (+2 GND at BAV99) | ruling B6 |
 | TUN_RFIN_T1 | F.Cu | 0.14 | 2.828 | 0 | L1101 to R860 pin 24, one 45 degree segment |
-| USB_T1_N / USB_T1_P | F.Cu | 0.28, 0.20 neck | 6.067 / 6.067 | 0 | skew 0.000, neck 0.867 mm each |
-| XTAL_O_T1 / XTAL_Y_T1 | F.Cu | 0.20 | 1.328 / 1.940 | 0 | pin 9 - R1103 - crystal pad 1 |
+| USB_T1_N / USB_T1_P | F.Cu | 0.28; 0.20 neck (gap 0.15) | 5.777 / 5.777 | 0 | skew 0.000; neck 1.69 mm beyond the land |
+| XTAL_Y_T1 / XTAL_O_T1 | F.Cu | 0.20 | 2.140 / 1.327 | 0 | pin 9 - R1103 - crystal pad 1 (+0.20 for C1114's move) |
 | XTAL_I_T1 / XTAL_YI_T1 | F.Cu | 0.20 | 6.459 / 1.920 | 0 | pin 8 - R1120 - crystal pad 3 |
 | TUN_CLK_T1 / RTL_XI_T1 | F.Cu | 0.20 | 6.219 / 5.710 | 0 | R860 CLK_OUT - C1116 - R1105 - RTL XI |
 | IF_N_T1 / IF_P_T1 | F.Cu | 0.20 | 2.285 / 1.926 | 0 | R860 pins 12 / 13 to R1107 / R1106 |
-| IFN_F_T1 / IFP_F_T1 | F.Cu | 0.20 | 16.265 / 18.615 | 0 | pair at 0.5 mm pitch to the ADC filter, 2.35 mm unmatched |
-| TF1N / TF2N / TF1P / TF2P | F.Cu | 0.20 | 1.438 / 1.541 / 3.337 / 3.441 | 0 | tracking filter |
+| IFN_F_T1 / IFP_F_T1 | F.Cu | 0.20 | 16.265 / 18.615 | 0 | 0.5 mm pitch pair, 2.35 mm unmatched (accepted, B8) |
 | SW_LX_T1 | F.Cu | 0.20 neck, 0.40 | 3.954 | 0 | pin 24 to L1104 |
-| +1V2_T1 | F.Cu + B.Cu | 0.20-0.60 | 63.888 | 8 | L1104 / C1129 output to pins 12, 20, 28, 34 and the beads |
-| +3V3_T1 | F.Cu + B.Cu | 0.30-0.50 | 53.036 | 2 | LDO out, trunk 25.07 mm |
-| +3V3_TUN_T1 | F.Cu + B.Cu | 0.20-0.40 | 80.563 | 4 | includes an 8.19 mm L4 link |
-| VMID (cell side) / VMID_C_T1 | F.Cu | 0.50 / 0.40-0.50 | 1.665 / 4.171 | 2 power vias | FB1107 to the plane / LDO input |
-| PWR_EN_1 | F.Cu | 0.20 | 6.132 | 0 | port to C1146 / U1104 EN |
-| +1V2_USB_T1 | F.Cu + B.Cu | 0.30 | 4.137 | 2 | FB1106 - C1139 - C1140 only; **pin 42 open** |
+| +1V2_USB_T1 | F.Cu + B.Cu | 0.20 (pin 42), 0.30 | 13.558 | 4 | pin 42 -> C1140 1.40 mm on L1; feed via, L4 to C1139 / FB1106 |
+| PWR_EN_1 | F.Cu | 0.20 | 6.13 | 0 | port to C1146 / U1104 EN |
 
-Slow nets that use L4 (L4 is GND pour plus slow signals and short links, 7.1): AGC_OD (20.3 mm, 2 vias),
-T_SCL (18.1, 2), T_SDA (11.9, 2), EE_SDA (31.0, 2), EE_SCL (28.6, 6), LED_K (18.1, 4), ENSWREG (11.8, 2),
-Y_P4 (8.1, 2, DNP option). L4 copper: Default 76.1 mm, Power 68.9 mm; 16 nets change layer.
+Slow nets on L4 (L4 is GND pour plus slow signals and short links, 7.1): AGC_OD, T_SCL, T_SDA, EE_SDA,
+EE_SCL, LED_K, ENSWREG, Y_P4 (DNP option); 16 nets change layer, all Default or Power.
 
-## 5. Left for the integrator
+## 6. Left for the integrator
 
-1. **+1V2_USB_Tk at U1x02 pin 42 needs a ruling first** (6.1); after it, the block change is mine to make.
-2. VMID: the L3 VMID plane under the cells (planes of the floorplan) must reach the two power vias at local
-   (29.50, 4.65) / (29.50, 5.45) of each cell and the top / bottom plane pieces must be joined (the
-   only allowed unconnected item in the pair / eight builds).
-3. USB pairs and PWR_EN: the usb block routes from strip A / B to the ports; the cell tracks end exactly on the
-   cell edge (the `track_dangling` warnings).
-4. RF_IN: the rf block's branches end at (20.00, 33.0) local; the cell's RF_T1 starts there (1.47 mm to C1101).
-5. The cell ring stops 0.5 mm inside the cell edge on all four sides; neighbouring cells' rings are therefore
-   1.0 mm apart; the integrator decides whether the USB strip / spine pours fill that band (they are GND).
+1. VMID: the L3 VMID plane under the cells (floorplan planes) must reach the two power vias of each
+   cell (table in 4) and the top / bottom plane pieces must be joined (the only allowed unconnected item
+   in the pair / eight builds).
+2. USB pairs and PWR_EN: the usb block routes from strip A / B to the ports; the cell tracks end exactly
+   on the cell edge (the `track_dangling` warnings).
+3. RF_IN: the rf block's branches end at the RF_IN ports; the cell's RF_Tk starts there (1.47 mm to C1k01).
+4. The cell ring stops 0.5 mm inside the cell edge on all four sides (accepted, B8); neighbouring rings
+   are 1.0 mm apart and the integrator decides whether the strip / spine pours fill that band.
 
-## 6. Deviations from ARCHITECTURE 7 and things a reviewer should look at
+## 7. Deviations from ARCHITECTURE sections 7 and 11, with reasons
 
-### 6.1 U1102 pin 42 (+1V2_USB) is not connected (deviation, needs a ruling)
+- **USB neck 1.69 mm** at 0.20 / 0.15 mm (spec 05 2.3 neck geometry, <= 2 mm allowed): needed so that the
+  pin-42 escape and C1140 keep 0.20 mm (Power clearance) from USB_N; the jog to 0.28 mm must lie >= 0.50 mm
+  from the pin-42 track, because that part of the line does not touch ESCAPE_U1102 and is checked in full.
+- **Fan routes 3.7-4.2 mm** pin to capacitor (pins 43-47), about 1 mm longer than before, and the boxed-in
+  capacitors C1128 / C1135 / C1136 / C1140 take their supply through a via on L4: the price of the extra
+  slot for C1140. Each 100 nF still sits between its pin and the via that feeds it.
+- **4 `silk_overlap` warnings per cell** (library silk bars of the 0402 row at 0.95 mm pitch, 0.11 mm
+  apart), see 2.3.
+- Accepted earlier and unchanged (B8): ring band 0.5-1.5 mm inside the cell edge; switcher FB sensed at
+  C1131 (pin 20's capacitor); IF pair 2.35 mm length difference; short L4 supply hops on power vias.
 
-Pin 42 sits 0.40 mm from USB pin 41 (USB_N) and 0.40 mm from pin 43 (+3V3_ADC). The RTL2832U courtyard
-(the ESCAPE_U1102 waiver area of L3) ends 0.295 mm beyond the pad ends, so any +1V2_USB **track** has to
-leave the courtyard within 0.3 mm of pin 41, and outside the courtyard the rule "USB90 to other nets" asks
-0.50 mm. A via (not covered by that rule) does not fit either: between the USB_N neck (needs >= 0.15 mm),
-pad / track of pin 43 (Power, >= 0.20 mm) and pad 44 there is no position for a 0.45 mm via that pin 42 can
-reach with a track entirely inside the courtyard. A +1V2_USB zone is held 0.40 mm off the USB track by the
-pour rule. I tried these geometries by calculation and the router reported the pin "boxed in";
-FB1106 / C1139 / C1140 are routed together and C1140 is the closest free slot (x 11.70 in the cap row).
-Options for the judge: (a) waive "USB90 to other nets" for the +1V2_USB_Tk track within about 1.5 mm of
-pin 42 (L3 wording already waives "tracks and pads" at pin escapes), then pin 42 runs straight up beside a
-longer 0.20 mm USB neck to a via at about (19.20, 4.70) and on L4 to C1140; pins 43 / 44 move one slot left
-into the free slot of GND pin 45 (not tried, needs the ruling first); (b) enlarge the ESCAPE area of the
-RTL2832U by about 1 mm on the USB side. Either way C1140 (100 nF) should then move next to pin 42.
+## 8. Toolkit behaviour met (worked around in my files, toolkit not edited)
 
-### 6.2 Other deviations / choices
+- The router adds an escape stub to every fine-pitch pad of a net it routes unless a track already
+  passes through the pad **centre** (`router._has_copper`). A hand escape that starts at the land end
+  therefore got a second, overlapping stub, and `stats` counted both (1.90 mm waived). Hand escapes now
+  start at the pad centre.
+- The B1 waiver needs the RF75 / USB90 track to touch an escape zone; a piece of the pair that lies
+  outside the zone (here the jog and the 0.28 mm line) is checked in full against a track that lies
+  inside the zone. Handled by geometry (neck end at y 4.05).
+- `blk.diffpair` cannot keep the neck longer than its 45 degree jog or use the 0.15 mm neck gap; the
+  cell's pair is drawn with `blk.track`.
 
-- **Ring inset**: T9 / L6 fix the band (1.0 mm, vias inner half, 0.4 mm mask outer half) but not its
-  position; I put it 0.5-1.5 mm inside the cell edge so the port tracks pass the gaps inside the cell and
-  the ring stays inside the region. Gaps exactly as decreed (x 18.5-24.0 at the USB edge, 18.5-21.5 at the
-  spine edge).
-- **FB sense point**: the switcher FB (pin 23) is sensed at C1131 (pin 20's cap), not at C1129 (output
-  cap): the output cap side has no free route to pin 23 on L1.
-- **IF pair** not length matched (IFP 2.35 mm longer); at the IF (a few MHz) this is irrelevant; it is
-  symmetric and tight as a 0.5 mm pitch pair but not coupled to a rule.
-- **Analog caps of R860 pins 13-18 and RTL pins 43-48** are 1-3 mm from the pins because of the 1.0 mm
-  QFN body gap rule (fan-out tracks are 0.20 mm necks, all within the 3 mm L2 limit).
-- **Supply on L4**: the task asked "+3V3 / 1.2 V on L1 or short L4 links"; +3V3_TUN uses an 8.2 mm L4 link and
-  +1V2 / +3V3_RTL / +3V3_ADC / +1V2_ADC have router L4 hops (8 / 9 / 2 / 3 vias). C1123 (switcher
-  input) is fed through an L4 hop. All are on the 0.6 / 0.3 power via.
+## 9. What a reviewer should look at
 
-### 6.3 Toolkit / rule limitations met (worked around in my files, not in the toolkit)
-
-- "RF75 to RF75" (1.5 mm, track to track) fires between the short nodes of a series RF chain of 0402 parts
-  (RF_A / RF_B are different RF75 nets 1 mm apart). The two nodes are drawn as small net zones
-  (priority 20, solid, 0.50 mm wide along x = 20, clearance 0.40) instead of tracks; the 0.14 mm RF75 width
-  is kept on the two real lines RF_T1 and TUN_RFIN.
-- The router places vias and tracks inside B.Cu rule areas (the crystal and RF input keep-outs) unless the
-  keep-out forbids vias; both L4 keep-outs are therefore `vias=False`; T_SCL and EE_SDA under the crystal
-  region are hand-routed around it. Keep-outs with the default `copper=True` blank the GND pour too; mine are
-  `copper=False` so L4 GND stays solid under the crystal and the RF input (checked in `render/cell_L4_B.Cu.png`).
-- The USB90 waiver of L3 covers only tracks entirely inside the courtyard; for 0.4 mm QFN pitch that leaves
-  0.3 mm, which is the cause of 6.1.
-
-### 6.4 Measured items for review
-
-- Waived pin-escape pair (ESCAPE_U1101): TUN_RFIN_T1 to TUN_VCC23_T1 0.349 mm inside the R860 courtyard
-  (rule "RF75 to other nets" 0.6 mm): pin 23 and pin 24 are adjacent pins.
-- `silk_over_copper` warning: library silk polygon (pin-1 marker) of the RTL2832U footprint at local
-  (15.59, 6.80); not a block item. The fab clips silk at openings.
-
-### 6.5 Crystal guard
-
-The decree asks for a guard of ground vias around the crystal. The fence (pads + 0.75 mm, pitch 1.0) placed
-only 2 of 19 candidates because the load caps, series resistors, R860 clock fan and clock route occupy the
-ring; with the stitching nearby there are 4 GND vias within 3 mm of the crystal centre, solid L2 GND under it
-and L4 GND (no tracks) under it. A reviewer may want more vias at the cost of moving C1114 / C1113.
-
-### 6.6 What I looked at
-
-Renders in `standalone/cell/render/`: L1-L4, top, routes and three zooms (R860 / crystal, RTL fan-out,
-switcher / LDO); `pair/render/pair_top.png` (cell 5 rotated, references upright). L4 GND pour is continuous
-under the crystal and the RF input; L2 is unbroken; the ring and its two gaps are where decreed.
+- `render/cell_zoom_rtltop_*.png`: pin 42 / C1140 beside the pair, the 0.95 mm row, the feed vias.
+- `render/cell_zoom_xtal_*.png`: the guard. **T_SDA (router) passes 0.15 mm from crystal pad 3** on its
+  way between the crystal and C1131 / R1120, as in the first round; the bus is idle while streaming (it
+  is used when tuning). Moving it means freeing a lane on L4 above the crystal keep-out (EE_SCL / T_SCL
+  use it); not done.
+- Neck length at U1102.44 is 2.90 mm (limit 3.0).
+- `pair/render/pair_top.png`, `eight/render/eight_top.png`: the rotated bottom row with upright text.
+- Renders of the single cell: `render/cell_{top,routes,L1_F.Cu,L2_In1.Cu,L3_In2.Cu,L4_B.Cu}.png` and the
+  zooms `cell_zoom_{rtltop,xtal,ldo,rfin}_*.png`. I looked at the RTL top, crystal, L3 and routes images
+  and at cell 5's RF end in the pair; L2 is unbroken, L3 is one VMID piece with via anti-pads only.

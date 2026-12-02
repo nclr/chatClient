@@ -35,8 +35,16 @@ Sources for every pin number used below (docs/footprints/usb.md sections 3 and 4
     YXC   docs/datasheets/X322524MOB4SI_C70590.pdf            "Top View Crystal Connection"
 
 D+ / D- polarity (no swap anywhere; "_P" = D+, "_N" = D-):
-    J301 A6+B6 (DP1, DP2) -> USB_CONN_P -> U304 I/O2 (3+4) -> L301 1..4 -> USB_UP_P -> U301.31 USBDP_UP
-    J301 A7+B7 (DN1, DN2) -> USB_CONN_N -> U304 I/O1 (1+6) -> L301 2..3 -> USB_UP_N -> U301.30 USBDM_UP
+    J301 A6+B6 (DP1, DP2) -> USB_CONN_P -> U304 I/O2 (3+4) -> L301 2..3 (winding B) -> USB_UP_P -> U301.31 USBDP_UP
+    J301 A7+B7 (DN1, DN2) -> USB_CONN_N -> U304 I/O1 (1+6) -> L301 1..4 (winding A) -> USB_UP_N -> U301.30 USBDM_UP
+
+L301 winding assignment, ruling B2 (ARCHITECTURE section 11, pin assignment only).  As first captured D+ was on
+winding A (1 -> 4) and D- on winding B (2 -> 3).  With L301 rotated 180 degrees between U304 and U301 in the USB root
+layout, that order forced a P/N twist (two vias per line) on each side of the choke (docs/layout/usb.md F2).  The
+windings are swapped: D+ enters pin 2 and leaves pin 3, D- enters pin 1 and leaves pin 4.  Both lines still enter
+on the pin 1/2 side and leave on the 3/4 side, so the part is still a common-mode choke (TDK: "no polarity"); no
+winding is connected in reverse.  The path J301 -> U304 -> L301 -> U301 is then planar on L1 for both lines
+(proof from the placed pad geometry: docs/footprints/usb.md section 4.2).  U304's channels are unchanged.
     U301.2/.1 (DP/DM DN1) -> HUBA_P/HUBA_N -> U302.31/.30;  U301.4/.3 (DN2) -> HUBB_P/HUBB_N -> U303.31/.30
     leaf port k: USBDP_DNk -> USB_Tn_P, USBDM_DNk -> USB_Tn_N  (cell: USB_DP = RTL2832U HSDP, USB_DM = HSDM)
 
@@ -295,8 +303,8 @@ def build(design):
                '5/VBUS': 'ESD_VCLAMP'})                             # S11: clamp rail, NOT VBUS_UP (module docstring)
     sh.two('C306', 'usb_c_100n', 'ESD_VCLAMP', 'GND', fields={'Place': 'at U304 pins 5/2'})
     l301 = sh.part('L301', 'usb_cmc_acm2012')
-    l301.pins({'1/A': 'USB_CONN_P', '4/A': 'USB_UP_P',              # winding 1-4: D+
-               '2/B': 'USB_CONN_N', '3/B': 'USB_UP_N'})             # winding 2-3: D-
+    l301.pins({'2/B': 'USB_CONN_P', '3/B': 'USB_UP_P',              # winding B 2-3: D+  (ruling B2)
+               '1/A': 'USB_CONN_N', '4/A': 'USB_UP_N'})             # winding A 1-4: D-  (ruling B2)
     sh.note('90 ohm pairs (net class USB90): USB_CONN_P/N, USB_UP_P/N,\n'
             'HUBA_P/N, HUBB_P/N, USB_T1..8_P/N.  _P = D+, _N = D-.\n'
             'No series parts, no test points, no stubs on any pair.\n'

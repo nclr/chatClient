@@ -29,14 +29,9 @@
  "board": "octotuner.kicad_pcb",
  "escape_areas": [],
  "layout_result": {
-  "blocks": []
+  "skeleton": true
  },
- "log": [
-  "layout: block module blocks/cell.py does not exist yet - skipped",
-  "layout: block module blocks/rf.py does not exist yet - skipped",
-  "layout: block module blocks/usb.py does not exist yet - skipped",
-  "layout: block module blocks/power.py does not exist yet - skipped"
- ],
+ "log": [],
  "net_check": [],
  "ports": [],
  "refs_on_board": null,

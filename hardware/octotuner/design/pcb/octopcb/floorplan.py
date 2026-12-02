@@ -15,7 +15,7 @@ ZONES = [
     dict(name='rf', title='RF front end', x=(0, 40), y=(0, 105), owner='rf', l3='GND'),
     dict(name='spine', title='RF spine', x=(40, 200), y=(46, 59), owner='rf', l3='GND'),
     dict(name='cells_top', title='Tuner cells T1..T4', x=(40, 200), y=(13, 46), owner='cell', l3='VMID'),
-    dict(name='cells_bottom', title='Tuner cells T5..T8', x=(40, 200), y=(59, 92), owner='cell', l3='VMID'),
+    dict(name='cells_bottom', title='Tuner cells T8..T5 (west to east, ruling B4)', x=(40, 200), y=(59, 92), owner='cell', l3='VMID'),
     dict(name='usb_a', title='USB strip A', x=(40, 200), y=(0, 13), owner='usb', l3='+3V3'),
     dict(name='usb_b', title='USB strip B', x=(40, 200), y=(92, 105), owner='usb', l3='+3V3'),
     dict(name='usb_root', title='USB root', x=(200, 240), y=(0, 34), owner='usb', l3='+3V3'),
@@ -75,13 +75,33 @@ def regions():
 # ---------------------------------------------------------------------- tuner cells
 def cell_transform(k):
     """(origin, rotation) of the cell-local frame of cell k (1..8) on the board.
-    Top row k = 1..4:    local (x, y) -> board (40 k + x, 13 + y)              rotation 0
-    Bottom row k = 5..8: local (x, y) -> board (40 (k-4) + 40 - x, 92 - y)    rotation 180 (ruling S9)"""
+    Top row k = 1..4:    local (x, y) -> board (40 k + x, 13 + y)            rotation 0
+    Bottom row k = 5..8: local (x, y) -> board (400 - 40 k - x, 92 - y)      rotation 180 (rulings S9, B4)
+    Ruling B4: the tuner numbers run clockwise round the board, T1-T4 west to east in the top row and
+    T5-T8 EAST to west in the bottom row (T5 at x 160-200, T8 at x 40-80), so that leaf B's port 1
+    leaves towards T5 without a crossing (ruling U5 unchanged)."""
     if 1 <= k <= 4:
         return (40.0 * k, 13.0), 0
     if 5 <= k <= 8:
-        return (40.0 * (k - 4) + 40.0, 92.0), 180
+        return (400.0 - 40.0 * k, 92.0), 180
     raise ValueError('cell number must be 1..8')
+
+
+def cell_box(k):
+    """Board rectangle (x0, y0, x1, y1) of cell k (the 40 x 33 mm cell region on the board)."""
+    origin, rot = cell_transform(k)
+    pts = geom.Transform(origin, rot).pts(CELL_REGION)
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def cell_at(x, y):
+    """Number of the cell whose region holds a board point, or None."""
+    for k in range(1, 9):
+        x0, y0, x1, y1 = cell_box(k)
+        if x0 <= x <= x1 and y0 <= y <= y1:
+            return k
+    return None
 
 
 def cell_block(board, k, name=None, region=None, ports=None):

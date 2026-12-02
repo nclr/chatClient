@@ -435,8 +435,10 @@ def check_usb(nl, rp):
         if r == 'L301':
             wind[nl.func(r, p)].add(p)
     rp.check(sorted(map(sorted, wind.values())) == [['1', '4'], ['2', '3']], 'L301 windings are 1-4 and 2-3', str(dict(wind)))
-    for sign, jpins, esd, lin, lout, hub_pin, fn in (('P', j_p, {'3', '4'}, '1', '4', '31', 'USBDP_UP'),
-                                                     ('N', j_n, {'1', '6'}, '2', '3', '30', 'USBDM_UP')):
+    # ruling B2 (ARCHITECTURE section 11): D+ on winding B (2 -> 3), D- on winding A (1 -> 4); both lines enter on
+    # the 1/2 side and leave on the 3/4 side (common-mode, no winding reversed)
+    for sign, jpins, esd, lin, lout, hub_pin, fn in (('P', j_p, {'3', '4'}, '2', '3', '31', 'USBDP_UP'),
+                                                     ('N', j_n, {'1', '6'}, '1', '4', '30', 'USBDM_UP')):
         nets = {nl.net('J301', p) for p in jpins}
         rp.check(len(nets) == 1, f'J301 D{"+" if sign == "P" else "-"} contacts share one net', str(nets))
         net = nets.pop()
@@ -470,7 +472,11 @@ def check_usb(nl, rp):
     mixed = [n for n, nodes in nl.nets.items() if {'P', 'N'} <= {pol(f) for _, _, f, _ in nodes}]
     rp.check(not mixed, 'nets that carry both a D+ and a D- pin', str(mixed))
     del plus, minus
-    rp.info('J301 A6/B6 -> U304 3/4 -> L301 1-4 -> U301.31 (D+);  J301 A7/B7 -> U304 1/6 -> L301 2-3 -> U301.30 (D-)')
+    rp.check(nl.net('L301', '2') == nl.net('J301', 'A6') and nl.net('L301', '1') == nl.net('J301', 'A7'),
+             'B2: L301 inputs on the 1/2 side (D+ pin 2, D- pin 1), outputs on the 3/4 side',
+             f"L301.2 {nl.net('L301', '2')}, L301.1 {nl.net('L301', '1')}")
+    rp.info('J301 A6/B6 -> U304 3/4 -> L301 2-3 -> U301.31 (D+);  J301 A7/B7 -> U304 1/6 -> L301 1-4 -> U301.30 (D-)'
+            '  (L301 windings per ruling B2)')
     rp.info('U301 port 1 -> U302 (leaf A), port 2 -> U303 (leaf B); leaf A ports 1-4 -> T1-T4, leaf B ports 1-4 -> T5-T8')
     rp.info(f'{n_ok} of 16 tuner data lines end on the right RTL2832U pin; every hub-to-hub and hub-to-tuner '
             f'net has exactly two pins; no net mixes D+ and D-')

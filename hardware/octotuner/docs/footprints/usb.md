@@ -12,6 +12,13 @@ behind 100 k with the 10 k strap pull-down at the hub pin, 1 nF at every LDO EN 
 (S14); nine 1.0 mm test pads (S17). Sections 3.2, 4.1, 6, 7, 8, 9 and 10 describe the circuit after
 these changes. The footprints (sections 2 and 5) did not change.
 
+**Amended 2026-12-02 for ruling B2 (ARCHITECTURE section 11, pin assignment only):** L301's windings are
+swapped. D+ (`USB_CONN_P` -> `USB_UP_P`) now runs through winding B (pin 2 in, pin 3 out), D-
+(`USB_CONN_N` -> `USB_UP_N`) through winding A (pin 1 in, pin 4 out). Both lines still enter on the
+1/2 side and leave on the 3/4 side: the part is still a common-mode choke, no winding is reversed.
+U304's channels are unchanged. Reason and proof: section 4.3. Sections 4.1, 4.2, 7 and 8 follow; the
+footprints, the BOM and every other net are unchanged.
+
 Verdict vocabulary: **MATCH** (inside the drawing's figures), **MATCH (derived)** (the datasheet gives
 a package outline but no land pattern; fillets computed), **DEVIATES - accepted** (reason given),
 **UNVERIFIED** (no drawing for this exact part). Nothing in this subsystem is UNVERIFIED at footprint
@@ -190,7 +197,7 @@ R327); root OCS_N3 / OCS_N4 open with a no-connect flag (ports 3 and 4 are disab
 | U304 | `Power_Protection:USBLC6-2SC6` (stock) | 1 and 6 I/O1, 3 and 4 I/O2, 2 GND, 5 VBUS = clamp rail, on the local net `ESD_VCLAMP` with C306 100 nF to GND and nothing else (ruling S11; **not** on VBUS_UP, see 6.2) | ST Fig. 1 "functional diagram (top view)": I/O1 1 - 6 I/O1, GND 2 - 5 VBUS, I/O2 3 - 4 I/O2; a diode from each I/O to pin 5, the clamp between pin 5 and GND | - | MATCH |
 | U305 | `74xGxx:74LVC1G17` (stock) | 1 n.c., 2 input, 3 GND, 4 output, 5 VCC | NXP Table 3, column TSSOP5: n.c. 1, A 2, GND 3, Y 4, VCC 5 | - | MATCH |
 | U306 | `octo_usb:TLV803S` (own) | 1 GND (power_in), 2 RESET (open_collector), 3 VDD (power_in) | TI "TLV803: DBZ package" pin drawing and pin functions table: GND 1, RESET 2, VDD 3 (the TLV853 and TLV863 in the same data sheet have other pin-outs; the part is the TLV803**S**) | - | MATCH |
-| L301 | `octo_usb:ACM2012_2P` (own) | winding A = 1-4, winding B = 2-3 | TDK circuit diagram p.3: 1 o-coil-o 4, 2 o-coil-o 3, "no polarity"; shape drawing: 1 top-left, 4 top-right, 2 bottom-left, 3 bottom-right | EasyEDA C307642 footprint: same pad numbering | MATCH |
+| L301 | `octo_usb:ACM2012_2P` (own) | winding A = 1-4 (D-: 1 in, 4 out), winding B = 2-3 (D+: 2 in, 3 out), ruling B2 | TDK circuit diagram p.3: 1 o-coil-o 4, 2 o-coil-o 3, "no polarity"; shape drawing: 1 top-left, 4 top-right, 2 bottom-left, 3 bottom-right | EasyEDA C307642 footprint: same pad numbering | MATCH |
 | Y301-Y303 | `Device:Crystal_GND24` (stock) | 1 and 3 crystal, 2 and 4 case / GND | YXC "Top View Crystal Connection": crystal between #1 and #3, GND at #2 and #4 | EasyEDA C70590: 1 OSC1, 2 GND, 3 OSC2, 4 GND | MATCH |
 | D310... | `Device:LED` (stock) | 1 K, 2 A | KENTO: terminal 1 "+" (anode), terminal 2 cathode (corner mark) | - | electrically MATCH; **pad 1 of the KiCad footprint is the cathode = KENTO terminal 2**: check the rotation in JLCPCB's placement preview (section 8) |
 | D301, D302 | `Device:D_TVS` (stock) | 1, 2 | bidirectional, symmetrical (Nexperia) | - | orientation irrelevant |
@@ -204,7 +211,7 @@ section 2, all ok); a deliberately swapped pair in a copy of the netlist is caug
 |---|---|---|---|
 | J301 | A6 (DP1) + B6 (DP2) -> `USB_CONN_P` | A7 (DN1) + B7 (DN2) -> `USB_CONN_N` | HRO pin table |
 | U304 | pins 3 + 4 (I/O2), line routed through the pad pair | pins 1 + 6 (I/O1) | ST Fig. 1; the two channels are identical, so the assignment is free |
-| L301 | terminal 1 in, terminal 4 out -> `USB_UP_P` | terminal 2 in, terminal 3 out -> `USB_UP_N` | TDK circuit diagram: each line stays in its own winding, both enter on the same side (1, 2) and leave on the other (4, 3): common-mode choke, no crossover |
+| L301 (ruling B2) | terminal 2 in, terminal 3 out (winding B) -> `USB_UP_P` | terminal 1 in, terminal 4 out (winding A) -> `USB_UP_N` | TDK circuit diagram: each line stays in its own winding, both enter on the same side (1, 2) and leave on the other (3, 4): common-mode choke, no crossover. Before ruling B2: D+ on 1 -> 4, D- on 2 -> 3 (section 4.3) |
 | U301 upstream | pin 31 USBDP_UP | pin 30 USBDM_UP | MCHP Fig. 3-3 |
 | U301 port 1 -> U302 | pin 2 USBDP_DN1 -> `HUBA_P` -> U302 pin 31 | pin 1 USBDM_DN1 -> `HUBA_N` -> U302 pin 30 | MCHP |
 | U301 port 2 -> U303 | pin 4 USBDP_DN2 -> `HUBB_P` -> U303 pin 31 | pin 3 USBDM_DN2 -> `HUBB_N` -> U303 pin 30 | MCHP |
@@ -213,6 +220,51 @@ section 2, all ok); a deliberately swapped pair in a copy of the netlist is caug
 
 No strap can swap a pair (the Port Swap register FAh exists only in the EEPROM / SMBus modes), so a
 swap in the layout cannot be repaired by configuration.
+
+### 4.3 Ruling B2: L301 winding swap, proof that the upstream path is planar
+
+On one copper layer the line on the left of the direction of travel can never become the line on the
+right (it would have to cross the other line). Each part on the path fixes the side: leaving its exit
+pads D+ is on one side of travel, entering the next part's pads it must be on a given side. A link is
+planar iff the two agree. Inside U304 the lines run straight under the body from one pad row to the
+other (3 -> 4, 1 -> 6) and keep their order; L301's windings are inside the part (no copper).
+
+Pad centres as placed by the USB root layout (`design/pcb/blocks/usb.py` `place_root`; board mm, y down),
+read back from the built proof board:
+
+| Part | Position, rotation | Pads |
+|---|---|---|
+| J301 | (236.810, 21.000), 90 | B6 D+ (233.110, 20.250), A7 D- (233.110, 20.750), A6 D+ (233.110, 21.250), B7 D- (233.110, 21.750) |
+| U304 | (229.300, 20.500), 180 | east row: 3 (230.438, 19.550), 2 (230.438, 20.500), 1 (230.438, 21.450); west row: 4 (228.162, 19.550), 5 (228.162, 20.500), 6 (228.162, 21.450) |
+| L301 | (218.100, 20.500), 180 | east (1/2 side): 2 (219.025, 20.100), 1 (219.025, 20.900); west (3/4 side): 3 (217.175, 20.100), 4 (217.175, 20.900) |
+| U301 | (208.300, 26.500), 0 | 31 USBDP_UP (208.800, 23.750), 30 USBDM_UP (209.300, 23.750) |
+
+The pair travels west from J301 (leaving at the inner contacts B6 / A7, as the layout does) through
+U304 and L301, then turns left (south) into U301's north row. Side of D+ (L / R of travel) leaving
+each part and required arriving at the next (`design/standalone/usb/tools/b2_proof.py`, chirality part):
+
+| L301 swapped | U304 swapped | J301 -> U304 | U304 -> L301 | L301 -> U301 | twists |
+|---|---|---|---|---|---|
+| no (as first captured) | no | R / R planar | R / L **twist** | L / R **twist** | 2 (docs/layout/usb.md F2) |
+| no | yes | R / L **twist** | L / L planar | L / R **twist** | 2 |
+| **yes (ruling B2)** | **no** | R / R planar | R / R planar | R / R planar | **0** |
+| yes | yes | R / L **twist** | L / R **twist** | R / R planar | 2 |
+
+The swap of L301 alone removes both twists; swapping U304's channels as well would bring one back on
+each side of U304. The minimal combination is therefore **L301 swapped, U304 unchanged** (which is what
+the schematic now has).
+
+Constructive check (same tool, layout part): the five parts placed by `usb.place_root` on a scratch
+board with the floorplan planes, both pairs drawn on L1 only with the 0.28 / 0.20 mm geometry, the
+receptacle links and the run through U304 exactly as `blocks/usb.py` draws them, then straight into
+L301 pads 2 / 1 and from pads 3 / 4 round one left turn into U301 pins 31 / 30, one 45 degree bump on
+each N line for length. `kicad-cli` DRC with the project rule file on the B2 netlist: **0 errors**, 0
+unconnected items on the four pair nets, 0 parity differences; `stats`: USB_CONN_P / N 16.232 / 16.232
+mm, USB_UP_P / N 11.488 / 11.488 mm, **0 vias** on all four nets, L1 only, PROBLEMS none (the 4 warnings
+are library silkscreen overlaps of J301 / U304 on the scratch board; the unconnected items are the
++3V3_HUB0 and VBUS_UP pins the proof does not route). Connector to U301: 27.7 mm (spec 03 6.2 rule 3:
+<= 50 mm). The twists of the first USB root layout (blocks/usb.py `draw_upstream`, twist 1 and twist 2)
+are now wrong for the netlist and must be removed by the USB author.
 
 ## 5. Footprints against the drawings
 
@@ -632,6 +684,11 @@ All commands from `hardware/octotuner/design/`.
 | same, on a copy with U304 pin 5 moved back onto VBUS_UP (the fault of ruling S11) | `[FAIL] U304 pin 2 GND; pin 5 on its own net ...` and `[FAIL] VBUS_UP carries only ... ALSO ['U304']`, exit 1 |
 | same, on a copy with R322 set back to 10k | `[FAIL] U301.12 LEAFA_PWR: 2k2 to GND at the pin, 22k -> LEAFA_EN ...`, exit 1 |
 | board level: `python3 -m octo.build all`, `python3 tools/netlist_check.py` (design/README.md section 10) | 960 components; ERC 0 / 0; parity PASS; fpcheck 0 errors; netlist check 1645 ok, 0 failed, of which section 8 proves S11-S17 pin by pin; the same checker on the netlist of the first capture: 63 failures, exit 1 |
+| ruling B2 (L301 windings): `python3 -m octo.build all` | `gen: wrote 13 files ... (961 components, 563 nets, 17 sheet instances)`, only `usb.kicad_sch` changed; ERC 0 errors / 0 warnings; parity PASS (961 components, 563 nets, 2601 connected pins, 128 no-connects); fpcheck 0 / 0; BOM 879 fitted parts in 99 lines and the DNP list byte-identical to the files before; PDF regenerated; netlist against the one before: exactly the four nets USB_CONN_P / _N and USB_UP_P / _N differ, each by its L301 pin |
+| ruling B2: `python3 tools/netlist_check.py` | 1663 checks ok, 0 failed (L301 expectations updated, new check "B2: L301 inputs on the 1/2 side"); the same checker on the netlist before B2: 5 failed, exit 1 |
+| ruling B2: `python3 -m octo.build --design standalone/usb/design.py gen erc netlist parity bom`, `netcheck.py` | ERC 0 / 0, parity PASS, BOM unchanged; netcheck ALL CHECKS PASSED; on the standalone netlist before B2: 3 checks failed |
+| ruling B2: `python3 tools/bom_verify.py --offline` | 99 lines, 0 mismatches (BOM unchanged) |
+| ruling B2: `standalone/usb/tools/b2_proof.py` (section 4.3) | chirality: 0 twists only for L301 swapped / U304 unchanged; constructive route: DRC 0 errors, 0 vias on the upstream pairs |
 | `python3 standalone/usb/tools/mk_octo_usb_lib.py`, then `sha256sum -c` against the files before | run of the first capture: symbol library and the three footprints 4 of 4 OK (byte-identical); not repeated for the amendment, `lib/` is unchanged |
 | `python3 standalone/usb/tools/fpverify.py` | run of the first capture, output below, `ALL CHECKS PASSED`; not repeated, the footprints are unchanged |
 | `python3 standalone/usb/tools/usb_calc.py` | section 6 |
@@ -694,7 +751,8 @@ ALL CHECKS PASSED
 3. **D+ / D- at J301**: the land order is B7 (D-), A6 (D+), A7 (D-), B6 (D+). A6-B6 and A7-B7 must be
    joined at the connector; the two links (1.0 mm each) interleave, so one runs behind the land row
    and one in front of it, both on L1 (no via, ruling M2 geometry from there on). Then through U304
-   pad pairs 3-4 / 1-6 and L301 1 -> 4 / 2 -> 3 without a stub (spec 03 6.2 rule 7).
+   pad pairs 3-4 / 1-6 and L301 2 -> 3 (D+) / 1 -> 4 (D-) without a stub (spec 03 6.2 rule 7; L301
+   pins per ruling B2: with L301 at rotation 180 the whole path J301 -> U301 is planar, section 4.3).
 4. **Shell**: the four S1 slot pads go straight to the ground plane (solid, no thermal relief on L2).
 5. **LED rotation**: KiCad pad 1 is the cathode; KENTO numbers the anode as terminal 1. JLCPCB's
    placement preview must show the cathode mark of D310, D311, D331, D351 on pad 1. D310 / D311

@@ -1,0 +1,258 @@
+{
+ "note": "Finished agent reports of phase 3c (paused 2026-12-02); the usb_leaves block was interrupted and is not included.",
+ "reports": [
+  {
+   "status": "done",
+   "summary": "I applied rulings B2, B1, B3 and B4. Part A (the schematic) was finished and checked before any PCB generation, as S27 requires.\n\nB2: swapping L301's windings alone makes the upstream path J301 -> U304 -> L301 -> U301 planar. U304's channels stay as they are. I proved this two ways from the pads as placed in the current USB root layout: a side-of-travel check of every link, and a via-free route that DRC passes. All schematic checks pass and the BOM is unchanged.\n\nB1: each IC's pin-escape zone is now its courtyard grown by 1.0 mm. Outside the zones, vias of other nets now count like tracks in three of the four clearance rules; GND vias stay exempt. The fourth rule (\"RF75 to coplanar ground\") only concerns GND, so its text is unchanged and only its zone got bigger. `stats` fails the build if more than 1.5 mm of one net's copper inside one IC's zone sits closer to an RF75/USB90 track than the rule allows. Tracks are still cut at the zone border, and the router's vias of other nets now keep 0.60 mm from RF75 tracks and 0.50 mm from USB90 tracks.\n\nB3: new primitive `blk.twist()` (geometry in `octopcb/twist.py`), and `stats` now whitelists the twist on HUBA/HUBB only.\n\nB4: `cell_transform` for cells 5..8 is now origin (400 - 40k, 92), rotation 180, plus helpers `cell_box(k)` and `cell_at(x, y)`.\n\nResults:\n- **Board skeleton:** rebuilt from the new netlist with a new `python3 -m octopcb.build skeleton` target: 961 footprints, 0 errors, 0 parity differences, stats PROBLEMS none, net classes PASS. The build still exits 1 because the 952 parked parts are unconnected.\n- **`build all` was not used and will not pass yet:** it runs the existing block modules, which are wrong for the B2 netlist (usb) and the B4 floorplan (rf).\n- **Demo proof:** DRC 0 errors and 0 parity differences, stats PROBLEMS none, router results unchanged.\n- **Negative test:** across two copies of the board, all 48 planted faults are reported and all 6 waived or exempt cases stay silent.\n- **Determinism:** two fresh builds of the demo are byte-identical.\n\nI did not lay out any block. Besides `octopcb`, I edited the demo files, the USB standalone net check and the B2 docs (listed under verification).",
+   "schematic_change": "Pin change in design/sheets/usb.py. Before: L301 pin 1 = USB_CONN_P, pin 4 = USB_UP_P (winding A), pin 2 = USB_CONN_N, pin 3 = USB_UP_N (winding B). Now (ruling B2): l301.pins({'2/B': 'USB_CONN_P', '3/B': 'USB_UP_P', '1/A': 'USB_CONN_N', '4/A': 'USB_UP_N'}). So D+ runs through winding B (2 in, 3 out) and D- through winding A (1 in, 4 out). Both lines still enter on the 1/2 side and leave on the 3/4 side, so no winding is reversed. U304 is unchanged (D+ on I/O2 pins 3/4, D- on I/O1 pins 1/6, pin 5 on ESD_VCLAMP, pin 2 on GND). The module docstring has the new polarity lines and a B2 paragraph.\n\nPlanarity proof, part 1 (side of travel). Script: design/standalone/usb/tools/b2_proof.py, chirality part. Pad centres as placed by blocks/usb.py place_root (board mm):\n- J301 at (236.81, 21.0), rot 90: B6 D+ (233.11, 20.25), A7 D- (233.11, 20.75).\n- U304 at (229.3, 20.5), rot 180: east row 3 at y 19.55, 1 at y 21.45 (x 230.438); west row 4 at y 19.55, 6 at y 21.45 (x 228.162).\n- L301 at (218.1, 20.5), rot 180: 2 (219.025, 20.10), 1 (219.025, 20.90), 3 (217.175, 20.10), 4 (217.175, 20.90).\n- U301 at (208.3, 26.5), rot 0: 31 (208.80, 23.75), 30 (209.30, 23.75).\n\nThe pair travels west, then makes one left turn south into U301. A link is planar if D+ leaves one part on the same side of travel it must arrive on at the next. Links needing a twist, for each combination:\n- As captured (no swap): 2 (U304->L301 and L301->U301; D+ leaves on R / arrives on L, then L / R).\n- U304 swapped only: 2.\n- **L301 swapped, U304 unchanged: 0** (D+ is on the right of travel on every link).\n- Both swapped: 2.\n\nSo the minimal combination is L301 alone.\n\nPlanarity proof, part 2 (constructive). The same tool, used as a layout, places the five parts with usb.place_root and routes both pairs on L1 only at 0.28/0.20 mm, then runs kicad-cli DRC with the project rule file on the new netlist:\n- 0 errors, 0 parity differences, region and net checks PASS.\n- No unconnected items on the four pair nets; the 6 allowed ones are +3V3_HUB0 and VBUS_UP pins the proof does not route.\n- stats: USB_CONN_P/N 16.232/16.232 mm, USB_UP_P/N 11.488/11.488 mm, 0 vias, L1 only, PROBLEMS none. Connector to U301 is 27.7 mm.\n\nSchematic checks:\n- `python3 -m octo.build all`: gen 961 components / 563 nets, and only kicad/usb.kicad_sch changed. ERC 0 errors / 0 warnings. Parity PASS (961 components, 563 nets, 2601 pins, 128 no-connects). fpcheck 0/0. PDF regenerated.\n- BOM (879 fitted, 99 lines) and DNP list are byte-identical to before. Comparing the netlists, exactly the four nets USB_CONN_P/N and USB_UP_P/N differ, each by its L301 pin.\n- design/tools/netlist_check.py (L301 pins updated, plus a new B2 check): 1663 ok, 0 failed. Run on the old netlist it gives 5 failures.\n- design/standalone/usb/tools/netcheck.py (updated): ALL CHECKS PASSED. Run on the old standalone netlist it gives 3 failures.\n- Standalone USB schematic regenerated: ERC 0/0, parity PASS, BOM unchanged.\n- bom_verify --offline: 99 lines, 0 mismatches.\n- docs/footprints/usb.md: amendment note, 4.1 and 4.2 L301 rows, new 4.3 with this proof, section 7 run rows, section 8 note 3.",
+   "rule_changes": [
+    "kicad/octotuner.kicad_dru, rule \"RF75 to other nets\": the condition is now  A.NetClass == 'RF75' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && B.NetClass != 'RF75' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*')). It was B.Type == 'track'. Comment lines updated (L3/B1 zone = courtyard + 1.0 mm, bound 1.5 mm, vias count, GND exempt).",
+    "Rule \"RF75 to RF75\": the condition is now  A.NetClass == 'RF75' && B.NetClass == 'RF75' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && A.NetName != B.NetName && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*')).",
+    "Rule \"USB90 to other nets\": the condition is now  A.NetClass == 'USB90' && A.Type == 'track' && (B.Type == 'track' || B.Type == 'via') && B.NetClass != 'USB90' && B.NetName != 'GND' && !(A.intersectsArea('ESCAPE_*') && B.enclosedByArea('ESCAPE_*')).",
+    "Rule \"RF75 to coplanar ground\": condition unchanged, only the comment changed. It concerns GND zones and tracks only, and B1 exempts GND vias. Its existing exemption (B.Type == 'track' && ... enclosedByArea) is kept and now applies to the grown zone.",
+    "The zones themselves: ESCAPE_<ref> rule areas, still F.Cu only, are now the courtyard grown by 1.0 mm with round corners (rules.ESCAPE_GROW in pcb.Board.escape_courtyards). The rule text keeps the same area names, so the grown zones apply automatically. Track cutting (ctx._seg / _escape_split) and the router's stub and mark_escapes logic use the grown zone shrunk by half the track width + 0.015 mm, derived from the zone polygon itself.",
+    "Rules spec 05 3.3 unchanged otherwise. `build dru`: 32 rules, 6 changed, 2 added, file identical to spec + listed deviations.",
+    "New constants in rules.py: ESCAPE_GROW 1.0, ESCAPE_MAX_WAIVED 1.5, VIA_TO_TRACK {RF75: 0.60, USB90: 0.50}, TWIST_LINKS {HUBA: U302, HUBB: U303}, TWIST_VIAS 2, TWIST_L4_MAX 4.0, TWIST_HUB_DIST 10.0, TWIST_ISLAND_MARGIN 0.20.",
+    "Router version r8 (shapes.separation): vias of other nets keep 0.60 mm from RF75 tracks and 0.50 mm from USB90 tracks; GND vias keep 0.40 / 0.30 mm as before.",
+    "New stats checks (they fail the build): (1) B1: more than 1.5 mm of one other net's copper inside an IC's zone lies closer than the rule to an RF75/USB90 track that touches a zone. Measured along the centre line of enclosed F.Cu tracks and arcs every 0.01 mm; a via counts as its diameter. Reported per IC, net, length, minimum gap and controlled nets. (2) B3, on HUBA/HUBB only: per line 0 or exactly 2 vias, equal counts on P and N, at most 4 mm on L4, none on L2/L3, every L4 piece (grown by 0.2 mm) over L3 GND fill, every via within 10 mm of U302/U303 pin 31 (P) or 30 (N). (3) Every other RF75/RF50/USB90 net must still have 0 vias and L1 only."
+   ],
+   "cell_ports": [
+    "T1 (origin (40,13) rot 0): RF_IN (60.00, 46.00) S; USB_N (59.76, 13.00) N; USB_P (60.24, 13.00) N; PWR_EN (63.00, 13.00) N",
+    "T2 (origin (80,13) rot 0): RF_IN (100.00, 46.00) S; USB_N (99.76, 13.00) N; USB_P (100.24, 13.00) N; PWR_EN (103.00, 13.00) N",
+    "T3 (origin (120,13) rot 0): RF_IN (140.00, 46.00) S; USB_N (139.76, 13.00) N; USB_P (140.24, 13.00) N; PWR_EN (143.00, 13.00) N",
+    "T4 (origin (160,13) rot 0): RF_IN (180.00, 46.00) S; USB_N (179.76, 13.00) N; USB_P (180.24, 13.00) N; PWR_EN (183.00, 13.00) N",
+    "T5 (origin (200,92) rot 180, x 160-200): RF_IN (180.00, 59.00) N; USB_N (180.24, 92.00) S; USB_P (179.76, 92.00) S; PWR_EN (177.00, 92.00) S",
+    "T6 (origin (160,92) rot 180, x 120-160): RF_IN (140.00, 59.00) N; USB_N (140.24, 92.00) S; USB_P (139.76, 92.00) S; PWR_EN (137.00, 92.00) S",
+    "T7 (origin (120,92) rot 180, x 80-120): RF_IN (100.00, 59.00) N; USB_N (100.24, 92.00) S; USB_P (99.76, 92.00) S; PWR_EN (97.00, 92.00) S",
+    "T8 (origin (80,92) rot 180, x 40-80): RF_IN (60.00, 59.00) N; USB_N (60.24, 92.00) S; USB_P (59.76, 92.00) S; PWR_EN (57.00, 92.00) S"
+   ],
+   "verification": [
+    "Part A (schematic): ERC 0/0; parity PASS; fpcheck 0/0. BOM and DNP list byte-identical. netlist_check 1663 ok / 0 failed (5 failures on the old netlist). Standalone netcheck passes (3 failures on the old netlist). bom_verify --offline 0 mismatches. PDF regenerated. b2_proof.py: chirality gives 0 twists only with L301 swapped and U304 unchanged; the constructive route has DRC 0 errors and 0 vias on USB_CONN/USB_UP.",
+    "Real board skeleton (`python3 -m octopcb.build new netclasses`, then `skeleton`): 961 footprints, 9 placed, DRC 0 errors, 0 parity differences, stats PROBLEMS none. Net classes PASS (Default 524, Power 99, RF75 39, RF50 5, USB90 24). The rule file matches the spec plus the listed deviations. The exit code is 1 only because of the 499 listed unconnected items of the parked parts; there are also 199+ silk_overlap warnings, all from parked parts. Zone fill areas are identical to the board before the change.",
+    "Demo, positive (`python3 -m octopcb.build demo`, about 60 s): rtl_demo is now instantiated as cells 1 and 8, because cell 5 moved out of the demo window under B4. Router unchanged: 157.825 mm and 29 vias per cell, 38.342 mm and 8 vias for the hub. Escape zones written: ESCAPE_U1102, ESCAPE_U1802, ESCAPE_U302. DRC: 0 errors, 0 parity differences, 2 unconnected items (the free HUBA twist piece, on its block's allow list) and 7 expected warnings. stats PROBLEMS none. The L1 GND pour keeps exactly 0.400 mm from every RF75/USB90 track.",
+    "New demo block twist_demo uses blk.twist on HUBA: 5.182 mm per line inside the twist, P = N = 6.282 mm, L4 pieces 3.186 mm (P) and 0.600 mm (N), 2 vias per line, L3 GND island present, farthest via 9.44 mm from U302 pin 31. stats whitelists it.",
+    "Negative test, B1 cases. Reported as required: an IRRC_T1 track 1.3 mm beyond the U302 courtyard and 0.30 mm from USB_T1_N; an EE_SCL_T1 via 0.30 mm from the pair outside any zone; a via straddling the zone border; one unsplit track poking out of the zone (6 violations, of which only 2 would be reported with intersectsCourtyard()); a T_SDA_T1 via 0.40 mm from RF_T1; an L4 pair inside the zone outline (the zones are L1-only rule areas).",
+    "Negative test, B1 cases that must stay silent: a GND via 0.30 mm from the USB pair; a GND via 0.30 mm from RF_T1; the pin-5-style escape (USB_T2_P beside the +3V3_HUB1 neck), which stats counts at 1.316 mm; an arc inside the zone, which stats counts at 0.709 mm. Separately, 2.0 mm of EE_SDA_T1 inside ESCAPE_U302 (a via plus 1.55 mm of track) is silent in DRC and fails stats with 'U302 / net EE_SDA_T1: 2.00 mm'.",
+    "Negative test, B3 cases, all reported: a third via on HUBA_P (DRC via count, plus stats for 3 vias and for unequal counts); 4.5 mm of HUBB_P on L4 (over 4 mm, not over L3 GND); 1 mm of HUBA_N on L4 not over L3 GND; the USB_T1_P vias, which are not whitelisted. All 33 faults from earlier rounds are still reported. Total over the two copies: 48 findings reported, 6 cases silent; the test also checks that KiCad did not re-net any planted copper.",
+    "Two KiCad behaviours checked on scratch boards: an F.Cu-only escape zone does not waive B.Cu copper inside its outline; an other-net via fully inside a zone is waived by DRC and counted by stats as 0.45 mm.",
+    "Determinism: two fresh-process builds of the demo layout are byte-identical (1 189 168 bytes, sha256 4e9a22d439d062c9...).",
+    "Files changed, toolkit: design/pcb/octopcb/{rules,pcb,ctx,stats,shapes,router,floorplan,build}.py; new octopcb/{twist,skeleton}.py; README.md.",
+    "Files changed, demo: demo/{layout,run_demo}.py, demo/blocks/rtl_demo.py, new demo/blocks/twist_demo.py.",
+    "Files changed, schematic side (B2): design/sheets/usb.py, design/tools/netlist_check.py, design/standalone/usb/tools/netcheck.py, new design/standalone/usb/tools/b2_proof.py, docs/footprints/usb.md, regenerated kicad/ and standalone/usb/kicad outputs. Nothing committed."
+   ],
+   "authors_must_know": [
+    "USB author: blocks/usb.py draw_upstream still draws twist 1 and twist 2 onto L301's old pads. Under the new netlist they connect the wrong pads. Remove both twists and route straight: CONN_P into L301 pad 2 (north), CONN_N into pad 1; UP_P out of pad 3 and UP_N out of pad 4; then one left turn into U301 pins 31/30. Zero vias, as in design/standalone/usb/tools/b2_proof.py, which passes DRC with 0 errors.",
+    "USB author: build the hub-to-hub twist with blk.twist(net_p, net_n, start, direction, p_left, extra_p=...). It replaces usb_geo.draw_twist and adds the L3 GND island and 2 GND vias. Put it within 10 mm of the leaf hub pin of the same net (U302/U303 pin 31 for P, 30 for N). octopcb.twist.needs_twist(pads_a, pads_b) tells you whether a link can be planar. stats fails on 1 or 3 vias, unequal via counts, more than 4 mm on L4, L4 copper not over L3 GND, or a via more than 10 mm from the hub.",
+    "rf author: blocks/rf.py line 37 (CELL_PORT) still hardcodes the old bottom-row formula. Use floorplan.cell_port(k, 'RF_IN'): RF_T5..RF_T8 now end at (180, 59), (140, 59), (100, 59), (60, 59).",
+    "cell author: no code change. cell_instances() now puts T5 at x 160-200 and T8 at x 40-80. Standalone `--instance 4` is still cell 5, now at the new place.",
+    "All authors, B1: inside a zone (courtyard + 1.0 mm), another net's track, arc or via only needs the class clearance. Each (IC, net) may have at most 1.5 mm of such copper closer than the rule; stats reports it per pin net. Outside the zones, non-GND vias must keep 0.60 mm from RF75 tracks, 1.50 mm from RF75 tracks of other nets, and 0.50 mm from USB90 tracks; DRC now checks this. GND vias are exempt but should keep 0.40 / 0.30 mm because their anti-pads cut L2. The zones are L1-only: L4/L3 copper under a zone is checked in full. A via that straddles a zone edge is checked in full.",
+    "The boxed-in pins are now legal as ordinary short escapes: U301 pins 5, 29 and 32, RTL2832U pin 42 (with C1140 next to it). Keep the part running beside a pair short.",
+    "The router (r8) keeps vias of other nets 0.60 / 0.50 mm from RF75 / USB90 tracks, so routes near pairs may differ from earlier runs. Results cached in a process from r7 are invalidated.",
+    "Real board: use `python3 -m octopcb.build skeleton` until the block modules are updated for B2/B4. `all` runs blocks/{cell,rf,usb,power}.py, which do not fit the new netlist or floorplan yet.",
+    "The stats JSON key 'waived_escapes' has new rows: {area, ic, other, rule, min, length, gap, controlled[], items, vias}. Scripts that read the old fields len_c / len_o must be updated. The new key 'hub_twists' lists the per-line twist checks.",
+    "RF50 has no track-to-track rule (only class clearance and the 0.40 mm pour rule), so nothing is waived beside RF50 tracks even though U1 gets an escape zone.",
+    "KiCad can only test 'A touches some zone and B lies inside some zone', not 'the same zone'. Overlapping zones therefore waive each other's copper; stats counts that copper under every zone that encloses it."
+   ]
+  },
+  {
+   "status": "done",
+   "summary": "All four tasks are done and the standalone rf block passes acceptance.\n\n1. B4 (bottom-row ports): the cell ports now come from floorplan.cell_port(k,'RF_IN'). The eight branch lines keep their geometry; only the nets and the star resistors moved. Slot 216 deg is now R18/RF_T8 to (60,59), 252 deg R17/RF_T7 to (100,59), 288 deg R16/RF_T6 to (140,59) and 324 deg R15/RF_T5 to (180,59). Branch lengths: RF_T1/T4/T5/T8 are 60.233 mm and RF_T2/T3/T6/T7 are 21.292 mm. rf_check confirms all eight ends sit on their cell ports and no branch crosses another (closest pair 1.675 mm apart).\n\n2. B7 (test points): TP407 (+5V_RF), TP421 (GND loop) and TP406 (+5V5_PRE) sit in one column at x 35.56, y 81.28 / 86.36 / 91.44, on the 2.54 mm grid of spec 05 7.1. Each has its reference and rail name on silk. TP407 is fed by an 18.63 mm, 0.40 mm L1 track from FB1 pad 1. TP406 is fed by a via on the +5V5_PRE L4 line plus 1.69 mm of L1 track. TP421 has 6 GND vias.\n\n3. New rule file (B1): nothing fired. Waived-copper count is 0. All 900 GND vias are at least 0.405 mm from every RF track; the two other-net vias are at least 24.4 mm away.\n\n4. Match re-run: RF_LINK50 is still 90.419 mm and the figures are unchanged (worst return loss 10.03 dB at 470-862 MHz, 8.54 dB at 174-230 MHz, tolerance worst case 7.76 dB). L9 stays 13 nH.\n\nFinal standalone run: DRC 0 errors, 0 unconnected, parity 0, 11 expected warnings; region and net checks PASS; stats PROBLEMS none. A scratch board built with the real layout.py using only the cell and rf blocks (router off) gave 0 errors, and RF_T1..8 are complete through the cells.\n\nI looked at the composite, routes, L4 and silk+fab renders, plus zooms of the test-point area, the star and the regulator. From what I saw I moved the U403 silk reference off the TP407 line, brought the line into TP407 from the north so it clears the label, and kept stitching vias out from under silk text.",
+   "files": [
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/rf.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/rf_check.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/rf_match.py",
+    "/home/user/chatClient/hardware/octotuner/docs/layout/rf.md",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/rf.kicad_pcb",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/rf_drc.json",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/rf_stats.txt",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/render/rf_routes.png",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/render/rf_star_silkfab.png",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/render/rf_testpoints_silkcu.png",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/rf/render/rf_testpoints_silkfab.png",
+    "<scratch>/trial/trial_layout.py",
+    "<scratch>/trial/trial_drc.json"
+   ],
+   "drc": "Standalone rf, kicad-cli DRC with the project rule file (identical to kicad/octotuner.kicad_dru) and schematic parity: 0 errors, 11 warnings (9 track_dangling: the 8 RF_Tk ends at the cell ports and the +5V5_PRE L4 end at port (38,100); 2 silk_edge_clearance: J1 library silk, accepted by B7), 0 unconnected items, 0 parity differences. Region check PASS, net check PASS, stats PROBLEMS none (0 waived escape rows, no Power neck, no net-tied copper). Scratch integration board (cell + rf, --no-route): 0 errors, 0 parity differences, no unconnected item on RF_T1..RF_T8.",
+   "ports": [
+    "RF_T1 @ 60.00,46.00 F.Cu N",
+    "RF_T2 @ 100.00,46.00 F.Cu N",
+    "RF_T3 @ 140.00,46.00 F.Cu N",
+    "RF_T4 @ 180.00,46.00 F.Cu N",
+    "RF_T5 @ 180.00,59.00 F.Cu S",
+    "RF_T6 @ 140.00,59.00 F.Cu S",
+    "RF_T7 @ 100.00,59.00 F.Cu S",
+    "RF_T8 @ 60.00,59.00 F.Cu S",
+    "/Power/RF5V/+5V5_PRE @ 38.00,100.00 B.Cu E"
+   ],
+   "left_for_integrator": [
+    "Route +5V5_PRE from BUCK2 in the power zone to the port (38.0, 100.0) on L4, 0.50 mm wide (120 mA max), continuing my L4 track.",
+    "The cells continue RF_T1..8 from the ports at 0.14 mm on L1. The scratch board shows the joins are DRC-clean with the current cell block.",
+    "TP406, TP407 and TP421 are placed by the rf block (B7). The power block must not place them.",
+    "H401/H403 and FID401/FID403 are placed by layout.py; my vias keep 5.0 / 4.5 mm from them."
+   ],
+   "deviations": [
+    "TP406/TP407/TP421 are on the 2.54 mm board grid (spec 05 7.1: bed of nails), so they are off the 0.05 mm placement grid; the toolkit logs 3 notes.",
+    "TP407 is fed by an 18.63 mm, 0.40 mm L1 track from FB1 pad 1 down the free strip west of U403. It runs over solid GND and stays at least 5.13 mm from every RF track. The router's +5V_RF trunk from U403 OUT now joins it 1.7 mm from the FB1 pad 1 centre.",
+    "Deviations already accepted under B7 are unchanged: J1 off grid with 2 silk_edge_clearance warnings, SMT parts within 3 mm of J1's legs, C1 land gap 0.91 mm, star island 3.56 mm, the 1.4 mm RF_LINK50 excursion, unequal branch lengths. Node zones as accepted under B6.",
+    "Work-arounds kept in my own files; the toolkit core is untouched. floorplan.cell_port gives the cell's own direction, so rf.py inverts it for PORTS. Fence and stitching candidates are filtered in rf.py and placed through the private blk._try_vias. The test-point reference justification is set through pcbnew."
+   ],
+   "unverified_or_open": [
+    "The full board with all four blocks was not built; the trial used cell + rf only, with the router off.",
+    "Inherited from the first round: the F connector underside recess under the RF_ANT track is UNVERIFIED, and the match land model is a 2-D estimate (+-25 %).",
+    "The 0.30/0.40 mm +5V_RF and +5V5_F tracks for 120 mA are adequate by calculation only, not measured.",
+    "Determinism (two fresh builds compared byte for byte) was not re-run for the rf block this round."
+   ]
+  },
+  {
+   "status": "done",
+   "summary": "The tuner cell block is finished: the single-cell, pair (cells 1 + 5) and eight-cell builds all give DRC 0 errors, parity 0, stats PROBLEMS none and BUILD OK. The only unconnected item is the allowed VMID plane join on the pair and eight boards. All 32 ports match floorplan.cell_port (32 OK, 0 MISMATCH). The router gives the same result in all eight cells (254.231 mm, 74 vias).\n\nB1: U1102 pin 42 now connects. Its 0.20 mm track runs straight from the pad centre into C1140, which moved next to the pin at (19.15, 4.00). The USB pair leaves pads 40/41 as a 0.20/0.15 mm neck for 1.69 mm. Stats counts 1.400 mm of waived copper at a 0.225 mm gap (limit 1.5). Pins 43-48 fan into a new 0.95 mm-pitch row of capacitors. Each boxed-in supply capacitor gets its supply through a via on its pin route and a track on L4.\n\nB8: the crystal has seven hand-placed GND vias within 1.3 mm of its outline. Every cell has 9 within 3 mm and 7 within 1.5 mm. C1114 moved 0.20 mm.\n\nNew via rules: nothing fired at any point. cell_check.py passes 64 of 64 checks across the eight cells.\n\nB4: the block needed no change. The pair outline was fixed for the new cell-5 position.\n\nWhat I looked at: renders of the RTL top, crystal, LDO, routes, L2 and L3, and the RF end of the rotated cell 5.",
+   "files": [
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/cell.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/cell_geo.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/cell_route.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/replicate.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/pair_layout.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/eight_layout.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/cell_check.py",
+    "/home/user/chatClient/hardware/octotuner/docs/layout/cell.md",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/cell_build.log",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/pair/pair_build.log",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/eight/eight_build.log",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/eight/eight_check.txt",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/cell/render/"
+   ],
+   "drc": "Single cell: 0 errors, 9 warnings (4 silk_overlap, 4 track_dangling, 1 silk_over_copper), 0 unconnected, parity 0. Pair (cells 1 + 5): 0 errors, 18 warnings (8 / 8 / 2), 1 unconnected (VMID, allowed), parity 0. Eight cells: 0 errors, 72 warnings (32 / 32 / 8), 1 unconnected (VMID, allowed), parity 0. Region check and net check PASS on all three; stats PROBLEMS none on all three.",
+   "ports": [
+    "RF_T1 @ 60.00,46.00 F.Cu S (local 20.00,33.00)",
+    "USB_T1_N @ 59.76,13.00 F.Cu N (local 19.76,0.00)",
+    "USB_T1_P @ 60.24,13.00 F.Cu N (local 20.24,0.00)",
+    "PWR_EN_1 @ 63.00,13.00 F.Cu N (local 23.00,0.00)",
+    "VMID @ 69.50,17.65 In2.Cu plane (local 29.50,4.65; second via 29.50,5.45)",
+    "RF_T2 @ 100.00,46.00 S; USB_T2_N 99.76,13.00 N; USB_T2_P 100.24,13.00 N; PWR_EN_2 103.00,13.00 N; VMID 109.50,17.65",
+    "RF_T3 @ 140.00,46.00 S; USB_T3_N 139.76,13.00 N; USB_T3_P 140.24,13.00 N; PWR_EN_3 143.00,13.00 N; VMID 149.50,17.65",
+    "RF_T4 @ 180.00,46.00 S; USB_T4_N 179.76,13.00 N; USB_T4_P 180.24,13.00 N; PWR_EN_4 183.00,13.00 N; VMID 189.50,17.65",
+    "RF_T5 @ 180.00,59.00 N; USB_T5_N 180.24,92.00 S; USB_T5_P 179.76,92.00 S; PWR_EN_5 177.00,92.00 S; VMID 170.50,87.35",
+    "RF_T6 @ 140.00,59.00 N; USB_T6_N 140.24,92.00 S; USB_T6_P 139.76,92.00 S; PWR_EN_6 137.00,92.00 S; VMID 130.50,87.35",
+    "RF_T7 @ 100.00,59.00 N; USB_T7_N 100.24,92.00 S; USB_T7_P 99.76,92.00 S; PWR_EN_7 97.00,92.00 S; VMID 90.50,87.35",
+    "RF_T8 @ 60.00,59.00 N; USB_T8_N 60.24,92.00 S; USB_T8_P 59.76,92.00 S; PWR_EN_8 57.00,92.00 S; VMID 50.50,87.35",
+    "GND: L2 plane, T9 ring, stitching and EP vias (everywhere)"
+   ],
+   "left_for_integrator": [
+    "Connect the L3 VMID plane to the two 0.60/0.30 power vias of each cell and join the top-row and bottom-row VMID plane pieces (the only unconnected item on the pair and eight boards).",
+    "USB pairs and PWR_EN: the usb block routes from strips A and B to the cell ports; the cell tracks end exactly on the cell edge (the track_dangling warnings).",
+    "RF_IN: the rf block's branches end at the RF_IN ports; the cell's RF_Tk runs from there 1.47 mm to C1k01.",
+    "The cell ring sits 0.5-1.5 mm inside the cell edge (accepted in B8), so neighbouring rings are 1.0 mm apart; the integrator decides whether the strip or spine pour fills that band."
+   ],
+   "deviations": [
+    "The USB pair neck is 1.69 mm long beyond the land, 0.20 mm wide with a 0.15 mm gap (spec 05 2.3 geometry, which allows up to 2 mm). It keeps the pin-42 track and C1140 0.20 mm from USB_N. The jog to 0.28 mm has to be at least 0.50 mm from the pin-42 track because that part of the line does not touch ESCAPE_U1102 and is checked in full.",
+    "Pins 43-47 now reach their 100 nF capacitors over 3.7-4.2 mm of track (pad centre to pad centre), about 1 mm longer than before, to make room for C1140. C1128, C1135, C1136 and C1140 get their supply through a via on the pin route and a track on L4. The Power neck at U1102.44 is 2.90 mm (limit 3.0).",
+    "4 silk_overlap warnings per cell: the library silk bars of neighbouring 0402s in the 0.95 mm-pitch row are 0.11 mm apart. Moving them to F.Fab would have caused 6 lib_footprint_mismatch warnings, so the library footprints stay unmodified.",
+    "C1114 moved 0.20 mm left for the crystal guard (B8 allows up to 1 mm); R1117 moved to (14.75, 4.70) and now stands vertical.",
+    "Unchanged from round one, already accepted in B8: ring inset, switcher feedback sensed at C1131, 2.35 mm IF-pair length difference, short L4 supply hops."
+   ],
+   "unverified_or_open": [
+    "T_SDA (routed by the toolkit router) passes 0.15 mm from crystal pad 3, between the crystal and C1131/R1120, as in round one. The I2C bus is idle while streaming. Moving it needs a free lane on L4 above the crystal keep-out (EE_SCL and T_SCL use it today); not done.",
+    "Toolkit behaviour I worked around in my own files (toolkit not edited): (a) the router adds its own escape stub to a fine-pitch pad unless a track already passes through the pad centre, which doubled the waived pin-42 length to 1.90 mm before I started the track at the pad centre; (b) the B1 waiver only applies if the USB/RF track touches an escape zone, so the parts of the pair outside the zone are checked in full; (c) blk.diffpair cannot draw a longer neck or a 0.15 mm neck gap, so the pair is drawn with blk.track.",
+    "The router still reports '+3V3_RTL_T1: U1102.26 escape stub blocked'. Pin 26 is joined to pin 25 by a hand-drawn neck; DRC shows 0 unconnected.",
+    "The 3D render shows no component bodies (no 3D models installed); the boards were not opened in the KiCad GUI."
+   ]
+  },
+  {
+   "status": "done",
+   "summary": "The USB root block is finished and the standalone build exits BUILD OK. All four briefed tasks are done (B2, B1, B9, ports), with 57 parts placed.\n\n- **B2:** USB_CONN and USB_UP are now plain pairs on the top layer with no vias. The old twists, their bottom-layer pieces and the layer-3 GND islands are gone. Lengths are 16.232/16.232 mm and 11.488/11.488 mm, skew 0.000.\n- **B1:** U301 pins 5, 29 and 32 escape as ordinary tracks inside the grown zone. Each starts just inside its land end and turns away from the pair at once. Waived copper is 1.076 mm on +3V3_HUB0 and 0.484 mm on X0_OUT, both under the 1.5 mm limit.\n- **B9 crystal:** Y301 moved west of the X_OUT escape. X_OUT is now 3.80 mm from its pin in a straight line (4.66 mm of copper), down from 6.4 mm. X_IN is 3.08 mm.\n- **B9 LED lines:** R320 and R321 moved next to the LEDs, so the LED lines are 1.30 and 1.45 mm. The hub-side lines run as two hand-drawn parallel bottom-layer tracks.\n- **Ports:** HUBA, HUBB and +3V3 are unchanged; `usb_check.py` confirms copper ends exactly on each point. LEAFA_EN and LEAFB_EN are published on the bottom layer at the zone border.\n- **Region:** root zone plus the corridor stub, minus a notch north of the HUBA port.\n\nDRC: 0 errors, 0 unconnected, parity 0. The 7 warnings are all dangling track ends at the published ports. Region check and net check PASS; stats PROBLEMS none.\n\nI looked at the composite, each copper layer, the routes view, zooms of five areas and a silk+mask view. After looking I moved the pair length-compensation bumps away from parts and separated the HOST/HS silk labels.",
+   "files": [
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/usb.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/usb_geo.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/usb_check.py",
+    "/home/user/chatClient/hardware/octotuner/docs/layout/usb.md",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/usb/usb.kicad_pcb",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/usb/usb_drc.json",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/usb/usb_stats.txt",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/usb/render/usb_top.png",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/usb/render/usb_routes.png"
+   ],
+   "drc": "Standalone kicad-cli DRC with the project rules: 0 errors, 7 warnings, 0 unconnected items, 0 parity differences (199 'missing footprint' entries ignored because those parts belong to other blocks). All 7 warnings are track_dangling at port ends: +3V3, HUBA_P, HUBA_N, HUBB_P, HUBB_N, LEAFA_EN, LEAFB_EN. No silk warnings. Region check PASS, net check PASS, stats PROBLEMS none, BUILD OK.",
+   "ports": [
+    "/USB/HUBA_P @ 201.76,11.00 F.Cu N (unchanged; usb_leaves continues)",
+    "/USB/HUBA_N @ 202.24,11.00 F.Cu N (unchanged; usb_leaves continues)",
+    "/USB/HUBB_P @ 200.69,44.00 F.Cu S (unchanged; usb_leaves continues)",
+    "/USB/HUBB_N @ 200.21,44.00 F.Cu S (unchanged; usb_leaves continues)",
+    "+3V3 @ 204.00,40.00 F.Cu E (unchanged; integrator brings +3V3 from the hub LDO; 0.50 mm stub and two 0.60/0.30 vias into the L3 plane)",
+    "/USB/LEAFA_EN @ 200.00,12.00 B.Cu W (new; integrator joins it on L4 to the leaf A port)",
+    "/USB/LEAFB_EN @ 202.30,44.00 B.Cu S (new; integrator joins it on L4 down the corridor to the leaf B port)",
+    "+3V3 (plane) @ 202.00,36.00 In2.Cu C (moved from 202,60 into this block's region)",
+    "GND (plane) @ 210.00,10.00 In1.Cu C"
+   ],
+   "left_for_integrator": [
+    "Bring +3V3 from the hub LDO (power block) to the port at (204, 40) on L1.",
+    "Join LEAFA_EN on L4 from (200, 12) to the leaf A engineer's LEAFA_EN port.",
+    "Join LEAFB_EN on L4 from (202.3, 44) down the corridor to the leaf B engineer's LEAFB_EN port.",
+    "HUBA and HUBB are continued from their ports by usb_leaves (including the one B3 twist per link), not by the integrator."
+   ],
+   "deviations": [
+    "The region now excludes a notch x 200-204 / y 0-11 north of the HUBA port, so the port lies on the border and the leaf-A continuation has room to turn.",
+    "HUBB's port position is fixed at x 200.45, so its N line edge sits 0.07 mm east of the layer-3 split line at x = 200 (cell VMID / USB +3V3) for y 26.4-44. It is not under the split, and solid GND on L2 lies between. HUBA now keeps 0.52 mm from that line.",
+    "The crystal took the space directly north of pins 32/33, so the fan parts are further from their pins: C316 (VDDA33, pin 36) 3.17 mm, C318 (PLLFILT) 4.62 mm, R311 (RBIAS) 3.67 mm of copper.",
+    "LEAFA_EN and LEAFB_EN are long bottom-layer runs (50.8 and 44.2 mm). They are slow enables behind 22 k, and the routing topology forces the long way: R324 sits west of R325, but LEAFA_EN must leave north-west and LEAFB_EN south-west, and the south-row GND vias occupy the edge strip.",
+    "D310 and D311 swapped positions (HOST now the upper LED), and R320/R321 moved from the hub to the LEDs. This gives the short LED lines of B9 without the two bottom-layer strap lines crossing.",
+    "To make room: HUBA moved to the zone's west edge (x 200.9) with one jog onto x 202 before its port; C311 moved to (202.65, 26.75); straps R312-R315 moved to x 202.15 on 1.05 mm rows. R301, R302, D301 and D302 were snapped onto the 0.05 mm grid (0.02 mm moves).",
+    "The C306 clamp (VCLAMP) track now runs on to the west end of C306 pad 1 (0.33 mm more copper over that pad). This is a workaround: since B1's grown zone cuts U304's two rows (1.9 mm apart), KiCad was treating them as a coupled pair and reporting a 1.62 mm pair gap.",
+    "Pins 5 and 29 and J301.A5 each carry a 0.04 mm anchor track on the pad centre, inside the land. Fully hand-drawn nets are excluded from the router. Both work around a toolkit limitation: the router adds an escape stub to any fine-pitch pad whose centre no track covers, which had pushed the waived length to 2.5 mm. The toolkit core is untouched."
+   ],
+   "unverified_or_open": [
+    "Why KiCad 9.0.9 did not treat a GND via between the U304 rows as breaking the pair coupling, while a track at the other end of the cut pieces did, is observed but not explained.",
+    "HUB_RST_N (19.9 mm), VBUS_OK (19.7 mm) and VBUS_UP (14.3 mm) are still long router diagonals across the middle of the zone. They are slow nets and the brief did not ask for them; they could be hand-drawn next.",
+    "Checked only on the standalone board; the full board was not built, because the real board file must not be written. On the full board HUBB's closeness to the VMID/+3V3 split at x = 200 should be confirmed after the planes are poured.",
+    "The bottom-layer GND pour loses one small island inside the LEAFA_EN/LEAFB_EN loop (x 200.7-203.2, y 30-33); harmless."
+   ]
+  },
+  {
+   "status": "done",
+   "summary": "The power block is finished. It is drawn entirely in code (pours, tracks and vias placed by waypoints relative to pads; the router is not used), and every power net is complete inside the block. The earlier BUCK1 placement and input column were kept and fixed. BUCK2 moved to the south-east, so it is the converter farther from the cells (25.5 mm against U401's 21.5 mm). All copper is new: VMID via block, VMID ties, L4 VIN_PROT strap, silkscreen placer and check script.\n\nStandalone DRC (project rules, schematic parity): 0 errors, 0 unconnected, 0 parity differences, 6 warnings, all explained. Region check and net check PASS; stats PROBLEMS none.\n\nBoth converters follow the TI layout examples:\n- The 100 nF input capacitors sit 0.725 mm (LM61460) and 0.775 / 1.72 mm (TPS62933F) from their pins, with no via in any input loop.\n- U401's boot connection runs under the package between pins 12 and 13; each PGND land has 6 GND vias within 2 mm and none in a land.\n- VMID enters L3 through 8 vias of 0.60/0.30 placed after the 8 x 22 uF. The feedback sense starts at that via block and runs on L1 along the east edge.\n- No switch-node copper is closer than x 214.10 or on L4. THT pads have at least 3.0 mm to SMT lands and assembled bodies. Nearest copper to the hole at (236,101) is 4.81 mm.\n\nI looked at the composite, all four copper layers, the routes view, silk and silk+fab views, and four zooms where 0402 pads are clearly visible. Fixes made after looking are listed in docs/layout/power.md section 1.",
+   "files": [
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/power.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/power_geo.py",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/blocks/power_check.py",
+    "/home/user/chatClient/hardware/octotuner/docs/layout/power.md",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/power/power.kicad_pcb",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/power/power_drc.json",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/power/power_stats.txt",
+    "/home/user/chatClient/hardware/octotuner/design/pcb/standalone/power/render/"
+   ],
+   "drc": "kicad-cli DRC, project rules, schematic parity: 0 errors, 0 unconnected items, 0 parity differences (199 'missing footprint' entries ignored: other blocks' parts), 6 warnings. Warnings by type: 3 x silk_edge_clearance (J401's library silk ends 0.1 mm beyond x=240, same case as J1/B7); 2 x track_dangling (port ends +3V3 at (204,40) and +5V5_PRE at (206,103)); 1 x isolated_copper (the usb +3V3 L3 plane piece in the 3 mm margin of the standalone outline). No silk_overlap and no silk_over_copper. Region check PASS, net check PASS, stats PROBLEMS none (one Power neck-down: U404.4, 1.61 mm against the 3.0 mm limit). 77 footprints, 120 track segments, 158 vias (105 x 0.45/0.20, 53 x 0.60/0.30).",
+   "ports": [
+    "+3V3 @ 204.0,40.0 F.Cu W (0.60 mm track end; meets the usb block's +3V3 port (204,40) F.Cu E exactly)",
+    "/Power/RF5V/+5V5_PRE @ 206.0,103.0 B.Cu W (0.80 mm L4 track end; towards the rf port (38,100) B.Cu)",
+    "VMID (VMID_A) @ 204.0,44.0 B.Cu W (3.0 mm L4 VMID copper x 204-207.6 / y 42.5-45.5, 6 power vias to the L3 VMID plane; top cell row)",
+    "VMID (VMID_B) @ 204.0,86.0 B.Cu W (3.0 mm L4 VMID copper y 84.5-87.5, 6 power vias; bottom cell row)",
+    "VMID (VMID_PLANE) @ 222.0,70.0 In2.Cu C (L3 VMID plane under the whole zone)",
+    "GND @ 222.0,70.0 In1.Cu C (L2 plane)"
+   ],
+   "left_for_integrator": [
+    "VMID ties: run L4 copper at least 3 mm wide (up to about 1.75 A per cell row) from VMID_A (204,44) and VMID_B (204,86) across the corridor (x 200-204) to the L3 VMID pieces of the top and bottom cell rows. CONFLICT: LEAFB_EN runs down the corridor on L4 at x 202.3 (usb port (202.3,44) S), so each crossing needs LEAFB_EN to hop to L1 locally or the tie routed where LEAFB_EN is not.",
+    "+3V3: nothing to draw while the usb block keeps its port at (204,40) F.Cu; both tracks end on the same point.",
+    "+5V5_PRE: L4 from (206,103) along strip B to the rf block's port (38,100) B.Cu; 0.12 A.",
+    "Place H404 at (236,101) and the fiducials. The block keeps 4.81 mm from the hole centre.",
+    "On the full board the L3 VMID piece of the power zone stays separate from the cell VMID pieces (floorplan split at x 204) until the ties exist."
+   ],
+   "deviations": [
+    "J402 (fan header) sits in the south-west of the power zone, 17 mm from J401.1, not directly beside the jack. Beside the jack there is no room for the header with 3 mm SMT keep-free and its 28.9 mm text, and BUCK2 has to sit south of the jack to be the converter farthest from the cells.",
+    "The S16 fan text 'FAN = VIN (9-20 V)  1 = +  2 = -' is vertical along J402's west side: one horizontal line does not fit between x 204 and the mounting-hole circle. The P5 jack text is horizontal, north of the jack.",
+    "Test pad references are on silk only for TP410, TP412 and TP422. The other test pads show their net name, with the reference kept on F.Fab (no room for two lines). FB401 and D402 references are on F.Fab only (no free spot nearby; D402's cathode bar is on silk).",
+    "J401's library silk outline overhangs the board edge by 0.1 mm (3 warnings), same as J1 under B7.",
+    "+3V3 port is on L1, not L3, to meet the usb block's L1 port at the same point.",
+    "The VMID feedback sense line is 39 mm long on L1 (0.30 mm, Kelvin at the via block after the capacitors). It is at least 8.57 mm from L401; at the divider end next to U401 it comes within 3.61 mm of SW copper.",
+    "C434 (BUCK2 soft start) is 4.2 mm from pin 7 and the 10 uF bulk input capacitors are 4.0 mm (BUCK1) and 2.8 mm (BUCK2) from the VIN pins. The space at the pins is used by the 100 nF input capacitors and the boot parts, which the datasheets rank first.",
+    "BUCK1's thermal copper on L4 is partial because L4 under U401 is the VIN_PROT strap the datasheet asks for. The strap is notched so the PGND via rows reach L4 ground; L2 is the main heat spreader.",
+    "BUCK1's switch-node copper includes a 2.3 mm, 0.30 mm-wide extension of the boot SW trace to TP409, the test pad the schematic puts on the switch node."
+   ],
+   "unverified_or_open": [
+    "The integrator's VMID tie crossing has not been designed; it conflicts with LEAFB_EN on L4 in the corridor.",
+    "Current capacity is not computed: 2 power vias (0.30 mm drill) carry all of VIN_PROT out of FB401 (about 2 A worst case at 9 V input with a fan), and the L3 VMID plane carries up to 3.5 A from the via block to the ties; both are sized by rule of thumb.",
+    "Unchanged from docs/footprints/power.md: J402 circuit-1 side, the TO-252 package position on the AOS land pattern, and the JLCPCB rotation of polarised parts (C404, D401-D403, Q401, U401-U404).",
+    "Not built on the real board: the block has only been built and checked standalone.",
+    "Determinism (two fresh builds, byte compare) was not run for this block."
+   ]
+  }
+ ]
+}

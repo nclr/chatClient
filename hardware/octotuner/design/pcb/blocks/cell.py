@@ -13,6 +13,14 @@ R860 pin 24; the R860 (rotated 180 degrees: tracking-filter and RF pins towards 
 clock and IF pins towards the RTL2832U) sits left of that line; the crystal is right above R860
 pins 8/9; the RTL2832U sits at the USB edge with its USB pads 40/41 on x = 20; its 1.2 V switcher
 is at its bottom-right corner; the LDO and the LED are at the USB edge right of the pair.
+
+Rulings of ARCHITECTURE section 11 applied here (docs/layout/cell.md has the numbers):
+  B1  RTL2832U pin 42 (+1V2_USB) escapes inside ESCAPE_U1102 straight into C1140, which now stands at
+      the pin beside the USB pair (the pair leaves pads 40 / 41 as a 0.20 / 0.15 mm neck up to y 4.05);
+      pins 43..48 fan to a new 0402 row; the boxed-in supply caps are fed by vias on their pin routes.
+  B4  nothing to do in the block: instances() is floorplan.cell_instances() (T5 at x 160-200, T8 at
+      x 40-80); standalone/cell/replicate.py checks the 32 ports against floorplan.cell_port.
+  B8  crystal guard of seven hand-placed GND vias within 1.3 mm of the crystal outline (guards()).
 """
 import importlib.util
 from pathlib import Path
@@ -103,8 +111,9 @@ def build(blk, route=True):
 
 
 def keepouts(blk):
-    """L4 rule areas (no tracks, no vias of any net): under the crystal and its two 0 R links
-    ("nothing switching under it on any layer") and under the RF input network."""
+    """Rule areas.  L4: no tracks of any net (vias allowed, the GND pour stays) under the crystal and its
+    two 0 R links ("nothing switching under it on any layer") and under the RF input network.  L1: no
+    copper of any net under the crystal body (its own nets stop at the outer parts of its pads)."""
     y1, r1103, r1120 = blk.pad('Y1101', 1), blk.pad('R1103', 2), blk.pad('R1120', 1)
     x0, x1 = round(y1.x - 1.0, 2), round(r1120.x + 0.6, 2)
     blk.keepout('B.Cu', geom.rect(x0, round(blk.pad('Y1101', 4).y - 0.9, 2), x1, round(r1103.y + 0.4, 2)), vias=False, copper=False,
@@ -119,17 +128,31 @@ def keepouts(blk):
 
 
 def guards(blk):
-    """Ground vias: a guard around the crystal (pads + 0.9 mm) and a fence on both sides of the RF
-    input line, 1.0 mm from its centre.  Candidates that would violate anything are skipped."""
-    p1, p3 = blk.pad('Y1101', 1), blk.pad('Y1101', 3)
-    x0, x1 = round(p1.x - 0.70 - 0.75, 2), round(p3.x + 0.70 + 0.75, 2)
-    y0, y1 = round(p3.y - 0.60 - 0.75, 2), round(p1.y + 0.60 + 0.75, 2)
-    ring = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
-    g = blk.fence(ring, pitch=1.0, offset=0.001, sides='left')
+    """Ground vias.  Crystal guard (ARCHITECTURE 7.2 and ruling B8: at least six GND vias within 3 mm of
+    the crystal outline), placed by hand relative to the crystal pads, every one within 1.3 mm of the
+    body outline:
+      below    three vias on a 0.30 mm GND track at 1.35 mm under the pad row, joined to the crystal's
+               GND pad 2 (lid) by a straight track: the lid has its own two vias;
+      left     two vias between the crystal and C1114 (moved 0.20 mm left for them): one between the
+               Y_P4 and XTAL_Y links, one that also takes C1114's GND pad;
+      above    the GND vias of C1125 (top left) and C1131 (top right) drawn in cell_route.
+    The RF input fence: GND vias on both sides of the RF input line, 1.0 mm from its centre."""
+    p1, p2 = blk.pad('Y1101', 1), blk.pad('Y1101', 2)
+    yb = round(p2.y + 1.35, 4)
+    below = [(round(p2.x - 1.30, 4), yb), (round(p2.x - 0.55, 4), yb), (round(p2.x + 0.45, 4), yb)]
+    blk.track('GND', [below[0], below[-1]], 0.30)
+    blk.track('GND', [(p2.x, round(p2.y + p2.h / 2 - 0.05, 4)), (p2.x, yb)], 0.30)   # from below the L1 body keep-out
+    xl = round(p1.x - 1.10, 4)
+    c1114 = blk.pad('C1114', 2)
+    yi = round((blk.pad('C1114', 1).y + cr.Y_P4_VIA[1]) / 2 - 0.01, 2)   # between the XTAL_Y and Y_P4 links
+    left = [(xl, yi), (xl, c1114.y)]
+    blk.track('GND', [c1114.xy, left[1]], 0.30)
+    for v in below + left:
+        blk.via('GND', v)
     p24 = blk.pad('U1101', 24)
     rf = [(cg.RF_X, 33.0), (cg.RF_X, cg.L1_Y - 0.425), (p24.x, round(p24.y + p24.length / 2 - 0.55, 4))]
     f = blk.fence(rf, pitch=1.2, offset=1.0)
-    return {'crystal_guard': [len(g[0]), len(g[1])], 'rf_fence': [len(f[0]), len(f[1])]}
+    return {'crystal_guard': below + left, 'rf_fence': [len(f[0]), len(f[1])]}
 
 
 # nets drawn completely by hand (cell_route / cell_geo): the router leaves them alone

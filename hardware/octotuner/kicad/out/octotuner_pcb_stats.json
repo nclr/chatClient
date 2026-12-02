@@ -2,6 +2,40 @@
  "controlled_nets": {},
  "escape_areas": [],
  "footprints": 961,
+ "hub_twists": [
+  {
+   "hub": "U302.31",
+   "island": "n/a",
+   "l4": 0.0,
+   "net": "/USB/HUBA_P",
+   "via_dist": "n/a",
+   "vias": 0
+  },
+  {
+   "hub": "U302.30",
+   "island": "n/a",
+   "l4": 0.0,
+   "net": "/USB/HUBA_N",
+   "via_dist": "n/a",
+   "vias": 0
+  },
+  {
+   "hub": "U303.31",
+   "island": "n/a",
+   "l4": 0.0,
+   "net": "/USB/HUBB_P",
+   "via_dist": "n/a",
+   "vias": 0
+  },
+  {
+   "hub": "U303.30",
+   "island": "n/a",
+   "l4": 0.0,
+   "net": "/USB/HUBB_N",
+   "via_dist": "n/a",
+   "vias": 0
+  }
+ ],
  "layer_changing_nets": [],
  "length_by_class": {},
  "length_by_class_layer": {},

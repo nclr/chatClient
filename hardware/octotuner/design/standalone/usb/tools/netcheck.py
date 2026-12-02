@@ -129,12 +129,13 @@ def main(path):
     check(net('U304', 2) == 'GND' and clamp == '/USB/ESD_VCLAMP' and sorted(nets[clamp]) == [('C306', '1'), ('U304', '5')]
           and comps['C306'] == '100n' and pin_net[('C306', '2')] == 'GND',
           f'U304 pin 2 GND; pin 5 on its own net {clamp} with C306 100n to GND only, NOT on VBUS_UP (ruling S11)')
-    check(net('L301', 1) == P and net('L301', 2) == N, 'L301 terminals 1 / 2 = connector side D+ / D-')
-    up_p, up_n = net('L301', 4), net('L301', 3)
+    # ruling B2 (ARCHITECTURE section 11): D+ on winding B (2 -> 3), D- on winding A (1 -> 4)
+    check(net('L301', 2) == P and net('L301', 1) == N, 'L301 terminals 2 / 1 = connector side D+ / D- (ruling B2)')
+    up_p, up_n = net('L301', 3), net('L301', 4)
     check(net('U301', 31) == up_p and pin_fn[('U301', '31')] == 'USBDP_UP',
-          f'L301 terminal 4 (winding 1-4, D+) -> U301.31 USBDP_UP: {up_p}')
+          f'L301 terminal 3 (winding 2-3, D+) -> U301.31 USBDP_UP: {up_p}')
     check(net('U301', 30) == up_n and pin_fn[('U301', '30')] == 'USBDM_UP',
-          f'L301 terminal 3 (winding 2-3, D-) -> U301.30 USBDM_UP: {up_n}')
+          f'L301 terminal 4 (winding 1-4, D-) -> U301.30 USBDM_UP: {up_n}')
     for leaf, dm, dp in (('U302', 1, 2), ('U303', 3, 4)):
         check(net('U301', dp) == net(leaf, 31) and 'USBDP_DN' in pin_fn[('U301', str(dp))]
               and pin_fn[(leaf, '31')] == 'USBDP_UP' and len(nets[net(leaf, 31)]) == 2,

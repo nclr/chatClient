@@ -12,6 +12,7 @@
     floorplan    print the zones table, cell transforms and ports of ARCHITECTURE section 7
     dru          show the rule file's deviations (rulings L1-L4) from the verbatim text of spec 05 section 3.3
     all          layout fill drc stats render
+    skeleton     all, with octopcb/skeleton.py as the layout: outline, holes, fiducials, planes, no blocks
     standalone BLOCK   private board with one block: design/pcb/standalone/<block>/ (build, fill,
                  drc, stats, render).  --instance N picks one of the block's instances (default 0)
     demo         the proof of design/pcb/demo/ (two instances, USB pair, RF line, negative test)
@@ -112,7 +113,7 @@ def finish(board, refs=None, allow_unconnected=(), extra=None, verbose=True):
     if verbose:
         print(f'  blocks: ' + ', '.join(f"{b['name']} ({b['parts']} parts)" for b in meta['blocks']))
         print(f"  placed {len(board.placed)} of {len(board.fps)} footprints, {len(meta['unplaced'])} still parked")
-        print(f"  pin-escape areas (IC courtyards, ruling L3): {', '.join(escapes) or 'none'}")
+        print(f"  pin-escape zones (IC courtyard + 1.0 mm, rulings L3 / B1): {', '.join(escapes) or 'none'}")
         for line in board.log:
             print(f'  note: {line}')
         print(f"  region check: {'PASS' if len(problems) == len(net_problems) else 'FAIL'}")
@@ -142,6 +143,10 @@ def router_summary(board):
                         print(f"    {n}: {nr['status']}: " + '; '.join(nr['failed'][:3]))
                     for note in nr.get('notes', []):
                         print(f'    {n}: note: {note}')
+            elif r.get('kind') == 'twist':
+                print(f"  twist [{blk.name}] {r['net_p']}/{r['net_n']} at {tuple(r['at'])}: lines {r['len_p']} / "
+                      f"{r['len_n']} mm inside the twist, L4 {r['l4_p']} / {r['l4_n']} mm, 2 vias per line, "
+                      f"L3 GND island: {'yes' if r['island'] else 'NO'}, {'OK' if r['ok'] else 'CHECK'}")
             elif r.get('kind') == 'diffpair':
                 print(f"  diff pair [{blk.name}] {r['net_p']}/{r['net_n']}: P {r['length_p']} mm, N {r['length_n']} mm, "
                       f"skew {r['skew']} mm, neck {r['neck_length']} mm, {'OK' if r['ok'] else 'CHECK'}")
@@ -292,7 +297,7 @@ def do_dru(board_path):
     have = dru.read_text() if dru.exists() else None
     print(f'dru: spec 05 section 3.3 has {len(verb.splitlines())} lines, {verb.count("(rule ")} rules; the rule file has '
           f'{want.count("(rule ")} rules: {len(rules.DRU_PATCHES)} changed line(s) / rule(s) and {len(rules.DRU_ADDITIONS)} '
-          f'added rule(s), every one a ruling of ARCHITECTURE section 10:')
+          f'added rule(s), every one a ruling of ARCHITECTURE sections 10 and 11:')
     for line in difflib.unified_diff(verb.splitlines(), want.splitlines(), 'spec 05 section 3.3', dru.name, lineterm='', n=0):
         print('   ', line)
     for old_, new_, why in rules.DRU_PATCHES:
@@ -415,6 +420,9 @@ def main(argv=None):
     out_dir = OUT if is_full else board.parent
     stem = f'{rules.PROJECT}_pcb' if is_full else board.stem
     targets = list(a.targets)
+    if targets == ['skeleton']:                       # the board without block modules (octopcb/skeleton.py)
+        layout_file = Path(__file__).resolve().with_name('skeleton.py')
+        targets = ['all']
     if targets == ['all']:
         targets = ['layout', 'fill', 'drc', 'stats', 'render']
     ok = True

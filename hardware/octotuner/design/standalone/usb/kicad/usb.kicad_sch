@@ -3835,7 +3835,7 @@
 		)
 		(uuid "596c23b3-20d6-521e-9243-167159b6ab3f")
 	)
-	(label "USB_CONN_P"
+	(label "USB_CONN_N"
 		(at 76.2 30.48 180)
 		(effects
 			(font
@@ -3845,7 +3845,7 @@
 		)
 		(uuid "3ae91a9a-b509-51a1-9c98-46d8344d875f")
 	)
-	(label "USB_CONN_N"
+	(label "USB_CONN_P"
 		(at 76.2 33.02 180)
 		(effects
 			(font
@@ -3855,7 +3855,7 @@
 		)
 		(uuid "72785140-41aa-5ce7-875e-e9b785f35e91")
 	)
-	(label "USB_UP_P"
+	(label "USB_UP_N"
 		(at 96.52 30.48 0)
 		(effects
 			(font
@@ -3865,7 +3865,7 @@
 		)
 		(uuid "96f92678-78f6-5266-aba6-aca5a33d4e27")
 	)
-	(label "USB_UP_N"
+	(label "USB_UP_P"
 		(at 96.52 33.02 0)
 		(effects
 			(font

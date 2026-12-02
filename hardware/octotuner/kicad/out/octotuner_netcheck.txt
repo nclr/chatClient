@@ -46,7 +46,7 @@ OctoTuner netlist sanity check: octotuner.net, 961 components, 691 nets, 2729 pi
   RF_IN, USB_DP, USB_DM, PWR_EN of T1..T8 each end on exactly the expected partner pins; VMID enters each cell through its FB7; stagger capacitors none / 100n / 220n / 470n per leaf, 1n at every LDO EN pin
 
 5  USB D+ / D- continuity and polarity
-  J301 A6/B6 -> U304 3/4 -> L301 1-4 -> U301.31 (D+);  J301 A7/B7 -> U304 1/6 -> L301 2-3 -> U301.30 (D-)
+  J301 A6/B6 -> U304 3/4 -> L301 2-3 -> U301.31 (D+);  J301 A7/B7 -> U304 1/6 -> L301 1-4 -> U301.30 (D-)  (L301 windings per ruling B2)
   U301 port 1 -> U302 (leaf A), port 2 -> U303 (leaf B); leaf A ports 1-4 -> T1-T4, leaf B ports 1-4 -> T5-T8
   16 of 16 tuner data lines end on the right RTL2832U pin; every hub-to-hub and hub-to-tuner net has exactly two pins; no net mixes D+ and D-
 
@@ -70,4 +70,4 @@ OctoTuner netlist sanity check: octotuner.net, 961 components, 691 nets, 2729 pi
   /RF/RF_ANT = C1.1, GDT1.1, J1.1, R1.1;  /RF/RF_DCB = C1.2, L9.1;  /RF/RF_B = C2.1, D1.1, L9.2, R2.1
   L9 13nH LQW15AN13NG00D C341684 on octo_rf:L_Murata_LQW15AN_0402;  U1 on octo_rf:SOT-89-3_MiniCircuits_DF782, EP_VIAS = 0,-1.3;0,1.3;1.27,-1.3;1.27,1.3;2.9,-1.3;2.9,0;2.9,1.3
 
-1662 checks ok, 0 failed: ALL CHECKS PASSED
+1663 checks ok, 0 failed: ALL CHECKS PASSED

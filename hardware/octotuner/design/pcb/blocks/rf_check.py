@@ -2,8 +2,8 @@
 
     cd design/pcb && python3 blocks/rf_check.py [standalone/rf/rf.kicad_pcb] [--render]
 
---render also writes silkscreen + fab views (whole block, front end, star) next to the standalone images:
-render/rf_silkfab*.png (F.Paste, F.SilkS, F.Fab, Edge.Cuts).
+--render also writes silkscreen + fab views (whole block, front end, star, test points) next to the standalone
+images: render/rf_*silkfab.png (F.Paste, F.SilkS, F.Fab, Edge.Cuts) and render/rf_testpoints_silkcu.png.
 
 Prints:
   * routed length, width, layer, vias, arcs of every RF75 / RF50 net (track centre lines, arcs included)
@@ -13,6 +13,11 @@ Prints:
   * fence vias along each branch and the link: largest gap between consecutive GND vias within 1.6 mm of the line
   * the star island: disc diameter, extent including the pad-1 lands
   * corners: the smallest angle between consecutive straight pieces of every RF net (no acute corners)
+  * ruling B4: the free end of every branch RF_Tk against floorplan.cell_port(k, 'RF_IN'), the star resistor it
+    starts on, and the smallest edge-to-edge distance between two different branch nets (no crossing)
+  * every via's edge distance to the nearest RF75 / RF50 track (GND vias should keep 0.40 mm: their anti-pads cut
+    L2; other nets 0.60 mm, which DRC checks outside the escape zones since ruling B1)
+  * ruling B7: test points TP406 / TP407 / TP421 (position, net, copper joined to the pad, nearest part body)
 """
 import math
 import sys
@@ -270,6 +275,132 @@ def main(path):
         print(f'  {n:16s} {worst:6.1f} deg')
 
 
+def arc_points(t, n=40):
+    a, m, c = t.GetStart(), t.GetMid(), t.GetEnd()
+    (ax, ay), (mx, my), (cx, cy) = [(TO_MM(v.x), TO_MM(v.y)) for v in (a, m, c)]
+    d = 2 * (ax * (my - cy) + mx * (cy - ay) + cx * (ay - my))
+    ux = ((ax ** 2 + ay ** 2) * (my - cy) + (mx ** 2 + my ** 2) * (cy - ay) + (cx ** 2 + cy ** 2) * (ay - my)) / d
+    uy = ((ax ** 2 + ay ** 2) * (cx - mx) + (mx ** 2 + my ** 2) * (ax - cx) + (cx ** 2 + cy ** 2) * (mx - ax)) / d
+    r = math.hypot(ax - ux, ay - uy)
+    a0, am = math.atan2(ay - uy, ax - ux), math.atan2(my - uy, mx - ux)
+    da = (am - a0 + math.pi) % (2 * math.pi) - math.pi
+    return [(ux + r * math.cos(a0 + 2 * da * i / n), uy + r * math.sin(a0 + 2 * da * i / n)) for i in range(n + 1)]
+
+
+def centre_segments(b, nets):
+    """[(p, q, half width, net)] of every track and arc (arcs as 40 chords) of the given nets."""
+    out = []
+    for t in b.GetTracks():
+        n = str(t.GetNetname())
+        if n not in nets or t.GetClass() not in ('PCB_TRACK', 'PCB_ARC'):
+            continue
+        hw = TO_MM(t.GetWidth()) / 2
+        if t.GetClass() == 'PCB_ARC':
+            P = arc_points(t)
+            out += [(p, q, hw, n) for p, q in zip(P, P[1:])]
+        else:
+            out.append(((TO_MM(t.GetStart().x), TO_MM(t.GetStart().y)), (TO_MM(t.GetEnd().x), TO_MM(t.GetEnd().y)), hw, n))
+    return out
+
+
+def seg_seg(a, b, c, d):
+    """Distance between segments ab and cd (0 if they cross)."""
+    def cross(o, p, q):
+        return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+    d1, d2, d3, d4 = cross(c, d, a), cross(c, d, b), cross(a, b, c), cross(a, b, d)
+    if (d1 > 0) != (d2 > 0) and (d3 > 0) != (d4 > 0):
+        return 0.0
+    return min(seg_dist(a, c, d), seg_dist(b, c, d), seg_dist(c, a, b), seg_dist(d, a, b))
+
+
+def b4_b7(path):
+    sys.path.insert(0, str(HERE.parent))
+    from octopcb import floorplan
+    b = pcbnew.LoadBoard(str(path))
+    b.BuildConnectivity()
+    print('ruling B4: branch ends against floorplan.cell_port(k, "RF_IN"), star resistor, length:')
+    branches = [f'RF_T{k}' for k in range(1, 9)]
+    segs = centre_segments(b, set(branches))
+    ok = True
+    for k in range(1, 9):
+        n = f'RF_T{k}'
+        port = floorplan.cell_port(k, 'RF_IN')
+        ends = {}
+        for t in b.GetTracks():
+            if str(t.GetNetname()) == n and t.GetClass() in ('PCB_TRACK', 'PCB_ARC'):
+                for e in (t.GetStart(), t.GetEnd()):
+                    key = (round(TO_MM(e.x), 4), round(TO_MM(e.y), 4))
+                    ends[key] = ends.get(key, 0) + 1
+        free = [e for e, c in ends.items() if c == 1]
+        res = [p for fp in b.GetFootprints() for p in fp.Pads() if str(p.GetNetname()) == n]
+        rpads = [f'{p.GetParentFootprint().GetReference()}.{p.GetNumber()}' for p in res]
+        far = max(free, key=lambda e: math.hypot(e[0] - 120.0, e[1] - 52.5))
+        hit = math.hypot(far[0] - port['x'], far[1] - port['y']) < 1e-3
+        ok &= hit
+        L = sum(TO_MM(t.GetLength()) for t in b.GetTracks()
+                if str(t.GetNetname()) == n and t.GetClass() in ('PCB_TRACK', 'PCB_ARC'))
+        print(f'  {n}: from {", ".join(rpads)} to ({far[0]:.2f}, {far[1]:.2f}), cell port ({port["x"]:.2f}, '
+              f'{port["y"]:.2f}) {"OK" if hit else "WRONG"}, {L:.3f} mm')
+    best = (1e9, None)
+    for i, (a, c, hw, n) in enumerate(segs):
+        for p, q, hw2, m in segs[i + 1:]:
+            if m == n:
+                continue
+            if min(a[0], c[0]) - 3 > max(p[0], q[0]) or min(p[0], q[0]) - 3 > max(a[0], c[0]):
+                continue
+            d = seg_seg(a, c, p, q) - hw - hw2
+            if d < best[0]:
+                best = (d, f'{n} / {m}')
+    print(f'  all ends at their ports: {"PASS" if ok else "FAIL"}; smallest edge-to-edge distance between two '
+          f'different branches: {best[0]:.3f} mm ({best[1]}) -> {"no crossing" if best[0] > 0 else "CROSSING"}')
+    # vias beside RF tracks
+    nc = {}
+    rf_nets = {str(n) for n, ni in b.GetNetsByName().items() if str(ni.GetNetClassName()) in RF}
+    rseg = centre_segments(b, rf_nets)
+    for n in rf_nets:
+        nc[n] = str(b.FindNet(n).GetNetClassName())
+    rows = []
+    for v in b.GetTracks():
+        if v.GetClass() != 'PCB_VIA':
+            continue
+        p = (TO_MM(v.GetPosition().x), TO_MM(v.GetPosition().y))
+        r = TO_MM(v.GetWidth(pcbnew.F_Cu)) / 2
+        best = (1e9, None)
+        for a, c, hw, n in rseg:
+            if min(a[0], c[0]) - 4 > p[0] or max(a[0], c[0]) + 4 < p[0]:
+                continue
+            d = seg_dist(p, a, c) - hw - r
+            if d < best[0]:
+                best = (d, n)
+        rows.append((best[0], str(v.GetNetname()), best[1]))
+    g = [r for r in rows if r[1] == 'GND']
+    o = [r for r in rows if r[1] != 'GND']
+    print(f'vias beside RF tracks (edge to edge): {len(g)} GND vias, nearest {min(g)[0]:.3f} mm '
+          f'({min(g)[2]}), {sum(1 for r in g if r[0] < 0.40)} below 0.40 mm; {len(o)} other vias, nearest '
+          f'{min(o)[0]:.3f} mm ({min(o)[1]} to {min(o)[2]})' if o else '')
+    # test points
+    print('ruling B7: test points')
+    yards = {}
+    for fp in b.GetFootprints():
+        fp.BuildCourtyardCaches()
+        bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        yards[fp.GetReference()] = [TO_MM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom())]
+    for ref in ('TP407', 'TP421', 'TP406'):
+        fp = b.FindFootprintByReference(ref)
+        pad = list(fp.Pads())[0]
+        pos = (TO_MM(fp.GetPosition().x), TO_MM(fp.GetPosition().y))
+        net = str(pad.GetNetname())
+        cu = [t for t in b.GetTracks() if t.GetClass() != 'PCB_VIA' and str(t.GetNetname()) == net
+              and (pad.HitTest(t.GetStart()) or pad.HitTest(t.GetEnd()))]
+        x0, y0, x1, y1 = yards[ref]
+        near = min(((max(a[0] - x1, 0, x0 - a[2]) ** 2 + max(a[1] - y1, 0, y0 - a[3]) ** 2) ** 0.5, r)
+                   for r, a in yards.items() if r != ref)
+        pb = pad.GetBoundingBox()
+        print(f'  {ref} [{net}] at ({pos[0]:.2f}, {pos[1]:.2f}), pad {TO_MM(pb.GetWidth()):.2f} x '
+              f'{TO_MM(pb.GetHeight()):.2f} mm, {len(cu)} track(s) end in the pad, courtyard {near[0]:.2f} mm from '
+              f'the nearest other courtyard ({near[1]})')
+
+
 def silkfab(path):
     sys.path.insert(0, str(HERE.parent))
     from octopcb import render
@@ -278,6 +409,8 @@ def silkfab(path):
     files = render.render(path, out, views=views)
     files += render.render(path, out, box=(0, 44, 42, 80), tag='front', views=views)
     files += render.render(path, out, box=(108, 45.5, 132, 59.5), tag='star', views=views)
+    files += render.render(path, out, box=(22, 62, 41, 96), tag='testpoints',
+                           views=views + [('silkcu', 'F.Cu,F.SilkS,F.Mask,Edge.Cuts')])
     for f in files:
         print('  wrote', f)
 
@@ -286,5 +419,6 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     board = args[0] if args else HERE.parent / 'standalone' / 'rf' / 'rf.kicad_pcb'
     main(board)
+    b4_b7(board)
     if '--render' in sys.argv:
         silkfab(board)

@@ -11,7 +11,9 @@ Signal path, left to right (docs/footprints/rf.md section 7, design/sheets/rf_fr
   -> U1 PGA-103+ (rot 90: leads south, pin 1 west, pin 3 east, tab and EP_VIAS north)
   -> LNA_OUT east over the L5 bias-choke land into C9; RF_LINK50 north then along the spine centre y = 52.5
   -> low-pass / impedance step C10 L6 C11 L7 C12 L8 west of the star, star node at (120, 52.5)
-  -> ten radial 0402 slots at 36 degrees (R11-R18, L8, R19) -> eight RF75 branch lines to the cell RF ports.
+  -> ten radial 0402 slots at 36 degrees (R11-R18, L8, R19) -> eight RF75 branch lines to the cell RF ports
+     (floorplan.cell_port; ruling B4: bottom row T5..T8 east to west, slots 324 / 288 / 252 / 216 degrees).
+Test points TP407 (+5V_RF), TP421 (GND loop), TP406 (+5V5_PRE) in one column below the RF regulator (ruling B7).
 
 Connections inside a land cluster of one RF75 net (antenna side, high-pass, pad) are small copper ZONES that join
 the lands with copper as wide as the smaller land and <= 0.6 mm long (rf.md 7.2 item 5): an RF75 TRACK must be
@@ -23,7 +25,7 @@ import math
 
 import pcbnew
 
-from octopcb import geom
+from octopcb import floorplan, geom
 from octopcb.pcb import FROM_MM, TO_MM
 
 NAME = 'rf'
@@ -33,12 +35,16 @@ NAME = 'rf'
 REGION = [(0.0, 0.0), (40.0, 0.0), (40.0, 46.0), (200.0, 46.0), (200.0, 59.0), (40.0, 59.0), (40.0, 105.0),
           (0.0, 105.0)]
 
-# decreed cell RF ports (ARCHITECTURE 7.2: local (20, 33) -> top row (40 k + 20, 46), bottom row (40 (k-4) + 20, 59))
-CELL_PORT = {k: ((40.0 * k + 20.0, 46.0) if k <= 4 else (40.0 * (k - 4) + 20.0, 59.0)) for k in range(1, 9)}
+# decreed cell RF ports, from the floorplan (ARCHITECTURE 7.2 and ruling B4): top row T1..T4 west to east at y 46,
+# bottom row T5..T8 EAST to west at y 59: RF_T5 (180, 59), RF_T6 (140, 59), RF_T7 (100, 59), RF_T8 (60, 59)
+CELL_PORT = {k: (round(floorplan.cell_port(k, 'RF_IN')['x'], 4), round(floorplan.cell_port(k, 'RF_IN')['y'], 4))
+             for k in range(1, 9)}
+OPPOSITE = {'N': 'S', 'S': 'N', 'E': 'W', 'W': 'E'}
 PRE_PORT = (38.0, 100.0)               # +5V5_PRE input on L4 (task decision: this block owns U403 and its parts)
 
+# the branch leaves this block the opposite way it enters the cell (cell_port gives the cell's own direction)
 PORTS = ([dict(name=f'RF_T{k}', net=f'RF_T{k}', x=CELL_PORT[k][0], y=CELL_PORT[k][1], layer='F.Cu',
-               dir='N' if k <= 4 else 'S') for k in range(1, 9)] +
+               dir=OPPOSITE[floorplan.cell_port(k, 'RF_IN')['dir']]) for k in range(1, 9)] +
          [dict(name='+5V5_PRE', net='/Power/RF5V/+5V5_PRE', x=PRE_PORT[0], y=PRE_PORT[1], layer='B.Cu', dir='E')])
 ALLOW_UNCONNECTED = []
 
@@ -54,10 +60,11 @@ RF_PARTS = (['J1', 'GDT1', 'R1', 'C1', 'L9', 'D1', 'R2', 'C2', 'L2', 'C3', 'L3',
              'R6', 'C5', 'U1', 'L5', 'FB1', 'C6', 'C7', 'C8', 'C9', 'C10', 'L6', 'C11', 'L7', 'C12', 'L8', 'R19'] +
             [f'R{10 + k}' for k in range(1, 9)])
 POWER_PARTS = ['FB402', 'C441', 'C442', 'U403', 'C443', 'C444']       # power.py block 'RF regulator' (ruling S8)
+TEST_PARTS = ['TP407', 'TP421', 'TP406']                               # ruling B7 (power.py RF5V / Mech pages)
 
 
 def parts():
-    return RF_PARTS + POWER_PARTS
+    return RF_PARTS + POWER_PARTS + TEST_PARTS
 
 
 def instances():
@@ -72,9 +79,13 @@ LINK_BUMP = 1.40            # RF_LINK50 runs this far north of the spine centre 
 STAR_AT = (120.0, 52.5)     # centroid of the eight cell ports
 SLOT_R = 1.95               # radius of the pad-1 centres of the ten radial star parts (36 degree pitch, courtyards touch)
 SPINE_Y = 52.5              # 50 ohm link along the spine centre
-# branch runs: (slot angle, run y) - inner cells T2/T3/T6/T7 run next to the cell edges, outer cells nearer the link
+# branch runs: (slot angle, run y) - inner cells T2/T3/T7/T6 run next to the cell edges, outer cells nearer the link.
+# Ruling B4: the bottom row runs east to west, so the slot pointing south-west (216 degrees) now feeds T8 at (60, 59)
+# and the one pointing south-east (324) feeds T5 at (180, 59); the geometry of the eight lines is unchanged, only the
+# nets and the star resistors behind them moved (slot 216 R18, 252 R17, 288 R16, 324 R15).  Equal pairs: T1 / T4 /
+# T5 / T8 (outer cells) and T2 / T3 / T6 / T7 (inner cells).
 BRANCH = {1: (144.0, 49.0), 2: (108.0, 47.0), 3: (72.0, 47.0), 4: (36.0, 49.0),
-          5: (216.0, 56.0), 6: (252.0, 58.0), 7: (288.0, 58.0), 8: (324.0, 56.0)}
+          5: (324.0, 56.0), 6: (288.0, 58.0), 7: (252.0, 58.0), 8: (216.0, 56.0)}
 
 CUT_MARGIN = 0.75           # rf.md 7.2: each land of the cut-out grown by 0.75 mm
 NODE_CLEAR = 0.40           # clearance of the RF node copper zones (L1 ground pour >= 0.40 mm, as for RF tracks)
@@ -460,11 +471,13 @@ def route_lna_out(blk, cx, bus_y):
     v = (f1.x, snap(f1.y + f1.h / 2 + 0.75))
     blk.track(PRE, [f1.xy, v], 0.50)
     blk.via(PRE, v, power=True)
-    blk.track(PRE, [v, (PRE_PORT[0], v[1] + (PRE_PORT[0] - v[0])), PRE_PORT], 0.50, layer='B.Cu')
+    tap = tp406_tap(blk)                               # the L4 line passes the TP406 via (it splits there)
+    blk.track(PRE, [v, (PRE_PORT[0], v[1] + (PRE_PORT[0] - v[0])), tap, PRE_PORT], 0.50, layer='B.Cu')
     # silkscreen references of the ICs and the 0805 choke, clear of every land
     silk_ref(blk, 'U1', blk.pad('U1', 2).x, snap(U1_Y - 4.35))
     silk_ref(blk, 'L5', snap(l5b.x - 1.75), snap(l5b.y + 0.10), 90)
-    silk_ref(blk, 'U403', snap(blk.pad('U403', 3).x - 1.55), blk.pad('U403', 5).y - 0.95, 90)
+    # U403 reference west of the TP407 line that runs down beside the regulator (route_testpoints)
+    silk_ref(blk, 'U403', snap(blk.pad('U403', 3).x - 2.70), snap(blk.pad('U403', 5).y + 1.00), 90)
     silk_ref(blk, 'J1', J1_AT[0] + 3.0, J1_AT[1] - 7.0)
     blk.text('ANT 75R', 4.6, snap(J1_AT[1] - 7.0), 'F.SilkS', size=1.0)       # functional label at the connector
 
@@ -481,6 +494,64 @@ def regulator_vias(blk, cx):
     """Two GND vias at the ground land of every regulator capacitor (the router adds the IC's own)."""
     for ref, side in (('C444', None), ('C443', None), ('C442', None), ('C441', None)):
         cx.gnd_vias(blk.pad(ref, 2), side=side)
+
+
+# ---------------------------------------------------------------------- test points (ruling B7)
+# TP407 (+5V_RF), TP421 (GND loop, Place: "RF front end") and TP406 (+5V5_PRE) in one column below the regulator
+# group, in the free room of the RF zone (x 24-39, y 78-96): the scope ground clip goes on the loop in the middle and
+# the probe reaches either rail pad 5.08 mm away.  Labels (reference + rail) on silk, right-justified left of each pad.
+# Spec 05 7.1: pads on the 2.54 mm board grid where the layout allows (a later bed of nails) - so the column is the
+# anchor-derived position snapped to that grid (off the 0.05 mm placement grid, which the toolkit notes), and at
+# least 1.5 mm from part bodies; spec 04 8 item 10: a ground pad within 10 mm of each (TP421, 5.08 mm).
+TP_DX = -2.40               # column x relative to FB402 (the +5V5_PRE bead at the south end of the regulator group)
+TP_DY = 5.40                # TP407 below FB402 pad 1; TP421 and TP406 follow at TP_PITCH
+TP_GRID = 2.54
+TP_PITCH = 2 * TP_GRID
+TP_LABEL = {'TP407': '+5V_RF', 'TP421': 'GND', 'TP406': '+5V5_PRE'}
+
+
+def place_testpoints(blk):
+    f1 = blk.pad('FB402', 1)
+    x, y = (round(round((v + d) / TP_GRID) * TP_GRID, 4) for v, d in ((f1.x, TP_DX), (f1.y, TP_DY)))
+    for i, ref in enumerate(('TP407', 'TP421', 'TP406')):
+        blk.place(ref, x, round(y + i * TP_PITCH, 4), 0, ref_text='silk')
+
+
+def tp406_tap(blk):
+    """Point of the +5V5_PRE L4 line (x of the port) level with TP406: one 0.60 / 0.30 via there feeds the pad."""
+    return (PRE_PORT[0], blk.pad('TP406', 1).y)
+
+
+def route_testpoints(blk, cx):
+    """TP407: 0.40 mm L1 track from the +5V_RF side of FB1 (pad 1, south edge) down the free strip west of U403
+    and C442 into the pad.  TP406: a 0.60 / 0.30 via on the +5V5_PRE L4 line and 0.50 mm of L1 to the pad.
+    TP421: three GND vias north and south of the loop's land (the L1 pour joins it as well).  Silk labels."""
+    rep = {}
+    fb, u3, t7 = blk.pad('FB1', 1), blk.pad('U403', 3), blk.pad('TP407', 1)
+    xd = snap(u3.x - u3.w / 2 - 1.35)                  # descent: 1.35 mm west of the U403 ground land column
+    y0 = snap(fb.y + fb.h / 2 + 0.50)                  # leave pad 1 south, below the FB1 courtyard
+    ya = round(t7.y - t7.w / 2 - 0.80 - (t7.x - xd), 4)   # back east above the pad, then straight down into it,
+    pts = [fb.xy, (fb.x, y0), (xd, round(y0 + fb.x - xd, 4)), (xd, ya), (t7.x, round(ya + t7.x - xd, 4)), t7.xy]
+    # so that the line stays clear of the label left of the pad (all corners 45 degrees)
+    blk.track(V5, pts, 0.40)
+    rep['TP407_track'] = round(sum(geom.dist(a, b) for a, b in zip(pts, pts[1:])), 2)
+    t6 = blk.pad('TP406', 1)
+    tap = tp406_tap(blk)
+    blk.via(PRE, tap, power=True)
+    blk.track(PRE, [tap, t6.xy], 0.50)
+    rep['TP406_track'] = round(geom.dist(tap, t6.xy) - t6.w / 2, 2)
+    g = blk.pad('TP421', 1)
+    rep['TP421_vias'] = cx.gnd_vias(g, n=3, d=0.55, pitch=1.20, side='N') + \
+        cx.gnd_vias(g, n=3, d=0.55, pitch=1.20, side='S')
+    for ref in ('TP407', 'TP421', 'TP406'):
+        p = blk.pad(ref, 1)
+        xr = snap(p.x - p.w / 2 - (0.95 if ref == 'TP421' else 0.80))   # clear of the footprint's silk outline
+        silk_ref(blk, ref, xr, snap(p.y - 0.65))
+        fp = blk.board.fp(blk.ref(ref))
+        fp.Reference().SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+        blk.text(TP_LABEL[ref], xr, snap(p.y + 0.65), 'F.SilkS', size=1.0, justify='right')
+    rep['positions'] = {ref: blk.pad(ref, 1).xy for ref in ('TP407', 'TP421', 'TP406')}
+    return rep
 
 
 # ---------------------------------------------------------------------- spine: link, low-pass, star, branches
@@ -617,6 +688,13 @@ def keep_clear(blk, cx, cands, rf_gap=0.40, pad_gap=0.40):
     cut = cx.rep.get('cutout', {}).get('outline')
     zones = [outlines(it.Outline())[0] for kind, it in blk.items
              if kind == 'zone' and str(it.GetNetname()) != GND]
+    silk = []                                         # nor under silkscreen text (labels, references)
+    texts = [it for kind, it in blk.items if kind == 'text' and it.GetLayer() == pcbnew.F_SilkS]
+    texts += [blk.board.fp(ref).Reference() for ref in blk.refs
+              if blk.board.fp(ref).Reference().IsVisible() and blk.board.fp(ref).Reference().GetLayer() == pcbnew.F_SilkS]
+    for t in texts:
+        bb = t.GetBoundingBox()
+        silk.append((TO_MM(bb.GetLeft()), TO_MM(bb.GetTop()), TO_MM(bb.GetRight()), TO_MM(bb.GetBottom())))
     yards = []                                        # no stitching via under a part body
     for ref in blk.refs:
         fp = blk.board.fp(ref)
@@ -636,6 +714,8 @@ def keep_clear(blk, cx, cands, rf_gap=0.40, pad_gap=0.40):
         if any(geom.point_in_poly(z, x, y) or geom.poly_edge_dist(z, x, y) < 0.225 + pad_gap for z in zones):
             continue
         if any(geom.point_in_poly(c, x, y) or geom.poly_edge_dist(c, x, y) < 0.225 for c in yards):
+            continue
+        if any(max(x0 - x, 0, x - x1) ** 2 + max(y0 - y, 0, y - y1) ** 2 < 0.30 ** 2 for x0, y0, x1, y1 in silk):
             continue
         if any(geom.dist((x, y), f) < 4.5 for f in FIDUCIALS) or any(geom.dist((x, y), h) < 5.0 for h in HOLES):
             continue
@@ -729,6 +809,7 @@ def build(blk, route=True):
     place_front(blk)
     bus_y = place_lna_out(blk)
     place_regulator(blk, bus_y)
+    place_testpoints(blk)
     place_spine(blk)
     route_front(blk, cx)
     route_lna_out(blk, cx, bus_y)
@@ -736,6 +817,7 @@ def build(blk, route=True):
     j1_specials(blk)
     cx.rep['spine'] = route_spine(blk, cx)
     regulator_vias(blk, cx)
+    cx.rep['testpoints'] = route_testpoints(blk, cx)
     cx.rep['router_regulator'] = route_regulator(blk, route) is not None
     cx.rep['stitching'] = stitching(blk, cx)
     return cx.rep

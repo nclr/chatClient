@@ -178,3 +178,32 @@ def pair_lines(centre, p_side):
     left = geom.offset_polyline(centre, +HALF_PITCH)
     right = geom.offset_polyline(centre, -HALF_PITCH)
     return (left, right) if p_side == 'L' else (right, left)
+
+
+def bumped(seg, extra, side, max_h=MAX_BUMP_H, gap=0.15):
+    """Two-point axis-parallel segment ``seg`` with 45 degree bumps (base b, height b / 2) that add ``extra``
+    mm of length, bulging to the +normal side (``side`` +1) or the -normal side (-1) of the segment, the
+    row centred on the segment.  The normal of a horizontal segment is +y, of a vertical one +x.  Spec 03
+    6.2 rule 5: bump height <= 3 w.  Returns the polyline (unchanged when ``extra`` < 0.02 mm).
+    (Added in the second USB root round, ruling B2: the length match of the via-free upstream pairs.)"""
+    (xa, ya), (xb, yb) = seg
+    if extra < 0.02:
+        return [tuple(seg[0]), tuple(seg[1])]
+    k = math.sqrt(2) - 1
+    nb = max(1, int(math.ceil(extra / k / 2 / max_h - 1e-9)))
+    b = extra / k / nb
+    span = nb * b + (nb - 1) * gap
+    L = math.hypot(xb - xa, yb - ya)
+    if span > L - 0.2:
+        raise ValueError(f'bumped: {nb} bump(s) of base {b:.3f} need {span:.2f} mm, the segment is {L:.2f} mm')
+    u = ((xb - xa) / L, (yb - ya) / L)
+    nrm = (0.0, 1.0) if abs(u[1]) < 1e-9 else (1.0, 0.0)
+    s = (L - span) / 2
+    out = [(xa, ya)]
+    for _ in range(nb):
+        p0 = (xa + u[0] * s, ya + u[1] * s)
+        pm = (p0[0] + u[0] * b / 2 + nrm[0] * side * b / 2, p0[1] + u[1] * b / 2 + nrm[1] * side * b / 2)
+        p1 = (p0[0] + u[0] * b, p0[1] + u[1] * b)
+        out += [(round(p0[0], 6), round(p0[1], 6)), (round(pm[0], 6), round(pm[1], 6)), (round(p1[0], 6), round(p1[1], 6))]
+        s += b + gap
+    return out + [(xb, yb)]

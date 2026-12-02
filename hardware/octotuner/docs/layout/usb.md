@@ -1,262 +1,185 @@
-# USB block layout (zones USB root, USB corridor, USB strip A, USB strip B)
+# USB root block layout (zone "USB root" x 200-240 / y 0-34, corridor stub x 200-204 / y 34-44)
 
-Status: **partial**. The USB root zone is laid out and routed in full, with the trunks of the
-two hub-to-leaf pairs taken to open ends. The two leaf hubs, their parts and the ten pairs and
-eight PWR_EN lines into the cells are **not** laid out. Four findings below (F2 to F5) need a
-judge's decision before that work can be finished without breaking ARCHITECTURE 7.1 or ruling U5.
-F1 explains the 11 DRC errors that remain in this build. README 6.2 already says these errors
-need a ruling.
+Status: **done for the root** (second round, rulings B1, B2, B9). The leaf hubs, strips A / B and the
+corridor below y = 44 are a separate block (`blocks/usb_leaves.py`, its own report); they continue from the
+PORTS of section 4.
 
-Sources: `design/pcb/blocks/usb.py` (placement, hand-drawn critical nets, router calls, PORTS),
-`design/pcb/blocks/usb_geo.py` (USB2514B pin geometry, pair chirality and the P/N twist).
-Standalone build: `design/pcb/standalone/usb/`.
+Sources: `design/pcb/blocks/usb.py` (placement, hand-drawn nets, router call, PORTS),
+`design/pcb/blocks/usb_geo.py` (pair geometry, chirality, bumps; the twist helpers stay for other users),
+`design/pcb/blocks/usb_check.py` (the measurements DRC does not make; quoted below).
 
 ```
 cd hardware/octotuner/design/pcb
-python3 -m octopcb.build standalone usb
-python3 -m octopcb.build --board standalone/usb/usb.kicad_pcb render --zoom 199,8,241,35
+python3 -m octopcb.build standalone usb                 # build, fill, DRC, stats, images (about 15 s)
+python3 blocks/usb_check.py                             # pair lengths, crystal, LED lines, vias at the pairs, L3, ports
+python3 -m octopcb.build --board standalone/usb/usb.kicad_pcb render --zoom 199,10,241,35
 ```
 
 ## 1. Result of the last run (all numbers from that run)
 
 | Check | Result |
 |---|---|
-| kicad-cli DRC (project rules) | **11 errors, 5 warnings, 0 unconnected, 0 parity differences** (199 "missing footprint" entries ignored: parts not on this board) |
-| errors | 11 x `clearance`, all rule "USB90 to other nets" (0.50 mm), all at the boxed-in U301 pins 5, 29 and 32 (F1) |
-| warnings | 5 x `track_dangling`: the open ends HUBA_P, HUBA_N, HUBB_P, HUBB_N and the +3V3 port stub (ports, expected) |
-| silkscreen | clean: no silk_overlap and no silk_over_copper |
-| region check | PASS |
-| net check (copper re-netted by KiCad) | PASS |
-| stats PROBLEMS | 8, all caused by the two upstream twists (F2): USB_CONN_P/N and USB_UP_P/N "change layer / have vias" and "have tracks on B.Cu" |
-| Power neck-downs (L2) | 11 pads, longest 2.67 mm at U301.36 (limit 3.0 mm) |
-| build exit | `BUILD FAILED` (because of the DRC errors and the stats PROBLEMS above) |
-| router | 30 nets routed, 1 reported "partial" (/USB/CC1: "J301.A5 escape stub blocked"). The net is still complete, because CC1 from J301.A5 to R301 is hand-drawn on L1, and DRC reports 0 unconnected. 260.5 mm, 62 vias |
-| board | 57 footprints, 455 track segments, 92 vias (74 x 0.45/0.20, 18 x 0.60/0.30) |
-| track length | Default 280.4 mm, Power 66.0 mm, USB90 139.7 mm (L1 132.1, L4 7.6) |
+| kicad-cli DRC, project rules | **0 errors, 7 warnings, 0 unconnected, 0 parity differences** (199 "missing footprint" entries ignored: parts of other blocks) |
+| warnings | 7 x `track_dangling`, all at port ends: +3V3 (204, 40), HUBA_P, HUBA_N, HUBB_P, HUBB_N, LEAFA_EN, LEAFB_EN |
+| silkscreen | no silk_overlap, no silk_over_copper |
+| region check / net check | PASS / PASS |
+| stats PROBLEMS | **none** |
+| B1 waived copper (stats, limit 1.5 mm per IC and net) | U301 / +3V3_HUB0 **1.076 mm** (pins 5 and 29 together, beside HUBB_P and USB_UP_N, smallest gap 0.211 mm); U301 / X0_OUT **0.484 mm** (gap 0.267 mm beside USB_UP_P); nothing else |
+| Power neck-downs (L2, limit 3.0 mm per pad) | 11 pads, longest 2.54 mm (C312.1) |
+| router | 22 nets routed, 0 incomplete, 160.3 mm, 52 vias, 7 s; 9 nets excluded because they are drawn completely by hand |
+| board | 57 footprints, 423 track segments, 79 vias (61 x 0.45/0.20, 18 x 0.60/0.30) |
+| track length | Default 329.5 mm (L1 154.8, L4 174.7), Power 67.7 mm, USB90 140.0 mm (**L1 only**) |
+| build | `BUILD OK` |
 
-I inspected the renders in `standalone/usb/render/` (composite, L1 to L4, routes, 3D, and zoom
-box 199-241 / 8-35 mm where 0402 pads are clearly visible). After the last silkscreen pass I
-found no acute angles, no vias in pads, and no silk on pads or over other silk.
+Nets that end at a port or a plane (everything else is complete inside the block): HUBA_P/N, HUBB_P/N,
+LEAFA_EN, LEAFB_EN (ports); +3V3 (port + L3 plane); GND (L2 plane).
 
-## 2. Placement (root zone x 200-240, y 0-34)
+I looked at the renders in `standalone/usb/render/` (composite, L1 to L4, routes) and at zooms of 12 to 28 mm
+width (NW corner, west side, south row, east half, corridor stub), where 0402 pads are clearly visible, and at
+a silkscreen + mask render of the whole zone. Fixed after looking: the toolkit's diff-pair compensation bumps
+had landed beside the strap pads (HUBB) and the NW part column (HUBA): both pairs are now drawn by
+`_pair()` with their one bump in free space; the "HOST" and "HS" labels ran together ("HSHOST"): now 0.8 mm
+apart.
 
-Signal flow runs right to left along y = 20.5: **J301 -> U304 -> L301 -> U301**. Each part is
-placed relative to the anchors in `usb.py`.
+## 2. What changed in this round
 
-- **J301** (USB-C, rot 90, mouth east) at (236.81, 21.0). The footprint's PCB-edge line falls on
-  x = 240, the mouth overhangs by 0.49 mm (docs/footprints/usb.md 5.2), and the courtyard reaches
-  x = 240.78. The region therefore carries a tab x 240-241, y 15.5-26.5. The centre is at y = 21,
-  not y = 14 (deviation D1): at y = 14 the receptacle would sit in the 4.5 mm keep-out of the
-  mounting hole (236, 4) and on the fiducial near (232, 12), which needs 3 mm clear of copper.
-  At y = 21 the courtyard starts at y = 15.78.
-- The D+ contacts (B6 to A6) and D- contacts (A7 to B7) of the receptacle are joined on L1 with
-  0.20 mm links in front of and behind the land row. **CC1/CC2** leave their lands on the side away
-  from the pair. CC2 goes to a via; CC1 stays on L1 to R301. **R301/R302** (5k1) and **D301/D302**
-  (CC TVS) sit right behind the land row. The **VBUS** lands drop through 0.60/0.30 vias, and the
-  two VBUS vias are joined on L4.
-- **U304** (USBLC6-2SC6, rot 180) at (229.3, 20.5) is flow-through: the pair passes under the
-  body (pads 3 -> 4 and 1 -> 6). Pin 5 is on its own net, ESD_VCLAMP, with **C306** (100 nF) 1.4 mm
-  west of it (ruling S11). GND pin 2 has its own via to L2.
-- **VBUS_UP parts at the connector** (rulings U4, S11): C301 (1 uF 50 V) and R307 (22 k bleed
-  across C301) sit at (229.0, 25.6/27.2), directly south of U304, followed by the divider R303/R304
-  and C302. The sense chain continues westwards: **U305** (Schmitt buffer, VBUS_OK) with C303 at
-  its VCC pin, **U306** (supervisor) with C304, then R305/C305 (HUB_RST_N).
-- **L301** (ACM2012 choke, rot 180) at (218.1, 20.5). Upstream twist 1 sits between U304 and L301,
-  twist 2 between L301 and U301 (F2).
-- **U301** (root hub, rot 0) at (208.3, 26.5). Its UP pins 30/31 face north, DN1 (pins 1/2) and
-  DN2 (pins 3/4) face west towards the corridor, and the unused ports 3/4 (pins 6-9) are strapped
-  off. The hub lies wholly in the root zone, x 204.8-211.8.
-  - **Decoupling at the pins**, in the sheet's order: C311 pin 5 (west), C312 pin 10 and C313 pin
-    15 (south row), C314 pin 23 (east), C315 pin 29 (north-east), C316 pin 36 (north-west): six
-    100 nF. C317 (CRFILT) is in the south row and C318 (PLLFILT) in the north-west fan. **FB301 +
-    C310 (10 uF)** sit east of the hub. The bead input takes +3V3 from the L3 plane through a
-    0.60/0.30 via.
-  - **RBIAS R311** is the second part of the north-west 45-degree fan (pins 34/35/36 -> C318 /
-    R311 / C316, verticals 1.1 mm apart). The RBIAS track is 0.15 mm wide and 4.1 mm long, and is
-    kept 0.2 mm from the VDDA33 land beside it.
-  - **Straps** sit at the pins:
-    - west column (x 202.45): C311 and the four PRT_DIS straps R312-R315;
-    - east column: R316 (NON_REM1), R318 (CFG_SEL0), R319 (HS_IND);
-    - north-east: R317 (SUSP_IND), R321 (LED);
-    - south row: R322/R323 (2.2 k at PRTPWR1/2, ruling S12), R326/R327 (OCS_N 10 k, S13),
-      R324/R325 (22 k series, S12).
-  - **Y301** (24 MHz, 3225) north of the hub at (208.0, 17.2), with load capacitors C319 (X_IN, west)
-    and C320 (X_OUT, east). The L1 GND pour and both GND pads of the crystal surround it, and no
-    pair runs under it. X_IN is 4.7 mm from its pin (land end to pad edge). X_OUT is **6.4 mm**
-    (deviation D4): the X pads of a 3225 crystal are diagonal, and the crystal cannot move closer
-    than the PLLFILT/RBIAS/VDDA33 fan row at y 19-21.
-  - The **EP** uses the footprint's EP_VIAS (masked-street QFN-36 footprint).
-- **LEDs** D310 (HS) and D311 (HOST) are at the board edge south of J301, with function labels
-  on silk. **Test pads** TP301-TP305 (ruling S17, 1.0 mm) form a row along the zone's south edge at
-  y = 32.6, 2.35 mm apart and more than 2 mm from every taller part. Their silk labels read
-  upwards from each pad. West to east: **RST** (TP303, HUB_RST_N), **VOK** (TP302, VBUS_OK),
-  **ENA** (TP304, LEAFA_EN), **ENB** (TP305, LEAFB_EN), **VBUS** (TP301, VBUS_UP).
-- **Silkscreen**: references of ICs, the connector, the crystal, the choke and the LEDs only. The
-  0402/0603 references are on Fab (policy). LED and test-pad function labels are 1.0 mm text.
+| Ruling | Done |
+|---|---|
+| B2 | USB_CONN and USB_UP are plain L1 USB90 pairs, **0 vias, skew 0.000 mm** (16.232 / 16.232 and 11.488 / 11.488 mm); D+ stays on the right of travel from J301 to U301. Both twists, their L4 pieces, their 8 vias, 4 GND vias and both L3 GND islands are gone. Construction as `design/standalone/usb/tools/b2_proof.py`, with one compensation bump row per pair |
+| B1 | U301 pins 5, 29 and 32 escape as ordinary tracks inside ESCAPE_U301; each starts just inside its land's outer end and turns away from the pair at once (pin 5 south-west, pin 29 north-east, pin 32 one 45 degree step west). DRC 0 errors, waived length per net within 1.5 mm (section 1) |
+| B9 crystal | Y301 moved west of the X_OUT escape: **X_OUT 3.80 mm** from the end of U301 pin 32's land to the Y301 pad (straight), 4.66 mm of copper; X_IN 3.08 mm (3.61 mm copper). Was 6.4 mm |
+| B9 LED lines | R320 / R321 moved to the LEDs: **LED_HS_A 1.30 mm, LED_HOST_A 1.45 mm** (were 20.7 / 26.8 mm of router diagonals). The strap side (HS_IND, SUSP_IND) runs as two hand-drawn parallel L4 lines |
+| Ports | LEAFA_EN and LEAFB_EN published on L4 at the zone border; HUBA, HUBB and +3V3 ports unchanged to the micrometre (`usb_check.py`: copper ends on each point) |
+| Region | Root zone + corridor stub only (the leaf parts are no longer this module's), minus a notch x 200-204 / y 0-11 north of the HUBA port (room for the leaf-A continuation), plus the J301 tab x 240-241 / y 15.5-26.5 |
 
-## 3. PORTS
+## 3. Placement (root zone)
+
+Signal flow right to left along y = 20.5: **J301 -> U304 -> L301 -> U301**, unchanged from round 1 (accepted,
+B9). Parts moved in this round, each for one of the fixes:
+
+- **NW corner (B9)**. Y301 (24 MHz, 3225) at (205.9, 19.8), rot 0: X_IN bottom-left, X_OUT top-right. Pin 32
+  (X_OUT) runs straight up at x 208.05 (0.52 mm from USB_UP_P) beside the crystal and enters X_OUT from the
+  east; C320 (X_OUT load) sits right above the X_OUT pad. Pins 33-36 leave in a parallel 45 degree fan under
+  the crystal: X_IN turns up into its pad, C319 (X_IN load) hangs west of it; PLLFILT, RBIAS (0.15 mm) and
+  VDDA33 continue west to a column at x 202.8: C319 19.6, C318 (PLLFILT) 21.25, R311 (RBIAS) 22.3,
+  C316 (VDDA33 pin 36) 23.35, all rot 180 (pad 1 east, GND west). Copper from the pin to the part (outside the
+  lands): C316 3.17 mm, R311 3.67 mm, C318 4.62 mm (round 1: about 4.3, 4.1 and 3.9 mm: the crystal took the
+  space directly north of pins 32/33). The crystal's two GND pads and every GND pad of the column have
+  their own via to L2; the L1 GND pour surrounds the crystal.
+- **HUBA trunk** moved to the zone's west edge (centre x 200.9) to make room for that column; one 45 degree jog
+  onto x 202.0 at y 13 brings it to the unchanged port.
+- **West (B1)**. C311 (pin 5) moved to (202.65, 26.75) so that its GND pad gets a via 0.42 mm from HUBB_P;
+  the port-disable straps R312-R315 to x 202.15, rows 27.8 / 28.85 / 29.9 / 30.95 (1.05 mm, the 0402 courtyard
+  is 1.03 mm high). Pins 6-9 fan out in parallel (0.354 mm pitch, 0.154 mm gap) so that pin 5 can turn
+  south-west right at its land end.
+- **LEDs (B9)**. Series resistors at the LEDs: R321 (237.0, 27.05) between J301 and D311, R320 (237.0, 30.0)
+  between D311 and D310, each with its pad 2 straight above the anode. D311 (HOST) is now the upper LED and
+  D310 (HS) the lower one, so that the two strap lines (SUSP_IND leaves the hub north of HS_IND) do not
+  cross. Silk labels "HOST" / "HS" east of the LEDs.
+- **J301 neighbours** R301, R302, D301, D302 snapped onto the 0.05 mm grid (moved by 0.02 mm). Only J301
+  itself stays off the grid (edge line on x = 240, accepted B9).
+- Unchanged: J301, U304, C306, L301, U301 and its EP vias, the sense / reset chain (C301, R307, R303, R304,
+  C302, U305, C303, U306, C304, R305, C305), the test pads TP301-TP305, the south row (C312, R322, R326, C317,
+  C313, R323, R327, R324, R325), the east straps (C314, R316, R318, R319), C315, R317, FB301, C310. The
+  S11 / S12 / S13 / S17 parts are where round 1 put them.
+
+## 4. PORTS
 
 | Name | Net | Board x, y | Layer | Dir | Meaning |
 |---|---|---|---|---|---|
-| +3V3 | +3V3 | 204.0, 40.0 | F.Cu | E | **integrator**: +3V3 from the hub LDO (power block). 0.50 mm L1 stub with two 0.60/0.30 vias into the L3 plane |
-| +3V3_PLANE | +3V3 | 202.0, 60.0 | In2.Cu | C | the L3 +3V3 region of the usb zones (strip A, root, corridor, strip B, ruling L5) |
-| GND | GND | 210.0, 10.0 | In1.Cu | C | L2 ground |
-| HUBA_P / HUBA_N | /USB/HUBA_P, _N | 201.76 / 202.24, 11.0 | F.Cu | N | open end of the root -> leaf A pair (internal to this block; leaf A not laid out) |
-| HUBB_P / HUBB_N | /USB/HUBB_P, _N | 200.69 / 200.21, 44.0 | F.Cu | S | open end of the root -> leaf B pair in the corridor (internal; leaf B not laid out) |
+| HUBA_P / HUBA_N | /USB/HUBA_P, _N | 201.76 / 202.24, 11.00 | F.Cu | N | root port 1 -> leaf A; **usb_leaves continues** (B3 twist near U302) |
+| HUBB_P / HUBB_N | /USB/HUBB_P, _N | 200.69 / 200.21, 44.00 | F.Cu | S | root port 2 -> leaf B down the corridor; **usb_leaves continues** |
+| +3V3 | +3V3 | 204.00, 40.00 | F.Cu | E | **integrator**: +3V3 from the hub LDO (power block); 0.50 mm L1 stub and two 0.60/0.30 vias into the L3 +3V3 plane |
+| LEAFA_EN | /USB/LEAFA_EN | 200.00, 12.00 | B.Cu | W | **integrator**: join on L4 to the leaf engineer's LEAFA_EN port (U302 RESET_N / VBUS_DET, C321, strip A) |
+| LEAFB_EN | /USB/LEAFB_EN | 202.30, 44.00 | B.Cu | S | **integrator**: join on L4 down the corridor to the leaf engineer's LEAFB_EN port (U303, C322, strip B) |
+| +3V3_PLANE | +3V3 | 202.00, 36.00 | In2.Cu | C | the L3 +3V3 region of the usb zones (moved from (202, 60) into this block's region) |
+| GND | GND | 210.00, 10.00 | In1.Cu | C | L2 ground |
 
-Nets of the root parts that continue to parts outside this build (all other nets are complete):
+Port tracks: USB pairs 0.28 mm, LEAF*_EN 0.20 mm, +3V3 0.50 mm. `ALLOW_UNCONNECTED = []`: none needed, the
+far ends are not on this board.
 
-| Net | Continues to | State in this build |
-|---|---|---|
-| +3V3 | U404 (hub LDO), C453, C454, R419, TP408 (power block); FB331, FB351 (leaf beads) | port at (204, 40) and the L3 plane |
-| HUBA_P/N | U302 pins 31/30 | open end at y = 11.0 |
-| HUBB_P/N | U303 pins 31/30 | open end at y = 44.0 |
-| LEAFA_EN | U302 RESET_N, C321 | ends at TP304 / R324 pad 2 (root zone south row) |
-| LEAFB_EN | U303 RESET_N, C322 | ends at TP305 / R325 pad 2 |
+## 5. Critical nets (`usb_check.py` and stats)
 
-`ALLOW_UNCONNECTED = []`: none is needed, because the parts on the far side are not on this
-board.
+| Net | From -> to | Layer | Width | Length P / N (mm) | Skew | Vias |
+|---|---|---|---|---|---|---|
+| USB_CONN_P / _N | J301 (B6+A6 / A7+B7) -> U304 (pass-through) -> L301 pads 2 / 1 | L1 | 0.28 (0.20 receptacle links, 3.36 mm) | 16.232 / 16.232 | 0.000 | 0 |
+| USB_UP_P / _N | L301 pads 3 / 4 -> one left turn -> U301 pins 31 / 30 | L1 | 0.28 | 11.488 / 11.488 | 0.000 | 0 |
+| HUBA_P / _N | U301 pins 2 / 1 -> west edge -> port (y 11) | L1 | 0.28 | 18.902 / 18.902 | 0.000 | 0 |
+| HUBB_P / _N | U301 pins 4 / 3 -> corridor stub -> port (y 44) | L1 | 0.28 | 23.396 / 23.396 | 0.000 | 0 |
+| X0_OUT | U301.32 -> Y301.3 (+ C320) | L1 | 0.20 | 4.66 mm to the pad edge (3.80 straight) | - | 0 |
+| X0_IN | U301.33 -> Y301.1 (+ C319) | L1 | 0.20 | 3.61 mm (3.08 straight) | - | 0 |
+| RBIAS | U301.35 -> R311 | L1 | 0.15 | 3.67 | - | 0 |
+| PLLFILT | U301.34 -> C318 | L1 | 0.20 | 4.62 | - | 0 |
 
-## 4. Critical nets
+- Connector to U301: 27.7 mm of pair (spec 03 6.2 rule 3: <= 50 mm). Compensation: one row of 45 degree
+  bumps per pair (USB_CONN on N between U304 and L301, USB_UP on N on the run west of L301, HUBA on N at
+  y 14-17, HUBB on P at y 36.5-39.5 in the stub; height 0.48 mm, spec 03 rule 5 allows 3 w = 0.84 mm).
+- Every USB90 track has only +3V3 copper on L3 beneath it (no split under a pair inside this block; stats
+  and `usb_check.py`). L2 is solid GND.
+- Vias beside the pairs (edge to edge, `usb_check.py`): nearest GND via 0.345 mm (C319's, beside HUBA_N;
+  the 0.30 mm guideline is met everywhere); nearest other-net via +3V3_HUB0 0.520 mm, CC2 0.611 mm, VBUS_UP
+  0.684 mm (DRC rule 0.50 mm outside the escape zones).
+- HUBA_P to HUBB_N where the two pairs leave U301 together: 0.24 mm, everywhere (round 1 had 0.16 mm,
+  accepted under B9; the jogs that caused it are gone).
+- USB_UP corner: pin 29's escape (+3V3_HUB0, to C315) and pin 32's (X_OUT) lie closer than 0.5 mm to the pair
+  only inside ESCAPE_U301 (waived lengths in section 1).
 
-All are USB90 (0.28 / 0.20 mm) on L1 over solid L2, except the twist pieces. "Length" is the sum of
-L1 and L4 track. Skew is from the toolkit report and the stats, measured over the whole net.
+Other hand-drawn nets (L4 unless stated): LEAFA_EN 50.8 mm (+2.1 mm L1), LEAFB_EN 44.2 mm (+1.5 mm L1),
+SUSP_IND 24.4 mm, HS_IND 23.1 mm (plus their short L1 pieces), LED_HS_A 1.30 mm and LED_HOST_A 1.45 mm on
+L1. LEAFA_EN / LEAFB_EN are 2.2 ms enables behind 22 k; the topology (R324 west of R325 but LEAFA_EN going
+north-west and LEAFB_EN south-west, the south row's GND vias occupying the strip along the zone edge)
+forces the long way: LEAFB_EN runs along the south edge only east of the south row, then between U301's
+south pins and the row; LEAFA_EN hops over it on L1 at R324.
 
-| Net pair | From -> to | Layers | Length P / N (mm) | Skew | Vias per line |
-|---|---|---|---|---|---|
-| USB_CONN_P / _N | J301 (B6/A6, A7/B7) -> U304 -> L301 | L1, L4 at twist 1 (P 0.60 / N 3.19 mm) | 16.688 / 16.688 | 0.000 | 2 |
-| USB_UP_P / _N | L301 -> U301 pins 31/30 | L1, L4 at twist 2 (P 3.19 / N 0.60 mm) | 12.200 / 12.200 | 0.000 | 2 |
-| HUBA_P / _N | U301 pins 2/1 -> port (y 11.0), north along x = 202 | L1 | 16.848 / 16.848 (4 bumps) | 0.000 | 0 |
-| HUBB_P / _N | U301 pins 4/3 -> port (y 44.0), down the corridor at x = 200.45 | L1 | 24.089 / 24.089 (4 bumps) | 0.000 | 0 |
+The router (r8) did the rest: GND (25 vias), +3V3_HUB0 rail, +3V3 to L3, the straps, CC1/CC2 TVS, the
+sense / reset chain (HUB_RST_N 19.9 mm, VBUS_OK 19.7 mm, VBUS_UP 14.3 mm, VBUS_SENSE 8.4 mm).
 
-- Connector to U301: 28.9 mm (spec 03 6.2 rule 3: <= 50 mm). The receptacle links are 0.20 mm
-  over 3.355 mm in total (stats: "USB90 0.2 mm: 3.355 mm").
-- **Each twist** (usb_geo.twist_geometry) changes layer once per line, which is the most spec 03
-  6.2 rule 4 allows: one via down and one via up per line, with equal via counts on P and N. Both
-  lines are length-compensated inside the twist with 45-degree bumps of at most 0.55 mm. Two GND
-  stitching vias sit beside each twist, and an **L3 GND island** (In2.Cu, priority 12) lies under
-  each twist because the L4 pieces are referenced to L3 (spec 03 6.2 rule 2).
-- **Spacing to other signals.** The DRC rule is 0.50 mm. Outside the U301 courtyard every
-  other-net track keeps at least 0.50 mm, except at the boxed-in pins of F1. Measured minima
-  (scratch script, shapely): USB_UP to +3V3_HUB0 0.34 mm (pin 29, F1). USB_CONN to J301 pads
-  0.22 mm (SBU1 A8) and 0.33 mm (CC1 A5): this is the receptacle's 0.5 mm contact pitch, so it is
-  unavoidable. **Pair to pair:** HUBA_P to HUBB_N has 0.16 mm over about 0.7 mm just outside the
-  U301 courtyard (x 204.2-204.8), where the two pairs fan out together from the 0.5 mm pitch pins
-  1-4 (0.22 mm at the pins themselves). From x 203.7 westward they are 0.60 mm apart. The task's
-  0.6 mm is therefore met everywhere except the pin fan-outs. DRC does not check USB90-to-USB90
-  spacing beyond the class clearance.
-- Crystal: X0_IN 6.9 mm and X0_OUT 9.3 mm of L1 track, including the load-capacitor branches.
-  RBIAS 4.1 mm. PLLFILT 3.9 mm.
-- The +3V3_HUB0 rail (after FB301) is tracked on L1/L4 at 0.30 mm with 0.20 mm necks at the pins
-  (L2 table above). +3V3 is taken from the L3 plane with 0.60/0.30 vias.
+## 6. Left for the integrator
 
-## 5. Findings that need a ruling
+- +3V3 from the hub LDO (power block) to the port (204, 40) on L1.
+- LEAFA_EN: L4 from (200, 12) to the leaf A port; LEAFB_EN: L4 from (202.3, 44) down the corridor to the leaf
+  B port (ports of `blocks/usb_leaves.py`).
+- HUBA / HUBB are continued by the leaves engineer from the ports, not by the integrator.
 
-**F1. Boxed-in U301 pins 5, 29 and 32 (the 11 DRC errors).** USB2514B pin 5 (VDDA33) sits between
-pair DN2 (pins 3/4) and the strap pins. Pins 29 (VDDA33) and 32 (XTALOUT) flank the upstream
-pair (pins 30/31) on both sides. All are at 0.5 mm pitch. The ESCAPE_U301 waiver covers only track
-pieces entirely inside the courtyard, and the courtyard ends 0.245 mm beyond the lands. The first
-segment that leaves the courtyard is then 0.27 mm (pin 5), 0.34 mm (pin 29) and 0.40 mm (pin 32)
-from the pair, against the 0.50 mm required.
-- Pin 32 analysis: a diagonal 0.15 mm X0_OUT escape cut at the courtyard would still sit 0.45 mm
-  from USB_UP_P. Starting the diagonal inside the land brings it within 0.08 mm of pin 33's land.
-- The README (6.2, "Consequence for the usb author") predicted this and asks for a decision.
-- Options:
-  - (a) extend the L3 waiver to the first track piece leaving the courtyard, up to the 45-degree
-    turn (about 0.3 mm);
-  - (b) escape these three pins through a via at the courtyard edge. The rule checks only
-    track-to-track, so DRC would pass, but this puts two vias on the crystal net and between
-    VDDA33 and its capacitor;
-  - (c) for pin 5 only, let DN2 leave the hub diagonally (the README's "pairs leave at an angle").
-    That alone still leaves pins 29/32.
-- I recommend (a). The 11 errors are listed in section 1.
-
-**F2. Upstream twists: L301's pin assignment forces two P/N twists.** On a single layer a pair
-cannot swap sides. Analysis by pad chirality (usb_geo.pad_side / needs_twist): J301 -> U304 ->
-L301 needs a twist, and so does L301 -> U301, because of the winding/pin assignment of L301 in the
-netlist.
-- Both twists are built to spec 03 6.2 rule 4 (one layer change per line, equal vias, L3 GND under
-  the L4 piece). They break ARCHITECTURE 7.1 ("no layer change"), and stats lists them as 8
-  PROBLEMS.
-- Swapping the two windings' pin assignment of L301 in the schematic would remove both twists.
-  That needs the judge, because S27 freezes the schematic.
-
-**F3. Hub-to-hub pairs need a twist (HUBA, HUBB).** Every USB2514B port has D- on the lower pin
-number, so D+ comes after D- in counter-clockwise pin order on every port, upstream and
-downstream. Leaving a pad pair, D+ is therefore always on the left of travel. Arriving at the other
-hub's pads it must be on the right. A single-layer link from a root DN port to a leaf UP port (both
-parts on top) therefore always needs one twist. D+/D- cannot be swapped by strap (spec 03 6.1;
-register 0xFA exists only in EEPROM/SMBus mode).
-- The HUBA and HUBB trunks in this build are clean L1 pairs up to the open ends. The twist belongs
-  near the leaf hub.
-- Ruling needed: allow one spec 03 rule 4 twist per hub-to-hub link (as in F2), or another remedy.
-
-**F4. Strip B bank order versus ruling U5.** The four downstream pairs leave on one package edge in
-pin order (pins 1-9, counter-clockwise).
-- Strip A: with the cells above the strip and the leaf's downstream edge facing them, port 1
-  comes out at the west end. T1-T4 are then in order west to east, as U5 wants.
-- Strip B: the bottom-row cells are on the strip's north side. With the downstream edge facing
-  them, counter-clockwise order puts **port 1 at the east end**, so a planar fan gives port 1 ->
-  cell at x 180 and port 4 -> cell at x 60. That is the reverse of U5 (ports 1-4 = T5-T8 with T5
-  at x 60).
-- The package cannot be mirrored, because all parts are on top. Crossing pairs on one layer is
-  impossible, and spec 03 6.1 forbids crossing pairs to get the order.
-- Spec 03 6.1 says "renumber the tuners of that bank in this table and in the udev rules", but U5
-  is binding. Ruling needed: renumber bank B (T5 <-> T8, T6 <-> T7 in the port map), or accept a
-  different floorplan for leaf B.
-
-**F5. Space beside the mounting hole (120, 4.5) in strip A.** Strip A is 13 mm high, and the hole's
-4.5 mm keep-out leaves only y 9.0-13.0 (4.0 mm) at x = 120. Wherever leaf A sits, either two
-cell pairs plus two PWR_EN lines, or HUBA plus two cell pairs plus two PWR_EN lines, must pass
-there. At 0.76 mm per pair and the 0.6 mm spacing of the task, three pairs and two 0.20 mm lines
-need about 5.1 mm, which does not fit. Two pairs and two lines need about 3.9 mm, which is
-marginal. Leaf A should therefore sit east of the hole (the HUBA trunk already runs north at x = 202
-to y = 11). That makes T1 the longest leaf-to-tuner run: about 80 mm to the cell edge plus the
-cell-internal route, against spec 03's <= 100 mm. Strip B with the hole at (120, 100.5) is the
-same. Ruling or check needed before the leaves are laid out: confirm this or widen the strips
-near the holes.
-
-## 6. Left for the integrator, and not laid out (exact list)
-
-For the integrator:
-- Bring +3V3 from the hub LDO (power block) to the port at (204, 40) on L1. The two 0.60/0.30 vias
-  there feed the L3 +3V3 region of all four usb zones.
-
-Not laid out (my block, blocked by F3-F5; 78 parts):
-- Leaf hub A: U302, Y302, FB331, D331 and the leaf-A capacitors and straps C321, C330-C340,
-  R331, R336-R339, R341-R345.
-- Leaf hub B: U303, Y303, FB351, D351, C322, C350-C360, R351, R356-R359, R361-R365.
-- PWR_EN / stagger network: C382-C384, C386-C388, R381-R388, R391-R398.
-- S17 test pads TP381, TP384, TP385, TP388 (PWR_EN_1/4/5/8).
-- The leaf ends of HUBA and HUBB (twist of F3), USB_T1..T8 (eight pairs), PWR_EN_1..8, and the
-  LEAFA_EN / LEAFB_EN runs from the root zone (TP304/TP305) to U302/U303.
-
-## 7. Deviations from ARCHITECTURE section 7
+## 7. Deviations from ARCHITECTURE sections 7 and 11
 
 | # | Deviation | Reason |
 |---|---|---|
-| D1 | J301 centre at y = 21, not "about y = 14" | the hole (236, 4) keep-out and the fiducial near (232, 12) occupy y < 15 at the edge |
-| D2 | J301 courtyard 0.78 mm beyond x = 240 (region tab x 240-241, y 15.5-26.5) | receptacle mouth overhangs the edge by design (footprints/usb.md 5.2) |
-| D3 | USB_CONN and USB_UP change layer (2 vias per line, L4 pieces of 0.60 / 3.19 mm) | F2: P/N order forced by L301's pin assignment. Built to spec 03 6.2 rule 4 with L3 GND under the twists |
-| D4 | Crystal X_OUT 6.4 mm from its pin (task: within 5 mm). X_IN 4.7 mm | diagonal X pads of the 3225 crystal, plus the fan row of pins 34-36 |
-| D5 | 11 "USB90 to other nets" violations at U301 pins 5 / 29 / 32 | F1, needs the L3 decision |
-| D6 | Pair-to-pair 0.16 mm for about 0.7 mm at the DN1/DN2 fan-out | pins 1-4 at 0.5 mm pitch; both pairs jog to their 0.6 mm spacing just outside the courtyard |
-| D7 | Leaves, cell pairs and PWR_EN not laid out | F3-F5 |
+| D1 | J301 centre at y = 21, not "about y = 14" | accepted B9 (hole (236, 4) and fiducial (232, 12) keep-outs) |
+| D2 | J301 courtyard 0.78 mm beyond x = 240 (region tab) | accepted B9 (mid-mount mouth) |
+| D3 | HUBB runs at x 200.45 (the published port), so its N line's edge is 0.07 mm from the L3 split line x = 200 (cell VMID / usb +3V3) for 18 mm (y 26.4-44). Not under the split, L2 solid GND between | port fixed by the brief; moving it east would need the leaves engineer to move too. HUBA now keeps 0.52 mm from the same line |
+| D4 | C316 (VDDA33 pin 36) 3.17 mm and C318 (PLLFILT) 4.62 mm of copper from their pins | the crystal (B9) takes the space directly north of pins 32/33; the fan of pins 34-36 runs under it |
+| D5 | LEAFA_EN / LEAFB_EN 50.8 / 44.2 mm on L4 | slow enables; the routing topology of section 5 |
+| D6 | D310 / D311 swapped (HOST upper, HS lower); R320 / R321 moved from the hub to the LEDs | B9 (short LED lines) without crossing L4 trunks |
+| D7 | Region excludes the notch x 200-204 / y 0-11 | the HUBA port must lie on the border; the leaf-A continuation of HUBA turns there |
 
-## 8. For the reviewer
+No twist, no via and no layer change on any USB90 net of this block (7.1 and B2 met).
 
-- **F1 options (a)/(b).** Option (b), vias at the courtyard edge, would make DRC pass only because
-  "USB90 to other nets" checks tracks and not vias. I did not use it, so the violation stays
-  visible.
-- **Twist construction (usb_geo.twist_geometry).** The two lines spread to +-0.55 mm and drop to
-  L4 together. Line X crosses under Y on L4, and Y returns to L1 after 0.6 mm. The geometry is
-  arranged so that no two P/N L1 segments face each other at a non-pair gap: KiCad's coupling test
-  treats them as coupled at any distance and reported `diff_pair_gap` errors in earlier
-  iterations. Please check the L4 rendering at (224, 20.5) and (216.7, 20.5).
-- **Router routes.** The router drew the LED lines LED_HS_A / LED_HOST_A (20.7 / 26.8 mm), and they
-  run diagonally across the zone from R320/R321 to D310/D311. They are legal but long, and could
-  be hand-drawn later. LEAFA_EN runs 30 mm on L4 from R324 to TP304.
-- **Supervisor/reset chain.** The chain is U305/U306 -> R305/C305 -> HUB_RST_N, to U301 RESET_N
-  and TP303 (RST). Its GND and VCC pins go to their planes and rails through short vias.
-- **Test pads.** The order of the S17 pads differs from their reference numbers: RST, VOK, ENA,
-  ENB, VBUS from west to east. The silk labels give the function, and the references are in Fab.
+## 8. Toolkit limitations worked around (toolkit core untouched)
+
+1. **Router escape stubs.** The router gives an escape stub to every fine-pitch pad of a net it routes whose
+   centre no track covers (`router._has_copper`), even when a hand-drawn track already connects the pad
+   from inside the land. On pins 5, 29 and 32 that put 0.75 mm of extra copper beside the pairs (waived length
+   2.5 mm, over the limit). Workarounds in `usb.py`: nets drawn completely by hand are excluded from the
+   router (`HAND_NETS`), and pins 5 / 29 (rail, still routed) and J301.A5 (CC1) carry a 0.04 mm "anchor"
+   track on the pad centre, inside the land. Suggestion for the toolkit: treat a pad as connected when a
+   track end lies inside it.
+2. **KiCad diff-pair coupling test.** Since B1 the ESCAPE_U304 zone cuts U304's two pass-through rows (1.9 mm
+   apart) at x = 226.41; KiCad then took the two cut pieces as a coupled pair ("diff_pair_gap 1.62 mm"). It
+   does not when a track lies across the line between the cut ends: the VCLAMP track now runs on to the
+   west end of C306 pad 1 (0.33 mm more copper over that pad). A GND via between the rows at the other end
+   did not have the same effect (observed, not explained: KiCad's obstruction test apparently ignores vias).
+3. **Diff-pair bump placement.** `blk.diffpair` puts compensation bumps at fixed distances from the start of
+   the longest straight; for HUBA / HUBB that was beside parts. `_pair()` in `usb.py` draws the pair and puts
+   the bumps where told (`usb_geo.bumped`, added; no existing function renamed or removed).
+
+## 9. For the reviewer
+
+- NW corner zoom (x 199-212, y 14-26): X_OUT beside the crystal's GND pad 2 (0.25 mm), the router's GND via
+  under the crystal body between its pads, the 0.15 mm RBIAS track 0.2 mm from VDDA33.
+- Pins 5 / 29 / 32 escapes start 0.06-0.08 mm inside their lands' outer ends; the 0.04 mm anchors (section 8).
+- LEAFA_EN / LEAFB_EN on L4 under HUBA / HUBB and under U301's south pins (L2 between); the L4 GND pour loses
+  one small island inside their loop (x 200.7-203.2, y 30-33).
+- HUB_RST_N, VBUS_OK and VBUS_UP are router diagonals of 14-20 mm across the middle of the zone (slow nets);
+  they could be hand-drawn next if wanted.
+- The pour keeps 0.40 mm from every USB90 track (rule file, DRC clean after fill).

@@ -105,14 +105,16 @@ class Board:
         pcbnew.SaveBoard(str(path), self.b, True)            # True: never touch the project file
         return path
 
-    # ------------------------------------------------------------------ pin-escape areas (ruling L3)
-    # The rule file waives the track-to-track rules of RF75 / USB90 tracks only for pairs of tracks
-    # that BOTH lie entirely inside a rule area named ESCAPE_<ref> (A.enclosedByArea('ESCAPE_*')).
-    # Such an area is the courtyard of an IC (reference U...) that has a pad on an RF75, RF50 or
-    # USB90 net, on F.Cu, with no restriction of its own.  The toolkit writes them (finish(), from
-    # the courtyards as placed); block code never draws them.  KiCad 9.0.9 has no "enclosed by
-    # courtyard" function and intersectsCourtyard() is true for a track that merely pokes into a
-    # courtyard: it hid violations outside the courtyard in the test of README section 6.
+    # ------------------------------------------------------------------ pin-escape areas (rulings L3, B1)
+    # The rule file waives the track-to-track rules of RF75 / USB90 tracks only towards copper of
+    # another net (track or via) that lies entirely inside a rule area named ESCAPE_<ref>
+    # (B.enclosedByArea('ESCAPE_*')), and only for a controlled track that touches one.  Such an area
+    # is the courtyard of an IC (reference U...) that has a pad on an RF75, RF50 or USB90 net, GROWN
+    # BY rules.ESCAPE_GROW = 1.0 mm (ruling B1; round corners), on F.Cu, with no restriction of its
+    # own.  The toolkit writes them (finish(), from the courtyards as placed); block code never draws
+    # them.  KiCad 9.0.9 has no "enclosed by courtyard" function and intersectsCourtyard() is true for
+    # a track that merely pokes into a courtyard: it hid violations outside the courtyard in the test
+    # of README section 6.
     def escape_refs(self):
         """References of the ICs whose courtyard is a pin-escape area (whether placed or not)."""
         if self._escape_refs is None:
@@ -129,9 +131,11 @@ class Board:
         return self._escape_refs
 
     def escape_courtyards(self, inset=0.0):
-        """{ref: SHAPE_POLY_SET} of the pin-escape areas in force on this board (BOARD nm): the
+        """{ref: SHAPE_POLY_SET} of the pin-escape zones in force on this board (BOARD nm): the
         courtyard of every escape IC that a block placed or that already has its ESCAPE_ area
-        (loaded boards), shrunk by ``inset`` mm (round corners)."""
+        (loaded boards), grown by rules.ESCAPE_GROW (ruling B1, round corners), then shrunk by
+        ``inset`` mm (round corners).  inset = 0 is the rule area itself; the track cutter and the
+        router ask for the zone shrunk by half a track width + ESCAPE_MARGIN."""
         have = {str(z.GetZoneName())[len(rules.ESCAPE_PREFIX):] for z in self.b.Zones()
                 if z.GetIsRuleArea() and str(z.GetZoneName()).startswith(rules.ESCAPE_PREFIX)}
         out = {}
@@ -143,14 +147,30 @@ class Board:
             key = (ref, round(inset, 4), pos.x, pos.y, round(fp.GetOrientationDegrees(), 4))
             ps = self._escape_cache.get(key)
             if ps is None:
-                fp.BuildCourtyardCaches()
-                ps = pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(pcbnew.F_CrtYd))
-                if ps.OutlineCount() and inset > 0:
-                    ps.Deflate(FROM_MM(inset), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, FROM_MM(0.002))
+                if inset > 0:
+                    # derived from the zone polygon itself, so that the cut lies inside the rule area
+                    ps = pcbnew.SHAPE_POLY_SET(self.escape_courtyards(0.0).get(ref, pcbnew.SHAPE_POLY_SET()))
+                    if ps.OutlineCount():
+                        ps.Deflate(FROM_MM(inset), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, FROM_MM(0.002))
+                else:
+                    fp.BuildCourtyardCaches()
+                    ps = pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(pcbnew.F_CrtYd))
+                    if ps.OutlineCount() and rules.ESCAPE_GROW > 0:
+                        # the Minkowski sum: straight edges moved out by 1.0 mm, corners rounded
+                        # (arc approximation error at most 0.005 mm)
+                        ps.Inflate(FROM_MM(rules.ESCAPE_GROW), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS,
+                                   FROM_MM(0.005))
+                        ps.Simplify()
                 self._escape_cache[key] = ps
             if ps.OutlineCount():
                 out[ref] = ps
         return out
+
+    def courtyard(self, ref):
+        """Front courtyard of a footprint as placed (SHAPE_POLY_SET, BOARD nm)."""
+        fp = self.fps[ref]
+        fp.BuildCourtyardCaches()
+        return pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(pcbnew.F_CrtYd))
 
     def add_escape_areas(self):
         """Write (or re-shape) the ESCAPE_<ref> rule area of every placed escape IC.  Returns the

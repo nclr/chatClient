@@ -178,3 +178,67 @@ Power: DC jack 12 V (9-20 V) -> protection -> BUCK1 4.03 V (VMID) -> per-cell 3.
 - S10. Net classes are applied in the PCB project from the patterns printed by
   design/standalone/rf/netclasses.py plus USB90 for USB_* pairs and Power for the supply rails.
 
+
+## 7. PCB floorplan decree (binding for the layout)
+
+Board coordinates: origin at the top-left board corner, x to the right, y **down**, millimetres,
+top view. Outline 240 x 105 mm, corner radius 2 mm. All parts on the top side.
+
+### 7.1 Zones
+
+| Zone | x | y | Owner block | Layer 3 under it |
+|---|---|---|---|---|
+| RF front end | 0-40 | 0-105 | rf | GND |
+| RF spine (50R link, low-pass, star, 75R branches) | 40-200 | 46-59 | rf | GND |
+| Tuner cells T1..T4 (left to right) | 40-200, 40 mm each | 13-46 | cell | VMID |
+| Tuner cells T5..T8 (left to right) | 40-200, 40 mm each | 59-92 | cell | VMID |
+| USB strip A (leaf hub A, pairs and PWR_EN to T1-T4) | 40-200 | 0-13 | usb | +3V3 |
+| USB strip B (leaf hub B, pairs and PWR_EN to T5-T8) | 40-200 | 92-105 | usb | +3V3 |
+| USB root (USB-C, ESD, choke, root hub, reset logic) | 200-240 | 0-34 | usb | +3V3 |
+| USB corridor (root hub -> leaf B pair, +3V3 link) | 200-204 | 34-92 | usb | +3V3 |
+| Power (jack, protection, bucks, hub LDO, fan header) | 204-240 | 34-105 | power | VMID |
+
+- Connectors: F connector on the left edge centred at y = 52.5; USB-C on the right edge at
+  about y = 14; DC jack on the right edge at about y = 78; fan header in the power zone.
+- Mounting holes (M3, 6.0 mm pad, GND): (4, 4), (236, 4), (4, 101), (236, 101), (120, 4.5),
+  (120, 100.5). Keep 4.5 mm radius free of parts around each.
+- Fiducials: three, near (8, 12), (232, 12), (8, 93), 3 mm clear of other copper.
+- Layer use: L1 parts, RF, USB, short local routes; L2 unbroken GND everywhere (the only
+  openings allowed are via anti-pads and the S1 cut-out); L3 planes as in the table, split
+  lines at the zone borders; L4 GND pour plus slow signals and power links. No RF75, RF50 or
+  USB90 track may cross a split in its reference plane (L2 has none) nor change layer.
+- Vias: through-hole only, 0.45 mm pad / 0.20 mm drill (spec 05); power vias 0.60 / 0.30.
+
+### 7.2 Tuner cell block (40 x 33 mm)
+
+Cell-local frame: origin at the cell's corner, x 0..40, y 0..33, drawn for a **top-row** cell:
+local y = 0 is the USB edge (towards strip A), local y = 33 is the spine edge. Board position
+of top-row cell k (1..4): local (x, y) -> board (40*k + x, 13 + y). Bottom-row cell k (5..8) is
+the same block rotated 180 degrees: local (x, y) -> board (40*(k-4) + 40 - x, 92 - y).
+
+Ports (cell-local, all on L1; the 1.0 mm stitched ground ring of ruling T9 is interrupted there):
+
+| Port | Local position | Direction and geometry |
+|---|---|---|
+| RF_IN | (20.00, 33.0) | RF75 0.14 mm track leaving the cell towards +y; ring gap x 18.5-21.5 |
+| USB_N | (19.76, 0.0) | USB90 pair 0.28 / 0.20 leaving towards -y, centred on x = 20.00 |
+| USB_P | (20.24, 0.0) | the natural order with U?02 at rotation 0 (pad 40 right of pad 41) |
+| PWR_EN | (23.00, 0.0) | 0.20 mm track leaving towards -y; ring gap x 18.5-24.0 |
+| VMID | anywhere | vias from the cell's FB7 input down to the L3 VMID plane |
+| GND | everywhere | L2 plane, ring and stitching vias |
+
+- The cell is laid out once (cell 1) and replicated by code with the reference map
+  n -> n + 100*(k-1) and the net map _T1 -> _Tk, RF_T1 -> RF_Tk, USB_T1_x -> USB_Tk_x,
+  PWR_EN_1 -> PWR_EN_k.
+- Inside the cell: tuner input network and R860 nearest the spine edge, RTL2832U nearest the
+  USB edge, the 1.2 V switcher inductor and the cell LDO away from the tuner input and the
+  crystal. Crystal within 3 mm of the R860 clock pins with a guard of ground vias.
+
+### 7.3 Block interfaces
+
+Every block module publishes a `PORTS` table (net, board x, y, layer, direction). Tracks that
+join two blocks (50R link at (40, 52.5), +5V8_PRE or +5V_RF to the RF zone, +3V3 from the hub
+LDO to the USB zones, VMID plane, PWR_EN and USB pairs at the cell ports) are owned as follows:
+the usb block routes up to the cell ports; the rf block routes the spine up to the cell RF
+ports; everything else that crosses a zone border is routed by the integrator from PORTS to
+PORTS.

@@ -242,3 +242,42 @@ LDO to the USB zones, VMID plane, PWR_EN and USB pairs at the cell ports) are ow
 the usb block routes up to the cell ports; the rf block routes the spine up to the cell RF
 ports; everything else that crosses a zone border is routed by the integrator from PORTS to
 PORTS.
+
+## 8. Rulings on the schematic audit (three independent auditors, as-built netlist)
+
+No blocker. One major circuit finding (S11), accepted; the rest are robustness and record
+items. After these fixes the component count is no longer 939; **the exported netlist
+kicad/out/octotuner.net is always the truth for counts.**
+
+- S11. VBUS-absent latch (major, accepted). With U304 pin 5 on VBUS_UP the root hub's D+
+  pull-up back-feeds VBUS_UP through the ESD array and the board never sees the cable being
+  pulled. Fix: **U304 pin 5 goes to its own net with only 100 nF to GND**, not to VBUS_UP.
+  C301, R307 and the sense divider stay on VBUS_UP. First-article check: pull the cable while
+  enumerated; VBUS_UP must fall below 0.8 V and the host LED go dark within about 50 ms.
+- S12. Root-hub PRTPWR1/2 (BC_EN straps) get the S2 recipe: R322/R323 = 2.2 k at the pin,
+  R324/R325 = 22 k in series (strap pin sees at most 0.30 V from a charged C321/C322).
+- S13. Root-hub OCS_N1 and OCS_N2 each get 10 k to the root hub's 3.3 V.
+- S14. Stagger capacitors go back to **none / 100 nF / 220 nF / 470 nF** with the 100 k series
+  resistor and the 10 k strap pull-down of U3 (the strap hazard is gone, so real separation of
+  about 1 ms or more per cell is wanted). Every cell gets **1 nF from its LDO EN pin to GND,
+  inside the cell**, against coupled edges on the high-impedance enable line.
+- S15. BUCK2 pre-regulator target becomes **5.50 V +/-0.05 V nominal** from Basic 1 % resistors
+  (replaces P2's 5.76 V): worst case stays below 5.8 V and the RF LDO keeps >= 0.3 V headroom.
+- S16. Fan header: silkscreen "FAN = VIN (9-20 V)"; the series link R403 becomes an 0805 0 ohm.
+- S17. Test pads (1.0 mm) on VBUS_UP, VBUS_OK, HUB_RST_N, LEAFA_EN, LEAFB_EN and PWR_EN_1,
+  PWR_EN_4, PWR_EN_5, PWR_EN_8.
+- S18. Antenna match. A high-pass ladder cannot absorb the as-built node capacitance. The
+  layer-2 cut-out of S1 is extended under C1 pad 2, D1, R2 and C2 pad 1, and a **series 0402
+  site is added in RF_ANT** for a small compensating inductor (value from simulation, 0 ohm
+  if it does not help). The as-built return loss and gain are recorded in docs/footprints/rf.md.
+- S19. The PGA-103+ uses the plain three-land footprint; its ground vias are placed by the
+  layout from an EP_VIAS-style field like every other part (S3 has no exception).
+- S20. Net classes on the board: USB90 for USB_T*_P/N and for the HUBA, HUBB, USB_CONN and
+  USB_UP pairs; RF75 also for the cell-internal RF_A_Tk, RF_B_Tk and TUN_RFIN_Tk; RF50 for
+  LNA_OUT, RF_LINK50, LPF_1, LPF_2, RF_STAR.
+- S21. Duplicate footprint files in two project libraries stay (the build proves the copies
+  identical); the TCXO build is a named variant documented in the user guide, never an
+  ad-hoc DNP edit.
+- S22. Additions to the first-article gates: measure the R860 package (outline, exposed pad)
+  on received parts before assembly; the PCBA order asks for a 0.10 mm stencil; VMID dip with
+  four cells of one leaf switched on together.

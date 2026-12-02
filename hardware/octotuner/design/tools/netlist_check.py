@@ -23,6 +23,9 @@ Checks
   5  USB D+ / D- continuity from J301 to every RTL2832U, polarity preserved, no stubs
   6  each RF_Tk goes from exactly one star resistor to exactly one cell
   7  book-keeping: reference ranges per sheet, fields on every symbol, DNP list, eight identical cells
+  8  the audit rulings S11-S17 of docs/ARCHITECTURE.md section 8, pin by pin: ESD clamp rail off VBUS_UP, root
+     strap network 2.2 k / 22 k, root OCS_N pull-ups, stagger capacitors and the 1 nF at every LDO EN pin,
+     BUCK2 feedback = 5.50 V +-0.05 V, fan link and silkscreen text, the nine 1.0 mm test pads
 """
 import argparse
 import collections
@@ -128,7 +131,7 @@ def power_table():
     for ref, page, tag in (('U301', 'Root', 0), ('U302', 'LeafA', 1), ('U303', 'LeafB', 2)):
         put(ref, (5, 10, 29, 36, 15, 23), f'/USB/{page}/+3V3_HUB{tag}', '+3V3')      # VDDA33 x 4, VDD33 x 2
         put(ref, (37,), 'GND')
-    put('U304', (5,), 'VBUS_UP')
+    put('U304', (5,), '/USB/ESD_VCLAMP')                      # ruling S11: clamp rail, NOT VBUS_UP
     put('U304', (2,), 'GND')
     put('U305', (5,), '+3V3')
     put('U305', (3,), 'GND')
@@ -140,7 +143,7 @@ def power_table():
     put('U401', (2,), '/Power/B1_VCC')
     put('U402', (3,), 'VIN_PROT', '/Power/VIN_RP')
     put('U402', (4,), 'GND')
-    put('U403', (6,), '/Power/RF5V/+5V8_F', '/Power/RF5V/B2_SW')
+    put('U403', (6,), '/Power/RF5V/+5V5_F', '/Power/RF5V/B2_SW')    # net renamed by ruling S15 (5.52 V)
     put('U403', (1, 2), '+5V_RF')
     put('U403', (3, 5, 7), 'GND')
     put('U404', (6, 4), '/Power/VMID_H', 'VMID')
@@ -169,8 +172,8 @@ NC_ALLOWED = {
                  '15': 'AGC_RF, tuner has its own RF AGC', '21': 'GPIO7', '22': 'GPIO6',
                  '29': 'GPIO5 strap, internal pull-down', '31': 'GPIO2 strap', '32': 'GPIO1 strap',
                  '35': 'M_ERR', '36': 'GPIO3', '37': 'GPIO0'},
-    'USB2514BI': {'13': 'root OCS_N1, internal pull-up', '17': 'root OCS_N2', '19': 'root OCS_N3',
-                  '21': 'root OCS_N4', '18': 'root PRTPWR3, port disabled', '20': 'root PRTPWR4, port disabled'},
+    'USB2514BI': {'19': 'root OCS_N3, port disabled, internal pull-up', '21': 'root OCS_N4, port disabled',
+                  '18': 'root PRTPWR3, port disabled', '20': 'root PRTPWR4, port disabled'},   # OCS_N1/2: ruling S13
     'USB-C TYPE-C-31-M-12': {'A8': 'SBU1', 'B8': 'SBU2'},
     '74LVC1G17': {'1': 'n.c. pin'},
     'TPS62933F': {'1': 'RT open = 500 kHz'},
@@ -183,6 +186,12 @@ DNP_EXPECTED = ({'D3', 'R3', 'R5', 'C435'} |
 RANGES = {'/RF/': (1, 99), '/USB/': (300, 399), '/Power/': (400, 499)}
 RANGES.update({f'/T{k}/': (cell(k, 1), cell(k, 99)) for k in CELLS})
 HUB_PORT = {1: ('1', '2'), 2: ('3', '4'), 3: ('6', '7'), 4: ('8', '9')}      # port -> (D- pin, D+ pin), DS00001692 Table 3-1
+STAGGER = {1: None, 2: '100n', 3: '220n', 4: '470n'}                        # leaf port -> stagger capacitor, ruling S14
+CELL_EN_CAP = (46, '1n')                                                    # cell part number and value at the LDO EN pin, S14
+# ruling S17: 1.0 mm test pads, reference -> net
+TEST_PADS = {'TP301': 'VBUS_UP', 'TP302': '/USB/VBUS_OK', 'TP303': '/USB/HUB_RST_N', 'TP304': '/USB/LEAFA_EN',
+             'TP305': '/USB/LEAFB_EN', 'TP381': 'PWR_EN_1', 'TP384': 'PWR_EN_4', 'TP385': 'PWR_EN_5', 'TP388': 'PWR_EN_8'}
+PAD_OF_NET = {net: ref for ref, net in TEST_PADS.items()}
 LEAF = {'U302': (1, 2, 3, 4), 'U303': (5, 6, 7, 8)}                         # ruling U5
 ROOT_PORT = {'U302': 1, 'U303': 2}
 
@@ -260,6 +269,8 @@ def check_power(nl, rp):
     rails = sorted({want for want, _ in table.values() if want != 'GND'})
     weak = []
     for r in rails:
+        if r not in nl.nets:                                # reported above as a pin on the wrong net
+            continue
         caps = [ref for ref, pin, _, _ in nl.nets[r] if kind(ref) == 'C' and not nl.comp[ref]['dnp']
                 and any((ref, q) in gnd for q in ('1', '2'))]
         if not caps and r not in ('/RF/LNA_OUT', 'VBUS_UP'):
@@ -367,10 +378,13 @@ def check_cell_ports(nl, rp):
         rp.check(nl.pins(f'RF_T{k}') == {(c1, '1'), (f'R{10 + k}', '2')}, f'RF_T{k}', str(sorted(nl.pins(f'RF_T{k}'))))
         rp.check(nl.pins(f'USB_T{k}_P') == {(rtl, '40'), (leaf, dp)}, f'USB_T{k}_P', str(sorted(nl.pins(f'USB_T{k}_P'))))
         rp.check(nl.pins(f'USB_T{k}_N') == {(rtl, '41'), (leaf, dm)}, f'USB_T{k}_N', str(sorted(nl.pins(f'USB_T{k}_N'))))
-        want = {(ldo, '4'), (f'R{380 + k}', '2')}
+        c_en = f'C{cell(k, CELL_EN_CAP[0])}'
+        want = {(ldo, '4'), (f'R{380 + k}', '2'), (c_en, '1')}      # LDO EN, series resistor, 1 nF in the cell (S14)
         if port > 1:
-            want.add((f'C{380 + k}', '1'))                 # stagger capacitor, none on port 1 (ruling U3)
-        rp.check(nl.pins(f'PWR_EN_{k}') == want, f'PWR_EN_{k}', str(sorted(nl.pins(f'PWR_EN_{k}'))))
+            want.add((f'C{380 + k}', '1'))                 # stagger capacitor, none on port 1 (rulings U3, S14)
+        if f'PWR_EN_{k}' in PAD_OF_NET:
+            want.add((PAD_OF_NET[f'PWR_EN_{k}'], '1'))     # test pad on the first and last port of each leaf (S17)
+        rp.check(nl.pins(f'PWR_EN_{k}') == want, f'PWR_EN_{k}', str(sorted(nl.pins(f'PWR_EN_{k}') ^ want)))
         rp.check(nl.func(ldo, '4') == 'EN', f'{ldo}.4 is the LDO enable pin', nl.func(ldo, '4'))
         # the other end of the series resistor is this cell's PRTPWR pin on the right leaf hub
         prt = {1: '12', 2: '16', 3: '18', 4: '20'}[port]
@@ -378,18 +392,23 @@ def check_cell_ports(nl, rp):
                  f'PWR_EN_{k} is driven from {leaf} PRTPWR{port}', f'{nl.net(f"R{380 + k}", "1")} / {nl.net(leaf, prt)}')
         rp.check(nl.net(f'R{390 + k}', '1') == nl.net(leaf, prt) and nl.net(f'R{390 + k}', '2') == 'GND',
                  f'R{390 + k} pulls {leaf} PRTPWR{port} (BC_EN strap) to GND at the hub pin')
-        vals = {2: '10n', 3: '22n', 4: '100n'}
         if port > 1:
             c = f'C{380 + k}'
-            rp.check(nl.comp[c]['value'] == vals[port] and nl.net(c, '2') == 'GND',
-                     f'stagger capacitor {c} = {vals[port]} to GND', nl.comp[c]['value'])
+            rp.check(c in nl.comp and nl.comp[c]['value'] == STAGGER[port] and nl.net(c, '2') == 'GND',
+                     f'stagger capacitor {c} = {STAGGER[port]} to GND (ruling S14)', nl.comp.get(c, {}).get('value', 'missing'))
+        else:
+            rp.check(f'C{380 + k}' not in nl.comp, f'port 1 of {leaf} has no stagger capacitor')
+        rp.check(c_en in nl.comp and nl.comp[c_en]['value'] == CELL_EN_CAP[1] and nl.net(c_en, '2') == 'GND'
+                 and not nl.comp[c_en]['dnp'], f'{c_en} = {CELL_EN_CAP[1]} from {ldo}.4 (EN) to GND, fitted (ruling S14)',
+                 nl.comp.get(c_en, {}).get('value', 'missing'))
         rp.check(nl.comp[f'R{380 + k}']['value'] == '100k' and nl.comp[f'R{390 + k}']['value'] == '10k',
                  f'PWR_EN_{k} series 100k / strap pull-down 10k at the hub pin')
         # VMID and GND enter the cell as global nets
         fb7 = f'FB{cell(k, 7)}'
         rp.check('VMID' in (nl.net(fb7, '1'), nl.net(fb7, '2')), f'{fb7} connects cell {k} to VMID')
     rp.info('RF_IN, USB_DP, USB_DM, PWR_EN of T1..T8 each end on exactly the expected partner pins; '
-            'VMID enters each cell through its FB7; stagger capacitors none / 10n / 22n / 100n per leaf')
+            'VMID enters each cell through its FB7; stagger capacitors none / 100n / 220n / 470n per leaf, '
+            '1n at every LDO EN pin')
 
 
 def check_usb(nl, rp):
@@ -523,6 +542,149 @@ def check_books(nl, rp):
             f'{len(nobom)} non-BOM items (test pads, holes, fiducials); cells T2..T8 identical to T1')
 
 
+def ohms(value):
+    """'47k' -> 47000.0, '2k2' -> 2200.0, '100R' -> 100.0, '0R' -> 0.0, '1M' -> 1e6."""
+    m = re.fullmatch(r'(\d+)([RkM])(\d*)', value)
+    if not m:
+        raise ValueError(f'not a resistor value: {value!r}')
+    return float(f'{m.group(1)}.{m.group(3) or 0}') * {'R': 1.0, 'k': 1e3, 'M': 1e6}[m.group(2)]
+
+
+def check_rulings(nl, rp):
+    rp.head('8  Audit rulings S11-S17 (docs/ARCHITECTURE.md section 8)')
+
+    def val(ref):
+        return nl.comp[ref]['value'] if ref in nl.comp else 'missing'
+
+    def fitted(ref, value):
+        return ref in nl.comp and nl.comp[ref]['value'] == value and not nl.comp[ref]['dnp']
+
+    def two(ref, a, b):
+        """Two-pin part ``ref`` sits between nets a and b (either way round)."""
+        return {nl.net(ref, '1'), nl.net(ref, '2')} == {a, b}
+
+    def show(net):
+        return f'{net} = ' + ', '.join(f'{r}.{p}' for r, p in sorted(nl.pins(net)))
+
+    # ---- S11: the clamp rail of the ESD array is its own net; VBUS_UP carries the sense network only
+    clamp = nl.net('U304', '5')
+    rp.check(clamp != 'VBUS_UP', 'S11: U304 pin 5 (VBUS / clamp rail) is not on VBUS_UP', f'on {clamp}')
+    rp.check(nl.func('U304', '5') == 'VBUS', 'S11: U304 pin 5 is the VBUS (clamp) pin of the USBLC6-2', nl.func('U304', '5'))
+    rp.check(clamp is not None and nl.pins(clamp) == {('U304', '5'), ('C306', '1')},
+             'S11: the clamp net carries U304.5 and C306.1 and nothing else', str(sorted(nl.pins(clamp))))
+    rp.check(fitted('C306', '100n') and nl.net('C306', '2') == 'GND', 'S11: C306 = 100n from the clamp net to GND', val('C306'))
+    vbus = {('J301', p) for p in ('A4', 'A9', 'B4', 'B9')} | {('C301', '1'), ('R307', '1'), ('R303', '1'), ('TP301', '1')}
+    rp.check(nl.pins('VBUS_UP') == vbus, 'S11: VBUS_UP = J301 VBUS contacts, C301, R307, R303 and the test pad only',
+             str(sorted(nl.pins('VBUS_UP') ^ vbus)))
+    rp.check(not any(kind(r) in ('U', 'D', 'Q') for r, _ in nl.pins('VBUS_UP')), 'S11: no semiconductor on VBUS_UP')
+    rp.check(fitted('R307', '22k') and nl.net('R307', '2') == 'GND' and fitted('C301', '1u 50V') and nl.net('C301', '2') == 'GND',
+             'S11: R307 22k and C301 1u from VBUS_UP to GND (ruling U4)')
+    sense = nl.net('R303', '2')
+    rp.check(fitted('R303', '68k') and fitted('R304', '100k') and two('R304', sense, 'GND') and nl.net('U305', '2') == sense
+             and nl.pins(sense) == {('R303', '2'), ('R304', '1'), ('C302', '1'), ('U305', '2')},
+             'S11: sense divider R303 68k / R304 100k + C302 to U305.2, unchanged', str(sorted(nl.pins(sense))))
+    rp.info(show(clamp) + ';  ' + show('VBUS_UP'))
+
+    # ---- S12 and S13: root hub PRTPWR1/2 (BC_EN straps, leaf enables) and OCS_N1/2
+    rail0 = nl.net('U301', '15')
+    for prt, r_pd, r_ser, leaf, c_en, ocs, r_ocs, tp in (('12', 'R322', 'R324', 'U302', 'C321', '13', 'R326', 'TP304'),
+                                                         ('16', 'R323', 'R325', 'U303', 'C322', '17', 'R327', 'TP305')):
+        pin_net = nl.net('U301', prt)
+        en = nl.net(leaf, '26')
+        rp.check('PRTPWR' in nl.func('U301', prt) and 'BC_EN' in nl.func('U301', prt), f'S12: U301.{prt} is a PRTPWR / BC_EN pin')
+        rp.check(pin_net is not None and nl.pins(pin_net) == {('U301', prt), (r_pd, '1'), (r_ser, '1')},
+                 f'S12: U301.{prt} sees {r_pd} and {r_ser} only', str(sorted(nl.pins(pin_net))))
+        rp.check(fitted(r_pd, '2k2') and two(r_pd, pin_net, 'GND'), f'S12: {r_pd} = 2k2 from U301.{prt} to GND (strap pull-down at the pin)',
+                 val(r_pd))
+        rp.check(fitted(r_ser, '22k') and two(r_ser, pin_net, en), f'S12: {r_ser} = 22k from U301.{prt} to the enable net of {leaf}',
+                 val(r_ser))
+        want = {(leaf, '26'), (leaf, '27'), (r_ser, '2'), (c_en, '1'), (tp, '1')}
+        rp.check(nl.pins(en) == want and nl.func(leaf, '26') == 'RESET_N' and nl.func(leaf, '27') == 'VBUS_DET',
+                 f'S12: {en} = {leaf} RESET_N + VBUS_DET, {r_ser}, {c_en}, {tp}', str(sorted(nl.pins(en) ^ want)))
+        rp.check(fitted(c_en, '100n') and nl.net(c_en, '2') == 'GND', f'S12: {c_en} = 100n to GND at the leaf', val(c_en))
+        if r_pd in nl.comp and r_ser in nl.comp:
+            frac = ohms(val(r_pd)) / (ohms(val(r_pd)) + ohms(val(r_ser)))
+            rp.check(3.6 * frac <= 0.4, f'S12: {c_en} charged to 3.6 V puts {3.6 * frac:.2f} V on U301.{prt} (limit 0.4 V, VIL 0.8 V)')
+        ocs_net = nl.net('U301', ocs)
+        rp.check(nl.func('U301', ocs) == f'OCS_N{1 if ocs == "13" else 2}' and ocs_net is not None
+                 and nl.pins(ocs_net) == {('U301', ocs), (r_ocs, '2')} and fitted(r_ocs, '10k') and nl.net(r_ocs, '1') == rail0,
+                 f'S13: U301.{ocs} {nl.func("U301", ocs)} has {r_ocs} = 10k to the root hub rail {rail0} and nothing else',
+                 f'{ocs_net}: {sorted(nl.pins(ocs_net)) if ocs_net else None}')
+        rp.info(f'{show(pin_net)};  {show(en)};  {show(ocs_net) if ocs_net else "U301." + ocs + " open"}')
+    rp.check(rail0 == '/USB/Root/+3V3_HUB0', 'S13: the root hub rail is /USB/Root/+3V3_HUB0', str(rail0))
+
+    # ---- S14: stagger capacitors per leaf port and 1 nF at every LDO EN pin (wiring: check 4)
+    got = {k: val(f'C{380 + k}') for k in CELLS}
+    want = {k: (STAGGER[k if k <= 4 else k - 4] or 'missing') for k in CELLS}
+    rp.check(got == want, 'S14: stagger capacitors C382-C384, C386-C388 = 100n / 220n / 470n, none on ports 1 and 5',
+             str({k: v for k, v in got.items() if v != want[k]}))
+    en_caps = {k: val(f'C{cell(k, CELL_EN_CAP[0])}') for k in CELLS}
+    rp.check(set(en_caps.values()) == {CELL_EN_CAP[1]}, f'S14: C{CELL_EN_CAP[0]} of every cell = {CELL_EN_CAP[1]}', str(en_caps))
+    place = {nl.comp[f'C{cell(k, CELL_EN_CAP[0])}']['fields'].get('Place') for k in CELLS if f'C{cell(k, CELL_EN_CAP[0])}' in nl.comp}
+    rp.check(place == {'at U4 pin 4'}, 'S14: the 1 nF capacitors carry the field Place = "at U4 pin 4"', str(place))
+    rp.info('  '.join(f'PWR_EN_{k}: {got[k] if got[k] != "missing" else "-"} + {en_caps[k]}' for k in CELLS))
+
+    # ---- S15: BUCK2 feedback divider read back from the netlist
+    fb, pre = nl.net('U402', '8'), nl.net('L402', '2')
+    rp.check(nl.func('U402', '8') == 'FB' and pre == '/Power/RF5V/+5V5_PRE', 'S15: U402.8 is FB; the pre-regulator net is +5V5_PRE',
+             f'{nl.func("U402", "8")}, {pre}')
+    rp.check(not [n for n in nl.nets if '5V8' in n or '6V2' in n], 'S15: no net name states the superseded voltage (5V8, 6V2)',
+             str([n for n in nl.nets if '5V8' in n or '6V2' in n]))
+    lower = [r for r, _ in nl.pins(fb) if kind(r) == 'R' and two(r, fb, 'GND')]
+    upper, node, seen = [], fb, set(lower)
+    while node != pre and len(upper) < 4:                   # walk the series resistors from FB up to the output
+        nxt = [r for r, _ in nl.pins(node) if kind(r) == 'R' and r not in seen and not nl.comp[r]['dnp']]
+        if len(nxt) != 1:
+            break
+        seen.add(nxt[0])
+        upper.append(nxt[0])
+        node = nl.net(nxt[0], '1') if nl.net(nxt[0], '2') == node else nl.net(nxt[0], '2')
+    ok = rp.check(len(lower) == 1 and node == pre and upper, 'S15: FB divider found: series resistors from +5V5_PRE to FB, one from FB to GND',
+                  f'lower {lower}, upper {upper}, ended on {node}')
+    if ok:
+        rt, rb = sum(ohms(val(r)) for r in upper), ohms(val(lower[0]))
+        vout = 0.8 * (1 + rt / rb)
+        rp.check(5.45 <= vout <= 5.55, f'S15: 0.8 V x (1 + {rt / 1e3:g}k / {rb / 1e3:g}k) = {vout:.3f} V is 5.50 V +-0.05 V')
+        vmax = 0.816 * (1 + rt * 1.01 / (rb * 0.99)) + 0.15e-6 * rt * 1.01
+        vmin = 0.784 * (1 + rt * 0.99 / (rb * 1.01))
+        rp.check(vmax < 5.8, f'S15: worst case {vmax:.3f} V (VFB 816 mV, 1 % resistors, FB leakage) stays below 5.8 V')
+        rp.check(rb == 10e3 and 10e3 <= rt <= 300e3, 'S15: lower resistor 10k, upper leg 10k..300k (TPS62933 data sheet 9.3.4)',
+                 f'{rb:g} / {rt:g}')
+        fbt = [n for n in (nl.net(r, p) for r in upper for p in '12') if n not in (fb, pre)]
+        rp.check(all(len(nl.pins(n)) == 2 for n in fbt), 'S15: nodes inside the upper leg carry the two resistors only', str(fbt))
+        rp.check(all(nl.comp[r]['footprint'].endswith(('R_0402_1005Metric', 'R_0603_1608Metric')) for r in upper + lower),
+                 'S15: feedback resistors are 0402 or 0603')
+        rp.info(f'{pre.split("/")[-1]} - ' + ' - '.join(f'{r} {val(r)}' for r in reversed(upper)) + f' - U402.8 FB - {lower[0]} {val(lower[0])} - GND:  '
+                f'{vout:.3f} V nominal, {vmin:.3f} .. {vmax:.3f} V (VFB 784..816 mV, resistors 1 %, FB leakage 0.15 uA)')
+    rp.check(nl.net('FB402', '1') == pre and nl.net('FB402', '2') == nl.net('U403', '6') == '/Power/RF5V/+5V5_F'
+             and nl.net('TP406', '1') == pre, 'S15: +5V5_PRE - FB402 - +5V5_F - U403.6; TP406 on +5V5_PRE')
+
+    # ---- S16: fan header
+    rp.check(fitted('R403', '0R') and nl.comp['R403']['footprint'] == 'Resistor_SMD:R_0805_2012Metric'
+             and two('R403', 'VIN_PROT', '/Power/FAN_V'), 'S16: R403 = 0R in 0805 between VIN_PROT and FAN_V',
+             f'{val("R403")} {nl.comp["R403"]["footprint"]}')
+    rp.check(nl.comp['R403']['fields'].get('LCSC') == 'C17477', 'S16: R403 is C17477 (0805 jumper, 2 A)', nl.comp['R403']['fields'].get('LCSC'))
+    silk = nl.comp['J402']['fields'].get('Silk')
+    rp.check(silk == 'FAN = VIN (9-20 V)  1 = +  2 = -', 'S16: J402 field Silk = "FAN = VIN (9-20 V)  1 = +  2 = -"', repr(silk))
+    rp.check(nl.pins('/Power/FAN_V') == {('R403', '2'), ('J402', '1')} and nl.net('J402', '2') == 'GND',
+             'S16: J402.1 = FAN_V (R403 only), J402.2 = GND')
+    rp.check('12V' not in nl.comp['J402']['value'], 'S16: the value of J402 does not promise 12 V', nl.comp['J402']['value'])
+    rp.info(f'R403 {val("R403")} {nl.comp["R403"]["footprint"].split(":")[-1]} {nl.comp["R403"]["fields"].get("LCSC")};  J402 Silk = "{silk}"')
+
+    # ---- S17: test pads
+    for tp, net in sorted(TEST_PADS.items()):
+        c = nl.comp.get(tp)
+        rp.check(c is not None and nl.net(tp, '1') == net and c['footprint'] == 'TestPoint:TestPoint_Pad_D1.0mm' and c['nobom']
+                 and not c['dnp'], f'S17: {tp} is a 1.0 mm non-BOM test pad on {net}',
+                 'missing' if c is None else f'{nl.net(tp, "1")} {c["footprint"]} nobom={c["nobom"]}')
+    usb_tps = sorted(r for r, c in nl.comp.items() if kind(r) == 'TP' and c['sheet'].startswith('/USB/'))
+    rp.check(usb_tps == sorted(TEST_PADS), 'S17: the USB sheets carry exactly the nine test pads of the ruling', str(usb_tps))
+    pair = re.compile(r'USB_T[1-8]_[PN]|/USB/(HUB[AB]|USB_UP|USB_CONN)_[PN]')
+    on_pair = [(r, n) for r in nl.comp if kind(r) == 'TP' for n in [nl.net(r, '1')] if n and pair.fullmatch(n)]
+    rp.check(not on_pair, 'S17: no test pad on a USB data pair', str(on_pair))
+    rp.info(', '.join(f'{tp} = {net.split("/")[-1]}' for tp, net in sorted(TEST_PADS.items())))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('netlist', nargs='?', default=str(HERE.parent.parent / 'kicad' / 'out' / 'octotuner.net'))
@@ -540,6 +702,7 @@ def main(argv=None):
     check_usb(nl, rp)
     check_rf(nl, rp)
     check_books(nl, rp)
+    check_rulings(nl, rp)
     rp.lines.append('')
     rp.lines.append(f'{rp.ok} checks ok, {rp.failed} failed: ' + ('ALL CHECKS PASSED' if not rp.failed else 'FAILED'))
     text = '\n'.join(rp.lines) + '\n'

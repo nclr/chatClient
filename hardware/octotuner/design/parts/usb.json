@@ -120,27 +120,27 @@
     "description": "MLCC 100 nF 16 V X7R 10 % 0402",
     "symbol": "Device:C",
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C1525 CL05B104KO5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 37100438. Shared with tuner / RF."
+    "note": "jlc.py 2026-12-02 (S11/S14 re-check): C1525 CL05B104KO5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 36839639. Shared with tuner / RF. Also the PWR_EN stagger capacitor of port 2 and C306 on ESD_VCLAMP."
   },
-  "usb_c_10n": {
-    "mpn": "CL05B103KB5NNNC",
-    "lcsc": "C15195",
-    "value": "10n",
+  "usb_c_220n": {
+    "mpn": "CL05B224KO5NNNC",
+    "lcsc": "C16772",
+    "value": "220n",
     "manufacturer": "Samsung Electro-Mechanics",
-    "description": "MLCC 10 nF 50 V X7R 10 % 0402 (PWR_EN stagger, port 2)",
+    "description": "MLCC 220 nF 16 V X7R 10 % 0402 (PWR_EN stagger, port 3; ARCHITECTURE S14)",
     "symbol": "Device:C",
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C15195 CL05B103KB5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 7411627. Shared with the tuner cell."
+    "note": "jlc.py 2026-12-02 (S14 re-check): C16772 CL05B224KO5NNNC | Samsung Electro-Mechanics | 0402 | Basic | stock 398121."
   },
-  "usb_c_22n": {
-    "mpn": "0402B223K500NT",
-    "lcsc": "C1532",
-    "value": "22n",
-    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
-    "description": "MLCC 22 nF 50 V X7R 10 % 0402 (PWR_EN stagger, port 3)",
+  "usb_c_470n": {
+    "mpn": "CL05A474KP5NNNC",
+    "lcsc": "C47339",
+    "value": "470n",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "description": "MLCC 470 nF 10 V X5R 10 % 0402 (PWR_EN stagger, port 4; ARCHITECTURE S14)",
     "symbol": "Device:C",
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C1532 0402B223K500NT | FH (Guangdong Fenghua Advanced Tech) | 0402 | Basic | stock 451914."
+    "note": "jlc.py 2026-12-02 (S14 re-check): C47339 CL05A474KP5NNNC | Samsung Electro-Mechanics | 0402 | Preferred Extended | stock 466705. No Basic 470 nF 0402 exists in the catalogue (docs/footprints/usb.md section 9)."
   },
   "usb_c_10u_0603": {
     "mpn": "CL10A106KP8NNNC",
@@ -172,6 +172,16 @@
     "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "jlc.py 2026-12-02: C11702 0402WGF1001TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 26532461. Shared with the tuner cell."
   },
+  "usb_r_2k2": {
+    "mpn": "0402WGF2201TCE",
+    "lcsc": "C25879",
+    "value": "2k2",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "description": "Resistor 2.2k 1 % 0402 (root hub PRTPWR1/2 = BC_EN strap pull-down at the pin, ARCHITECTURE S12)",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02 (S12): C25879 0402WGF2201TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 3709012."
+  },
   "usb_r_5k1": {
     "mpn": "0402WGF5101TCE",
     "lcsc": "C25905",
@@ -190,7 +200,7 @@
     "description": "Resistor 10k 1 % 0402",
     "symbol": "Device:R",
     "footprint": "Resistor_SMD:R_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C25744 0402WGF1002TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 28389537. Shared with tuner / RF."
+    "note": "jlc.py 2026-12-02 (S13 re-check): C25744 0402WGF1002TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 27968366. Shared with tuner / RF."
   },
   "usb_r_12k": {
     "mpn": "0402WGF1202TCE",
@@ -207,10 +217,10 @@
     "lcsc": "C25768",
     "value": "22k",
     "manufacturer": "UNI-ROYAL (Uniroyal Elec)",
-    "description": "Resistor 22k 1 % 0402 (VBUS bleed, ARCHITECTURE U4)",
+    "description": "Resistor 22k 1 % 0402 (VBUS bleed R307, ARCHITECTURE U4; leaf enable series R324/R325, S12)",
     "symbol": "Device:R",
     "footprint": "Resistor_SMD:R_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: C25768 0402WGF2202TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 1485298."
+    "note": "jlc.py 2026-12-02 (S12 re-check): C25768 0402WGF2202TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 1482327."
   },
   "usb_r_47k": {
     "mpn": "0402WGF4702TCE",
@@ -241,5 +251,14 @@
     "symbol": "Device:R",
     "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "jlc.py 2026-12-02: C25741 0402WGF1003TCE | UNI-ROYAL(Uniroyal Elec) | 0402 | Basic | stock 10424317. Shared with the RF front end."
+  },
+  "usb_tp_1mm0": {
+    "mpn": "",
+    "lcsc": "",
+    "value": "TP",
+    "bom": false,
+    "description": "Test point, bare 1.0 mm pad, top side (ARCHITECTURE S17); never on a USB data pair",
+    "symbol": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
   }
 }

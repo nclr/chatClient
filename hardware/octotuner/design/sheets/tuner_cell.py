@@ -4,7 +4,7 @@ ONE sheet (tuner_cell.kicad_sch), instantiated 8 times by the root as T1..T8 wit
 ref_offset = 1000 + 100*k (cell 1: U1101 tuner, U1102 RTL2832U, U1104 LDO ...).
 
 Authority: docs/research/01_tuner_core.md (pin tables 1.1 / 1.2, component table 2.10) as amended by
-docs/ARCHITECTURE.md rulings T1-T10, U2, U3; cell LDO per docs/research/04_power.md 5.2.
+docs/ARCHITECTURE.md rulings T1-T10, U2, U3, S14; cell LDO per docs/research/04_power.md 5.2.
 
 Ports (hierarchical): RF_IN, USB_DP, USB_DM, PWR_EN.  VMID and GND are global power nets and are used
 directly (design/README.md 5.2: they must not be ports).  Nothing else crosses the cell boundary.
@@ -21,8 +21,12 @@ Changes against the component table of spec 01 (all from ARCHITECTURE):
   T6  U3 (EEPROM) and its decoupling capacitor C22 are DNP; pull-ups R15/R16 stay fitted (spec 01 2.9:
       the boot-time probe then sees a clean NACK)
   T7  D2 / R19 LED on GPIO4 fitted
-  T8  U4 TLV75533PDRVR from VMID through FB7, EN = PWR_EN; C42..C45.  The 100 k pull-down and the
-      stagger capacitor of PWR_EN live on the USB sheet (U3), not here
+  T8  U4 TLV75533PDRVR from VMID through FB7, EN = PWR_EN; C42..C45.  The PWR_EN network (10 k strap pull-down
+      at the hub pin, 100 k series resistor, stagger capacitor none / 100 n / 220 n / 470 n) lives on the USB sheet
+      (rulings U3 as re-ruled by S2, S14), not here: it differs from cell to cell and all eight cells are one file
+  S14 C46 = 1 nF from the LDO EN pin (the PWR_EN port net) to GND, at U4 pin 4, against edges coupled into the
+      100 k enable line.  It is the only part on PWR_EN inside the cell; with the 100 k of the USB sheet it adds
+      0.1 ms to the enable time constant (0.01 .. 0.04 ms turn-on delay on its own)
 """
 from octo import NC
 
@@ -54,7 +58,7 @@ def build(design):
     sh.port('RF_IN', 'input', side='left')            # 75 ohm, DC-blocked inside the cell by C1
     sh.port('USB_DP', 'bidirectional', side='right')
     sh.port('USB_DM', 'bidirectional', side='right')
-    sh.port('PWR_EN', 'input', side='right')          # hub PRTPWR via the USB sheet's RC; high = cell on
+    sh.port('PWR_EN', 'input', side='right')          # hub PRTPWR via the USB sheet's 100 k + stagger C; high = cell on
     #                                                   (drawn on the USB side of the cell symbol: it comes from the hub)
     GND, VMID = 'GND', 'VMID'
     V33, VTUN, VRTL, VADC = n('+3V3'), n('+3V3_TUN'), n('+3V3_RTL'), n('+3V3_ADC')
@@ -74,9 +78,15 @@ def build(design):
              '7/EP': GND})
     cap('C44', 'tun_c_10u_0805', V33)
     cap('C45', 'tun_c_100n', V33)
+    cap('C46', 'tun_c_1n', 'PWR_EN', fields={'Place': 'at U4 pin 4'})         # S14: EN pin to GND, in the cell
     sh.pwr_flag(n('VMID_C'))                          # LDO input sits behind FB7
-    sh.note('PWR_EN: 100 k pull-down, 10 k series and the stagger\n'
-            'capacitor are on the USB sheet (ARCHITECTURE U3).\n'
+    sh.note('PWR_EN comes from the leaf hub PRTPWR pin through 100 k\n'
+            '(USB sheet; 10 k strap pull-down at the hub pin and the\n'
+            'stagger capacitor none / 100n / 220n / 470n are there too,\n'
+            'ARCHITECTURE U3 as re-ruled by S2 and S14).\n'
+            'C46 1 nF sits AT U4 PIN 4 (EN): the line is high-impedance,\n'
+            'the capacitor shunts edges coupled into it (ruling S14).\n'
+            'Nothing else may load PWR_EN: no pull-up, no pull-down.\n'
             'U4 pins 2, 5 (NC) and the thermal pad go to GND.')
 
     # ------------------------------------------------------------------ 3.3 V distribution

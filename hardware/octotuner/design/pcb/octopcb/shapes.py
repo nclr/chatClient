@@ -6,9 +6,12 @@ of net N sit here?  A node is blocked when its distance to a foreign shape is sm
 
     half width of the new item + required separation(new item, shape) + MARGIN
 
-where MARGIN covers the part of a track between two neighbouring grid nodes (half a diagonal
-step).  The required separation mirrors the rule file: net-class clearances, the track-to-track
-rules of RF75 / USB90, hole-to-hole, edge clearance, rule areas.
+The test is exact at the nodes (MARGIN = 0, exact fits such as a 0.20 mm wire between two lands
+0.60 mm apart with 0.20 mm clearance are allowed).  Between two neighbouring free nodes a wire can
+come closer to a convex CORNER of an obstacle by at most pitch^2 / (4 r), r = half width +
+separation: 2.5 um for a 0.20 mm track on the 0.05 mm grid - inside KiCad's own DRC tolerance of
+5 um, and DRC stays the arbiter.  The required separation mirrors the rule file: net-class
+clearances, the track-to-track rules of RF75 / USB90, hole-to-hole, edge clearance, rule areas.
 """
 import math
 
@@ -57,6 +60,19 @@ class Shape:
         if g[0] == 'capsule':
             return np.maximum(geom.np_dist_segment(X, Y, g[1], g[2], g[3], g[4]) - g[5], 0.0)
         return geom.np_dist_poly(X, Y, g[1])
+
+    def dist_pt(self, x, y):
+        """Scalar version of dist() (plain Python, fast for single points)."""
+        g = self.geom
+        if g[0] == 'circle':
+            d = math.hypot(x - g[1], y - g[2]) - g[3]
+            return d if d > 0 else 0.0
+        if g[0] == 'capsule':
+            d = geom.seg_point_dist((x, y), (g[1], g[2]), (g[3], g[4])) - g[5]
+            return d if d > 0 else 0.0
+        if geom.point_in_poly(g[1], x, y):
+            return 0.0
+        return geom.poly_edge_dist(g[1], x, y)
 
     def xform(self, f):
         """Copy with every coordinate mapped through f(x, y) -> (x, y) (a rigid transform)."""
@@ -397,7 +413,7 @@ class Space:
     def __init__(self, board, box, pitch=0.05, region=None, shapes=None):
         self.board = board
         self.grid = Grid(box, pitch)
-        self.margin = pitch * math.sqrt(0.5) + 0.001
+        self.margin = 0.0                 # see the module docstring and README "Router: accuracy"
         grow = 2.0
         gb = (box[0] - grow, box[1] - grow, box[2] + grow, box[3] + grow)
         self.box = gb
@@ -418,7 +434,7 @@ class Space:
             return
         i0, i1, j0, j1 = w
         d = s.dist(self.X[j0:j1, i0:i1], self.Y[j0:j1, i0:i1])
-        arr[j0:j1, i0:i1] += (d < r).astype(arr.dtype) * val
+        arr[j0:j1, i0:i1] += (d < r - 2e-6).astype(arr.dtype) * val
 
     def _radius(self, item, s, same):
         sep = separation(item, s, same)
@@ -555,22 +571,7 @@ class Space:
                 r = self._radius(item, s, False)
                 if r is not None:
                     self._stamp(c, s, r, -1)
-        self._own_update(s, +1)
-
-    def _own_update(self, s, val):
-        for (ikey, layer, net), (own, rule) in self._own.items():
-            if net != s.net:
-                continue
-            item = _item_from_key(ikey)
-            item.net = net
-            if not (s.layer == layer or (item.kind == 'via' and s.layer != -1 and reference_plane_shadow(s))):
-                continue
-            r = self._radius(item, s, False)
-            if r is not None:
-                self._stamp(own, s, r, val)
-            r2 = self._radius(item, s, True)
-            if r2 is not None:
-                self._stamp(rule, s, r2, val)
+        self._own_update(s, -1)
 
     # -- point queries (snap to the nearest grid node)
     def via_ok(self, item, x, y):
@@ -578,6 +579,34 @@ class Space:
         if not self.grid.inside(i, j):
             return False
         return not bool(self.via_blocked(item)[j, i])
+
+    def clear(self, item, layer, pts, step=0.01):
+        """Exact check of a polyline of ``item`` against every shape (no grid involved): True if
+        the wire keeps its separation everywhere and stays inside the region."""
+        net = item.net
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.ceil(geom.dist(a, b) / step)))
+            t = np.linspace(0.0, 1.0, n + 1)
+            X = a[0] + (b[0] - a[0]) * t
+            Y = a[1] + (b[1] - a[1]) * t
+            lo = (min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]))
+            if self.region is not None:
+                if not bool(np.all(geom.np_inside_poly(X, Y, self.region))):
+                    return False
+            for s in self.shapes:
+                if s.layer != layer:
+                    continue
+                same = bool(net) and s.net == net
+                sep = separation(item, s, same)
+                if sep is None:
+                    continue
+                r = item.hw + sep
+                bb = s.bbox
+                if bb[0] - r > lo[2] or bb[2] + r < lo[0] or bb[1] - r > lo[3] or bb[3] + r < lo[1]:
+                    continue
+                if bool(np.any(s.dist(X, Y) < r - 2e-6)):
+                    return False
+        return True
 
     def track_ok(self, item, layer, pts):
         """True if a polyline of ``item`` is clear (sampled every half grid step)."""

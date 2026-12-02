@@ -6,13 +6,20 @@ Sheet instance "USB" (references 300-399).  Four pages:
     usb_leaf_a   leaf hub A = U302 (root port 1), tuners T1-T4      (sheet instance USB/LeafA)
     usb_leaf_b   leaf hub B = U303 (root port 2), tuners T5-T8      (sheet instance USB/LeafB)
 
-Authority: docs/research/03_usb_hub.md section 3, as amended by docs/ARCHITECTURE.md rulings U1-U6:
+Authority: docs/research/03_usb_hub.md section 3, as amended by docs/ARCHITECTURE.md rulings U1-U6 and by the
+audit rulings S11-S14, S17 (ARCHITECTURE section 8, which overrides the earlier text):
     U1  3 x USB2514BI-AEZG-TR (C58940); one 24 MHz crystal per hub; no external 1 M across the crystals
     U2  no TPS2051B switches, bleed resistors or their capacitors; each leaf OCS_N1..4 has 10 k to that hub's 3.3 V
-    U3  (as re-ruled, ARCHITECTURE section 6, S2) leaf PRTPWRn has 10 k to GND directly at the hub pin;
-        PRTPWRn -> 100 k -> PWR_EN_n; capacitor PWR_EN_n to GND: none / 10 n / 22 n / 100 n for ports 1..4
+    U3  (as re-ruled, S2) leaf PRTPWRn has 10 k to GND directly at the hub pin; PRTPWRn -> 100 k -> PWR_EN_n
     U4  reset chain, VBUS sensing, connector, ESD array, choke as spec 03; plus a 22 k VBUS bleed (R307, see below)
     U5  leaf A ports 1-4 = T1-T4, leaf B ports 1-4 = T5-T8
+    S11 U304 pin 5 (clamp rail of the ESD array) is NOT on VBUS_UP: own net ESD_VCLAMP with C306 100 nF only
+    S12 root PRTPWR1/2 (BC_EN straps, branch enables): R322/R323 = 2.2 k to GND at the pin, R324/R325 = 22 k in series
+    S13 root OCS_N1 / OCS_N2: R326 / R327 10 k to the root hub rail +3V3_HUB0 (OCS_N3/4 of the disabled ports stay open)
+    S14 stagger capacitor PWR_EN_n to GND: none / 100 n / 220 n / 470 n for leaf ports 1..4 (100 k series, 10 k strap
+        pull-down unchanged); the 1 nF at each LDO EN pin is inside the tuner cell (sheets/tuner_cell.py, C46)
+    S17 1.0 mm test pads TP301-TP305 (VBUS_UP, VBUS_OK, HUB_RST_N, LEAFA_EN, LEAFB_EN) and TP381 / TP384 / TP385 /
+        TP388 (PWR_EN_1 / _4 / _5 / _8); none on a USB data pair
 
 Interface (ARCHITECTURE section 4): global nets USB_T1_P/USB_T1_N .. USB_T8_P/USB_T8_N, PWR_EN_1..8;
 power nets +3V3 (in), VBUS_UP (sourced here by J301, PWR_FLAG on this sheet), GND.
@@ -33,17 +40,28 @@ D+ / D- polarity (no swap anywhere; "_P" = D+, "_N" = D-):
     U301.2/.1 (DP/DM DN1) -> HUBA_P/HUBA_N -> U302.31/.30;  U301.4/.3 (DN2) -> HUBB_P/HUBB_N -> U303.31/.30
     leaf port k: USBDP_DNk -> USB_Tn_P, USBDM_DNk -> USB_Tn_N  (cell: USB_DP = RTL2832U HSDP, USB_DM = HSDM)
 
-R307 (22 k).  ARCHITECTURE U4 says "22 k across the VBUS sense capacitor for a fast cut-off on unplug".  Fitted
-across C301 (VBUS_UP to GND), NOT across C302: in parallel with R304 it would turn the 68 k / 100 k divider into
-68 k / 18 k, VBUS = 5.25 V would give 1.10 V at U305, below the 74LVC1G17's minimum VT+ of 1.29 V, and the root hub
-would never leave reset.  Across C301 it does what the ruling asks: the 1 uF on VBUS_UP discharges with
-19.5 k x 1 uF = 19.5 ms instead of 168 ms.  Numbers: docs/footprints/usb.md section 6
-(script design/standalone/usb/tools/usb_calc.py).
+R307 (22 k), ruling U4 as amended: fitted across C301 (VBUS_UP to GND), not across the sense-node capacitor C302
+(in parallel with R304 it would turn the 68 k / 100 k divider into 68 k / 18 k and the root hub would never leave
+reset).  After the cable is pulled, C301 (1 uF) discharges through R307 || (R303 + R304) = 19.45 k: tau 19.5 ms.
 
-Ruling U3 as first written (10 k series, 100 k and up to 470 nF on the PWR_EN side) let a charged stagger
-capacitor be read as BC_EN = 1 when a leaf left reset.  The re-ruled network removes that: with 10 k to GND at
-the pin and 100 k in series, a capacitor charged to 3.3 V puts at most 3.3 V x 10k / 110k = 0.30 V on the strap
-pin (VIL 0.8 V).  History and the old numbers: docs/footprints/usb.md section 6.5.
+VBUS-absent latch, ruling S11.  As first captured, U304 pin 5 was on VBUS_UP.  The USBLC6-2 has a diode from each
+I/O pin to pin 5 (ST Fig. 1), so with the cable pulled the root hub's own D+ pull-up (1.5 k to 3.3 V, upstream port
+still attached) fed VBUS_UP through U304: 2.4 .. 2.6 V on VBUS_UP, 1.44 .. 1.55 V on VBUS_SENSE, above the highest
+VT- of U305 (1.36 V at 3.3 V) - VBUS_OK stayed high and the board never saw the unplug.  The earlier claim of this file and of
+docs/footprints/usb.md that nothing can back-power VBUS_UP was wrong.  Now pin 5 is the local net ESD_VCLAMP with
+C306 (100 nF) to GND and nothing else: the clamp rail floats to the data-line level and has no path to VBUS_UP.
+VBUS_UP then really decays with 19.5 ms (exactly: 20.3 ms and 3.9 ms, two capacitors): VBUS_SENSE crosses VT- of
+U305 after 24.5 ms typ (20.2 .. 27.1 ms for VT- max .. min at 3.3 V with nominal parts; 15.1 .. 33.0 ms over part
+tolerances and VBUS 4.4 .. 5.5 V), the root hub is in reset 1.4 ms later, and VBUS_UP is below 0.8 V after 37.0 ms
+(43.3 ms worst case).  Numbers: docs/footprints/usb.md section 6 (script design/standalone/usb/tools/usb_calc.py,
+items 2 and 2a).
+
+BC_EN straps (S2, S12, S14).  PRTPWRn of a USB2514B is also the strap BC_ENn, read when RESET_N rises; a capacitor
+behind a series resistor that is still charged must not be read as 1.  Every PRTPWR pin that drives an RC network
+therefore has its pull-down AT THE PIN and a series resistor ten times larger: leaves 10 k / 100 k (stagger
+capacitors), root 2.2 k / 22 k (C321 / C322 at the leaf RESET_N + VBUS_DET).  A capacitor charged to 3.3 V puts at
+most 3.3 V x 1/11 = 0.30 V on the strap pin (VIL 0.8 V), whatever its value, so S14 could return to large stagger
+capacitors.  History: docs/footprints/usb.md section 6.5.
 """
 
 # ---- USB2514B/Bi pin list, transcribed from MCHP Fig. 3-3 and Table 3-1 (numbers) / Table 3-2 (names).
@@ -63,7 +81,29 @@ HUB_PIN = {
 HUB_SUPPLY = (5, 10, 15, 23, 29, 36)          # VDDA33 x 4, VDD33 x 2: one 100 nF each
 # downstream port k -> (D- pin, D+ pin, PRTPWR pin, OCS_N pin)        MCHP Table 3-1
 HUB_PORT = {1: (1, 2, 12, 13), 2: (3, 4, 16, 17), 3: (6, 7, 18, 19), 4: (8, 9, 20, 21)}
-STAGGER = {1: None, 2: 'usb_c_10n', 3: 'usb_c_22n', 4: 'usb_c_100n'}        # ARCHITECTURE U3 as re-ruled (S2)
+STAGGER = {1: None, 2: 'usb_c_100n', 3: 'usb_c_220n', 4: 'usb_c_470n'}      # ARCHITECTURE S14 (replaces S2's values)
+
+# ---- PWR_EN timing, computed here so that the note on the leaf pages cannot disagree with the fitted values
+# (same formulas as design/standalone/usb/tools/usb_calc.py item 4; TLV755P EN: off below 0.3 V, on above 1.0 V)
+_C_NF = {None: 0.0, 'usb_c_100n': 100.0, 'usb_c_220n': 220.0, 'usb_c_470n': 470.0}
+_C_EN_NF, _R_SER_K, _R_STRAP_K = 1.0, 100.0, 10.0          # cell C46, R38x, R39x
+
+
+def _fmt(ms):
+    return f'{ms:.2f}' if ms < 0.095 else f'{ms:.1f}' if ms < 99.5 else f'{ms:.0f}'
+
+
+def stagger_times():
+    """[(tau, earliest on, latest on, latest off)] in ms for leaf ports 1..4.
+    on: tau x ln(3.3 / (3.3 - Vth)), Vth 0.3 V with C -10 % / R -1 % .. 1.0 V with C +10 % / R +1 %;
+    off: EN below 0.3 V from 3.6 V through 100 k + 10 k (hub pin released), C +10 %, R +1 %."""
+    from math import log
+    out = []
+    for k in (1, 2, 3, 4):
+        tau = _R_SER_K * (_C_NF[STAGGER[k]] + _C_EN_NF) * 1e-3
+        out.append((tau, tau * 0.9 * 0.99 * log(3.3 / 3.0), tau * 1.1 * 1.01 * log(3.3 / 2.3),
+                    tau * (_R_SER_K + _R_STRAP_K) / _R_SER_K * 1.1 * 1.01 * log(3.6 / 0.3)))
+    return out
 
 
 def _hub(sh, ref, nets):
@@ -105,7 +145,7 @@ def _leaf(design, name, title, hub_ref, y_ref, base, c_en, tuners, x_tag):
     sh = design.sheet(name, title)
     sh.port('UP_P', 'bidirectional', side='left')      # from the root hub port, D+
     sh.port('UP_N', 'bidirectional', side='left')      # D-
-    sh.port('EN', 'input', side='left')                # root PRTPWR through 1 k: RESET_N and VBUS_DET of this hub
+    sh.port('EN', 'input', side='left')                # root PRTPWR through 22 k: RESET_N and VBUS_DET of this hub
     rail, xi, xo = f'+3V3_HUB{x_tag}', f'X{x_tag}_IN', f'X{x_tag}_OUT'
     r = lambda n: f'R{base + n}'
     c = lambda n: f'C{base + n}'
@@ -132,28 +172,36 @@ def _leaf(design, name, title, hub_ref, y_ref, base, c_en, tuners, x_tag):
             'CFG_SEL[1:0] = 00: default configuration, self-powered,\n'
             '  individual port power, individual over-current (Table 5-1)\n'
             'NON_REM[1:0] = 11: ports 1-3 non-removable, LED active low\n'
-            'BC_EN1-4 = 0 (internal pull-down + 110 k to GND): no battery charging\n'
+            'BC_EN1-4 = 0 (10 k to GND at each PRTPWR pin): no battery charging\n'
             f'LED D{base + 1}: lit = this hub configured and not suspended')
 
     sh.block('Supply (+3V3 -> bead -> ' + rail + '), filter pins, bias, clock', strip_width=150)
     _hub_support(sh, rail, xi, xo, y_ref, f'FB{base + 1}', c(0), [c(n) for n in range(1, 7)], c(7), c(8),
                  c(9), c(10), r(1))
 
-    sh.block('Port power control and over-current pull-ups (ARCHITECTURE U2, U3)')
+    sh.block('Port power control and over-current pull-ups (ARCHITECTURE U2, U3, S14)')
     for k, t in zip((1, 2, 3, 4), tuners):
         sh.two(r(11 + k), 'usb_r_10k', rail, f'OCS_N{k}')                    # U2: OCS_N inactive
         sh.two(f'R{380 + t}', 'usb_r_100k', f'PRTPWR{k}', f'PWR_EN_{t}')     # U3: series 100 k
         sh.two(f'R{390 + t}', 'usb_r_10k', f'PRTPWR{k}', 'GND')              # U3: strap pull-down AT THE HUB PIN
         if STAGGER[k]:
-            sh.two(f'C{380 + t}', STAGGER[k], f'PWR_EN_{t}', 'GND')          # U3: stagger
+            sh.two(f'C{380 + t}', STAGGER[k], f'PWR_EN_{t}', 'GND')          # S14: stagger
+    st = stagger_times()
+    for t in (tuners[0], tuners[-1]):                                        # S17: first and last port of the leaf
+        sh.part(f'TP{380 + t}', 'usb_tp_1mm0', fields={'Net': f'PWR_EN_{t}'}).pin(1, f'PWR_EN_{t}')
     sh.note('PWR_EN_n drives the EN pin of the 3.3 V LDO in tuner cell n (ruling T8).\n'
-            'Stagger capacitor, ports 1..4: none / 10n / 22n / 100n\n'
-            '(tau 0 / 1 / 2.2 / 10 ms with the 100k series resistor).\n'
+            'Stagger capacitor, ports 1..4: none / 100n / 220n / 470n (ruling S14),\n'
+            'plus 1 nF at the LDO EN pin inside every cell (C46 of the cell).\n'
+            'tau with the 100k series resistor: ' + ' / '.join(_fmt(t[0]) for t in st) + ' ms; the LDO turns on\n'
+            '(EN 0.3..1.0 V, C +-10 %) after ' + ' / '.join(f'{_fmt(t[1])}-{_fmt(t[2])}' for t in st) + ' ms.\n'
+            'Equal LDO thresholds: >= 0.95 ms between consecutive ports.\n'
             'Rn9x 10k sits AT THE HUB PIN: it is the BC_EN strap (= 0).\n'
             'A charged stagger capacitor puts <= 0.30 V on the strap pin\n'
             '(3.3 V x 10k / 110k; VIL = 0.8 V), so the strap always reads 0.\n'
             'High level at the LDO EN pin: 3.3 V (EN current 10 nA).\n'
-            'Hold a port off for >= 1 s when power-cycling a tuner.')
+            'Port off: EN below 0.3 V after up to ' + ' / '.join(_fmt(t[3]) for t in st) + ' ms.\n'
+            'Hold a port off for >= 1 s when power-cycling a tuner.\n'
+            f'TP{380 + tuners[0]} / TP{380 + tuners[-1]}: 1.0 mm test pads on PWR_EN_{tuners[0]} / PWR_EN_{tuners[-1]} (S17).')
     return sh
 
 
@@ -166,7 +214,7 @@ def _root(design):
     sh.port('VBUS_DET', 'input', side='left')          # VBUS_OK
     for n in ('DNA_P', 'DNA_N', 'DNB_P', 'DNB_N'):
         sh.port(n, 'bidirectional', side='right')      # port 1 -> leaf A, port 2 -> leaf B
-    sh.port('EN_A', 'output', side='right')            # root PRTPWR1 through 1 k: reset + VBUS_DET of leaf A
+    sh.port('EN_A', 'output', side='right')            # root PRTPWR1 through 22 k: reset + VBUS_DET of leaf A
     sh.port('EN_B', 'output', side='right')
 
     sh.block('Root hub U301: port 1 -> leaf A, port 2 -> leaf B, ports 3/4 disabled', col_height=150)
@@ -176,8 +224,9 @@ def _root(design):
               2: 'DNA_P', 1: 'DNA_N', 4: 'DNB_P', 3: 'DNB_N',
               6: 'PRT_DIS_M3', 7: 'PRT_DIS_P3', 8: 'PRT_DIS_M4', 9: 'PRT_DIS_P4',
               12: 'LEAFA_PWR', 16: 'LEAFB_PWR',
+              13: 'OCS_N1', 17: 'OCS_N2',                          # S13: 10 k to the root hub rail (R326, R327)
               22: 'NON_REM1', 28: 'SUSP_IND', 24: 'CFG_SEL0', 25: 'HS_IND'})
-    m.update({n: NC for n in (13, 17, 19, 21, 18, 20)})            # OCS_N1-4 (internal pull-up), PRTPWR3/4
+    m.update({n: NC for n in (19, 21, 18, 20)})                    # OCS_N3/4 (internal pull-up), PRTPWR3/4: ports disabled
     _hub(sh, 'U301', m)
 
     sh.block('Straps, branch enables, status LEDs')
@@ -192,17 +241,26 @@ def _root(design):
     sh.part('D310', 'usb_led_red').pins({'2/A': 'LED_HS_A', '1/K': 'GND'})          # "HS": upstream is High-Speed
     sh.two('R321', 'usb_r_1k', 'SUSP_IND', 'LED_HOST_A')
     sh.part('D311', 'usb_led_red').pins({'2/A': 'LED_HOST_A', '1/K': 'GND'})        # "HOST": configured, active
-    sh.two('R322', 'usb_r_10k', 'LEAFA_PWR', 'GND')    # strap-safe pull-down: BC_EN1 = 0 against 2 CMOS inputs
-    sh.two('R323', 'usb_r_10k', 'LEAFB_PWR', 'GND')
-    sh.two('R324', 'usb_r_1k', 'LEAFA_PWR', 'EN_A')    # 1 k + 100 nF (C321 on the leaf page) = 0.1 ms
-    sh.two('R325', 'usb_r_1k', 'LEAFB_PWR', 'EN_B')
+    # S12 = the S2 recipe on the root: strap pull-down AT THE PIN, series resistor ten times larger
+    sh.two('R322', 'usb_r_2k2', 'LEAFA_PWR', 'GND', fields={'Place': 'at U301 pin 12'})    # BC_EN1 = 0
+    sh.two('R323', 'usb_r_2k2', 'LEAFB_PWR', 'GND', fields={'Place': 'at U301 pin 16'})    # BC_EN2 = 0
+    sh.two('R324', 'usb_r_22k', 'LEAFA_PWR', 'EN_A')   # 22 k x 100 nF (C321 on the leaf page) = 2.2 ms
+    sh.two('R325', 'usb_r_22k', 'LEAFB_PWR', 'EN_B')   # 22 k x C322
+    sh.two('R326', 'usb_r_10k', rail, 'OCS_N1')        # S13: over-current input of port 1 held inactive
+    sh.two('R327', 'usb_r_10k', rail, 'OCS_N2')        # S13: port 2
     sh.note('Straps (sampled when RESET_N rises, MCHP 5.5.1.1):\n'
             'CFG_SEL[1:0] = 00: default configuration, self-powered,\n'
             '  individual port power, individual over-current (Table 5-1)\n'
             'NON_REM[1:0] = 10: ports 1, 2 non-removable, LEDs active high\n'
             'Ports 3, 4 disabled: 10 k pull-up on both data pins\n'
-            'BC_EN1/2 = 0 (10 k to GND); PRTPWR3/4 and OCS_N1-4 open (internal pulls)\n'
-            'PRTPWR1/2 = reset + VBUS_DET of leaf A / B (branch enable)\n'
+            'BC_EN1/2 = 0: R322 / R323 2.2 k to GND AT THE PIN (ruling S12)\n'
+            'PRTPWR1/2 -> R324 / R325 22 k -> reset + VBUS_DET of leaf A / B\n'
+            '  (branch enable; 2.2 ms with C321 / C322; a charged C321 / C322\n'
+            '  puts <= 0.30 V on the strap pin, VIL = 0.8 V)\n'
+            '  leaf input high level >= 2.46 V at a 3.0 V rail with 2 x 10 uA\n'
+            '  leakage through 22 k (VIH = 2.0 V); measure at TP304 / TP305\n'
+            'OCS_N1/2: R326 / R327 10 k to the hub rail (ruling S13)\n'
+            'PRTPWR3/4, OCS_N3/4 (disabled ports): open, internal pulls\n'
             'D310 "HS": lit = upstream link is High-Speed; D311 "HOST": configured')
 
     sh.block('Supply (+3V3 -> bead -> ' + rail + '), filter pins, bias, clock', strip_width=150)
@@ -232,13 +290,18 @@ def build(design):
     u304 = sh.part('U304', 'usb_esd_usblc6')
     u304.pins({'1/I/O1': 'USB_CONN_N', '6/I/O1': 'USB_CONN_N',      # routed through the pad pair, no stub
                '3/I/O2': 'USB_CONN_P', '4/I/O2': 'USB_CONN_P',
-               '2/GND': 'GND', '5/VBUS': 'VBUS_UP'})
+               '2/GND': 'GND',
+               '5/VBUS': 'ESD_VCLAMP'})                             # S11: clamp rail, NOT VBUS_UP (module docstring)
+    sh.two('C306', 'usb_c_100n', 'ESD_VCLAMP', 'GND', fields={'Place': 'at U304 pins 5/2'})
     l301 = sh.part('L301', 'usb_cmc_acm2012')
     l301.pins({'1/A': 'USB_CONN_P', '4/A': 'USB_UP_P',              # winding 1-4: D+
                '2/B': 'USB_CONN_N', '3/B': 'USB_UP_N'})             # winding 2-3: D-
     sh.note('90 ohm pairs (net class USB90): USB_CONN_P/N, USB_UP_P/N,\n'
             'HUBA_P/N, HUBB_P/N, USB_T1..8_P/N.  _P = D+, _N = D-.\n'
-            'No series parts, no test points, no stubs on any pair.')
+            'No series parts, no test points, no stubs on any pair.\n'
+            'U304 pin 5 = ESD_VCLAMP: C306 100 nF to GND and NOTHING else\n'
+            '(ruling S11). On VBUS_UP it let the hub D+ pull-up hold\n'
+            'VBUS_UP at 2.5 V after unplug, so VBUS_OK never fell.')
 
     # ------------------------------------------------------------------ VBUS sense and reset (spec 03 3.4, U4)
     sh.block('VBUS sense (never a supply) and reset chain')
@@ -257,10 +320,19 @@ def build(design):
     sh.two('C304', 'usb_c_100n', '+3V3', 'GND', fields={'Place': 'at U306'})
     sh.two('R305', 'usb_r_10k', 'VBUS_OK', 'HUB_RST_N')            # wired AND: 3.3 V good AND host VBUS present
     sh.two('C305', 'usb_c_100n', 'HUB_RST_N', 'GND')
+    for ref, net in (('TP301', 'VBUS_UP'), ('TP302', 'VBUS_OK'), ('TP303', 'HUB_RST_N'),
+                     ('TP304', 'LEAFA_EN'), ('TP305', 'LEAFB_EN')):         # S17: 1.0 mm pads
+        sh.part(ref, 'usb_tp_1mm0', fields={'Net': net}).pin(1, net)
     sh.note('VBUS_OK = 1 for VBUS > 3.31 V, 0 below 1.48 V (68k / 100k, 74LVC1G17).\n'
             'HUB_RST_N high only if +3V3 > 2.93 V for 200 ms AND VBUS_OK.\n'
             'No host: all hubs in reset, all PWR_EN low, nothing driven into the cable.\n'
-            'R307 discharges C301 on unplug (19.5 ms); VBUS load 0.27 mA.')
+            'Unplug: C301 discharges through R307 || (R303 + R304), tau 19.5 ms;\n'
+            'VBUS_OK falls after 24.5 ms typ (15-33 ms), VBUS_UP < 0.8 V after 37 ms\n'
+            '(43 ms worst case). Nothing on this board can feed VBUS_UP (S11).\n'
+            'VBUS load 0.26 mA. First article: pull the cable while enumerated,\n'
+            'TP301 must fall below 0.8 V and D311 go dark within about 50 ms.\n'
+            'TP301-TP305: 1.0 mm test pads (ruling S17), LEAFA_EN / LEAFB_EN =\n'
+            'RESET_N + VBUS_DET of leaf A / B.')
 
     # ------------------------------------------------------------------ hub tree (one page per hub)
     sh.block('Hub tree: root hub and two leaf hubs (one page each)')

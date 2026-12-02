@@ -53,7 +53,8 @@ PACKAGE_RULES = [
     (r'VQFN-14-HR\(3\.5x4\)', r'VQFN-HR-14_3\.5x4mm', 'TI RJR0014A'),
     (r'SOT-583$', r'SOT-583-8', 'TI DRL, 8 pins'),
     (r'WSON-6(-EP)?\(2x2\)', r'WSON-6-1EP_2x2mm', 'TI DRV'),
-    (r'TQFN-36-EP\(6x6\)', r'QFN-36-1EP_6x6mm', 'Microchip 36-pin SQFN 6 x 6'),
+    (r'TQFN-36-EP\(6x6\)', r'QFN-36-1EP_6x6mm', 'Microchip 36-pin QFN (Legacy) 6 x 6 mm, the package of the -AEZG order '
+     'code (DS00001692E p.55, Fig. 9-2); the SQFN is the /M2 order code, not this part'),
     (r'QFN-?24$', r'QFN-24-1EP_4x4mm', 'R860: no package drawing exists, see docs/footprints/tuner.md (UNVERIFIED)'),
     (r'QFN-48$', r'QFN-48-1EP_6x6mm', 'RTL2832U QFN-48 6 x 6'),
     (r'SMD3225-4P$', r'Crystal_SMD_3225-4Pin', '3.2 x 2.5 mm, 4 pads'),

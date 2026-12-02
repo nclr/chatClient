@@ -1493,7 +1493,7 @@
 		)
 		(uuid "5b804f04-92ff-5f1a-8989-9942d78a6c3e")
 	)
-	(text "J301   USB-C receptacle, data only\nU304 ESD array, L301 CM choke\nVBUS sense -> U305, U306 reset chain\nU301   root hub USB2514BI\n   port 1 -> U302 leaf hub A\n             ports 1-4 = T1-T4\n   port 2 -> U303 leaf hub B\n             ports 1-4 = T5-T8\nLeaf PRTPWRn -> 100k -> PWR_EN_n\n   10k strap pull-down at hub pin, stagger\n   none / 10n / 22n / 100n\n\nSupply: +3V3 (430 mA max)\nVBUS_UP is sensed, never a supply\nReferences 300-399\nPages: USB, Root, LeafA, LeafB"
+	(text "J301   USB-C receptacle, data only\nU304 ESD array (clamp rail on its own\n   net, C306), L301 CM choke\nVBUS sense -> U305, U306 reset chain\nU301   root hub USB2514BI\n   port 1 -> U302 leaf hub A\n             ports 1-4 = T1-T4\n   port 2 -> U303 leaf hub B\n             ports 1-4 = T5-T8\nRoot PRTPWR1/2 -> 22k -> leaf reset\n   2.2k strap pull-down at hub pin\nLeaf PRTPWRn -> 100k -> PWR_EN_n\n   10k strap pull-down at hub pin, stagger\n   none / 100n / 220n / 470n\n   + 1n at each cell LDO EN pin\nTest pads TP301..TP305, TP381, TP384,\n   TP385, TP388 (1.0 mm)\n\nSupply: +3V3 (430 mA max)\nVBUS_UP is sensed, never a supply\nReferences 300-399\nPages: USB, Root, LeafA, LeafB"
 		(exclude_from_sim no)
 		(at 220.44 38.56 0)
 		(effects
@@ -1504,7 +1504,7 @@
 		)
 		(uuid "edc03d2c-ab7e-539e-80f9-1bc8a8df2b0f")
 	)
-	(text "J401 DC jack -> L403 common-mode choke -> F401 fuse 3 A -> Q401 reverse-polarity FET -> D401 TVS -> FB401 -> VIN_PROT   (D403 power LED, J402 fan header)\nU401 LM61460 BUCK1:  VIN_PROT -> VMID 4.03 V, 8 x 22 uF  -> the eight cell LDOs (TLV75533P, inside T1..T8) and U404 TLV75733P -> +3V3 (hub rail)\nU402 TPS62933F BUCK2:  VIN_PROT -> 5.76 V -> U403 TLV76750 -> +5V_RF 5.0 V (LNA only)\nBoard mechanics: H401..H406 M3 holes on GND, FID401..FID403, test points TP401..TP412, ground loops TP421..TP424\nReferences 400-499.   Pages: Power, RF5V, Mech"
+	(text "J401 DC jack -> L403 common-mode choke -> F401 fuse 3 A -> Q401 reverse-polarity FET -> D401 TVS -> FB401 -> VIN_PROT   (D403 power LED, J402 fan header = VIN through R403)\nU401 LM61460 BUCK1:  VIN_PROT -> VMID 4.03 V, 8 x 22 uF  -> the eight cell LDOs (TLV75533P, inside T1..T8) and U404 TLV75733P -> +3V3 (hub rail)\nU402 TPS62933F BUCK2:  VIN_PROT -> +5V5_PRE 5.52 V (R433 + R436 / R434) -> U403 TLV76750 -> +5V_RF 5.0 V (LNA only)\nBoard mechanics: H401..H406 M3 holes on GND, FID401..FID403, test points TP401..TP412, ground loops TP421..TP424\nReferences 400-499.   Pages: Power, RF5V, Mech"
 		(exclude_from_sim no)
 		(at 47.72 190.96 0)
 		(effects
@@ -1670,7 +1670,7 @@
 		)
 		(uuid "72ba355c-a5ac-5252-915e-bf68061176d0")
 	)
-	(text "NETS THAT CROSS SHEETS  (all global; checked on every build)\nRF_T1..RF_T8:  RF -> T1..T8,  class RF75 (0.14 mm)\nUSB_Tk_P / USB_Tk_N:  USB <-> Tk,  class USB90 (0.28 / 0.20 mm)\nPWR_EN_1..PWR_EN_8:  USB -> Tk,  cell LDO enable\nVMID 4.03 V:  Power -> T1..T8,  class Power\n+3V3 3.30 V:  Power -> USB,  class Power\n+5V_RF 5.00 V:  Power -> RF,  class Power\nGND:  all sheets\nVIN_JACK, VIN_PROT stay inside Power;  VBUS_UP inside USB.\nPort map (ruling U5):  leaf A ports 1-4 = T1-T4,\nleaf B ports 1-4 = T5-T8.   _P = D+,  _N = D-.\nClass RF50 (0.35 mm) exists only inside RF: LNA_OUT .. RF_STAR."
+	(text "NETS THAT CROSS SHEETS  (all global; checked on every build)\nRF_T1..RF_T8:  RF -> T1..T8,  class RF75 (0.14 mm)\nUSB_Tk_P / USB_Tk_N:  USB <-> Tk,  class USB90 (0.28 / 0.20 mm)\nPWR_EN_1..PWR_EN_8:  USB -> Tk,  cell LDO enable, staggered\nVMID 4.03 V:  Power -> T1..T8,  class Power\n+3V3 3.30 V:  Power -> USB,  class Power\n+5V_RF 5.00 V:  Power -> RF,  class Power\nGND:  all sheets\nVIN_JACK, VIN_PROT stay inside Power;  VBUS_UP inside USB.\nPort map (ruling U5):  leaf A ports 1-4 = T1-T4,\nleaf B ports 1-4 = T5-T8.   _P = D+,  _N = D-.\nClass RF50 (0.35 mm) exists only inside RF: LNA_OUT .. RF_STAR."
 		(exclude_from_sim no)
 		(at 314.96 66.04 0)
 		(effects

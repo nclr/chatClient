@@ -49,7 +49,7 @@ class Conn:
 class Router:
     def __init__(self, blk, region=None, layers=('F.Cu', 'B.Cu'), pitch=0.05, planes='auto', widths=None,
                  via=None, via_cost=1.5, plane_via_cost=0.4, layer_cost=None, bend_cost=0.12, stub=0.30,
-                 neck_width=0.20, neck_max=3.0, max_expand=400000, passes=3, cache=True, verbose=False):
+                 neck_width=0.20, neck_max=3.0, fanout_max=4.0, max_expand=150000, passes=4, cache=True, verbose=False):
         """blk      Block the router belongs to (its region is the default routing region)
         region      polygon in LOCAL coordinates: nothing is routed outside it
         layers      routing layers, first = preferred; e.g. ('F.Cu', 'B.Cu', 'In2.Cu')
@@ -63,6 +63,7 @@ class Router:
         layer_cost  {layer: factor}, default 1.0 for outer layers, 3.0 for inner layers
         stub        length of the straight escape stub beyond the outer end of a fine-pitch pad
         neck_max    longest neck-down (pin-width connection of a Power net from a fine-pitch pad)
+        fanout_max  longest track from a pad to its plane via
         passes      routing passes (failed nets first in the next pass)"""
         self.blk = blk
         self.board = blk.board
@@ -85,11 +86,13 @@ class Router:
         self.stub = stub
         self.neck_width = neck_width
         self.neck_max = neck_max
+        self.fanout_max = fanout_max
         self.max_expand = max_expand
         self.passes = passes
         self.cache = cache
         self.verbose = verbose
         self.report = None
+        self._stub_len = {}
 
     # ------------------------------------------------------------------ parameters per net
     def _local_name(self, bnet):
@@ -138,11 +141,11 @@ class Router:
                     self.pads.setdefault(pr.net, []).append(pr)
         # inverse net map (board -> local) for parameters and the cache signature
         self._inv_net = {}
-        for n in board.netlist.nets:
-            try:
+        for n in board.netlist.nets:                    # names the block map really changes first
+            if blk.net(n) != n:
                 self._inv_net.setdefault(blk.net(n), n)
-            except Exception:
-                pass
+        for n in board.netlist.nets:
+            self._inv_net.setdefault(n, n)
         # plane nets: board net -> list of (layer idx, local polygon)
         self.planes = {}
         if self.planes_arg == 'auto':
@@ -232,8 +235,8 @@ class Router:
                     continue
                 if find(i) == find(j):
                     continue
-                touch = any(float(b.dist(np.float64(x), np.float64(y))) <= 1e-4 for x, y in anchors(a)) or \
-                    any(float(a.dist(np.float64(x), np.float64(y))) <= 1e-4 for x, y in anchors(b))
+                touch = any(b.dist_pt(x, y) <= 1e-4 for x, y in anchors(a)) or \
+                    any(a.dist_pt(x, y) <= 1e-4 for x, y in anchors(b))
                 if touch:
                     union(i, j)
         groups = {}
@@ -243,7 +246,7 @@ class Router:
         for g in groups.values():
             cl = {'shapes': g, 'pads': [], 'plane': False}
             for p in pads:
-                if any(s.kind == 'pad' and float(s.dist(np.float64(p.x), np.float64(p.y))) <= 1e-4 for s in g):
+                if any(s.kind == 'pad' and s.dist_pt(p.x, p.y) <= 1e-4 for s in g):
                     cl['pads'].append(p)
             if bnet in self.planes:
                 for s in g:
@@ -269,7 +272,7 @@ class Router:
         g = self.grid
         hw = item.hw
         out = set()
-        fine_centres = {(round(p.x, 4), round(p.y, 4)) for p in cluster['pads'] if p.fine}
+        fine = [p for p in cluster['pads'] if p.fine]
         for s in cluster['shapes']:
             if s.layer not in self.layers:
                 continue
@@ -280,7 +283,7 @@ class Router:
             X, Y = self.space.X[j0:j1, i0:i1], self.space.Y[j0:j1, i0:i1]
             if s.kind == 'pad':
                 c = _centre(s)
-                if s.smd and (round(c[0], 4), round(c[1], 4)) in fine_centres:
+                if s.smd and any(abs(c[0] - p.x) < 1e-3 and abs(c[1] - p.y) < 1e-3 for p in fine):
                     continue                                   # fine-pitch pad: only through its stub
                 dep = s.depth(X, Y)
                 need = min(hw + 0.02, float(dep.max()) - 1e-6) if dep.size else hw
@@ -289,21 +292,25 @@ class Router:
                 mask = np.hypot(X - s.geom[1], Y - s.geom[2]) <= self.pitch * 0.5
             elif s.geom[0] == 'capsule':
                 d_axis = geom.np_dist_segment(X, Y, s.geom[1], s.geom[2], s.geom[3], s.geom[4])
+                if s.kind == 'neck' and s.geom[5] + 1e-9 < hw:
+                    continue                                   # a wide wire never hangs on a neck
+                d_axis = geom.np_dist_segment(X, Y, s.geom[1], s.geom[2], s.geom[3], s.geom[4])
                 mask = d_axis <= max(self.pitch * 0.5, s.geom[5] - hw) + 1e-9
-                if s.geom[5] + 1e-9 < hw:                      # do not hang a wide wire on a narrow neck
-                    ends = (np.hypot(X - s.geom[1], Y - s.geom[2]) <= self.pitch * 0.5) | \
-                           (np.hypot(X - s.geom[3], Y - s.geom[4]) <= self.pitch * 0.5)
-                    mask = ends
             else:
                 dep = s.depth(X, Y)
                 mask = dep >= hw
+            for p in fine:                                     # nothing attaches inside the pad row
+                if s.layer == 0:
+                    keep = self._stub_len.get((p.ref, p.num), p.length / 2 + self.stub)
+                    mask &= np.hypot(X - p.x, Y - p.y) >= keep - 1e-6
             js, is_ = np.nonzero(mask)
             for jj, ii in zip(js.tolist(), is_.tolist()):
                 out.add((s.layer, i0 + ii, j0 + jj))
         return out
 
     # ------------------------------------------------------------------ A*
-    def _astar(self, item, via_item, sources, goals, via_goal=None, max_len=None, allow_layers=None):
+    def _astar(self, item, via_item, sources, goals, via_goal=None, max_len=None, allow_layers=None,
+               max_expand=None):
         """sources / goals: sets of (layer, i, j).  via_goal: bool array [ny, nx] of nodes where a
         plane via may be dropped (terminal action).  Returns (nodes, end) with nodes a list of
         (layer, i, j) and end 'goal' or 'via', or (None, reason)."""
@@ -330,6 +337,8 @@ class Router:
                 gi0, gi1, gj0, gj1 = min(gi0, i), max(gi1, i), min(gj0, j), max(gj1, j)
         if ng == 0 and vg is None:
             return None, 'no reachable target terminal'
+        if vg is None and not self._probe(goal, blk, vblk, layers, nx, ny, sources):
+            return None, 'target is boxed in (no free way out of its pad / stub end)'
         use_h = vg is None
         pitch = self.pitch
         bend = self.bend_cost / pitch
@@ -343,7 +352,7 @@ class Router:
                 return 0.0
             dx = gi0 - i if i < gi0 else (i - gi1 if i > gi1 else 0)
             dy = gj0 - j if j < gj0 else (j - gj1 if j > gj1 else 0)
-            return (dx + dy - 0.5858 * (dx if dx < dy else dy)) * 1.05
+            return (dx + dy - 0.5858 * (dx if dx < dy else dy)) * 1.2
         heap = []
         best = {}
         parent = {}
@@ -373,11 +382,9 @@ class Router:
             if goal[l][idx] and gc > 0:
                 end_sid, end_kind = sid, 'goal'
                 break
-            if goal[l][idx] and gc == 0 and (sid in best) and False:
-                pass
             expanded += 1
-            if expanded > self.max_expand:
-                return None, f'search limit ({self.max_expand} states)'
+            if expanded > (max_expand or self.max_expand):
+                return None, f'search limit ({max_expand or self.max_expand} states)'
             j, i = divmod(idx, nx)
             if vg is not None and vg[idx] and l == layers[0]:
                 c2 = gc + pvc
@@ -430,6 +437,49 @@ class Router:
         nodes.reverse()
         return nodes, end_kind
 
+    def _probe(self, goal, blk, vblk, layers, nx, ny, sources, budget=6000):
+        """Cheap flood from the goal nodes: False if the goals sit in a closed pocket that holds
+        no source (then the full search would flood the whole board for nothing)."""
+        N = nx * ny
+        src = set()
+        for (l, i, j) in sources:
+            if l in blk and 0 <= i < nx and 0 <= j < ny:
+                src.add(l * N + j * nx + i)
+        seen = set()
+        stack = []
+        for l in layers:
+            gl = goal[l]
+            start = gl.find(1)
+            while start >= 0:
+                stack.append(l * N + start)
+                start = gl.find(1, start + 1)
+        seen.update(stack)
+        multi = len(layers) > 1
+        while stack:
+            if len(seen) > budget:
+                return True
+            c = stack.pop()
+            if c in src:
+                return True
+            l, idx = divmod(c, N)
+            j, i = divmod(idx, nx)
+            b = blk[l]
+            for dx, dy in DIRS:
+                i2, j2 = i + dx, j + dy
+                if 0 <= i2 < nx and 0 <= j2 < ny:
+                    idx2 = j2 * nx + i2
+                    c2 = l * N + idx2
+                    if not b[idx2] and c2 not in seen:
+                        seen.add(c2)
+                        stack.append(c2)
+            if multi and vblk is not None and not vblk[idx]:
+                for l2 in layers:
+                    c2 = l2 * N + idx
+                    if l2 != l and not blk[l2][idx] and c2 not in seen:
+                        seen.add(c2)
+                        stack.append(c2)
+        return False
+
     # ------------------------------------------------------------------ commit / undo (virtual)
     def _commit(self, bnet, style, width, nodes, end_kind, via_size):
         g = self.grid
@@ -473,21 +523,22 @@ class Router:
         """Escape stub of a fine-pitch pad: straight out along the pad axis (or straight in to an
         exposed pad of the same net).  Returns True if the pad got one."""
         cls = self.board.netclass(bnet)
-        w = min(self._width(bnet) if cls != 'Power' else self.neck_width, max(p.w, p.h), self.neck_width
-                if cls == 'Power' else 10.0)
-        w = min(w, round(min(p.w, p.h), 4))
+        short = round(min(p.w, p.h), 4)
+        w = min(self._width(bnet), short)
+        neck_only = cls == 'Power' and w < rules.POWER_MIN_W - 1e-9
+        if neck_only:
+            w = min(self.neck_width, short)
         g = self.grid
         # tie to an exposed pad of the same net, straight inwards
         for q in self.fp_pads.get(p.ref, []):
             if q.net == bnet and q.side == 'C' and q is not p:
-                inner = p.out(-(p.length / 2))
                 gap = abs((q.x - p.x) * p.ux + (q.y - p.y) * p.uy) - p.length / 2 - \
                     (q.w if abs(p.ux) > 0.5 else q.h) / 2
                 if 0 < gap < 1.0:
                     tip = p.out(-(p.length / 2 + gap + 0.25))
                     it = Item('track', bnet, cls, w / 2)
                     pts = [p.xy, tip]
-                    if self.space.track_ok(it, 0, pts):
+                    if self.space.clear(it, 0, pts):
                         conn = Conn(bnet, 'track', w)
                         conn.paths.append((0, pts))
                         conn.length = geom.length(pts)
@@ -496,31 +547,35 @@ class Router:
                             self.space.add(s)
                         conns.append(conn)
                         return True
-                del inner
-        # outward stub; its end is snapped to the grid
-        d = p.length / 2 + self.stub
-        tip = p.out(d)
-        i, j = g.node(*tip)
-        gx, gy = g.xy(i, j)
-        if abs(p.ux) > 0.5:
-            tip = (gx if (gx - p.x) * p.ux >= d - 1e-9 else g.xy(i + int(round(p.ux)), j)[0], p.y)
-        else:
-            tip = (p.x, gy if (gy - p.y) * p.uy >= d - 1e-9 else g.xy(i, j + int(round(p.uy)))[1])
-        if not g.on_grid(*tip):
-            notes.append(f'{p.ref}.{p.num}: pad is off the {self.pitch} mm grid, stub end not on a node')
-        pts = [p.xy, tip]
-        styles = ['neck'] if cls == 'Power' and w < rules.POWER_MIN_W - 1e-9 else ['track', 'neck']
-        for style in styles:
-            it = Item(style, bnet, cls, w / 2)
-            if self.space.track_ok(it, 0, pts):
-                conn = Conn(bnet, style, w)
-                conn.paths.append((0, pts))
-                conn.length = geom.length(pts)
-                conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind=style)
-                for s in conn.shapes:
-                    self.space.add(s)
-                conns.append(conn)
-                return True
+        # outward stub; its end is snapped to the grid.  If the full stub does not fit, shorter
+        # ones are tried (a neighbour's waypoint track may fan out right after the pad row).
+        styles = ['neck'] if neck_only else ['track', 'neck']
+        for extra in (self.stub, self.stub - 0.1, self.stub - 0.2):
+            if extra < 0.05:
+                continue
+            d = p.length / 2 + extra
+            tip = p.out(d)
+            i, j = g.node(*tip)
+            gx, gy = g.xy(i, j)
+            if abs(p.ux) > 0.5:
+                tip = (gx if (gx - p.x) * p.ux >= d - 1e-9 else g.xy(i + int(round(p.ux)), j)[0], p.y)
+            else:
+                tip = (p.x, gy if (gy - p.y) * p.uy >= d - 1e-9 else g.xy(i, j + int(round(p.uy)))[1])
+            pts = [p.xy, tip]
+            for style in styles:
+                it = Item(style, bnet, cls, w / 2)
+                if self.space.clear(it, 0, pts):
+                    if not g.on_grid(*tip):
+                        notes.append(f'{p.ref}.{p.num}: pad is off the {self.pitch} mm grid, stub end not on a node')
+                    conn = Conn(bnet, style, w)
+                    conn.paths.append((0, pts))
+                    conn.length = geom.length(pts)
+                    conn.shapes = shapes.seg_shapes(bnet, cls, 0, pts, w, kind=style)
+                    for s in conn.shapes:
+                        self.space.add(s)
+                    conns.append(conn)
+                    self._stub_len[(p.ref, p.num)] = geom.dist(p.xy, tip)
+                    return True
         notes.append(f'{p.ref}.{p.num} [{bnet}]: escape stub blocked')
         return False
 
@@ -553,8 +608,8 @@ class Router:
                 return (0 if neck else 1, 0 if fine else 1, len(c['shapes']), _cid(c))
             src = min(open_, key=rank)
             others = [c for c in cl if c is not src]
-            neck_src = cls == 'Power' and any(p.fine for p in src['pads']) and \
-                not any(s.kind == 'track' for s in src['shapes'])
+            neck_src = any(s.kind == 'neck' for s in src['shapes']) and all(p.fine for p in src['pads']) \
+                and not any(s.kind in ('track', 'via') for s in src['shapes'])
             if neck_src:
                 style, w, max_len = 'neck', self.neck_width, self.neck_max
             else:
@@ -573,8 +628,32 @@ class Router:
                     via_goal |= geom.np_inside_poly(self.space.X, self.space.Y, poly)
                 via_goal &= ~self.space.region_mask(via_size[0] / 2)
             t0 = time.time()
-            nodes, end = self._astar(item, via_item, sources, goals, via_goal=via_goal, max_len=max_len,
-                                     allow_layers=[0] if (plane or style == 'neck') else None)
+            if plane and max_len is None:
+                max_len = self.fanout_max
+            layers_ok = [0] if (plane or style == 'neck') else None
+            nodes, end = None, 'no reachable target terminal'
+            if plane or not goals or not sources:
+                nodes, end = self._astar(item, via_item, sources, goals, via_goal=via_goal, max_len=max_len,
+                                         allow_layers=layers_ok)
+            else:
+                # aim at the nearest part of the rest of the net first (a tight target box keeps
+                # the A* heuristic sharp), widen if that part cannot be reached
+                g = self.grid
+                sx = sum(i for _, i, _ in sources) / len(sources)
+                sy = sum(j for _, _, j in sources) / len(sources)
+                dist = sorted(((i - sx) ** 2 + (j - sy) ** 2, (l, i, j)) for (l, i, j) in goals)
+                dmin = math.sqrt(dist[0][0]) * g.pitch
+                tried = 0
+                for window, limit in ((1.0, self.max_expand // 2), (6.0, self.max_expand), (1e9, 2 * self.max_expand)):
+                    lim2 = ((dmin + window) / g.pitch) ** 2
+                    sub = {n for d2, n in dist if d2 <= lim2}
+                    if len(sub) == tried:
+                        continue
+                    tried = len(sub)
+                    nodes, end = self._astar(item, via_item, sources, sub, max_len=max_len,
+                                             allow_layers=layers_ok, max_expand=limit)
+                    if nodes is not None or end.startswith('no free source') or end.startswith('no path'):
+                        break
             rep['time'] += time.time() - t0
             if nodes is None:
                 # a neck that found nothing in reach: fall back to a plane via / report
@@ -610,8 +689,7 @@ class Router:
             if sig is not None:
                 _CACHE[sig] = result
         best_conns, best_rep = result
-        inv = self._inv_net
-        self._emit(best_conns, (lambda n: n) if not cached else (lambda n: self.blk.net(n)))
+        self._emit(best_conns)
         nets_rep = {}
         for ln, r in best_rep.items():
             nets_rep[self.blk.net(ln)] = dict(r)
@@ -622,7 +700,6 @@ class Router:
                'vias': sum(r['vias'] for r in nets_rep.values()),
                'seconds': round(time.time() - t_start, 2), 'cached': cached,
                'grid': self.pitch, 'layers': [rules.CU[l] for l in self.layers]}
-        del inv
         self.report = rep
         self.blk.reports.append(rep)
         return rep
@@ -638,10 +715,12 @@ class Router:
             return (max(xs) - min(xs)) + (max(ys) - min(ys))
         order = [n for n in prio if n in todo] + sorted(
             (n for n in todo if n not in prio),
-            key=lambda n: (0 if n in self.planes else 1, 0 if any(p.fine for p in self.pads[n]) else 1, est(n), n))
+            key=lambda n: (0 if (self.board.netclass(n) == 'Power' and any(p.fine for p in self.pads[n])) else
+                           1 if n in self.planes else 2 if any(p.fine for p in self.pads[n]) else 3, est(n), n))
         best = None
         for pas in range(max(1, self.passes)):
             conns, reps, notes = [], {}, []
+            self._stub_len = {}
             # 1. escape stubs of every fine-pitch pad of every net to route
             stub_fail = {}
             for bn in sorted(todo):
@@ -654,14 +733,8 @@ class Router:
                 rep = {'status': 'failed', 'length': 0.0, 'vias': 0, 'connections': 0, 'failed': [],
                        'notes': [], 'neck_length': 0.0, 'time': 0.0, 'class': self.board.netclass(bn)}
                 rep['failed'] += stub_fail.get(bn, [])
-                n0 = len(conns)
                 self._route_net(bn, conns, rep)
-                rep['length'] = round(rep['length'] + sum(c.length for c in conns[:0]), 4)
-                del n0
                 reps[bn] = rep
-            # add stub lengths to their nets
-            for c in conns:
-                pass
             nfail = sum(len(r['failed']) for r in reps.values())
             total = sum(c.length for c in conns)
             score = (nfail, total)
@@ -705,12 +778,11 @@ class Router:
         """True if something other than the pad itself already sits on the pad centre (a waypoint
         track, an earlier stub)."""
         for s in self.space.by_net.get(bnet, []):
-            if s.kind in ('track', 'neck') and s.layer == 0 and \
-                    float(s.dist(np.float64(p.x), np.float64(p.y))) <= 1e-4:
+            if s.kind in ('track', 'neck') and s.layer == 0 and s.dist_pt(p.x, p.y) <= 1e-4:
                 return True
         return False
 
-    def _emit(self, conns, to_board_net):
+    def _emit(self, conns):
         blk = self.blk
         for c in conns:
             bnet = blk.net(c.net)

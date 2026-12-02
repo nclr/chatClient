@@ -4,6 +4,15 @@ Scope: every symbol and every non-generic footprint used by `design/sheets/tuner
 (library `octo_tuner`: `lib/octo_tuner.kicad_sym`, `lib/octo_tuner.pretty/`).
 Date of all checks: 2026-12-01, KiCad 9.0.9.
 
+**Amended 2026-12-02 for the audit ruling S14 (ARCHITECTURE section 8):** every cell has one more part,
+**C46 = 1 nF 50 V X7R 0402 (C1523, 0402B102K500NT, Basic; confirmed with tools/jlc.py on 2026-12-02,
+stock 3.3 million)** from the LDO EN pin (U4 pin 4, the net of the `PWR_EN` port) to GND, field
+`Place` = "at U4 pin 4". It is a generic 0402 capacitor on `Capacitor_SMD:C_0402_1005Metric`, so
+nothing in the symbol and footprint comparisons below changes. The standalone build of the cell
+(`design/standalone/tuner/design.py`, two instances) was re-run after the change: 174 components
+(was 172), 112 nets, ERC 0 errors / 0 warnings, parity PASS, fpcheck 0 errors, BOM 160 fitted parts in
+30 lines. The run logs quoted in section 9 are those of the first capture (172 components).
+
 How the figures in this file were obtained:
 
 * "Datasheet" columns: read from the PDF named in the row (page given). Drawings without a text

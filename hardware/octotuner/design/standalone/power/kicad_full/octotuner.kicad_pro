@@ -9,34 +9,6 @@
       "Root"
     ],
     [
-      "3840f112-6769-5ae9-b310-d8c36ba5059f",
-      "Power"
-    ],
-    [
-      "fb315fd7-f4d9-55fb-99f6-aafb1c4088ce",
-      "RF5V"
-    ],
-    [
-      "f412ad14-b905-5689-9436-2bfd10b1ab3e",
-      "Mech"
-    ],
-    [
-      "fd339d50-33d5-5981-a7e3-e67cbef57005",
-      "USB"
-    ],
-    [
-      "8d25e185-2608-5693-a8df-052598cf4d2e",
-      "Root"
-    ],
-    [
-      "d3e0fcb9-2c47-5e0a-af0f-39118cc24cc9",
-      "LeafA"
-    ],
-    [
-      "aae2d2dd-2b94-5f8e-afc1-22f8a8de7e63",
-      "LeafB"
-    ],
-    [
       "d3ad019a-f727-562f-95b8-cb550ad0a379",
       "RF"
     ],
@@ -71,6 +43,34 @@
     [
       "fee2646a-885d-5815-9e43-60a4b658dc55",
       "T8"
+    ],
+    [
+      "fd339d50-33d5-5981-a7e3-e67cbef57005",
+      "USB"
+    ],
+    [
+      "8d25e185-2608-5693-a8df-052598cf4d2e",
+      "Root"
+    ],
+    [
+      "d3e0fcb9-2c47-5e0a-af0f-39118cc24cc9",
+      "LeafA"
+    ],
+    [
+      "aae2d2dd-2b94-5f8e-afc1-22f8a8de7e63",
+      "LeafB"
+    ],
+    [
+      "3840f112-6769-5ae9-b310-d8c36ba5059f",
+      "Power"
+    ],
+    [
+      "fb315fd7-f4d9-55fb-99f6-aafb1c4088ce",
+      "RF5V"
+    ],
+    [
+      "f412ad14-b905-5689-9436-2bfd10b1ab3e",
+      "Mech"
     ]
   ],
   "text_variables": {}

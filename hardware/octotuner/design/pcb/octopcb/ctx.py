@@ -179,6 +179,26 @@ class Block:
             self.board.log.append(f'{self.name}: {bref} placed off the 0.05 mm grid at ({bx}, {by})')
         return fp
 
+    def place_facing(self, ref, target, dist, lateral=0.0, pad='1', ref_text='fab'):
+        """Place a part ``dist`` beyond the outer end of pad ``target`` (a PadRef) along its escape
+        direction (``lateral`` to the left of it), rotated in 90 degree steps so that the part's
+        pad ``pad`` is the one nearest to the target.  Returns the footprint."""
+        x, y = target.side_pt(lateral, target.length / 2 + dist)
+        best = None
+        fp = None
+        for rot in (0, 90, 180, 270):
+            if fp is not None:
+                self.board.placed.pop(self.ref(ref), None)
+                self.refs.remove(self.ref(ref))
+            fp = self.place(ref, x, y, rot, ref_text)
+            q = self.pad(ref, pad)
+            d = geom.dist(q.xy, target.xy)
+            if best is None or d < best[0] - 1e-9:
+                best = (d, rot)
+        self.board.placed.pop(self.ref(ref), None)
+        self.refs.remove(self.ref(ref))
+        return self.place(ref, x, y, best[1], ref_text)
+
     def _ref_text(self, fp, mode):
         f = fp.Reference()
         if mode == 'silk':

@@ -5,12 +5,13 @@
 	(uuid "5ccd76a6-4f91-5f90-afdf-e89ff6d2d2e9")
 	(paper "A3")
 	(title_block
-		(title "OctoTuner - 8 x RTL2832U + R860 DVB-T tuner board - RF front end")
-		(date "2026-12-01")
+		(title "OctoTuner - RF front end")
+		(date "2026-12-02")
 		(rev "A")
 		(company "")
 		(comment 1 "Sheet file rf_frontend.kicad_sch")
 		(comment 2 "Generated from design/ by octo.build - do not edit by hand")
+		(comment 3 "8 x RTL2832U + R860 DVB-T tuner board, one antenna input, one USB 2.0 port")
 	)
 	(lib_symbols
 		(symbol "Device:C"
@@ -3326,7 +3327,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "15bad4b8-ecd3-5f9d-a43b-3783463fc93b")
-		(property "Reference" "#PWR09001"
+		(property "Reference" "#PWR02001"
 			(at 35.56 38.1 0)
 			(effects
 				(font
@@ -3377,7 +3378,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09001")
+					(reference "#PWR02001")
 					(unit 1)
 				)
 			)
@@ -3497,7 +3498,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "02f71a92-aa89-53e3-8094-763d709fb8fb")
-		(property "Reference" "#PWR09002"
+		(property "Reference" "#PWR02002"
 			(at 39.37 53.34 0)
 			(effects
 				(font
@@ -3548,7 +3549,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09002")
+					(reference "#PWR02002")
 					(unit 1)
 				)
 			)
@@ -3657,7 +3658,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "47a6a09f-012e-591c-a8aa-bb3dd7914dc6")
-		(property "Reference" "#PWR09003"
+		(property "Reference" "#PWR02003"
 			(at 39.37 63.5 0)
 			(effects
 				(font
@@ -3708,7 +3709,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09003")
+					(reference "#PWR02003")
 					(unit 1)
 				)
 			)
@@ -3911,7 +3912,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cb7117c3-15dd-5b2f-9c39-654c24e110b0")
-		(property "Reference" "#PWR09004"
+		(property "Reference" "#PWR02004"
 			(at 39.37 83.82 0)
 			(effects
 				(font
@@ -3962,7 +3963,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09004")
+					(reference "#PWR02004")
 					(unit 1)
 				)
 			)
@@ -4071,7 +4072,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "94fb4c67-0283-5f67-8d4a-23c425924136")
-		(property "Reference" "#PWR09005"
+		(property "Reference" "#PWR02005"
 			(at 39.37 91.44 0)
 			(effects
 				(font
@@ -4122,7 +4123,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09005")
+					(reference "#PWR02005")
 					(unit 1)
 				)
 			)
@@ -4198,7 +4199,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 33.02 91.44 0)
 			(effects
 				(font
@@ -4274,7 +4275,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C70464"
+		(property "LCSC" "C1555"
 			(at 111.76 27.94 0)
 			(effects
 				(font
@@ -4283,7 +4284,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05C220JB5NNNC"
+		(property "MPN" "0402CG220J500NT"
 			(at 111.76 27.94 0)
 			(effects
 				(font
@@ -4292,7 +4293,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 111.76 27.94 0)
 			(effects
 				(font
@@ -4325,7 +4326,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f3983885-aaaf-5dfa-bb45-af1c4b3fff1d")
-		(property "Reference" "#PWR09006"
+		(property "Reference" "#PWR02006"
 			(at 118.11 35.56 0)
 			(effects
 				(font
@@ -4376,7 +4377,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09006")
+					(reference "#PWR02006")
 					(unit 1)
 				)
 			)
@@ -4579,7 +4580,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "70c5f623-613b-5ed6-8c18-6d4263a2afdd")
-		(property "Reference" "#PWR09007"
+		(property "Reference" "#PWR02007"
 			(at 118.11 50.8 0)
 			(effects
 				(font
@@ -4630,7 +4631,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09007")
+					(reference "#PWR02007")
 					(unit 1)
 				)
 			)
@@ -4739,7 +4740,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4607398a-da05-5fbc-9626-0adaedbfab49")
-		(property "Reference" "#PWR09008"
+		(property "Reference" "#PWR02008"
 			(at 118.11 58.42 0)
 			(effects
 				(font
@@ -4790,7 +4791,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09008")
+					(reference "#PWR02008")
 					(unit 1)
 				)
 			)
@@ -4899,7 +4900,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1bb486df-cac8-5b03-88c4-858baf957069")
-		(property "Reference" "#PWR09009"
+		(property "Reference" "#PWR02009"
 			(at 118.11 66.04 0)
 			(effects
 				(font
@@ -4950,7 +4951,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09009")
+					(reference "#PWR02009")
 					(unit 1)
 				)
 			)
@@ -5111,7 +5112,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 111.76 73.66 0)
 			(effects
 				(font
@@ -5144,7 +5145,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e26a8dcf-fe1f-5e02-a6d8-3df9e1aae1b5")
-		(property "Reference" "#PWR09010"
+		(property "Reference" "#PWR02010"
 			(at 118.11 81.28 0)
 			(effects
 				(font
@@ -5195,7 +5196,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09010")
+					(reference "#PWR02010")
 					(unit 1)
 				)
 			)
@@ -5338,7 +5339,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C84706"
+		(property "LCSC" "C1567"
 			(at 111.76 91.44 0)
 			(effects
 				(font
@@ -5347,7 +5348,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05C470JB5NNNC"
+		(property "MPN" "0402CG470J500NT"
 			(at 111.76 91.44 0)
 			(effects
 				(font
@@ -5356,7 +5357,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 111.76 91.44 0)
 			(effects
 				(font
@@ -5577,7 +5578,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7d133138-3d89-58b1-beae-7019648022ef")
-		(property "Reference" "#PWR09011"
+		(property "Reference" "#PWR02011"
 			(at 217.17 45.72 0)
 			(effects
 				(font
@@ -5628,7 +5629,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09011")
+					(reference "#PWR02011")
 					(unit 1)
 				)
 			)
@@ -5737,7 +5738,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f1faaa0d-fb65-5d69-b3b4-cc617b6302c4")
-		(property "Reference" "#PWR09012"
+		(property "Reference" "#PWR02012"
 			(at 223.52 73.66 0)
 			(effects
 				(font
@@ -5788,7 +5789,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09012")
+					(reference "#PWR02012")
 					(unit 1)
 				)
 			)
@@ -5996,7 +5997,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f183255c-43bc-5237-86e0-935f2fd93caa")
-		(property "Reference" "#PWR09013"
+		(property "Reference" "#PWR02013"
 			(at 265.43 30.48 0)
 			(effects
 				(font
@@ -6047,7 +6048,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09013")
+					(reference "#PWR02013")
 					(unit 1)
 				)
 			)
@@ -6123,7 +6124,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
 			(at 271.78 30.48 0)
 			(effects
 				(font
@@ -6156,7 +6157,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "945e863f-c526-572c-9afd-5135e7e3ee10")
-		(property "Reference" "#PWR09014"
+		(property "Reference" "#PWR02014"
 			(at 278.13 40.64 0)
 			(effects
 				(font
@@ -6207,7 +6208,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09014")
+					(reference "#PWR02014")
 					(unit 1)
 				)
 			)
@@ -6265,7 +6266,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C26409"
+		(property "LCSC" "C1546"
 			(at 271.78 40.64 0)
 			(effects
 				(font
@@ -6274,7 +6275,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05C101JB5NNNC"
+		(property "MPN" "0402CG101J500NT"
 			(at 271.78 40.64 0)
 			(effects
 				(font
@@ -6283,7 +6284,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 271.78 40.64 0)
 			(effects
 				(font
@@ -6316,7 +6317,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "06bad148-5c4d-5af8-bb0a-dfa2aad58ab1")
-		(property "Reference" "#PWR09015"
+		(property "Reference" "#PWR02015"
 			(at 278.13 50.8 0)
 			(effects
 				(font
@@ -6367,7 +6368,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09015")
+					(reference "#PWR02015")
 					(unit 1)
 				)
 			)
@@ -6476,7 +6477,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7d77c7d2-c2e2-5422-9eea-6e04ff50038f")
-		(property "Reference" "#PWR09016"
+		(property "Reference" "#PWR02016"
 			(at 278.13 60.96 0)
 			(effects
 				(font
@@ -6527,7 +6528,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09016")
+					(reference "#PWR02016")
 					(unit 1)
 				)
 			)
@@ -6730,7 +6731,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "69ac89d7-3125-5b3a-902c-125b37f6a243")
-		(property "Reference" "#PWR09017"
+		(property "Reference" "#PWR02017"
 			(at 41.91 116.84 0)
 			(effects
 				(font
@@ -6781,7 +6782,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09017")
+					(reference "#PWR02017")
 					(unit 1)
 				)
 			)
@@ -6951,7 +6952,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
 			(at 35.56 124.46 0)
 			(effects
 				(font
@@ -6984,7 +6985,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "805ecd8a-0296-5edf-bd18-af5e923640ac")
-		(property "Reference" "#PWR09018"
+		(property "Reference" "#PWR02018"
 			(at 41.91 132.08 0)
 			(effects
 				(font
@@ -7035,7 +7036,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09018")
+					(reference "#PWR02018")
 					(unit 1)
 				)
 			)
@@ -7205,7 +7206,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
 			(at 35.56 139.7 0)
 			(effects
 				(font
@@ -7238,7 +7239,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f9921f86-9e10-5526-933e-f7bee6e1626b")
-		(property "Reference" "#PWR09019"
+		(property "Reference" "#PWR02019"
 			(at 41.91 147.32 0)
 			(effects
 				(font
@@ -7289,7 +7290,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09019")
+					(reference "#PWR02019")
 					(unit 1)
 				)
 			)
@@ -7492,7 +7493,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "057cdbfe-0231-504e-8cad-5097c1734233")
-		(property "Reference" "#PWR09020"
+		(property "Reference" "#PWR02020"
 			(at 41.91 162.56 0)
 			(effects
 				(font
@@ -7543,7 +7544,7 @@
 		(instances
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/d3ad019a-f727-562f-95b8-cb550ad0a379"
-					(reference "#PWR09020")
+					(reference "#PWR02020")
 					(unit 1)
 				)
 			)
@@ -7619,7 +7620,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 35.56 162.56 0)
 			(effects
 				(font

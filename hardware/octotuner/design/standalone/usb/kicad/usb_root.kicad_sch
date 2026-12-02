@@ -1998,14 +1998,6 @@
 		)
 	)
 	(no_connect
-		(at 88.9 60.96)
-		(uuid "cfdcfcb2-d2a3-589b-af56-79dfd1814e5a")
-	)
-	(no_connect
-		(at 88.9 73.66)
-		(uuid "ff03469b-1f60-51c1-a3ff-13aab98517b9")
-	)
-	(no_connect
 		(at 88.9 83.82)
 		(uuid "31cb8c42-98f2-530b-918a-f5ac5838176d")
 	)
@@ -2277,13 +2269,24 @@
 	(wire
 		(pts
 			(xy 88.9 58.42)
-			(xy 91.44 58.42)
+			(xy 101.6 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "7a79daaa-e756-5f06-b396-e09da9aa08d7")
+	)
+	(wire
+		(pts
+			(xy 88.9 60.96)
+			(xy 91.44 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49b7086e-051d-5391-b110-4abbef82eca7")
 	)
 	(wire
 		(pts
@@ -2310,13 +2313,24 @@
 	(wire
 		(pts
 			(xy 88.9 71.12)
-			(xy 91.44 71.12)
+			(xy 101.6 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9ca076f1-db89-5da8-8e9e-bf16787b7d92")
+	)
+	(wire
+		(pts
+			(xy 88.9 73.66)
+			(xy 91.44 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cd6909f-c1be-57d7-8e75-70b26b739a79")
 	)
 	(wire
 		(pts
@@ -2716,6 +2730,50 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 50.8)
+			(xy 209.55 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eef3d45e-594e-5cb4-93d8-31bb6a433517")
+	)
+	(wire
+		(pts
+			(xy 219.71 50.8)
+			(xy 222.25 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17abe514-f0f9-5a6e-9886-8d9d87616abf")
+	)
+	(wire
+		(pts
+			(xy 212.09 58.42)
+			(xy 209.55 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c40da214-4492-596c-9da5-5c3400199d58")
+	)
+	(wire
+		(pts
+			(xy 219.71 58.42)
+			(xy 222.25 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b56ecc24-6633-5abe-8646-2d02166ca492")
+	)
+	(wire
+		(pts
 			(xy 31.75 152.4)
 			(xy 29.21 152.4)
 		)
@@ -3058,7 +3116,7 @@
 	)
 	(rectangle
 		(start 152.4 15.24)
-		(end 299.72 132.08)
+		(end 294.64 132.08)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3104,16 +3162,16 @@
 		)
 		(uuid "432f6fae-4589-53d9-be36-e13959182474")
 	)
-	(text "Straps (sampled when RESET_N rises, MCHP 5.5.1.1):\nCFG_SEL[1:0] = 00: default configuration, self-powered,\n  individual port power, individual over-current (Table 5-1)\nNON_REM[1:0] = 10: ports 1, 2 non-removable, LEDs active high\nPorts 3, 4 disabled: 10 k pull-up on both data pins\nBC_EN1/2 = 0 (10 k to GND); PRTPWR3/4 and OCS_N1-4 open (internal pulls)\nPRTPWR1/2 = reset + VBUS_DET of leaf A / B (branch enable)\nD310 \"HS\": lit = upstream link is High-Speed; D311 \"HOST\": configured"
+	(text "Straps (sampled when RESET_N rises, MCHP 5.5.1.1):\nCFG_SEL[1:0] = 00: default configuration, self-powered,\n  individual port power, individual over-current (Table 5-1)\nNON_REM[1:0] = 10: ports 1, 2 non-removable, LEDs active high\nPorts 3, 4 disabled: 10 k pull-up on both data pins\nBC_EN1/2 = 0: R322 / R323 2.2 k to GND AT THE PIN (ruling S12)\nPRTPWR1/2 -> R324 / R325 22 k -> reset + VBUS_DET of leaf A / B\n  (branch enable; 2.2 ms with C321 / C322; a charged C321 / C322\n  puts <= 0.30 V on the strap pin, VIL = 0.8 V)\n  leaf input high level >= 2.46 V at a 3.0 V rail with 2 x 10 uA\n  leakage through 22 k (VIH = 2.0 V); measure at TP304 / TP305\nOCS_N1/2: R326 / R327 10 k to the hub rail (ruling S13)\nPRTPWR3/4, OCS_N3/4 (disabled ports): open, internal pulls\nD310 \"HS\": lit = upstream link is High-Speed; D311 \"HOST\": configured"
 		(exclude_from_sim no)
-		(at 198.12 48.26 0)
+		(at 198.12 63.5 0)
 		(effects
 			(font
 				(size 1.5 1.5)
 			)
 			(justify left top)
 		)
-		(uuid "cb5e5934-d8b8-59a0-a2a6-162fc772a221")
+		(uuid "57a30326-1813-5362-92f0-82c1666779d9")
 	)
 	(text "Supply (+3V3 -> bead -> +3V3_HUB0), filter pins, bias, clock"
 		(exclude_from_sim no)
@@ -3278,7 +3336,7 @@
 		(uuid "286409bb-4794-5b8d-ba57-ff1d14ec201a")
 	)
 	(label "LEAFA_PWR"
-		(at 91.44 58.42 0)
+		(at 101.6 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3287,8 +3345,18 @@
 		)
 		(uuid "f11b3439-530b-5e3f-81e9-289d79020c14")
 	)
+	(label "OCS_N1"
+		(at 91.44 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d418a1d9-a17f-542d-ad2d-ace1fbf2a13f")
+	)
 	(label "LEAFB_PWR"
-		(at 91.44 71.12 0)
+		(at 101.6 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3296,6 +3364,16 @@
 			(justify left bottom)
 		)
 		(uuid "9adf441b-19f1-5fd6-93e3-ee0959b9cedd")
+	)
+	(label "OCS_N2"
+		(at 91.44 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d99dfd60-447b-50e6-a754-67bfc477a697")
 	)
 	(label "PRT_DIS_M3"
 		(at 91.44 78.74 0)
@@ -3566,6 +3644,46 @@
 			(justify right bottom)
 		)
 		(uuid "9f0b9a3a-5bd3-5dab-815f-cccece9556a6")
+	)
+	(label "+3V3_HUB0"
+		(at 209.55 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7b0bf1fb-12d2-576f-8553-6356c73a4a26")
+	)
+	(label "OCS_N1"
+		(at 222.25 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac599c95-eaf3-579e-b3c5-a5e051ace9b4")
+	)
+	(label "+3V3_HUB0"
+		(at 209.55 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a6a9a11f-5886-5856-9506-504a8ad23c34")
+	)
+	(label "OCS_N2"
+		(at 222.25 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "789038f6-2ab3-549b-a3c5-e480e042054a")
 	)
 	(label "+3V3_HUB0"
 		(at 41.91 152.4 0)
@@ -4240,7 +4358,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 27.94 0)
 			(effects
 				(font
@@ -4334,7 +4452,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 35.56 0)
 			(effects
 				(font
@@ -4428,7 +4546,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 43.18 0)
 			(effects
 				(font
@@ -4522,7 +4640,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 50.8 0)
 			(effects
 				(font
@@ -4936,7 +5054,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 73.66 0)
 			(effects
 				(font
@@ -5190,7 +5308,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 88.9 0)
 			(effects
 				(font
@@ -5444,7 +5562,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 172.72 106.68 0)
 			(effects
 				(font
@@ -5711,7 +5829,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2k2"
 			(at 172.72 126.976 90)
 			(effects
 				(font
@@ -5737,7 +5855,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1 % 0402"
+		(property "Description" "Resistor 2.2k 1 % 0402 (root hub PRTPWR1/2 = BC_EN strap pull-down at the pin, ARCHITECTURE S12)"
 			(at 172.72 124.46 0)
 			(effects
 				(font
@@ -5746,7 +5864,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25879"
 			(at 172.72 124.46 0)
 			(effects
 				(font
@@ -5755,7 +5873,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF2201TCE"
 			(at 172.72 124.46 0)
 			(effects
 				(font
@@ -5764,7 +5882,16 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 172.72 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Place" "at U301 pin 12"
 			(at 172.72 124.46 0)
 			(effects
 				(font
@@ -5871,7 +5998,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2k2"
 			(at 215.9 30.456 90)
 			(effects
 				(font
@@ -5897,7 +6024,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1 % 0402"
+		(property "Description" "Resistor 2.2k 1 % 0402 (root hub PRTPWR1/2 = BC_EN strap pull-down at the pin, ARCHITECTURE S12)"
 			(at 215.9 27.94 0)
 			(effects
 				(font
@@ -5906,7 +6033,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25879"
 			(at 215.9 27.94 0)
 			(effects
 				(font
@@ -5915,7 +6042,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF2201TCE"
 			(at 215.9 27.94 0)
 			(effects
 				(font
@@ -5924,7 +6051,16 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 215.9 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Place" "at U301 pin 16"
 			(at 215.9 27.94 0)
 			(effects
 				(font
@@ -5965,7 +6101,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "22k"
 			(at 215.9 38.076 90)
 			(effects
 				(font
@@ -5991,7 +6127,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1 % 0402"
+		(property "Description" "Resistor 22k 1 % 0402 (VBUS bleed R307, ARCHITECTURE U4; leaf enable series R324/R325, S12)"
 			(at 215.9 35.56 0)
 			(effects
 				(font
@@ -6000,7 +6136,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25768"
 			(at 215.9 35.56 0)
 			(effects
 				(font
@@ -6009,7 +6145,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1001TCE"
+		(property "MPN" "0402WGF2202TCE"
 			(at 215.9 35.56 0)
 			(effects
 				(font
@@ -6059,7 +6195,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "22k"
 			(at 215.9 45.696 90)
 			(effects
 				(font
@@ -6085,7 +6221,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1 % 0402"
+		(property "Description" "Resistor 22k 1 % 0402 (VBUS bleed R307, ARCHITECTURE U4; leaf enable series R324/R325, S12)"
 			(at 215.9 43.18 0)
 			(effects
 				(font
@@ -6094,7 +6230,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25768"
 			(at 215.9 43.18 0)
 			(effects
 				(font
@@ -6103,7 +6239,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1001TCE"
+		(property "MPN" "0402WGF2202TCE"
 			(at 215.9 43.18 0)
 			(effects
 				(font
@@ -6131,6 +6267,194 @@
 			(project "usb_standalone"
 				(path "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b/8d25e185-2608-5693-a8df-052598cf4d2e"
 					(reference "R325")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 50.8 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "77619674-202d-5fa3-9abe-17d1c7c636ca")
+		(property "Reference" "R326"
+			(at 215.9 48.284 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 215.9 53.316 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 215.9 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 215.9 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 10k 1 % 0402"
+			(at 215.9 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 215.9 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 215.9 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 215.9 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2343cd32-a839-5187-bc34-c8dbabdcd8e8")
+		)
+		(pin "2"
+			(uuid "1beea580-adad-5f45-b5e8-7a3a9f47fa83")
+		)
+		(instances
+			(project "usb_standalone"
+				(path "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b/8d25e185-2608-5693-a8df-052598cf4d2e"
+					(reference "R326")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 58.42 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "97527116-ec2a-5823-9e29-bb178dd81d2b")
+		(property "Reference" "R327"
+			(at 215.9 55.904 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 215.9 60.936 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 215.9 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 215.9 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 10k 1 % 0402"
+			(at 215.9 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 215.9 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 215.9 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 215.9 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "994cb6ba-cc17-5d97-a711-60cdba67f755")
+		)
+		(pin "2"
+			(uuid "5eabab9c-7f99-5789-8d48-77c145e7ee0f")
+		)
+		(instances
+			(project "usb_standalone"
+				(path "/9fbbadf6-937b-5ddb-bf6f-9750f9c860cd/1808992c-13d9-5393-a81a-bec4b9af163b/8d25e185-2608-5693-a8df-052598cf4d2e"
+					(reference "R327")
 					(unit 1)
 				)
 			)

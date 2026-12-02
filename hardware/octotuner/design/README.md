@@ -330,8 +330,8 @@ The real root does the same for the tuner cell (`octotuner.py`, `cell_ports(k)`)
 `RF_Tk`, `USB_DP` to `USB_Tk_P`, `USB_DM` to `USB_Tk_N`, `PWR_EN` to `PWR_EN_k`,
 `ref_offset = 1000 + 100*k`. `VMID` and `GND` are global power nets and are used directly inside
 the cell; they must not be declared as ports. All eight cells are identical: KiCad 9 has no
-per-instance value or DNP, so a cell-specific difference (e.g. the stagger capacitors of ruling
-U3) has to live outside the cell.
+per-instance value or DNP, so a cell-specific difference (e.g. the stagger capacitors of rulings
+U3 / S14) has to live outside the cell.
 
 Naming the cell's internal nets, pick one and use it consistently:
 
@@ -426,6 +426,11 @@ variable afterwards.
   overlapping vertical labels.
 - A global label containing `${SHEETNAME}` is plotted by KiCad with a frame sized for the
   unexpanded prefix, so the text overhangs the frame slightly. Cosmetic; the net name is right.
+  This is KiCad's own geometry, not the emitter's: the `.kicad_sch` stores only the label text and
+  position, the frame is computed by KiCad when it plots. Measured with `kicad-cli sch export svg`
+  (9.0.9) on the cell page: the frame of `IF_P_${SHEETNAME}` is 6.233 mm long on page T1, on page T8
+  and after renaming the instance to `T1ABCDEFGH`, i.e. it is sized as if the variable were empty. No
+  change in `octo/emit.py` can move it short of giving up per-instance net names.
 - The root sheet cannot have ports. Power nets cannot contain `${SHEETNAME}`.
 - All instances of a reused sheet are identical (no per-instance value, footprint or DNP).
 - A symbol with a hidden `power_in` pin (old "invisible power pin" style) would also connect to
@@ -461,7 +466,11 @@ python3 tools/bom_verify.py            # live JLCPCB catalogue; --offline rebuil
   to its regulator; only flagged, listed pins left open; every two-pin net classified; the four
   ports of each cell on the expected partner pins; USB D+/D- from J301 to each RTL2832U with
   polarity; each RF_Tk from one star resistor to one cell; reference ranges, fields, DNP list,
-  eight identical cells. Exit code 1 on any failure.
+  eight identical cells; and, in its section 8, the audit rulings S11-S17 of ARCHITECTURE section 8
+  pin by pin (ESD clamp rail off VBUS_UP, root strap network, root OCS_N pull-ups, stagger capacitors
+  and the 1 nF at every LDO EN pin, BUCK2 feedback recomputed from the fitted values, fan link and
+  silkscreen field, the nine test pads). Exit code 1 on any failure. The expectation table was
+  proved both ways: 0 failures on the current netlist, 63 on the netlist before the rulings.
 - `tools/bom_verify.py`: one catalogue query per C-number, MPN and package comparison, library
   class, stock, cost, search for Basic alternatives; writes `docs/BOM_VERIFICATION.md` and
   `kicad/out/octotuner_jlc.json`. Exit code 1 on a mismatch or an unreviewed Basic candidate.

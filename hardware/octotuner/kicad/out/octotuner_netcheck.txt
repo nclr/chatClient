@@ -1,4 +1,4 @@
-OctoTuner netlist sanity check: octotuner.net, 939 components, 688 nets, 2694 pins
+OctoTuner netlist sanity check: octotuner.net, 960 components, 690 nets, 2727 pins
 
 1  IC supply pins
   315 supply / ground pins of 43 ICs on the intended nets; 100 distinct supply nets, each with a fitted capacitor to GND and a DC path to its source
@@ -23,139 +23,27 @@ OctoTuner netlist sanity check: octotuner.net, 939 components, 688 nets, 2694 pi
   1 x TPS62933F pin 1 RT: RT open = 500 kHz
   1 x USB-C TYPE-C-31-M-12 pin A8 SBU1: SBU1
   1 x USB-C TYPE-C-31-M-12 pin B8 SBU2: SBU2
-  1 x USB2514BI pin 13 OCS_N1: root OCS_N1, internal pull-up
-  1 x USB2514BI pin 17 OCS_N2: root OCS_N2
   1 x USB2514BI pin 18 PRTPWR3/BC_EN3: root PRTPWR3, port disabled
-  1 x USB2514BI pin 19 OCS_N3: root OCS_N3
+  1 x USB2514BI pin 19 OCS_N3: root OCS_N3, port disabled, internal pull-up
   1 x USB2514BI pin 20 PRTPWR4/BC_EN4: root PRTPWR4, port disabled
-  1 x USB2514BI pin 21 OCS_N4: root OCS_N4
-  130 open pins, all flagged no-connect; no named single-pin net
+  1 x USB2514BI pin 21 OCS_N4: root OCS_N4, port disabled
+  128 open pins, all flagged no-connect; no named single-pin net
   nets with one FITTED pin in the default BOM: Y_P4_T1..T8 only (crystal pad 4 (lid, joined to pad 2 inside the crystal); R4 / C15 are the TCXO option)
-  16 test points / ground loops, each on a net with other pins: TP401=VIN_JACK, TP402=VIN_RP, TP403=VIN_PROT, TP404=VMID, TP405=VMID_PG, TP406=+5V8_PRE, TP407=+5V_RF, TP408=+3V3, TP409=B1_SW, TP410=GND, TP411=GND, TP412=GND, TP421=GND, TP422=GND, TP423=GND, TP424=GND
+  25 test points / ground loops, each on a net with other pins: TP301=VBUS_UP, TP302=VBUS_OK, TP303=HUB_RST_N, TP304=LEAFA_EN, TP305=LEAFB_EN, TP381=PWR_EN_1, TP384=PWR_EN_4, TP385=PWR_EN_5, TP388=PWR_EN_8, TP401=VIN_JACK, TP402=VIN_RP, TP403=VIN_PROT, TP404=VMID, TP405=VMID_PG, TP406=+5V5_PRE, TP407=+5V_RF, TP408=+3V3, TP409=B1_SW, TP410=GND, TP411=GND, TP412=GND, TP421=GND, TP422=GND, TP423=GND, TP424=GND
 
 3  Nets with exactly two pins
-   106  U pin with one resistor (pull, strap, series or bias)
-    64  U pin with one capacitor (decoupling, filter, AC coupling)
+   100  U pin with one resistor (pull, strap, series or bias)
+    65  U pin with one capacitor (decoupling, filter, AC coupling)
     48  U pin with one inductor
-    42  node between two two-terminal parts (series R-C / L-R / LED-R / fuse / link)
+    43  node between two two-terminal parts (series R-C / L-R / LED-R / fuse / link)
     22  USB data line, point to point (verified pin by pin in check 5)
      8  U pin with one diode / LED
      1  J pin with one resistor (pull, strap, series or bias)
      1  Q pin with one fuse
-  292 two-pin nets in 110 distinct patterns (cells collapsed); none joins two pins of one part, two outputs, or a DNP part
-      1 x /Power/B1_FF: C418.2 22p  --  R418.1 1k
-      1 x /Power/B1_RBOOT: R411.1 100R  --  U401.13 LM61460AAN RBOOT
-      1 x /Power/B1_RT: R413.1 33k  --  U401.6 LM61460AAN RT
-      1 x /Power/B1_VCC: C416.1 1u 50V  --  U401.2 LM61460AAN VCC
-      1 x /Power/FAN_V: J402.1 FAN 12V Pin_1  --  R403.2 0R
-      1 x /Power/LED_A: D403.2 GREEN A  --  R402.2 4k7
-      1 x /Power/RF5V/B2_BST: R435.2 0R  --  U402.6 TPS62933F BST
-      1 x /Power/RF5V/B2_BSTC: C433.2 100n 50V  --  R435.1 0R
-      1 x /Power/RF5V/B2_SS: C434.1 33n 50V  --  U402.7 TPS62933F SS
-      1 x /Power/VIN_CM: F401.1 3A slow  --  L403.4 ACM7060-701-2PL 1B
-      1 x /Power/VIN_FUSED: F401.2 3A slow  --  Q401.2 AOD4185 D
-      1 x /RF/STAB_A: L4.2 390nH 2  --  R6.1 100R
-      1 x /RF/STAB_B: C5.1 1n C0G  --  R6.2 100R
-      1 x /USB/HUBA_N: U301.1 USB2514BI USBDM_DN1/PRT_DIS_M1  --  U302.30 USB2514BI USBDM_UP
-      1 x /USB/HUBA_P: U301.2 USB2514BI USBDP_DN1/PRT_DIS_P1  --  U302.31 USB2514BI USBDP_UP
-      1 x /USB/HUBB_N: U301.3 USB2514BI USBDM_DN2/PRT_DIS_M2  --  U303.30 USB2514BI USBDM_UP
-      1 x /USB/HUBB_P: U301.4 USB2514BI USBDP_DN2/PRT_DIS_P2  --  U303.31 USB2514BI USBDP_UP
-      1 x /USB/LeafA/CFG_SEL0: R338.1 10k  --  U302.24 USB2514BI SCL/SMBCLK/CFG_SEL0
-      1 x /USB/LeafA/CFG_SEL1: R339.1 47k  --  U302.25 USB2514BI HS_IND/CFG_SEL1
-      1 x /USB/LeafA/CRFILT: C337.1 100n  --  U302.14 USB2514BI CRFILT
-      1 x /USB/LeafA/LED_K: D331.1 RED K  --  R341.1 1k
-      1 x /USB/LeafA/NON_REM1: R336.2 47k  --  U302.22 USB2514BI SDA/SMBDATA/NON_REM1
-      1 x /USB/LeafA/OCS_N1: R342.2 10k  --  U302.13 USB2514BI OCS_N1
-      1 x /USB/LeafA/OCS_N2: R343.2 10k  --  U302.17 USB2514BI OCS_N2
-      1 x /USB/LeafA/OCS_N3: R344.2 10k  --  U302.19 USB2514BI OCS_N3
-      1 x /USB/LeafA/OCS_N4: R345.2 10k  --  U302.21 USB2514BI OCS_N4
-      1 x /USB/LeafA/PLLFILT: C338.1 100n  --  U302.34 USB2514BI PLLFILT
-      1 x /USB/LeafA/PRTPWR1: R381.1 10k  --  U302.12 USB2514BI PRTPWR1/BC_EN1
-      1 x /USB/LeafA/PRTPWR2: R382.1 10k  --  U302.16 USB2514BI PRTPWR2/BC_EN2
-      1 x /USB/LeafA/PRTPWR3: R383.1 10k  --  U302.18 USB2514BI PRTPWR3/BC_EN3
-      1 x /USB/LeafA/PRTPWR4: R384.1 10k  --  U302.20 USB2514BI PRTPWR4/BC_EN4
-      1 x /USB/LeafA/RBIAS: R331.1 12k  --  U302.35 USB2514BI RBIAS
-      1 x /USB/LeafB/CFG_SEL0: R358.1 10k  --  U303.24 USB2514BI SCL/SMBCLK/CFG_SEL0
-      1 x /USB/LeafB/CFG_SEL1: R359.1 47k  --  U303.25 USB2514BI HS_IND/CFG_SEL1
-      1 x /USB/LeafB/CRFILT: C357.1 100n  --  U303.14 USB2514BI CRFILT
-      1 x /USB/LeafB/LED_K: D351.1 RED K  --  R361.1 1k
-      1 x /USB/LeafB/NON_REM1: R356.2 47k  --  U303.22 USB2514BI SDA/SMBDATA/NON_REM1
-      1 x /USB/LeafB/OCS_N1: R362.2 10k  --  U303.13 USB2514BI OCS_N1
-      1 x /USB/LeafB/OCS_N2: R363.2 10k  --  U303.17 USB2514BI OCS_N2
-      1 x /USB/LeafB/OCS_N3: R364.2 10k  --  U303.19 USB2514BI OCS_N3
-      1 x /USB/LeafB/OCS_N4: R365.2 10k  --  U303.21 USB2514BI OCS_N4
-      1 x /USB/LeafB/PLLFILT: C358.1 100n  --  U303.34 USB2514BI PLLFILT
-      1 x /USB/LeafB/PRTPWR1: R385.1 10k  --  U303.12 USB2514BI PRTPWR1/BC_EN1
-      1 x /USB/LeafB/PRTPWR2: R386.1 10k  --  U303.16 USB2514BI PRTPWR2/BC_EN2
-      1 x /USB/LeafB/PRTPWR3: R387.1 10k  --  U303.18 USB2514BI PRTPWR3/BC_EN3
-      1 x /USB/LeafB/PRTPWR4: R388.1 10k  --  U303.20 USB2514BI PRTPWR4/BC_EN4
-      1 x /USB/LeafB/RBIAS: R351.1 12k  --  U303.35 USB2514BI RBIAS
-      1 x /USB/Root/CFG_SEL0: R318.1 10k  --  U301.24 USB2514BI SCL/SMBCLK/CFG_SEL0
-      1 x /USB/Root/CRFILT: C317.1 100n  --  U301.14 USB2514BI CRFILT
-      1 x /USB/Root/LED_HOST_A: D311.2 RED A  --  R321.2 1k
-      1 x /USB/Root/LED_HS_A: D310.2 RED A  --  R320.2 1k
-      1 x /USB/Root/NON_REM1: R316.2 47k  --  U301.22 USB2514BI SDA/SMBDATA/NON_REM1
-      1 x /USB/Root/PLLFILT: C318.1 100n  --  U301.34 USB2514BI PLLFILT
-      1 x /USB/Root/PRT_DIS_M3: R312.2 10k  --  U301.6 USB2514BI USBDM_DN3/PRT_DIS_M3
-      1 x /USB/Root/PRT_DIS_M4: R314.2 10k  --  U301.8 USB2514BI USBDM_DN4/PRT_DIS_M4
-      1 x /USB/Root/PRT_DIS_P3: R313.2 10k  --  U301.7 USB2514BI USBDP_DN3/PRT_DIS_P3
-      1 x /USB/Root/PRT_DIS_P4: R315.2 10k  --  U301.9 USB2514BI USBDP_DN4/PRT_DIS_P4
-      1 x /USB/Root/RBIAS: R311.1 12k  --  U301.35 USB2514BI RBIAS
-      1 x /USB/USB_UP_N: L301.3 ACM2012-900-2P B  --  U301.30 USB2514BI USBDM_UP
-      1 x /USB/USB_UP_P: L301.4 ACM2012-900-2P A  --  U301.31 USB2514BI USBDP_UP
-      8 x ADC_IN_Tk: C1k18.2 100n  --  U1k02.2 RTL2832U VIN
-      8 x ADC_IP_Tk: C1k17.2 100n  --  U1k02.1 RTL2832U VIP
-      8 x CP_RC_Tk: C1k12.1 6n8  --  R1k02.2 1k8
-      8 x DET1_Tk: C1k09.1 1u  --  U1k01.4 R860 Det1
-      8 x DET2_Tk: C1k10.1 100n  --  U1k01.5 R860 Det2
-      8 x IF_N_Tk: R1k07.1 220R  --  U1k01.12 R860 IF_N
-      8 x IF_P_Tk: R1k06.1 220R  --  U1k01.13 R860 IF_P
-      8 x IRRC_Tk: R1k18.2 10k  --  U1k02.38 RTL2832U IRRC
-      8 x LED_A_Tk: D1k02.2 RED A  --  R1k19.2 1k
-      8 x LED_K_Tk: D1k02.1 RED K  --  U1k02.30 RTL2832U GPIO4
-      8 x R12K_Tk: R1k17.1 10k  --  U1k02.48 RTL2832U R12K
-      8 x RF_B_Tk: C1k02.2 330p  --  L1k01.1 8.2nH 1
-      1 x RF_Tk: C1k01.1 10n  --  R11.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R12.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R13.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R14.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R15.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R16.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R17.2 75R
-      1 x RF_Tk: C1k01.1 10n  --  R18.2 75R
-      8 x RTL_XO_Tk: R1k05.2 1M  --  U1k02.10 RTL2832U XO
-      8 x SW_LX_Tk: L1k04.1 4.7uH 1  --  U1k02.24 RTL2832U REG_OUT
-      8 x TF1N_Tk: L1k03.1 150nH 1  --  U1k01.21 R860 TF1N
-      8 x TF1P_Tk: L1k02.1 150nH 1  --  U1k01.22 R860 TF1P
-      8 x TF2N_Tk: L1k03.2 150nH 2  --  U1k01.19 R860 TF2N
-      8 x TF2P_Tk: L1k02.2 150nH 2  --  U1k01.20 R860 TF2P
-      8 x TUN_CLK_Tk: C1k16.1 10n  --  U1k01.10 R860 CLK_Out
-      8 x TUN_RFIN_Tk: L1k01.2 8.2nH 2  --  U1k01.24 R860 RF_In
-      8 x T_SCL_Tk: R1k11.1 220R  --  U1k02.16 RTL2832U I2C_SCLT
-      8 x T_SDA_Tk: R1k12.1 220R  --  U1k02.17 RTL2832U I2C_SDAT
-      1 x USB_T1_N: U1k02.41 RTL2832U HSDM  --  U302.1 USB2514BI USBDM_DN1/PRT_DIS_M1
-      1 x USB_T1_P: U1k02.40 RTL2832U HSDP  --  U302.2 USB2514BI USBDP_DN1/PRT_DIS_P1
-      1 x USB_T2_N: U1k02.41 RTL2832U HSDM  --  U302.3 USB2514BI USBDM_DN2/PRT_DIS_M2
-      1 x USB_T2_P: U1k02.40 RTL2832U HSDP  --  U302.4 USB2514BI USBDP_DN2/PRT_DIS_P2
-      1 x USB_T3_N: U1k02.41 RTL2832U HSDM  --  U302.6 USB2514BI USBDM_DN3/PRT_DIS_M3
-      1 x USB_T3_P: U1k02.40 RTL2832U HSDP  --  U302.7 USB2514BI USBDP_DN3/PRT_DIS_P3
-      1 x USB_T4_N: U1k02.41 RTL2832U HSDM  --  U302.8 USB2514BI USBDM_DN4/PRT_DIS_M4
-      1 x USB_T4_P: U1k02.40 RTL2832U HSDP  --  U302.9 USB2514BI USBDP_DN4/PRT_DIS_P4
-      1 x USB_T5_N: U1k02.41 RTL2832U HSDM  --  U303.1 USB2514BI USBDM_DN1/PRT_DIS_M1
-      1 x USB_T5_P: U1k02.40 RTL2832U HSDP  --  U303.2 USB2514BI USBDP_DN1/PRT_DIS_P1
-      1 x USB_T6_N: U1k02.41 RTL2832U HSDM  --  U303.3 USB2514BI USBDM_DN2/PRT_DIS_M2
-      1 x USB_T6_P: U1k02.40 RTL2832U HSDP  --  U303.4 USB2514BI USBDP_DN2/PRT_DIS_P2
-      1 x USB_T7_N: U1k02.41 RTL2832U HSDM  --  U303.6 USB2514BI USBDM_DN3/PRT_DIS_M3
-      1 x USB_T7_P: U1k02.40 RTL2832U HSDP  --  U303.7 USB2514BI USBDP_DN3/PRT_DIS_P3
-      1 x USB_T8_N: U1k02.41 RTL2832U HSDM  --  U303.8 USB2514BI USBDM_DN4/PRT_DIS_M4
-      1 x USB_T8_P: U1k02.40 RTL2832U HSDP  --  U303.9 USB2514BI USBDP_DN4/PRT_DIS_P4
-      8 x VCMI_Tk: C1k41.1 100n  --  U1k02.46 RTL2832U VCMI
-      8 x VDD_PLL_Tk: C1k08.1 100n  --  U1k01.17 R860 VDD_PLL
-      8 x XTAL_I_Tk: R1k20.2 0R  --  U1k01.8 R860 Xtal_I
-      8 x XTAL_O_Tk: R1k03.2 0R  --  U1k01.9 R860 Xtal_O
+  288 two-pin nets in 106 distinct patterns (cells collapsed); none joins two pins of one part, two outputs, or a DNP part
 
 4  Tuner cell ports
-  RF_IN, USB_DP, USB_DM, PWR_EN of T1..T8 each end on exactly the expected partner pins; VMID enters each cell through its FB7; stagger capacitors none / 100n / 220n / 470n per leaf
+  RF_IN, USB_DP, USB_DM, PWR_EN of T1..T8 each end on exactly the expected partner pins; VMID enters each cell through its FB7; stagger capacitors none / 100n / 220n / 470n per leaf, 1n at every LDO EN pin
 
 5  USB D+ / D- continuity and polarity
   J301 A6/B6 -> U304 3/4 -> L301 1-4 -> U301.31 (D+);  J301 A7/B7 -> U304 1/6 -> L301 2-3 -> U301.30 (D-)
@@ -166,7 +54,16 @@ OctoTuner netlist sanity check: octotuner.net, 939 components, 688 nets, 2694 pi
   RF_STAR carries L8, R19 and R11..R18 only; each RF_Tk = one 75R star resistor + C1 of cell k; inside each cell C1 - BAV99 - C2 - L1 - R860 pin 24
 
 7  Book-keeping
-  939 components: Power 96, RF 40, T1 85, T2 85, T3 85, T4 85, T5 85, T6 85, T7 85, T8 85, USB 123
-  52 DNP parts as expected (6 per cell: C15 C22 R4 R8 R22 U3; D3 R3 R5 C435); 21 non-BOM items (test pads, holes, fiducials); cells T2..T8 identical to T1
+  960 components: Power 97, RF 40, T1 86, T2 86, T3 86, T4 86, T5 86, T6 86, T7 86, T8 86, USB 135
+  52 DNP parts as expected (6 per cell: C15 C22 R4 R8 R22 U3; D3 R3 R5 C435); 30 non-BOM items (test pads, holes, fiducials); cells T2..T8 identical to T1
 
-1581 checks ok, 0 failed: ALL CHECKS PASSED
+8  Audit rulings S11-S17 (docs/ARCHITECTURE.md section 8)
+  /USB/ESD_VCLAMP = C306.1, U304.5;  VBUS_UP = C301.1, J301.A4, J301.A9, J301.B4, J301.B9, R303.1, R307.1, TP301.1
+  /USB/Root/LEAFA_PWR = R322.1, R324.1, U301.12;  /USB/LEAFA_EN = C321.1, R324.2, TP304.1, U302.26, U302.27;  /USB/Root/OCS_N1 = R326.2, U301.13
+  /USB/Root/LEAFB_PWR = R323.1, R325.1, U301.16;  /USB/LEAFB_EN = C322.1, R325.2, TP305.1, U303.26, U303.27;  /USB/Root/OCS_N2 = R327.2, U301.17
+  PWR_EN_1: - + 1n  PWR_EN_2: 100n + 1n  PWR_EN_3: 220n + 1n  PWR_EN_4: 470n + 1n  PWR_EN_5: - + 1n  PWR_EN_6: 100n + 1n  PWR_EN_7: 220n + 1n  PWR_EN_8: 470n + 1n
+  +5V5_PRE - R433 47k - R436 12k - U402.8 FB - R434 10k - GND:  5.520 V nominal, 5.318 .. 5.737 V (VFB 784..816 mV, resistors 1 %, FB leakage 0.15 uA)
+  R403 0R R_0805_2012Metric C17477;  J402 Silk = "FAN = VIN (9-20 V)  1 = +  2 = -"
+  TP301 = VBUS_UP, TP302 = VBUS_OK, TP303 = HUB_RST_N, TP304 = LEAFA_EN, TP305 = LEAFB_EN, TP381 = PWR_EN_1, TP384 = PWR_EN_4, TP385 = PWR_EN_5, TP388 = PWR_EN_8
+
+1645 checks ok, 0 failed: ALL CHECKS PASSED

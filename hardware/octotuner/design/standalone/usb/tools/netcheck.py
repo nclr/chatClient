@@ -8,7 +8,11 @@ Reads the netlist with its own small S-expression reader and proves, from the Ki
  2. the D+ / D- chain from the USB-C contacts to every tuner port has no polarity swap;
  3. every strap pin sees the resistor(s) and level the strap tables of DS00001692E demand
     (CFG_SEL = 00, NON_REM = 10 / 11, PRT_DIS on root ports 3 and 4 only, BC_EN = 0 everywhere);
- 4. rulings U2 / U3: OCS_N pull-ups, PRTPWR -> 10 k -> PWR_EN_n, 100 k pull-downs, stagger capacitors.
+ 4. rulings U2 / U3 (as re-ruled by S2) and S11-S14, S17: OCS_N pull-ups (leaves, root ports 1 / 2), 10 k strap
+    pull-down at each leaf PRTPWR pin, 100 k series to PWR_EN_n, stagger capacitors none / 100 n / 220 n / 470 n,
+    root strap network 2.2 k / 22 k, ESD clamp rail off VBUS_UP, test pads.
+The 1 nF at each LDO EN pin (S14) is inside the tuner cell and therefore not in this standalone netlist; the
+board-level check is design/tools/netlist_check.py.
 Exit code 1 if any check fails.
 """
 import re
@@ -121,7 +125,10 @@ def main(path):
           f'J301 A7 and B7 (D-) tied: {N}')
     check(net('U304', 3) == P and net('U304', 4) == P, 'U304 I/O2 (pins 3 + 4) on the D+ line')
     check(net('U304', 1) == N and net('U304', 6) == N, 'U304 I/O1 (pins 1 + 6) on the D- line')
-    check(net('U304', 2) == 'GND' and net('U304', 5) == 'VBUS_UP', 'U304 pin 2 GND, pin 5 VBUS_UP')
+    clamp = net('U304', 5)
+    check(net('U304', 2) == 'GND' and clamp == '/USB/ESD_VCLAMP' and sorted(nets[clamp]) == [('C306', '1'), ('U304', '5')]
+          and comps['C306'] == '100n' and pin_net[('C306', '2')] == 'GND',
+          f'U304 pin 2 GND; pin 5 on its own net {clamp} with C306 100n to GND only, NOT on VBUS_UP (ruling S11)')
     check(net('L301', 1) == P and net('L301', 2) == N, 'L301 terminals 1 / 2 = connector side D+ / D-')
     up_p, up_n = net('L301', 4), net('L301', 3)
     check(net('U301', 31) == up_p and pin_fn[('U301', '31')] == 'USBDP_UP',
@@ -189,13 +196,15 @@ def main(path):
                            f'pull-down {dns}, series {[(r, v, o) for r, v, o in led]}')
         for pin in (13, 17, 19, 21):
             n = net(u, pin)
-            if u == 'U301':
-                check(n is None or n.startswith('unconnected-'), f'U301 pin {pin} {pin_fn[(u, str(pin))]}: open (internal pull-up)')
-            else:
+            if u == 'U301' and pin in (19, 21):
+                check(n is None or n.startswith('unconnected-'),
+                      f'U301 pin {pin} {pin_fn[(u, str(pin))]}: open (internal pull-up, port disabled)')
+            else:                                           # leaves: ruling U2; root OCS_N1 / OCS_N2: ruling S13
                 got = two_pin_to(u, pin, 'R')
-                check(len(nets[n]) == 2 and got[0][1:] == ('10k', rail), f'{u} pin {pin} {pin_fn[(u, str(pin))]}: {got} only (ruling U2)')
+                check(len(nets[n]) == 2 and got and got[0][1:] == ('10k', rail),
+                      f'{u} pin {pin} {pin_fn[(u, str(pin))]}: {got} only (ruling {"S13" if u == "U301" else "U2"})')
 
-    print('4. Reset chain, branch enables, port power (rulings U3, U4)')
+    print('4. Reset chain, branch enables, port power (rulings U3 / S2, U4, S11, S12, S14, S17)')
     rst = net('U301', 26)
     check(rst == net('U306', 2) and pin_fn[('U306', '2')] == '~{RESET}', f'U301.26 RESET_N = U306.2 RESET: {rst}')
     vok = net('U301', 27)
@@ -209,27 +218,34 @@ def main(path):
           and c == [('C302', '100n', 'GND')], f'{sense}: R303 68k to VBUS_UP, R304 100k and C302 100n to GND, nothing else')
     vb = sorted(nets['VBUS_UP'])
     r = [(x, comps[x]) for x, p in vb if x[0] in 'RC']
-    check(sorted(r) == [('C301', '1u 50V'), ('R303', '68k'), ('R307', '22k')] and pin_net[('R307', '2')] == 'GND',
-          f'VBUS_UP carries only J301, U304.5, the flag and {sorted(r)} (no path that could source current)')
+    other = sorted({x for x, p in vb} - {'J301', 'C301', 'R303', 'R307', 'TP301'})
+    check(sorted(r) == [('C301', '1u 50V'), ('R303', '68k'), ('R307', '22k')] and pin_net[('R307', '2')] == 'GND' and not other,
+          f'VBUS_UP carries only J301, test pad TP301 and {sorted(r)}: no semiconductor, no path that could source '
+          f'current into it (ruling S11){"; ALSO " + str(other) if other else ""}')
     check(net('U305', 5) == '+3V3' and net('U305', 3) == 'GND' and net('U306', 3) == '+3V3' and net('U306', 1) == 'GND',
           'U305 / U306 supplied from +3V3 (ahead of the beads)')
     for leaf, pin in (('U302', 12), ('U303', 16)):
         src = net('U301', pin)
         en = net(leaf, 26)
         rs = two_pin_to('U301', pin, 'R')
-        check(net(leaf, 27) == en and (sorted(x[1:] for x in rs) == [('10k', 'GND'), ('1k', en)])
-              and [x[1:] for x in two_pin_to(leaf, 26, 'C')] == [('100n', 'GND')] and len(nets[en]) == 4,
-              f'U301.{pin} {short(src)}: 10k to GND, 1k -> {short(en)} = {leaf}.26 RESET_N + {leaf}.27 VBUS_DET, 100n to GND')
+        tps = sorted(x for x, p in nets[en] if x.startswith('TP'))
+        check(net(leaf, 27) == en and (sorted(x[1:] for x in rs) == [('22k', en), ('2k2', 'GND')]) and len(nets[src]) == 3
+              and [x[1:] for x in two_pin_to(leaf, 26, 'C')] == [('100n', 'GND')] and len(nets[en]) == 5 and len(tps) == 1,
+              f'U301.{pin} {short(src)}: 2k2 to GND at the pin, 22k -> {short(en)} = {leaf}.26 RESET_N + {leaf}.27 VBUS_DET, '
+              f'100n to GND, test pad {tps} (rulings S12, S17)')
     stagger = {1: None, 2: '100n', 3: '220n', 4: '470n'}
     for (u, k), t in sorted(tuner.items(), key=lambda kv: kv[1]):
         pwr = port[k][2]
         ser = two_pin_to(u, pwr, 'R')
         en = f'PWR_EN_{t}'
         on_en = sorted((x, comps[x]) for x, p in nets[en] if not x.startswith('TP'))
-        want = [(f'R{380 + t}', '10k'), (f'R{390 + t}', '100k')] + ([(f'C{380 + t}', stagger[k])] if stagger[k] else [])
-        check(len(nets[net(u, pwr)]) == 2 and ser == [(f'R{380 + t}', '10k', en)] and on_en == sorted(want)
-              and pin_net[(f'R{390 + t}', '2')] == 'GND' and (not stagger[k] or pin_net[(f'C{380 + t}', '2')] == 'GND'),
-              f'{u}.{pwr} PRTPWR{k} -> R{380 + t} 10k -> {en}; on {en}: {on_en}')
+        pads = sorted(x for x, p in nets[en] if x.startswith('TP3'))
+        want = [(f'R{380 + t}', '100k')] + ([(f'C{380 + t}', stagger[k])] if stagger[k] else [])
+        check(len(nets[net(u, pwr)]) == 3 and sorted(x[:2] for x in ser) == [(f'R{380 + t}', '100k'), (f'R{390 + t}', '10k')]
+              and pin_net[(f'R{390 + t}', '2')] == 'GND' and pin_net[(f'R{380 + t}', '2')] == en and on_en == sorted(want)
+              and (not stagger[k] or pin_net[(f'C{380 + t}', '2')] == 'GND') and pads == ([f'TP{380 + t}'] if k in (1, 4) else []),
+              f'{u}.{pwr} PRTPWR{k}: R{390 + t} 10k to GND at the pin, R{380 + t} 100k -> {en}; on {en}: {on_en}'
+              + (f', test pad {pads}' if pads else ''))
     print(f'\n{"ALL CHECKS PASSED" if not FAIL else str(len(FAIL)) + " CHECK(S) FAILED"}')
     return 1 if FAIL else 0
 

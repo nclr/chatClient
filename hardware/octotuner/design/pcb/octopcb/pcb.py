@@ -101,8 +101,12 @@ class Board:
         if n is None:
             n = self.b.FindNet(name)
             if n is None:
-                raise KeyError(f'net "{name}" is not on this board (not in the netlist, or none of '
-                               f'its parts is on a standalone board)')
+                if name not in self.netlist.nets:
+                    raise KeyError(f'net "{name}" is not in the netlist')
+                # a netlist net none of whose pads is on this (standalone) board: e.g. a plane
+                n = pcbnew.NETINFO_ITEM(self.b, name)
+                self.b.Add(n)
+                self.b.SynchronizeNetsAndNetClasses(True)
             self._nets[name] = n
         return n
 

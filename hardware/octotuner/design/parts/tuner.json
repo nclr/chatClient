@@ -154,6 +154,16 @@
     "footprint": "Capacitor_SMD:C_0402_1005Metric",
     "note": "jlc.py 2026-12-01: Basic, stock 4454820."
   },
+  "tun_c_1n": {
+    "mpn": "0402B102K500NT",
+    "lcsc": "C1523",
+    "value": "1n",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "description": "MLCC 1 nF 50 V X7R 10 % 0402 (LDO EN pin to GND against coupled edges, ARCHITECTURE S14)",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "note": "jlc.py 2026-12-02 (S14): C1523 0402B102K500NT | FH (Guangdong Fenghua Advanced Tech) | 0402 | Basic | stock 3308117."
+  },
   "tun_c_1u": {
     "mpn": "CL05A105KA5NQNC",
     "lcsc": "C52923",

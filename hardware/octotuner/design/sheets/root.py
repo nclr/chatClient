@@ -61,16 +61,22 @@ RF_TEXT = (
 
 USB_TEXT = (
     'J301   USB-C receptacle, data only\n'
-    'U304 ESD array, L301 CM choke\n'
+    'U304 ESD array (clamp rail on its own\n'
+    '   net, C306), L301 CM choke\n'
     'VBUS sense -> U305, U306 reset chain\n'
     'U301   root hub USB2514BI\n'
     '   port 1 -> U302 leaf hub A\n'
     '             ports 1-4 = T1-T4\n'
     '   port 2 -> U303 leaf hub B\n'
     '             ports 1-4 = T5-T8\n'
+    'Root PRTPWR1/2 -> 22k -> leaf reset\n'
+    '   2.2k strap pull-down at hub pin\n'
     'Leaf PRTPWRn -> 100k -> PWR_EN_n\n'
     '   10k strap pull-down at hub pin, stagger\n'
-    '   none / 10n / 22n / 100n\n'
+    '   none / 100n / 220n / 470n\n'
+    '   + 1n at each cell LDO EN pin\n'
+    'Test pads TP301..TP305, TP381, TP384,\n'
+    '   TP385, TP388 (1.0 mm)\n'
     '\n'
     'Supply: +3V3 (430 mA max)\n'
     'VBUS_UP is sensed, never a supply\n'
@@ -79,10 +85,10 @@ USB_TEXT = (
 
 POWER_TEXT = (
     'J401 DC jack -> L403 common-mode choke -> F401 fuse 3 A -> Q401 reverse-polarity FET -> D401 TVS -> FB401 -> VIN_PROT'
-    '   (D403 power LED, J402 fan header)\n'
+    '   (D403 power LED, J402 fan header = VIN through R403)\n'
     'U401 LM61460 BUCK1:  VIN_PROT -> VMID 4.03 V, 8 x 22 uF  -> the eight cell LDOs (TLV75533P, inside T1..T8)'
     ' and U404 TLV75733P -> +3V3 (hub rail)\n'
-    'U402 TPS62933F BUCK2:  VIN_PROT -> 5.76 V -> U403 TLV76750 -> +5V_RF 5.0 V (LNA only)\n'
+    'U402 TPS62933F BUCK2:  VIN_PROT -> +5V5_PRE 5.52 V (R433 + R436 / R434) -> U403 TLV76750 -> +5V_RF 5.0 V (LNA only)\n'
     'Board mechanics: H401..H406 M3 holes on GND, FID401..FID403, test points TP401..TP412, ground loops TP421..TP424\n'
     'References 400-499.   Pages: Power, RF5V, Mech')
 
@@ -128,7 +134,7 @@ NETS_NOTE = (
     'NETS THAT CROSS SHEETS  (all global; checked on every build)\n'
     'RF_T1..RF_T8:  RF -> T1..T8,  class RF75 (0.14 mm)\n'
     'USB_Tk_P / USB_Tk_N:  USB <-> Tk,  class USB90 (0.28 / 0.20 mm)\n'
-    'PWR_EN_1..PWR_EN_8:  USB -> Tk,  cell LDO enable\n'
+    'PWR_EN_1..PWR_EN_8:  USB -> Tk,  cell LDO enable, staggered\n'
     'VMID 4.03 V:  Power -> T1..T8,  class Power\n'
     '+3V3 3.30 V:  Power -> USB,  class Power\n'
     '+5V_RF 5.00 V:  Power -> RF,  class Power\n'

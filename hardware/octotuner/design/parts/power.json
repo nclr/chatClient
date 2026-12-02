@@ -101,7 +101,7 @@
     "note": "jlc.py 2026-12-02: Extended, stock 1206, Plugin. Tightest stock line of this subsystem."
   },
   "pwr_conn_xh2": {
-    "mpn": "B2B-XH-A(LF)(SN)", "lcsc": "C158012", "manufacturer": "JST", "value": "FAN 12V",
+    "mpn": "B2B-XH-A(LF)(SN)", "lcsc": "C158012", "manufacturer": "JST", "value": "FAN VIN",
     "description": "JST XH 2-pin shrouded header, 2.5 mm pitch, through-hole, top entry",
     "symbol": "Connector_Generic:Conn_01x02", "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
     "note": "jlc.py 2026-12-02: Extended, stock 384620, Plugin P=2.5mm."
@@ -180,6 +180,12 @@
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "jlc.py 2026-12-02: Basic, stock 11462953, 0402."
   },
+  "pwr_r_0r_0805": {
+    "mpn": "0805W8F0000T5E", "lcsc": "C17477", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "0R",
+    "description": "Jumper 0 ohm 0805, < 50 mohm, rated 2 A, overload 5 A (fan header link R403, ruling S16)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "note": "jlc.py 2026-12-02 (S16): Basic, stock 4460012, 0805. Rating: docs/datasheets/UniRoyal_ThickFilmChipResistor_0805W8F0000T5E_C17477.pdf section 7 (0805 jumper: < 50 mohm, 2 A rated, 5 A max overload)."
+  },
   "pwr_r_10r": {
     "mpn": "0402WGF100JTCE", "lcsc": "C25077", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "10R",
     "description": "Resistor 10 ohm 1 % 0402",
@@ -196,7 +202,7 @@
     "mpn": "0402WGF1002TCE", "lcsc": "C25744", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "10k",
     "description": "Resistor 10 k 1 % 0402",
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: Basic, stock 28390483, 0402."
+    "note": "jlc.py 2026-12-02 (S15 re-check): Basic, stock 27968366, 0402. Also R434, the lower leg of the BUCK2 feedback divider."
   },
   "pwr_r_20k": {
     "mpn": "0402WGF2002TCE", "lcsc": "C25765", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "20k",
@@ -210,11 +216,17 @@
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "jlc.py 2026-12-02: Basic, stock 1853551, 0402."
   },
-  "pwr_r_62k": {
-    "mpn": "0402WGF6202TCE", "lcsc": "C37825", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "62k",
-    "description": "Resistor 62 k 1 % 0402 (BUCK2 feedback, ruling P2)",
+  "pwr_r_12k": {
+    "mpn": "0402WGF1202TCE", "lcsc": "C25752", "manufacturer": "UNI-ROYAL (Uniroyal Elec)", "value": "12k",
+    "description": "Resistor 12 k 1 % 0402 (BUCK2 feedback, upper leg part 2, ruling S15)",
     "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
-    "note": "jlc.py 2026-12-02: Extended (not preferred), stock 369484, 0402. No Basic or Preferred 62 k 0402 1 % was returned by the query."
+    "note": "jlc.py 2026-12-02 (S15): Basic, stock 783381, 0402. Same line as usb_r_12k."
+  },
+  "pwr_r_47k": {
+    "mpn": "0402WGF4702TCE", "lcsc": "C25792", "manufacturer": "UNI-ROYAL (Uniroyal Elec)", "value": "47k",
+    "description": "Resistor 47 k 1 % 0402 (BUCK2 feedback, upper leg part 1, ruling S15)",
+    "symbol": "Device:R", "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "note": "jlc.py 2026-12-02 (S15): Basic, stock 4753913, 0402. Same line as usb_r_47k."
   },
   "pwr_r_100k": {
     "mpn": "0402WGF1003TCE", "lcsc": "C25741", "manufacturer": "UNI-ROYAL(Uniroyal Elec)", "value": "100k",

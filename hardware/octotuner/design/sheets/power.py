@@ -5,22 +5,32 @@ Sheet instance "Power" (references 400-499).  Three pages:
                  reverse-polarity FET Q401 -> TVS D401 -> bead FB401 -> VIN_PROT (bulk C404, power LED D403,
                  fan header J402);  BUCK1 U401 LM61460 VIN_PROT -> VMID 4.03 V (402 kHz, L401 6.8 uH, 8 x 22 uF);
                  U404 TLV75733P VMID -> +3V3 (hub rail, always on);  test points of these nets
-    power_rf5v   (sheet instance Power/RF5V)   BUCK2 U402 TPS62933F VIN_PROT -> +5V8_PRE 5.76 V (500 kHz,
-                 L402 10 uH);  U403 TLV76750 +5V8_PRE -> +5V_RF 5.0 V (LNA rail);  its test points
+    power_rf5v   (sheet instance Power/RF5V)   BUCK2 U402 TPS62933F VIN_PROT -> +5V5_PRE 5.52 V (500 kHz,
+                 L402 10 uH);  U403 TLV76750 +5V5_PRE -> +5V_RF 5.0 V (LNA rail);  its test points
     power_mech   (sheet instance Power/Mech)   6 x M3 mounting holes, 3 fiducials, ground test loops and pads
 The child pages have no ports: they use the global power nets only (VIN_PROT, +5V_RF, GND).
 
 Authority: docs/research/04_power.md sections 3, 5, 8 as amended by docs/ARCHITECTURE.md:
     P1  architecture B.  The eight per-cell LDOs (TLV75533P, bead, capacitors) are NOT here: they are inside the
         tuner cell (ruling T8, sheets/tuner_cell.py).  PWR_EN_n and its pull-down live on the USB sheet (U3).
-    P2  BUCK2 feedback R433 = 62 k: 0.8 V x (1 + 62 k / 10 k) = 5.76 V.  The net that spec 04 calls +6V2_PRE is
-        named +5V8_PRE here (local net) so that the name does not state a wrong voltage.
+    P2  superseded by S15 (ARCHITECTURE section 8): the pre-regulator target is 5.50 V +-0.05 V nominal from Basic
+        1 % resistors.  BUCK2 feedback: upper leg R433 47 k + R436 12 k in series = 59 k, lower leg R434 10 k:
+        0.8 V x (1 + 59 k / 10 k) = 5.52 V.  Why three resistors: the TPS62933 data sheet (9.3.4) recommends a lower
+        resistor of 10 k and an upper one of 10 k .. 300 k; with 10 k the upper leg must be 58.1 .. 59.4 k for
+        5.45 .. 5.55 V, and no single Basic 1 % value exists there (59 k is E96, catalogue search 2026-12-02: no
+        Basic or Preferred part in 0402 or 0603).  47 k, 12 k and 10 k are Basic 0402 lines the board already has.
+        Two-resistor alternatives that were not taken: 30 k (Basic only in 0603) / 5.1 k = 5.51 V and 33 k / 5.6 k
+        (5.6 k Basic only in 0603) = 5.51 V; both halve the recommended lower resistor and leave 8 .. 14 mV less
+        headroom at the LDO.  The net that spec 04 calls +6V2_PRE (and the first capture +5V8_PRE) is named
+        +5V5_PRE (local net) so that the name does not state a wrong voltage.
     P3  VMID has 8 x 22 uF positions: C421-C426, C428, C429 (C427 stays the 100 nF of spec 04 5.1.1).
         The feed-forward network C418 + R418 stays (C418 is the tuning element, 10-33 pF).
     P4  R420 (VMID_PG -> hub reset) does not exist.  VMID_PG = pull-up R419 + test point TP405 only.
     P5  input 9-20 V, 12 V nominal, centre positive; no over-voltage cut-off.  Silkscreen text at J401 is carried
         in the symbol field "Silk".
     P6  fan header J402 on VIN_PROT through the 0 ohm link R403.
+    S16 R403 is an 0805 jumper (C17477: < 50 mohm, rated 2 A, 5 A overload; the 0402 link was rated 1 A);
+        silkscreen at J402 "FAN = VIN (9-20 V)  1 = +  2 = -" (field "Silk"): the header carries the adapter voltage.
     M5  6 x M3 mounting holes;  spec 05 4.3: 3 fiducials;  spec 05 7.1: 4 ground loops.
 
 Interface (ARCHITECTURE section 4): power nets VIN_JACK, VIN_PROT, VMID, +3V3, +5V_RF, GND.  No ports, no global
@@ -44,7 +54,8 @@ from octo import NC
 # ---------------------------------------------------------------------------------------------- numbers
 # Computed here so that the notes on the sheet can never disagree with the fitted values.
 R416, R417 = 100e3, 33e3                 # BUCK1 feedback (ohm)
-R433, R434 = 62e3, 10e3                  # BUCK2 feedback (ohm), ruling P2
+R433, R436, R434 = 47e3, 12e3, 10e3      # BUCK2 feedback (ohm), ruling S15: upper leg R433 + R436, lower leg R434
+R_FBT = R433 + R436                      # two 1 % resistors in series stay within 1 %
 R413 = 33e3                              # BUCK1 RT
 R414, R415 = 100e3, 20e3                 # BUCK1 EN divider
 R431, R432 = 510e3, 100e3                # BUCK2 EN divider
@@ -58,8 +69,16 @@ def _div(vref_lo, vref, vref_hi, rt, rb):
 
 
 VMID_MIN, VMID_NOM, VMID_MAX = _div(0.99, 1.0, 1.01, R416, R417)              # LM61460 VFB 1 V +-1 % (DS 7.4)
-PRE_MIN, PRE_NOM, PRE_MAX = _div(0.784, 0.800, 0.816, R433, R434)             # TPS62933F VFB -40..150 C (DS 8.5)
-PRE_MIN85, _, PRE_MAX85 = _div(0.788, 0.800, 0.812, R433, R434)               # 0..85 C
+PRE_MIN, PRE_NOM, PRE_MAX = _div(0.784, 0.800, 0.816, R_FBT, R434)            # TPS62933F VFB -40..150 C (DS 8.5)
+PRE_MIN85, _, PRE_MAX85 = _div(0.788, 0.800, 0.812, R_FBT, R434)              # 0..85 C
+PRE_LEAK = 0.15e-6 * R_FBT * (1 + TOL)                                        # FB input leakage 0.15 uA max raises the output
+FB402_DROP = 0.012                                                            # BLM18PG221 0.1 ohm x 120 mA
+LDO_NOM, LDO_HI = 5.00, 5.05                                                  # TLV76750 output, +1 % over temperature
+HEAD_NOM = PRE_NOM - FB402_DROP - LDO_NOM                                     # headroom of U403, everything nominal
+HEAD_MIN = PRE_MIN - FB402_DROP - LDO_NOM                                     # pre-regulator at its minimum, output nominal
+HEAD_MIN_HI = PRE_MIN - FB402_DROP - LDO_HI                                   # ... and the LDO output at +1 %
+HEAD_MIN85 = PRE_MIN85 - FB402_DROP - LDO_HI                                  # the same at 0..85 C junction of U402
+assert 5.45 <= PRE_NOM <= 5.55 and PRE_MAX + PRE_LEAK < 5.8, 'ruling S15: 5.50 V +-0.05 V nominal, worst case below 5.8 V'
 F_B1 = 1.0 / (R413 / 1e3 / 1.346e4 + 3.3e-5)                                  # kHz, LM61460 DS eq. 2
 B1_ON = 1.263 * (1 + R414 / R415)                                             # LM61460 DS eq. 14
 B1_OFF = B1_ON * (1 - 0.28)
@@ -117,11 +136,15 @@ def build(design):
     sh.block('Power LED and fan header (on VIN_PROT)')
     sh.two('R402', 'pwr_r_4k7_0603', 'VIN_PROT', 'LED_A')
     sh.part('D403', 'pwr_led_green').pins({'2/A': 'LED_A', '1/K': GND})
-    sh.two('R403', 'pwr_r_0r', 'VIN_PROT', 'FAN_V')
-    j402 = sh.part('J402', 'pwr_conn_xh2', fields={'Silk': 'FAN  1 = +  2 = -'})
+    sh.two('R403', 'pwr_r_0r_0805', 'VIN_PROT', 'FAN_V')                      # S16: 0805 jumper, 2 A
+    j402 = sh.part('J402', 'pwr_conn_xh2', fields={'Silk': 'FAN = VIN (9-20 V)  1 = +  2 = -'})
     j402.pins({'1/Pin_1': 'FAN_V', '2/Pin_2': GND})
     sh.note('D403 lit = input present and polarity correct (1.9 mA at 12 V).\n'
-            'J402 carries the adapter voltage: use a 12 V fan with a 12 V adapter only.\n'
+            'J402 = VIN, the adapter voltage (9-20 V), NOT a regulated 12 V: the fan\n'
+            'must suit the adapter (12 V fan with a 12 V adapter only).\n'
+            'Silkscreen at J402: "FAN = VIN (9-20 V)  1 = +  2 = -" (ruling S16).\n'
+            'R403: 0805 jumper, < 50 mohm, rated 2 A (5 A overload); a short at the\n'
+            'header is cleared by R403 or by F401 (3 A), whichever opens first.\n'
             'Remove R403 to disable the header. Place J402 near J401 (ruling M4).')
 
     # ------------------------------------------------------------------------------------------ BUCK1
@@ -204,7 +227,7 @@ def build(design):
     tp('TP411', GND)
     sh.note('1.5 mm pads (spec 04 section 8 item 10); TP409 on the switch node is 1.0 mm\n'
             'and sits on the B1_SW pour itself (no stub). TP410/TP411: ground pads within\n'
-            '10 mm of the rail pads. TP406/TP407 (+5V8_PRE, +5V_RF) are on page RF5V.\n'
+            '10 mm of the rail pads. TP406/TP407 (+5V5_PRE, +5V_RF) are on page RF5V.\n'
             'The cell rails +3V3_T1..T8 are inside the tuner cells.')
 
     sh.block('Further pages of the power subsystem')
@@ -219,7 +242,7 @@ def _rf5v(design):
     cap, tp = _helpers(sh)
 
     # ------------------------------------------------------------------------------------------ BUCK2
-    sh.block('BUCK2: U402 TPS62933F, VIN_PROT -> +5V8_PRE (ruling P2)')
+    sh.block('BUCK2: U402 TPS62933F, VIN_PROT -> +5V5_PRE (ruling S15)')
     u402 = sh.part('U402', 'pwr_buck_tps62933f')
     u402.pins({'3/VIN': 'VIN_PROT', '4/GND': GND, '2/EN': 'B2_EN',
                '1/RT': NC,                               # floating = 500 kHz (DS 9.3.5)
@@ -231,41 +254,50 @@ def _rf5v(design):
     sh.two('C434', 'pwr_c_33n_50v_0603', 'B2_SS', GND)
     sh.two('C433', 'pwr_c_100n_50v_0603', 'B2_SW', 'B2_BSTC', fields={'Place': 'at U402 pins 5/6'})
     sh.two('R435', 'pwr_r_0r', 'B2_BSTC', 'B2_BST')      # boot resistor, 0-10 ohm tuning element
-    sh.two('L402', 'pwr_l_10u_fxl0630', 'B2_SW', '+5V8_PRE')
-    sh.two('R433', 'pwr_r_62k', '+5V8_PRE', 'B2_FB', fields={'Place': 'at U402 pin 8'})
-    sh.two('R434', 'pwr_r_10k', 'B2_FB', GND)
-    sh.two('C435', 'pwr_c_10p_dnp', '+5V8_PRE', 'B2_FB')                      # optional feed-forward, not fitted
-    sh.two('C436', 'pwr_c_22u_1206', '+5V8_PRE', GND)
-    sh.two('C437', 'pwr_c_22u_1206', '+5V8_PRE', GND)
-    sh.two('C438', 'pwr_c_100n_50v_0603', '+5V8_PRE', GND)
-    sh.note(f'+5V8_PRE = 0.800 V x (1 + 62k/10k) = {PRE_NOM:.2f} V (R433 = 62k, ruling P2).\n'
+    sh.two('L402', 'pwr_l_10u_fxl0630', 'B2_SW', '+5V5_PRE')
+    # feedback, ruling S15: +5V5_PRE - R433 47k - B2_FBT - R436 12k - B2_FB - R434 10k - GND
+    sh.two('R433', 'pwr_r_47k', '+5V5_PRE', 'B2_FBT', fields={'Place': 'next to R436, node B2_FBT as short as possible'})
+    sh.two('R436', 'pwr_r_12k', 'B2_FBT', 'B2_FB', fields={'Place': 'at U402 pin 8'})
+    sh.two('R434', 'pwr_r_10k', 'B2_FB', GND, fields={'Place': 'at U402 pin 8'})
+    sh.two('C435', 'pwr_c_10p_dnp', '+5V5_PRE', 'B2_FB')                      # optional feed-forward, not fitted
+    sh.two('C436', 'pwr_c_22u_1206', '+5V5_PRE', GND)
+    sh.two('C437', 'pwr_c_22u_1206', '+5V5_PRE', GND)
+    sh.two('C438', 'pwr_c_100n_50v_0603', '+5V5_PRE', GND)
+    sh.note(f'+5V5_PRE = 0.800 V x (1 + (47k + 12k) / 10k) = {PRE_NOM:.2f} V (ruling S15: 5.50 V +-0.05 V\n'
+            'nominal; R433 + R436 / R434, Basic 1 % 0402; lower leg 10k as DS 9.3.4 recommends).\n'
             f'Tolerance: {PRE_MIN:.2f}-{PRE_MAX:.2f} V (VFB 784-816 mV at -40..150 C, resistors 1 %);\n'
-            f'{PRE_MIN85:.2f}-{PRE_MAX85:.2f} V at 0..85 C. Always below the 6.0 V absolute maximum of the LNA.\n'
+            f'{PRE_MIN85:.2f}-{PRE_MAX85:.2f} V at 0..85 C; FB leakage 0.15 uA x 59k adds at most {PRE_LEAK * 1e3:.0f} mV:\n'
+            f'worst case {PRE_MAX + PRE_LEAK:.2f} V, below the 5.8 V of S15 and the 6.0 V absolute maximum of the LNA.\n'
             'fsw = 500 kHz (RT open). Soft start 33 nF x 0.8 V / 5.5 uA = 4.8 ms.\n'
             f'UVLO by R431/R432: on {B2_ON:.2f} V, off {B2_OFF:.2f} V (DS eq. 3-5).\n'
-            'C435 10p: optional feed-forward, not fitted. R435: 0R, up to 10R against switch-node ringing.\n'
-            'Spec 04 calls this net +6V2_PRE; renamed because it is 5.76 V now.')
+            'C435 10p: optional feed-forward across R433 + R436, not fitted.\n'
+            'R435: 0R, up to 10R against switch-node ringing.\n'
+            'Spec 04 calls this net +6V2_PRE, the first capture +5V8_PRE (5.76 V, ruling P2, superseded).')
 
-    sh.block('RF regulator: U403 TLV76750, +5V8_PRE -> +5V_RF')
-    sh.two('FB402', 'pwr_fb_220r_0603', '+5V8_PRE', '+5V8_F')
-    sh.pwr_flag('+5V8_F')                                # LDO input behind FB402
-    sh.two('C441', 'pwr_c_10u_0805', '+5V8_F', GND, fields={'Place': 'at U403 pin 6'})
-    sh.two('C442', 'pwr_c_100n', '+5V8_F', GND, fields={'Place': 'at U403 pin 6'})
+    sh.block('RF regulator: U403 TLV76750, +5V5_PRE -> +5V_RF')
+    sh.two('FB402', 'pwr_fb_220r_0603', '+5V5_PRE', '+5V5_F')
+    sh.pwr_flag('+5V5_F')                                # LDO input behind FB402
+    sh.two('C441', 'pwr_c_10u_0805', '+5V5_F', GND, fields={'Place': 'at U403 pin 6'})
+    sh.two('C442', 'pwr_c_100n', '+5V5_F', GND, fields={'Place': 'at U403 pin 6'})
     u403 = sh.part('U403', 'pwr_ldo_tlv76750')
-    u403.pins({'6/IN': '+5V8_F', '4/EN': '+5V8_F', '1/OUT': '+5V_RF',
+    u403.pins({'6/IN': '+5V5_F', '4/EN': '+5V5_F', '1/OUT': '+5V_RF',
                '2/SNS': '+5V_RF',                        # sense at C443
                '3/GND': GND, '5/GND': GND, '7/EP': GND})
     cap('C443', 'pwr_c_10u_0805', '+5V_RF', 'at U403 pins 1/2')
     cap('C444', 'pwr_c_100n', '+5V_RF', 'at U403 pin 1')
     sh.note('+5V_RF = 5.00 V +-1 % (ruling R6), load = PGA-103+ 97 mA typ / 120 mA max\n'
             '(antenna feed deleted, ruling R2).\n'
-            f'Headroom: worst case {PRE_MIN:.2f} V - 12 mV (FB402) - 5.05 V = {PRE_MIN - 0.012 - 5.05:.2f} V;\n'
-            f'nominal {PRE_NOM - 0.012 - 5.0:.2f} V. Typical dropout at 120 mA: 0.22 V (25 C), 0.27 V (125 C),\n'
-            'DS-767 Fig. 7-17; no maximum is specified below 1 A. PROTO-GATE: noise and PSRR\n'
-            'at this headroom. Place U403 next to the RF section, not next to U402.')
+            f'Headroom (IN - OUT) after ruling S15: nominal {PRE_NOM:.2f} V - 12 mV (FB402) - 5.00 V = {HEAD_NOM:.2f} V.\n'
+            f'Pre-regulator at its minimum {PRE_MIN:.2f} V: {HEAD_MIN:.2f} V with the output at 5.00 V,\n'
+            f'{HEAD_MIN_HI:.2f} V with the output at +1 % (5.05 V); {HEAD_MIN85:.2f} V at 0..85 C.\n'
+            'Typical dropout at 120 mA: 0.22 V (25 C), 0.27 V (125 C), DS-767 Fig. 7-17; no maximum\n'
+            'is specified below 1 A. In the worst corner U403 is therefore at the edge of dropout:\n'
+            'the output stays near 5.0 V but the ripple rejection is lost. PROTO-GATE: noise and\n'
+            'PSRR at this headroom, +5V5_PRE measured at TP406.\n'
+            'Place U403 next to the RF section, not next to U402.')
 
     sh.block('Test points')
-    tp('TP406', '+5V8_PRE')
+    tp('TP406', '+5V5_PRE')
     tp('TP407', '+5V_RF')
     tp('TP412', GND)
     return sh

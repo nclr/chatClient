@@ -8,6 +8,12 @@ The eight per-cell regulators are **not** in this subsystem (ruling T8: they are
 are documented in `docs/footprints/tuner.md` section 4).
 Date of all checks: 2026-12-02, KiCad 9.0.9.
 
+**Amended 2026-12-02 for the audit rulings S15 and S16 (ARCHITECTURE section 8):** BUCK2 feedback is
+R433 47 k + R436 12 k over R434 10 k (5.52 V, was 62 k / 10 k = 5.76 V, ruling P2); the nets are
+`+5V5_PRE` / `+5V5_F` (were `+5V8_PRE` / `+5V8_F`); R403 is an 0805 jumper (C17477); the silkscreen
+field of J402 reads "FAN = VIN (9-20 V)  1 = +  2 = -". Sections 1, 2, 5.3, 6, 7, 8 and 9 describe the
+circuit after these changes; where the first capture is mentioned it says so.
+
 How the figures in this file were obtained:
 
 * "Datasheet" columns: read from the PDF named in the row (files in `docs/datasheets/`, page given).
@@ -95,22 +101,31 @@ Extended, E = Extended.
 | R401, R414, R416, R419, R432 | C25741 | 0402WGF1003TCE (100 k) | 0402 | B | 10 425 450 |
 | R413, R417 | C25779 | 0402WGF3302TCE (33 k) | 0402 | B | 1 853 551 |
 | R415 | C25765 | 0402WGF2002TCE (20 k) | 0402 | B | 2 994 849 |
-| **R433** | **C37825** | **0402WGF6202TCE (62 k 1 %)** | 0402 | E | 369 484 |
-| R434 | C25744 | 0402WGF1002TCE (10 k) | 0402 | B | 28 390 483 |
+| **R433** | **C25792** | **0402WGF4702TCE (47 k 1 %)**, S15 | 0402 | B | 4 753 913 (04:0x UTC) |
+| **R436** | **C25752** | **0402WGF1202TCE (12 k 1 %)**, S15 | 0402 | B | 783 381 (04:0x UTC) |
+| R434 | C25744 | 0402WGF1002TCE (10 k) | 0402 | B | 27 968 366 (04:0x UTC) |
 | R431 | C11616 | 0402WGF5103TCE (510 k) | 0402 | P | 849 416 |
 | R418 | C11702 | 0402WGF1001TCE (1 k) | 0402 | B | 26 533 575 |
 | R412 | C25077 | 0402WGF100JTCE (10 ohm) | 0402 | B | 2 804 234 |
 | R411 | C22775 | 0603WAF1000T5E (100 ohm) | 0603 | B | 12 186 720 |
 | R402 | C23162 | 0603WAF4701T5E (4.7 k) | 0603 | B | 16 849 389 |
-| R403, R435 | C17168 | 0402WGF0000TCE (0 ohm) | 0402 | B | 11 462 953 |
+| R435 | C17168 | 0402WGF0000TCE (0 ohm) | 0402 | B | 11 462 953 |
+| **R403** | **C17477** | **0805W8F0000T5E (0 ohm jumper, 2 A)**, S16 | 0805 | B | 4 460 012 (04:0x UTC) |
 | TP421-TP424 | C5199800 | RH-5019 | (none given) | E | 80 514 |
 
-* R433 is new against spec 04 (68 k, C36871): ruling P2. The query `62kΩ 0402 1%` returned no Basic or
-  Preferred part; C37825 is the same maker and series as the other resistors and has the largest stock.
+* BUCK2 feedback, ruling S15 (replaces P2's 62 k, C37825, which was an Extended line): R433 47 k and
+  R436 12 k in series over R434 10 k. All three are Basic 0402 1 % lines that the USB sheet already
+  orders (C25792, C25752, C25744), so S15 removes one Extended line and adds none. Queries of
+  2026-12-02 for a single upper resistor: `59kΩ 0402 1%`, `59kΩ 0603` and `58.3kΩ 0402` returned no
+  Basic or Preferred part; `30kΩ 0402` none (Basic only as 0603, C22984); `5.6kΩ 0402 1%` only
+  Preferred Extended (C25908; Basic as 0603, C23189). Reasoning and the alternatives: section 6.
+* R403, ruling S16: C17477 0805W8F0000T5E, Basic. Rating from the maker's data sheet
+  (`docs/datasheets/UniRoyal_ThickFilmChipResistor_0805W8F0000T5E_C17477.pdf`, section 7 "Ratings"):
+  0805 jumper < 50 mohm, rated current 2 A, maximum overload current 5 A (0402 and 0603: 1 A / 2 A).
 * Tightest stock: J401 1 206, L401 1 409, U402 2 209, U401 2 461, U404 2 806 (one per board each).
-* BOM of this subsystem: 74 fitted parts in 38 lines, 1 DNP (C435). 9 lines are shared with other
+* BOM of this subsystem: 75 fitted parts in 40 lines, 1 DNP (C435). 11 lines are shared with other
   subsystems by identical value and footprint strings (C1525, C15850, C15849, C80165, C25741, C25744,
-  C11702, C17168, C32949). Checked on the whole board (section 7): each of them is a single line of the
+  C11702, C17168, C32949, C25792, C25752). Checked on the whole board (section 7): each of them is a single line of the
   board BOM (e.g. C1525 "100n": 221 designators including C442, C444, C452, C454; C25741 "100k": 15
   including R401, R414, R416, R419, R432), and no C-number of this subsystem appears with a second
   value or footprint. Observation outside this subsystem: C84404 uses a footprint of the same name from
@@ -135,7 +150,7 @@ C-numbers (converted with `easyeda2kicad`) carry the same numbers and names for 
 |---|---|---|
 | U401 LM61460 | 1 BIAS -> B1_BIAS; 2 VCC -> B1_VCC; 3 AGND -> GND; 4 FB -> B1_FB; 5 PGOOD -> VMID_PG; 6 RT -> B1_RT; 7 EN/SYNC -> B1_EN; 8 VIN1 -> VIN_PROT; 9 PGND1 -> GND; 10 SW -> B1_SW; 11 PGND2 -> GND; 12 VIN2 -> VIN_PROT; 13 RBOOT -> B1_RBOOT; 14 CBOOT -> B1_CBOOT | `LM61460_C2864505.pdf` p.3, Fig. 6-1 and Table 6-1 |
 | U402 TPS62933F | 1 RT -> no connect (floating = 500 kHz); 2 EN -> B2_EN; 3 VIN -> VIN_PROT; 4 GND -> GND; 5 SW -> B2_SW; 6 BST -> B2_BST; 7 SS -> B2_SS; 8 FB -> B2_FB | `TPS62933F_C5219272.pdf` p.3, Fig. 7-1 and Table 7-1 |
-| U403 TLV76750 | 1 OUT -> +5V_RF; 2 SNS -> +5V_RF; 3 GND -> GND; 4 EN -> +5V8_F; 5 GND -> GND; 6 IN -> +5V8_F; 7 EP -> GND | `TLV767_C2872569.pdf` p.3-4, Fig. 5-2 (fixed DRV) and Table 5-1 |
+| U403 TLV76750 | 1 OUT -> +5V_RF; 2 SNS -> +5V_RF; 3 GND -> GND; 4 EN -> +5V5_F; 5 GND -> GND; 6 IN -> +5V5_F; 7 EP -> GND | `TLV767_C2872569.pdf` p.3-4, Fig. 5-2 (fixed DRV) and Table 5-1 |
 | U404 TLV75733P | 1 OUT -> +3V3; 2 NC -> GND; 3 GND -> GND; 4 EN -> VMID_H; 5 NC -> GND; 6 IN -> VMID_H; 7 EP -> GND | `TLV757P_C2868428.pdf` p.3 (DRV; NC = no internal connection, thermal pad internally GND) |
 | J401 PJ-102AH | 1 CENTER -> VIN_JACK; 2 SLEEVE -> GND_JACK; 3 SWITCH -> GND_JACK | `CUI_PJ-102AH_C3096093.pdf` p.2 schematic (1 centre pin, 2 sleeve spring, 3 switch contact) |
 | L403 ACM7060 | 1 -> VIN_JACK; 4 -> VIN_CM; 2 -> GND_JACK; 3 -> GND | `TDK_ACM7060-701-2PL_C78246.pdf` p.3 circuit diagram (windings 1-4 and 2-3, no polarity) |
@@ -144,7 +159,7 @@ C-numbers (converted with `easyeda2kicad`) carry the same numbers and names for 
 | D402 MMSZ5242B | 1 K -> VIN_RP; 2 A -> RP_GATE | onsemi DS p.7, style 1: pin 1 cathode, 2 anode |
 | D403 KT-0805G | 1 K -> GND; 2 A -> LED_A | KENTO DS p.2 (polarity mark = cathode); see 3.9 |
 | C404 | 1 (+) -> VIN_PROT; 2 -> GND | Lelon DS p.1 (chamfered base corners on the + side) |
-| J402 | 1 -> FAN_V (R403 to VIN_PROT); 2 -> GND | spec 04 3.1; circuit-1 side UNVERIFIED (3.10) |
+| J402 | 1 -> FAN_V (R403, 0805 jumper, to VIN_PROT); 2 -> GND | spec 04 3.1; circuit-1 side UNVERIFIED (3.10) |
 
 Electrical pin types of the own symbols (from the I/O columns of the same tables): supply inputs and
 grounds `power_in`; LM61460 VCC (internal regulator output) and the two LDO outputs `power_out`; SW
@@ -306,8 +321,10 @@ Source: `JST_B2B-XH-A_C158012.pdf` p.1 "PC board layout" (top entry type), p.3 h
 | Housing | B = 7.4 (2.45 beyond each end pin), depth 5.75: 2.35 on one side of the pin row, 3.4 on the other | Fab x -2.45..4.95, y -2.35..3.4 | MATCH |
 | Circuit 1 | marked on the mating housing only ("Circuit No.1 mark"); the header drawing does not number its pins | pad 1 at the origin | **UNVERIFIED** |
 
-Consequence: the fan polarity is fixed by this board alone (pin 1 = +, pin 2 = GND, field `Silk` on J402
-asks for "+" and "-" next to the pins). A fan cable has to be checked against the silkscreen.
+Consequence: the fan polarity is fixed by this board alone (pin 1 = +, pin 2 = GND). The field `Silk`
+on J402 is "FAN = VIN (9-20 V)  1 = +  2 = -" (ruling S16): the header carries the adapter voltage
+through R403, not a regulated 12 V, and the silkscreen has to say so. A fan cable has to be checked
+against the silkscreen. The Value of J402 is "FAN VIN" (was "FAN 12V").
 
 ### 3.11 FB402, FB403 - Murata BLM18PG221SN1D (KiCad stock `L_0603_1608Metric`)
 
@@ -383,7 +400,7 @@ and clear of the M3 pads. The symbol has no pins; the footprint's single pad is 
 | TP403 | VIN_PROT | 1.5 mm | |
 | TP404 | VMID | 1.5 mm | |
 | TP405 | VMID_PG | 1.5 mm | the only destination of PGOOD besides R419 (ruling P4) |
-| TP406 | +5V8_PRE | 1.5 mm | spec 04 / 05 name: +6V2_PRE |
+| TP406 | +5V5_PRE | 1.5 mm | spec 04 / 05 name: +6V2_PRE; first capture: +5V8_PRE |
 | TP407 | +5V_RF | 1.5 mm | |
 | TP408 | +3V3 | 1.5 mm | |
 | TP409 | B1_SW | 1.0 mm | on the pour itself, frequency measurement only |
@@ -397,6 +414,8 @@ dropped (set DNP) without any other change, the M3 pads then serve as scope grou
 
 ## 6. Numbers of the circuit as built (`python3 design/standalone/power/tools/calc.py --dcbias`)
 
+Output of the run of 2026-12-02 after rulings S15 and S16, verbatim:
+
 ```
 BUCK1 (U401 LM61460)
   VMID = 1.000 x (1 + 100k/33k) = 4.030 V; with VFB +-1 % and 1 % resistors 3.931..4.132 V
@@ -405,39 +424,73 @@ BUCK1 (U401 LM61460)
   VIN  9 V: inductor ripple 0.81 App, output ripple 2.0 mVpp (8 x 22 uF at -28.4 % = 126 uF; 6 x 22 uF gave 2.7 mVpp)
   VIN 12 V: inductor ripple 0.98 App, output ripple 2.4 mVpp (8 x 22 uF at -28.4 % = 126 uF; 6 x 22 uF gave 3.2 mVpp)
   VIN 20 V: inductor ripple 1.18 App, output ripple 2.9 mVpp (8 x 22 uF at -28.4 % = 126 uF; 6 x 22 uF gave 3.9 mVpp)
-BUCK2 (U402 TPS62933F), ruling P2: R433 = 62k, R434 = 10k
-  +5V8_PRE = 0.800 x (1 + 62k/10k) = 5.760 V; VFB at       25 C and 1 % resistors: 5.605..5.919 V (-2.7 / +2.8 %)
-  +5V8_PRE = 0.800 x (1 + 62k/10k) = 5.760 V; VFB at    0..85 C and 1 % resistors: 5.577..5.948 V (-3.2 / +3.3 %)
-  +5V8_PRE = 0.800 x (1 + 62k/10k) = 5.760 V; VFB at -40..150 C and 1 % resistors: 5.549..5.977 V (-3.7 / +3.8 %)
-  FB leakage 0.15 uA max x 62k = 9.3 mV -> absolute maximum 5.987 V (LNA absolute maximum 6.0 V: margin 0.013 V)
-  old value 68k: 6.24 V nominal, 6.48 V maximum
+BUCK2 (U402 TPS62933F), ruling S15 (5.50 V +-0.05 V nominal): R433 47k + R436 12k in series, R434 = 10k
+  +5V5_PRE = 0.800 x (1 + 59k/10k) = 5.520 V; VFB at       25 C and 1 % resistors: 5.372..5.672 V (-2.7 / +2.7 %)
+  +5V5_PRE = 0.800 x (1 + 59k/10k) = 5.520 V; VFB at    0..85 C and 1 % resistors: 5.345..5.700 V (-3.2 / +3.3 %)
+  +5V5_PRE = 0.800 x (1 + 59k/10k) = 5.520 V; VFB at -40..150 C and 1 % resistors: 5.318..5.728 V (-3.7 / +3.8 %)
+  FB leakage 0.15 uA max x 59k = 8.9 mV -> absolute maximum 5.737 V (limit of ruling S15 5.8 V: margin 0.063 V; LNA absolute maximum 6.0 V: margin 0.263 V)
+  candidates for 5.50 V +-0.05 V from Basic 1 % values (nominal, worst-case maximum incl. leakage, minimum):
+    47k + 12k / 10k  (fitted; all three Basic 0402, lower leg as DS 9.3.4)   5.520 V, max 5.737 V, min 5.318 V, divider 80 uA
+    30k / 5k1        (30k Basic only in 0603)                                5.506 V, max 5.718 V, min 5.304 V, divider 157 uA
+    33k / 5k6        (5k6 Basic only in 0603)                                5.514 V, max 5.727 V, min 5.313 V, divider 143 uA
+    13k / 2k2                                                                5.527 V, max 5.737 V, min 5.325 V, divider 364 uA
+    130k / 22k                                                               5.527 V, max 5.755 V, min 5.325 V, divider 36 uA
+  superseded values: 62k / 10k (ruling P2) 5.76 V nominal, 5.98 V maximum; 68k / 10k (spec 04) 6.24 V nominal, 6.48 V maximum
   UVLO R431 510k / R432 100k: on 7.02 V, off 6.07 V; EN pin at 20 V: 3.45 V (limit 5.5 V)
   soft start 33 nF x 0.8 V / 5.5 uA = 4.8 ms
-  Samsung curve fetched: -44.6 % at 5.76 V
-  VIN  9 V: inductor ripple 0.41 App (14 % of 3 A), output ripple 4.3 mVpp (2 x 22 uF at -44.6 % = 24.4 uF)
-  VIN 12 V: inductor ripple 0.60 App (20 % of 3 A), output ripple 6.1 mVpp (2 x 22 uF at -44.6 % = 24.4 uF)
-  VIN 20 V: inductor ripple 0.82 App (27 % of 3 A), output ripple 8.4 mVpp (2 x 22 uF at -44.6 % = 24.4 uF)
+  Samsung curve fetched: -42.6 % at 5.52 V
+  VIN  9 V: inductor ripple 0.43 App (14 % of 3 A), output ripple 4.2 mVpp (2 x 22 uF at -42.6 % = 25.3 uF)
+  VIN 12 V: inductor ripple 0.60 App (20 % of 3 A), output ripple 5.9 mVpp (2 x 22 uF at -42.6 % = 25.3 uF)
+  VIN 20 V: inductor ripple 0.80 App (27 % of 3 A), output ripple 7.9 mVpp (2 x 22 uF at -42.6 % = 25.3 uF)
 RF LDO (U403 TLV76750), load 97 mA typ / 120 mA max (antenna feed deleted, ruling R2)
-  LDO input: nominal 5.750 V, worst case 5.537 V (FB402 100 mohm x 120 mA = 12 mV)
-  headroom: nominal 0.75 V, worst case 0.49 V (output +1 %)
-  typical dropout at 120 mA: 0.22 V (25 C) / 0.27 V (125 C)  -> worst-case headroom = 1.8 x the 125 C typical dropout
-  dissipation: (5.75 - 5.0) x 97 mA = 73 mW typ; (5.98 - 4.95) x 120 mA = 123 mW max   (typical was 119 mW with 6.24 V)
+  LDO input: nominal 5.510 V, worst case 5.306 V (FB402 100 mohm x 120 mA = 12 mV)
+  headroom, nominal: 5.520 - 0.012 - 5.000 = 0.508 V
+  headroom, pre-regulator at its minimum (-40..150 C): 0.306 V with the output at 5.00 V, 0.256 V with the output at +1 % (5.05 V)
+  headroom, pre-regulator at its minimum (0..85 C):    0.333 V with the output at 5.00 V, 0.283 V with the output at +1 %
+  typical dropout at 120 mA: 0.22 V (25 C) / 0.27 V (125 C)  -> worst-case headroom = 0.95 x the 125 C typical dropout, 1.16 x the 25 C one
+  (ruling S15 asks for >= 0.3 V: met against the 5.00 V nominal output, NOT against an LDO at +1 %; in that corner the
+   LDO is at the edge of dropout: the output stays near 5.0 V, the ripple rejection is lost.  PROTO-GATE.)
+  dissipation: (5.51 - 5.0) x 97 mA = 49 mW typ; (5.73 - 4.95) x 120 mA = 93 mW max   (typical was 73 mW at 5.76 V, 119 mW at 6.24 V)
 Input stage
+  fan link R403 (ruling S16): 0805 jumper C17477, < 50 mohm, rated 2 A (5 A overload); at 0.3 A <= 15 mV and 4.5 mW;
+  upstream fuse F401 is 3 A slow: a hard short at J402 is cleared by R403 or by F401, whichever opens first
   VIN  9 V: LED current 1.3 mA, R402 8 mW (0603, 100 mW); D402/R401 current 0 uA (zener conducts above 12 V)
   VIN 12 V: LED current 1.9 mA, R402 18 mW (0603, 100 mW); D402/R401 current 0 uA (zener conducts above 12 V)
   VIN 20 V: LED current 3.6 mA, R402 63 mW (0603, 100 mW); D402/R401 current 80 uA (zener conducts above 12 V)
 ```
 
-Ruling P2 in one line: **+5V8_PRE = 5.76 V nominal, 5.55-5.98 V over reference (784-816 mV, -40..150 C)
-and 1 % resistors, i.e. -3.7 / +3.8 %; 5.58-5.95 V at 0..85 C.** Even with the maximum feedback leakage
-the pre-regulator stays below 6.0 V (by 13 mV), so a shorted pass element in U403 cannot put more than
-the LNA's absolute maximum on `+5V_RF`.
+Ruling S15 in one line: **+5V5_PRE = 5.52 V nominal (target 5.50 V +-0.05 V), 5.32-5.73 V over reference
+(784-816 mV, -40..150 C) and 1 % resistors, 5.74 V with the maximum feedback leakage: below the 5.8 V
+the ruling asks for and 0.26 V below the LNA's 6.0 V absolute maximum** (P2's 5.76 V left 13 mV), so a
+shorted pass element in U403 cannot put more than the LNA's absolute maximum on `+5V_RF`.
 
-What P2 costs: the headroom of U403 falls from 1.2 V to 0.75 V nominal and 0.49 V in the worst case. The
-datasheet specifies dropout only at 1 A (0.9 V typ, 1.4 V max); at 120 mA only the typical curve
-(Fig. 7-17) exists: 0.22-0.27 V. The worst-case headroom is 1.8 times that typical figure. The PSRR
-figure used by spec 04 (45 dB at 500 kHz) was read from curves taken at a larger headroom and is
-**not** confirmed for 0.5-0.75 V. Both are measurement items for the first article (section 9).
+Why three resistors. The TPS62933 data sheet (9.3.4, equation 1) recommends a lower feedback resistor
+of 10 k and an upper one between 10 k and 300 k; with a larger lower resistor the FB node picks up
+noise, with a smaller one only the divider current rises. With 10 k below, 5.45-5.55 V needs
+58.1-59.4 k above. No Basic or Preferred 1 % part exists in that window (59 k is an E96 value; section
+1), so the upper leg is 47 k + 12 k = 59 k from two Basic lines the board already orders. Two 1 % parts
+in series stay within 1 %. The node between them (`B2_FBT`) sits on the output side of the divider:
+anything coupled into it reaches FB divided by 2.2, R436 and R434 sit at U402 pin 8. The two-resistor
+alternatives in the script (30 k / 5.1 k, 33 k / 5.6 k, 13 k / 2.2 k) all need a lower resistor of about
+half or a quarter of the recommended value and a part that is Basic only in 0603; they were not taken,
+and each leaves a few millivolts less headroom at the LDO except 13 k / 2.2 k (+7 mV, 364 uA divider
+current). The optional feed-forward capacitor C435 (DNP) now bridges R433 + R436.
+
+What S15 costs: the headroom of U403 (input minus output, FB402 included) is 0.51 V nominal, was
+0.75 V. With the pre-regulator at its minimum it is 0.31 V against the 5.00 V nominal output (the
+">= 0.3 V" of the ruling, met by 6 mV) and **0.26 V if the LDO output sits at its +1 % limit**
+(0.28 V at 0..85 C). The data sheet specifies dropout only at 1 A (0.9 V typ, 1.4 V max); at 120 mA only
+the typical curve (Fig. 7-17) exists: 0.22 V at 25 C, 0.27 V at 125 C. In the worst corner the LDO is
+therefore at the edge of dropout. It still delivers about 5.0 V there (the input is 0.26 V above its
++1 % output), but the ripple rejection is not available; the PSRR figure used by spec 04 (45 dB at
+500 kHz) was read from curves taken at a larger headroom and is **not** confirmed for 0.26-0.51 V.
+Measurement items for the first article (section 9). Trimming upwards within the ruling's window
+(e.g. 56 k + 3.3 k = 5.54 V) would buy 23 mV and was not done: the ruling's nominal is 5.50 V.
+
+Fan link, ruling S16: R403 is an 0805 jumper (C17477), < 50 mohm, rated 2 A with 5 A overload (maker's
+data sheet section 7); the 0402 jumper of the first capture was rated 1 A. The header is on VIN_PROT
+behind the 3 A slow fuse F401, so a hard short at J402 opens R403 or F401, whichever is faster: the
+jumper is not a fuse and may have to be replaced after such a fault. Silkscreen: section 3.10.
 
 Ruling P3: 8 x 22 uF gives 126 uF effective at 4.03 V and 2.4 mVpp at 12 V input (was 94.5 uF and
 3.2 mVpp). TI's table for 400 kHz asks for about 3 x 47 uF derated; the loop with 126 uF plus the LDO
@@ -448,12 +501,12 @@ stays as the tuning element.
 
 ```
 $ cd design && python3 -m octo.build --design standalone/power/design.py all
-gen: wrote 7 files to .../design/standalone/power/kicad (96 components, 32 nets, 4 sheet instances)
+gen: wrote 7 files to .../design/standalone/power/kicad (97 components, 33 nets, 4 sheet instances)
 Found 0 violations
 ERC: 0 error(s), 0 warning(s)  (.../kicad/out/power_standalone_erc.json)
-parity: 96 components, 32 nets, 195 connected pins, 1 no-connects compared: PASS
-fpcheck: 29 symbol/footprint pair(s) over 96 components: 0 error(s), 0 warning(s)
-bom: 74 fitted parts in 38 lines -> .../power_standalone_bom.csv; 1 DNP -> .../power_standalone_dnp.csv
+parity: 97 components, 33 nets, 197 connected pins, 1 no-connects compared: PASS
+fpcheck: 30 symbol/footprint pair(s) over 97 components: 0 error(s), 0 warning(s)
+bom: 75 fitted parts in 40 lines -> .../power_standalone_bom.csv; 1 DNP -> .../power_standalone_dnp.csv
 Plotted to '.../kicad/out/power_standalone.pdf'.
 
 $ python3 design/standalone/power/tools/fpverify.py
@@ -472,7 +525,7 @@ ERC: no warnings remain, so none has to be explained. What makes the report clea
 should know about it:
 
 * PWR_FLAG symbols on `VIN_JACK` (connector-fed), `GND` (reaches the board through L403), `VIN_PROT`
-  (behind FB401), `VMID` (behind L401), `B1_BIAS` (behind R412), `VMID_H` (behind FB403) and `+5V8_F`
+  (behind FB401), `VMID` (behind L401), `B1_BIAS` (behind R412), `VMID_H` (behind FB403) and `+5V5_F`
   (behind FB402). On the full board these are the flags of GND, VMID, VIN_PROT and VIN_JACK for all
   sheets (the other subsystems' standalone roots carry stand-in flags that the real root does not have);
   `+3V3` and `+5V_RF` need none, they are driven by the regulator outputs U404.1 and U403.1.
@@ -485,23 +538,29 @@ was built into a **private output directory** (`design/standalone/power/full.py`
 
 ```
 $ cd design && python3 -m octo.build --design standalone/power/full.py gen erc netlist parity fpcheck bom
-gen: wrote 13 files to .../design/standalone/power/kicad_full (939 components, 558 nets, 17 sheet instances)
+gen: wrote 13 files to .../design/standalone/power/kicad_full (960 components, 562 nets, 17 sheet instances)
 Found 0 violations
 ERC: 0 error(s), 0 warning(s)
-parity: 939 components, 558 nets, 2564 connected pins, 130 no-connects compared: PASS
-fpcheck: 55 symbol/footprint pair(s) over 939 components: 0 error(s), 0 warning(s)
-bom: 866 fitted parts in 97 lines -> .../octotuner_bom.csv; 52 DNP -> .../octotuner_dnp.csv
+parity: 960 components, 562 nets, 2599 connected pins, 128 no-connects compared: PASS
+fpcheck: 56 symbol/footprint pair(s) over 960 components: 0 error(s), 0 warning(s); 3 footprint name(s) exist in two project libraries with identical copper, mask and paste
+bom: 878 fitted parts in 98 lines -> .../octotuner_bom.csv; 52 DNP -> .../octotuner_dnp.csv
 ```
 
-96 of the components are power references; the interface nets carry the names of ARCHITECTURE section 4
+(Re-run on 2026-12-02 after the audit rulings S11-S17 were applied to all sheets; the first capture gave
+939 components. The exported netlist `kicad/out/octotuner.net` is the truth for counts.)
+
+97 of the components are power references; the interface nets carry the names of ARCHITECTURE section 4
 (pins: GND 669, VIN_PROT 16, VMID 23, +3V3 12, +5V_RF 6, VIN_JACK 5). The shared `kicad/` directory and
 `lib/octo_pwr.kicad_sym` were not modified (same checksum before and after). This is a snapshot: it
 has to be repeated by the integrator once the other subsystems are final.
 
 ## 8. Deviations from spec 04 (beyond the rulings)
 
-1. Net `+6V2_PRE` is named `+5V8_PRE` (and `+6V2_F` `+5V8_F`): the voltage is 5.76 V after ruling P2.
-   Both are local nets of page `Power/RF5V`. Spec 05's test-point list still says `+6V2_PRE`.
+1. Net `+6V2_PRE` is named `+5V5_PRE` (and `+6V2_F` `+5V5_F`): the voltage is 5.52 V after ruling S15
+   (the first capture called them `+5V8_PRE` / `+5V8_F` for P2's 5.76 V). Both are local nets of page
+   `Power/RF5V`. Spec 05's test-point list still says `+6V2_PRE`; ARCHITECTURE 7.3 and S8 still say
+   `+5V8_PRE` / "5.76 V pre-regulator rail" and mean this net.
+1a. BUCK2 feedback has three resistors (R433, R436, R434) instead of two (section 6), and R403 is 0805.
 2. VMID capacitors: C421-C426 **plus C428, C429** (ruling P3). C427 keeps its spec meaning (100 nF).
 3. C435 (optional feed-forward of BUCK2) has a C-number (C32949, 10 pF C0G, the RF sheet's line) and is
    DNP, instead of "no part".
@@ -520,9 +579,13 @@ has to be repeated by the integrator once the other subsystems are final.
 2. **TO-252 on the AOS land pattern**: the land pattern is AOS's (3.3), but the position of the package
    on the lands is derived (lead foot centred on its land), not dimensioned; PO-00009 is a generic
    TO-252 document, not one that names the AOD4185.
-3. **TLV76750 at 0.49-0.75 V headroom** (section 6): dropout maximum at 120 mA is not specified, PSRR and
-   noise at this headroom were not read from a curve. PROTO-GATE: `+5V_RF` 4.95-5.05 V and noise
-   <= 5 mVpp (10 kHz-1 MHz) with the pre-regulator trimmed to its low limit (5.55 V), hot.
+3. **TLV76750 at 0.26-0.51 V headroom** (section 6, ruling S15): dropout maximum at 120 mA is not
+   specified (typical 0.22-0.27 V), PSRR and noise at this headroom were not read from a curve; in the
+   worst corner (pre-regulator -3.7 %, LDO output +1 %) the LDO is at the edge of dropout. PROTO-GATE:
+   `+5V_RF` 4.95-5.05 V and noise <= 5 mVpp (10 kHz-1 MHz) with the pre-regulator trimmed to its low
+   limit (5.32 V at TP406), hot.
+3a. **0805 jumper R403 against the 3 A fuse** (section 6): rated 2 A, overload 5 A; which of the two
+   opens on a shorted fan header was not tested.
 4. **BUCK1 loop** with 126 uF + LDO input capacitors: internal compensation, no data; load-step test of
    spec 04 section 10 item 2, C418 as the tuning element.
 5. LED cathode orientation in the placement file (3.9); rotation of the polarised parts (C404, D401,

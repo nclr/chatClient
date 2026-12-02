@@ -333,6 +333,8 @@ def np_dist_segment(X, Y, x0, y0, x1, y1):
 
 def np_dist_poly(X, Y, verts):
     """Distance from points to a simple polygon; 0 inside."""
+    X = np.asarray(X, dtype=float)
+    Y = np.asarray(Y, dtype=float)
     n = len(verts)
     d = np.full(X.shape, np.inf)
     inside = np.zeros(X.shape, dtype=bool)
@@ -342,17 +344,18 @@ def np_dist_poly(X, Y, verts):
         d = np.minimum(d, np_dist_segment(X, Y, x0, y0, x1, y1))
         if y0 != y1:
             cond = ((y0 > Y) != (y1 > Y)) & (X < (x1 - x0) * (Y - y0) / (y1 - y0) + x0)
-            inside ^= cond
-    d[inside] = 0.0
-    return d
+            inside = inside ^ cond
+    return np.where(inside, 0.0, d)
 
 
 def np_inside_poly(X, Y, verts):
+    X = np.asarray(X, dtype=float)
+    Y = np.asarray(Y, dtype=float)
     n = len(verts)
     inside = np.zeros(X.shape, dtype=bool)
     for i in range(n):
         x0, y0 = verts[i]
         x1, y1 = verts[(i + 1) % n]
         if y0 != y1:
-            inside ^= ((y0 > Y) != (y1 > Y)) & (X < (x1 - x0) * (Y - y0) / (y1 - y0) + x0)
+            inside = inside ^ (((y0 > Y) != (y1 > Y)) & (X < (x1 - x0) * (Y - y0) / (y1 - y0) + x0))
     return inside

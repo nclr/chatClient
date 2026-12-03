@@ -69,10 +69,12 @@ Y_EW = round(ORIGIN[1] - la.Y_ENTRY_W, 4)      # 99.14: entry east of the escape
 X_JOGB = round(ORIGIN[0] - la.X_JOG, 4)        # 142.75
 Y_STITCHB = round(ORIGIN[1] - la.Y_STITCH, 4)  # 104.27: L1 GND strip stitching vias
 # downstream lanes (pair centre lines)
-Y_T8, Y_T7, Y_T5 = 94.47, 93.11, 93.7
+# phase 3d integration (V15): Y_T5 0.1 mm further south (was 93.7) for cell 5's LDO ground channel
+Y_T8, Y_T7, Y_T5 = 94.47, 93.11, 93.8
 Y_T7W, X_T7S = 92.8, 136.2                      # T7 steps up to Y_T7W west of X_T7S (ruling V8)
-# PWR_EN runs on L4 under the lanes
-Y_EN = {5: 93.0, 6: 92.45, 7: 92.6, 8: 93.3}
+# PWR_EN runs on L4 under the lanes.  Phase 3d integration (V16): PWR_EN_5..7 moved south (were 93.0 / 92.45 /
+# 92.6) so that the 1.0 mm +5V5_PRE link (layout.py, L4, y 91.8) passes north of them with 0.25 mm
+Y_EN = {5: 93.2, 6: 92.75, 7: 92.75, 8: 93.3}
 
 # south band (local frame = leaf A's board frame): six trunks along the edge band past the hole keep-out
 # (158.5, 4.5) r 4.5, to the strap row west of it (board), local x 163.6-172.0 at y 4.5
@@ -427,8 +429,8 @@ def draw_susp_b(blk, br):
 def draw_pwr_en(blk):
     """PWR_EN_5..8 on L4 under the lanes from start vias in the west block (the router joins them to the
     series resistors and stagger capacitors) or, for PWR_EN_8, from R388 / C388 in the strap row.  Each comes
-    up through a via between its lane and the cell edge and enters the port on L1; PWR_EN_6's via sits on its
-    port (T7's lane passes 0.5 mm north of it)."""
+    up through a via between its lane and the cell edge and enters the port on L1; PWR_EN_5's and PWR_EN_6's vias
+    sit on their ports (T5's / T7's lane passes south of them; phase 3d: PWR_EN_5 for V15)."""
     out = {}
     for k in (5, 6, 7, 8):
         port = floorplan.cell_port(k, 'PWR_EN')
@@ -441,14 +443,14 @@ def draw_pwr_en(blk):
             v = (px, port['y'])
             pts = [sv, (sv[0], y + 0.3), (sv[0] + 0.3, y), (px - (y - v[1]), y), v]
         elif k == 5:
-            v = (px, 92.45)                             # 0.64 mm from T5's lane
+            v = (px, port['y'])                         # on the port (phase 3d, V15; was 92.45)
             s5 = S5
             blk.via(net, s5)
             blk.track(net, [blk.pad('R385', 2).xy, s5], 0.20)
             pts = [s5, (s5[0], y + 0.3), (s5[0] + 0.3, y), (px - (y - v[1]), y), v]
         elif k == 7:
             sv = START[k]
-            v = (px, 92.6)
+            v = (px, y)                                 # at the end of the lane (phase 3d, V16; was 92.6)
             pts = [sv, (sv[0], y + 0.3), (sv[0] - 0.3, y), v]
         else:
             sv = START[k]
@@ -456,7 +458,7 @@ def draw_pwr_en(blk):
             pts = [sv, (sv[0], y + 0.3), (sv[0] - 0.3, y), (px + 0.3, y), (px, y + 0.3), v]
         blk.track(net, pts, 0.20, layer='B.Cu')
         blk.via(net, v)
-        if k != 6:
+        if abs(v[1] - port['y']) > 1e-6:
             blk.track(net, [v, (px, port['y'])], 0.20)
         out[net] = round(g.plen(pts) + abs(v[1] - port['y']), 3)
         if k in (5, 8):

@@ -12,7 +12,7 @@ routed here, from PORTS to PORTS) - docs/layout/BOARD.md describes every item:
   * VMID ties: L4 copper from the power block's VMID_A / VMID_B ports across the corridor into the
     south-east corner of cell 4 / cell 5, with power vias down to the cell rows' L3 VMID pieces
     (LEAFB_EN hops to L1 in the corridor for both crossings: blocks/usb.py, blocks/usb_leaves_b.py);
-  * +5V5_PRE: L4, 0.50 mm, from the power port (206, 103) to the rf port (38, 100);
+  * +5V5_PRE: L4, 1.00 mm (ruling V16), from the power port (206, 103) to the rf port (38, 91.44);
   * the cell-bank ground loops TP423 / TP424 (the only parts no block places);
   * board silkscreen (title, T1..T8 at cells and LEDs, USB label, bottom JLC order-number mark),
     the RTL2832U pin-1 dots and the clipping of J1 / J401 library silk at the board edge;
@@ -32,8 +32,12 @@ SPLIT_GAP = 0.60          # L3 split width between planes of different nets (tas
 ISLAND_GAP = 0.50         # board +3V3 plane to the leaf hubs' L3 islands (rail and twist GND)
 PLANE_OPEN = 0.30         # +3V3 plane: copper narrower than 2 x this is removed after the island cut-outs
 P5_NET = '/Power/RF5V/+5V5_PRE'
-P5_W = 0.50               # +5V5_PRE link width (rf / power reports: 120 mA)
-P5_Y = 91.45              # its lane on L4 under the ring band of the bottom cells (see BOARD.md)
+P5_W = 1.00               # +5V5_PRE link width (ruling V16, phase 3d; was 0.50)
+P5_Y = 91.80              # its lane on L4 along the ring band of the bottom cells (see BOARD.md; was 91.45)
+P5_YC = 91.00             # corridor crossing, north of LEAFB_EN's L1-hop via (203.45, 92.35)
+P5_YD = 90.90             # dip past the PWR_EN_5 / PWR_EN_6 port vias (177, 92) / (137, 92)
+P5_DIPS = (177.0, 137.0)  # x of those vias
+P5_RHO = 0.491            # mOhm per mm of 1 mm wide 35 um copper at 20 C (1.72e-8 Ohm m / 35 um)
 
 ZOOMS = {
     'rf_front': (0.0, 38.0, 42.0, 67.0),
@@ -51,6 +55,16 @@ ZOOMS = {
     'j401_j402': (204.0, 66.0, 240.0, 104.0),
     'tie_a': (190.0, 38.0, 210.0, 50.0),
     'tie_b': (190.0, 80.0, 210.0, 95.0),
+    # phase 3d: the changed areas
+    'p5v5_east': (196.0, 86.0, 210.0, 105.0),       # V16: +5V5_PRE 1.0 mm, corridor crossing, LEAFB_EN hop
+    'p5v5_west': (30.0, 74.0, 50.0, 96.0),          # V16: rf port on the TP406 tap, FB402 via
+    'dip5': (168.0, 84.0, 186.0, 96.0),             # V16: dip past PWR_EN_5's port via; cell 5 LDO U1504 (V15)
+    'dip6': (128.0, 84.0, 146.0, 96.0),             # V16: dip past PWR_EN_6's port via; cell 6 LDO U1604 (V15)
+    'ldo2': (96.0, 8.0, 114.0, 22.0),               # V15: cell 2 LDO U1204, lanes T1 / T2 moved north
+    'ldo3': (136.0, 8.0, 154.0, 22.0),              # V15: cell 3 LDO U1304, PWR_EN_3 via on the port
+    'pwr_en4': (160.0, 3.0, 190.0, 18.0),           # V15: PWR_EN_4 at y 8.0, L4 drop to the port
+    'tie_b_stitch': (198.0, 80.0, 210.0, 92.0),     # V19: border vias beside TIE_B
+    'edge_h406': (108.0, 96.0, 146.0, 105.0),       # V19: y = 105 edge vias at H406 and hub B's south band
 }
 
 
@@ -174,23 +188,27 @@ def vmid_ties(blk):
 
 # ---------------------------------------------------------------------- +5V5_PRE
 def p5v5_path():
-    """+5V5_PRE from the power port (206, 103) [B.Cu, W] to the rf port (38, 100) [B.Cu, E], all on L4.
-    North in the power zone's free strip x 205.5 (west of the fan header), west across the corridor at
-    y = P5_Y (LEAFB_EN is on L1 there), along the ring band of the four bottom cells (no cell has L4 copper
-    within 0.2 mm of the lane; the ring vias at y 90.75 keep 0.225 mm), a 0.15 mm dip inside cell 6's
-    USB ring gap to pass PWR_EN_6's port via at (137, 92), then down at x 48 (west of PWR_EN_8's L4 turn at
-    x 57) into the free west end of strip B and west to the rf port.  It passes the middle hole (120, 100.5)
-    8.55 mm north of its centre and stays north of PWR_EN_7 / PWR_EN_8 (L4, y 92.6 / 93.3)."""
-    y, yd = P5_Y, P5_Y - 0.15
-    return [(206.0, 103.0), (205.5, 102.5), (205.5, y + 0.5), (205.0, y),
-            (139.15, y), (139.0, yd), (135.90, yd), (135.75, y),
-            (49.0, y), (48.0, y + 1.0), (48.0, 99.0), (47.0, 100.0), (38.0, 100.0)]
+    """+5V5_PRE from the power port (206, 103) [B.Cu, W] to the rf port (38, 91.44) [B.Cu, E, the TP406 tap], all on
+    L4, P5_W wide (ruling V16).  North in the power zone's free strip x 205.5 (west of the fan header), west
+    across the corridor at P5_YC (LEAFB_EN is on L1 there; its hop via at (203.45, 92.35) keeps 0.6 mm), then
+    along the ring band of the four bottom cells at P5_Y: the ring vias at y 90.75 keep 0.225 mm, the PWR_EN_5..8
+    lanes of leaf B (L4, y >= 92.75) 0.25 mm; at the PWR_EN_5 / PWR_EN_6 port vias (x 177 / 137, y 92) it dips
+    to P5_YD inside the USB ring gap of cells 5 and 6 (no ring via between x +-2 of the port); PWR_EN_7's via
+    (97, 92.75) keeps 0.225 mm.  The west end turns 45 degrees into the rf port at x 38."""
+    y, yd, yc = P5_Y, P5_YD, P5_YC
+    pts = [(206.0, 103.0), (205.5, 102.5), (205.5, yc + 0.5), (205.0, yc), (201.6, yc), (201.6 - (y - yc), y)]
+    for x in P5_DIPS:
+        h = y - yd
+        pts += [(x + 0.4 + h, y), (x + 0.4, yd), (x - 0.4, yd), (x - 0.4 - h, y)]
+    pts += [(38.0 + 0.36, y), (38.0, 91.44)]
+    return [(round(a, 3), round(b, 3)) for a, b in pts]
 
 
 def p5v5_link(blk):
     pts = p5v5_path()
     blk.track(P5_NET, pts, P5_W, layer='B.Cu')
-    return {'length': round(geom.length(pts), 3), 'width': P5_W, 'layer': 'B.Cu', 'points': pts}
+    return {'length': round(geom.length(pts), 3), 'width': P5_W, 'layer': 'B.Cu', 'points': pts,
+            'r_mohm_20c': round(geom.length(pts) * P5_RHO / P5_W, 1)}
 
 
 # ---------------------------------------------------------------------- ground loops
@@ -273,6 +291,22 @@ EDGE_PITCH = 2.5          # candidates along the board edge and the zone borders
 EDGE_INSET = (0.9, 1.4, 1.9)
 NEAR = 2.0                # an existing GND via within this distance makes a grid candidate redundant
 BORDER_OFFSETS = (0.0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2, 1.5, -1.5, 1.8, -1.8)   # across a zone border
+# open-area grid: when the grid point itself is refused, these offsets are tried in turn (phase 3d, ruling V19: without
+# them a refused grid point left holes of up to 4.4 mm radius, e.g. at TP407, L402, L403, R403)
+GRID_ALT = ((0.0, 0.0), (0.5, 0.0), (-0.5, 0.0), (0.0, 0.5), (0.0, -0.5), (0.5, 0.5), (-0.5, 0.5), (0.5, -0.5),
+            (-0.5, -0.5), (1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0), (1.0, 1.0), (-1.0, 1.0), (1.0, -1.0),
+            (-1.0, -1.0))
+# Phase 3d (ruling V19): sites the edge and border walks cannot reach.  PORT_GAP: cell-local, on the ring row between
+# the cell's USB pair (local x 20.0) and its PWR_EN port (23.0), where the ring has no via (local 17.5 -> 25.0: 7.5 mm
+# along the bottom cells' edge); in every cell, so that the cells stay alike.  0.40 mm from the pair's P line (GND is
+# exempt from the USB90 0.5 mm rule), 0.33 mm from the +5V5_PRE lane on L4 in the bottom row.
+PORT_GAP = (21.0, 1.25)
+STITCH_EXTRA = [
+    [(204.2, 83.7), (204.2, 83.55), (204.2, 83.4)],      # x = 204 border, north of the TIE_B VMID band (L4 y 84.3-87.7)
+    [(204.4, 88.35), (204.4, 88.5), (204.4, 88.65)],     # x = 204 border, south of it (was 7.6 mm, y 82.2-89.8)
+    [(116.25, 102.1), (116.0, 102.1), (116.25, 102.3)],  # y = 105 edge, west of H406, between OCS_N3 and PRTPWR4
+    [(139.25, 103.2), (139.25, 103.0), (139.25, 103.4)],  # y = 105 edge, under hub B's south band (CFG_SEL0 / SEL1)
+]
 
 
 def _cells_union():
@@ -286,7 +320,9 @@ def stitching(blk, avoid=()):
     0.9 / 1.4 / 1.9 mm inset; (2) along the zone borders of ARCHITECTURE 7.1 that are not cell edges (the
     cell rings already stitch those at 2.5 mm), 2.5 mm pitch, offsets 0 to +-1.8 mm in 0.3 mm steps,
     the first that passes (x = 203.7 is the only free line between LEAFB_EN on L4 and the power parts);
-    (3) a 5 mm grid in the open areas outside the cells.  A candidate is dropped when it lies under a part
+    (2b) phase 3d (V19): one via per cell at PORT_GAP and the sites of STITCH_EXTRA (first alternative that
+    passes); (3) a 5 mm grid in the open areas outside the cells, each point with the GRID_ALT offsets as
+    alternatives.  A candidate is dropped when it lies under a part
     courtyard (+0.2 mm), inside a rule area (+0.3 mm), inside an L1 / L4 zone of another net (+0.4 mm),
     under a board silkscreen text (avoid: its boxes, +0.3 mm), within NEAR of an existing GND via (grid
     only), or when the toolkit's via check (clearances, hole rules, RF / USB margins) refuses it."""
@@ -306,7 +342,7 @@ def stitching(blk, avoid=()):
     def snap(v):
         return round(round(v / 0.05) * 0.05, 3)
 
-    placed = {'edge': 0, 'border': 0, 'grid': 0}
+    placed = {'edge': 0, 'border': 0, 'port': 0, 'extra': 0, 'grid': 0}
     # (1) board edge: walk the straight parts of the outline
     edge_lines = [((2.0, 0.0), (W - 2.0, 0.0), (0, 1)), ((W, 2.0), (W, H - 2.0), (-1, 0)),
                   ((W - 2.0, H), (2.0, H), (0, -1)), ((0.0, H - 2.0), (0.0, 2.0), (1, 0))]
@@ -342,6 +378,11 @@ def stitching(blk, avoid=()):
                     alts.append((cx, cy))
             cands.append(alts)
         placed['border'] += _place_alternatives(blk, cands, ok_static)
+    # (2b) phase 3d (V19): the ring gap at each cell's port, and the sites of STITCH_EXTRA
+    cands = [[tuple(round(v, 3) for v in geom.Transform(*floorplan.cell_transform(k)).pt(*PORT_GAP))]
+             for k in range(1, 9)]
+    placed['port'] = _place_alternatives(blk, cands, ok_static)
+    placed['extra'] = _place_alternatives(blk, [list(a) for a in STITCH_EXTRA], ok_static)
     # (3) open-area grid (outside the cells), staggered
     existing = _gnd_vias(board)
     from shapely.strtree import STRtree
@@ -354,7 +395,9 @@ def stitching(blk, avoid=()):
         while x <= W - 2.0:
             p = Point(x, y)
             if not cells.buffer(0.3).contains(p) and not tree.query(p.buffer(NEAR)).size:
-                cands.append([(snap(x), snap(y))])
+                alts = [(snap(x + dx), snap(y + dy)) for dx, dy in GRID_ALT]
+                cands.append([q for q in alts if 0.9 <= q[0] <= W - 0.9 and 0.9 <= q[1] <= H - 0.9
+                              and not cells.buffer(0.3).contains(Point(*q))])
             x += GRID
         y += GRID / 2
         row += 1
@@ -400,10 +443,14 @@ def _place_alternatives(blk, cands, ok_static):
 # Board texts (task step 4).  Positions were chosen on the renders and checked free of pads, part silk and
 # vias (scratch check: text box + 0.2 mm).  No names, no date: the revision letter only.
 TITLE = ('OctoTuner rev A', 20.0, 24.0, 2.0)       # rf zone, open area north of the antenna input
-USB_TEXT = ('USB', 236.5, 11.0, 1.5)               # above the USB-C receptacle J301 (HS HOST label beside it)
+# above the USB-C receptacle J301 (HS HOST label beside it); phase 3d: 0.5 mm west (was 236.5) so that the edge
+# stitching at x 239.1, y 10.0 / 12.5 clears the text box (V19: 7.5 mm gap, y 7.5-15)
+USB_TEXT = ('USB', 236.0, 11.0, 1.5)
 JLC_TEXT = ('JLCJLCJLCJLC', 20.0, 32.95, 1.0)      # B.SilkS: JLC order-number placeholder, rf zone, mirrored, between via rows
 CELL_NUM = (3.8, 14.0, 2.0)                        # cell-local: free band west of the R860 group (T5-T8: east)
-LED_NUM = (37.9, 3.5, 1.0)                         # cell-local: beside the activity LED D1k02 (local 35.5, 3.0)
+# cell-local: beside the activity LED D1k02 (local 36.2, 3.0), east of its resistor R1k19 (local 36.2, 4.6); phase 3d:
+# moved from (37.9, 3.5) after the cell moved the LED 0.7 mm east (the label touched its pad 2: silk_over_copper x 8)
+LED_NUM = (38.0, 4.6, 1.0)
 
 
 def silkscreen(blk):

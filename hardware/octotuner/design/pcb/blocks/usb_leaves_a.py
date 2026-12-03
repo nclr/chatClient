@@ -58,7 +58,10 @@ ROOT_N = (202.24, 11.0)
 
 # lanes (pair centre lines)
 Y_T1, Y_T2 = 10.86, 12.56          # west lanes next to the hub (T1 upper, T2 lower; 0.94 mm apart, V8)
-Y_T1W, Y_T2W = 10.0, 11.66         # the same west of the crystal group (past the hole at x 120); 0.9 mm apart (V8)
+# the same west of the crystal group (past the hole at x 120); 0.9 mm apart (V8).  Phase 3d integration (V15):
+# 0.6 mm further north (was 10.0 / 11.66), so that a >= 0.5 mm L1 GND channel opens between T2's lane and the
+# PWR_EN_2 port via and cell 2's LDO ground island joins the strip pour
+Y_T1W, Y_T2W = 9.4, 11.06
 STEP_X1 = 127.0                    # T1 steps up here
 STEP_X2 = 126.0                    # T2 steps up here (the two diagonals 0.91 mm apart)
 Y_T4 = 11.3                        # east lane of T4
@@ -629,15 +632,18 @@ def draw_east(blk, pin5=True):
 
 # ---------------------------------------------------------------------------- PWR_EN runs
 Y_EN = {1: 11.4, 2: 11.85, 3: 12.6}      # L4 heights of the PWR_EN_1..3 runs under the strip
-Y_ENV = {1: 12.6, 2: 12.77, 3: 12.6}     # up-vias north of the ports (PWR_EN_2: 0.505 mm from T2's lane)
+# up-vias: on the cell ports (phase 3d integration, V15; were 12.6 / 12.77 / 12.6 just north of them), so that
+# the L1 ground between the lane above and the via is >= 0.5 mm wide and the cell LDO's GND island opens
+Y_ENV = {1: 13.0, 2: 13.0, 3: 13.0}
 START = {1: (153.6, 9.6), 2: (154.3, 9.6), 3: (155.0, 9.6)}   # start vias (router joins the east block)
+Y_EN4 = 8.0                              # PWR_EN_4's L1 run east to TP384 (phase 3d integration, V15)
 
 
 def draw_pwr_en(blk):
     """PWR_EN_1 / _2 west on L4 under the T1 / T2 lanes (and past the hole), PWR_EN_3 on L4 under the T4 lane;
-    each comes up through a via just north of its cell port and enters the port on L1.  PWR_EN_4 leaves
-    C384 (end of the strap row) on L1 down-east to TP384 and the port.  Rows: the run that turns west lowest
-    starts furthest east, so the L4 runs never cross."""
+    each comes up through a via on its cell port (phase 3d: was just north of it).  PWR_EN_4 leaves
+    C384 (end of the strap row) on L1 east to TP384, then a via, 2 mm of L4 and a via on the port (phase 3d).
+    Rows: the run that turns west lowest starts furthest east, so the L4 runs never cross."""
     out = {}
     for k in (1, 2, 3):
         port = floorplan.cell_port(k, 'PWR_EN')
@@ -650,19 +656,28 @@ def draw_pwr_en(blk):
         if k == 3:                       # PWR_EN_3 starts 3.1 mm further north, beside C383 (via there)
             s3 = (sv[0] - 0.2, sv[1] - 3.1)
             blk.via(net, s3)
-            pts = [s3, (s3[0], sv[1] - 0.2), sv, (sv[0], y - 0.4), (sv[0] - 0.4, y), v]
+            pts = [s3, (s3[0], sv[1] - 0.2), sv, (sv[0], y - 0.4), (sv[0] - 0.4, y), (v[0] + (v[1] - y), y), v]
         else:
             pts = [sv, (sv[0], y - 0.4), (sv[0] - 0.4, y), (v[0] + (v[1] - y), y), v]
         blk.track(net, pts, 0.20, layer='B.Cu')
         blk.via(net, v)
-        blk.track(net, [v, (port['x'], port['y'])], 0.20)
+        if abs(v[1] - port['y']) > 1e-6:
+            blk.track(net, [v, (port['x'], port['y'])], 0.20)
         out[net] = round(g.plen(pts) + (port['y'] - v[1]), 3)
     port = floorplan.cell_port(4, 'PWR_EN')
     net, tp, c1 = port['net'], blk.pad('TP384', 1), blk.pad('C384', 1)
     y6 = 6.0
-    pts = [c1.xy, (c1.x, y6), (c1.x + (tp.y - y6), tp.y), tp.xy, (port['x'], port['y'])]
+    # phase 3d integration (V15): east at Y_EN4 and 45 degrees down into TP384 (was east at TP384's y 10.0), then
+    # through a via 1.0 mm south of the pad and 2 mm of L4 to a via on the port (was L1 from TP384 to the port), so
+    # that no PWR_EN_4 copper divides the L1 ground north of the port: cell 4's LDO island joins the strip pour on
+    # both sides of the cell's PWR_EN line, as in cells 1-3
+    vd = (port['x'], round(tp.y + 1.0, 3))
+    pts = [c1.xy, (c1.x, y6), (c1.x + (Y_EN4 - y6), Y_EN4), (tp.x - (tp.y - Y_EN4), Y_EN4), tp.xy, vd]
     blk.track(net, pts, 0.20)
-    out[net] = round(g.plen(pts), 3)
+    blk.via(net, vd)
+    blk.track(net, [vd, (port['x'], port['y'])], 0.20, layer='B.Cu')
+    blk.via(net, (port['x'], port['y']))
+    out[net] = round(g.plen(pts) + (port['y'] - vd[1]), 3)
     return out
 
 

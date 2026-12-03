@@ -41,7 +41,11 @@ REGION = [(0.0, 0.0), (40.0, 0.0), (40.0, 46.0), (200.0, 46.0), (200.0, 59.0), (
 CELL_PORT = {k: (round(floorplan.cell_port(k, 'RF_IN')['x'], 4), round(floorplan.cell_port(k, 'RF_IN')['y'], 4))
              for k in range(1, 9)}
 OPPOSITE = {'N': 'S', 'S': 'N', 'E': 'W', 'W': 'E'}
-PRE_PORT = (38.0, 100.0)               # +5V5_PRE input on L4 (task decision: this block owns U403 and its parts)
+# +5V5_PRE input on L4 (task decision: this block owns U403 and its parts).  Phase 3d integration (V16): the port
+# is the TP406 tap (x 38, TP406's y on the 2.54 mm grid; was (38, 100) with 8.6 mm of line south of the tap), where
+# the 1.0 mm board link along the bottom cells' ring band arrives
+PRE_PORT = (38.0, 91.44)
+PRE_W = 1.00                           # L4 width of the run up to FB402's via (phase 3d integration, V16: was 0.50)
 
 # the branch leaves this block the opposite way it enters the cell (cell_port gives the cell's own direction)
 PORTS = ([dict(name=f'RF_T{k}', net=f'RF_T{k}', x=CELL_PORT[k][0], y=CELL_PORT[k][1], layer='F.Cu',
@@ -611,13 +615,16 @@ def route_lna_out(blk, cx, bus_y):
     for n in (1, 3):
         p = blk.pad('U1', n)
         blk.keepout('F.Cu', geom.rect(*box(p, 0.25)), tracks=False, vias=False, copper=True, name=f'rf:U1 pad {n} gap')
-    # +5V5_PRE from the port on L4 up to FB402 pad 1: 0.5 mm on L4, one 0.6 / 0.3 via
+    # +5V5_PRE from the port on L4 up to FB402 pad 1: PRE_W on L4, one 0.6 / 0.3 via
     f1 = blk.pad('FB402', 1)
     v = (f1.x, snap(f1.y + f1.h / 2 + 0.75))
     blk.track(PRE, [f1.xy, v], 0.50)
     blk.via(PRE, v, power=True)
-    tap = tp406_tap(blk)                               # the L4 line passes the TP406 via (it splits there)
-    blk.track(PRE, [v, (PRE_PORT[0], v[1] + (PRE_PORT[0] - v[0])), tap, PRE_PORT], 0.50, layer='B.Cu')
+    tap = tp406_tap(blk)                               # the TP406 via sits on the port (phase 3d)
+    pts = [v, (PRE_PORT[0], v[1] + (PRE_PORT[0] - v[0])), tap]
+    if geom.dist(tap, PRE_PORT) > 1e-6:
+        pts.append(PRE_PORT)
+    blk.track(PRE, pts, PRE_W, layer='B.Cu')
     # silkscreen references of the ICs and the 0805 choke, clear of every land
     silk_ref(blk, 'U1', blk.pad('U1', 2).x, snap(U1_Y - 4.35))
     silk_ref(blk, 'L5', snap(l5b.x - 1.75), snap(l5b.y + 0.10), 90)

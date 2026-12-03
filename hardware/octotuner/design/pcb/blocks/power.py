@@ -67,10 +67,12 @@ B2_EN, B2_SS, B2_FB, B2_FBT = '/Power/RF5V/B2_EN', '/Power/RF5V/B2_SS', '/Power/
 PRE = '/Power/RF5V/+5V5_PRE'
 
 V3_PORT = (204.0, 40.0)            # +3V3 on L1, meets the usb block's port '+3V3' (204.0, 40.0) exactly
-PRE_PORT = (206.0, 103.0)          # +5V5_PRE on L4 towards the RF zone (rf block port (38, 100) on L4)
+PRE_PORT = (206.0, 103.0)          # +5V5_PRE on L4 towards the RF zone (rf block port on L4: (38, 91.44) since phase 3d, was (38, 100))
 VMID_A_PORT = (204.0, 44.0)        # VMID plane tie on L4 towards the top cell row (cells y 13-46)
 VMID_B_PORT = (204.0, 86.0)        # VMID plane tie on L4 towards the bottom cell row (cells y 59-92)
 TIE_W = 3.0                        # width of the L4 VMID tie copper at the border
+RP_NORTH_X, RP_NORTH_Y = 204.85, 48.50   # ruling V23: VIN_RP L1 pour at x >= 204.85 for y <= 48.5 (LEAFB_EN >= 1.5 mm)
+PRE_W = 1.00                       # ruling V16: +5V5_PRE output run on L4 (was 0.80 mm)
 
 PORTS = [
     dict(name='+3V3', net=V3, x=V3_PORT[0], y=V3_PORT[1], layer='F.Cu', dir='W'),
@@ -268,10 +270,13 @@ def draw_input(blk, cx):
     xs = (212.20, 212.95)
     ys = [round(q_d.y - 3.0 + 2.0 * k, 2) for k in range(4)]
     pg.vias(blk, cx, VIN_FUSED, [(x, y) for y in ys for x in xs], power=True)
-    # VIN_RP: source lead -> D402.K -> TP402 -> C403.1 / FB401.1 -> D401.K (strip x 204.3-207.3)
+    # VIN_RP: source lead -> D402.K -> TP402 -> C403.1 / FB401.1 -> D401.K (strip x 204.3-207.3); ruling V23: north of
+    # y 48.5 (TP402 end) the strip starts at x 204.85, so that LEAFB_EN's hop via, L1 hop and port in the corridor
+    # (usb blocks, x <= 203.55) keep >= 1.5 mm
     d1k, c3p, fbp = blk.pad('D401', 1), blk.pad('C403', 1), blk.pad('FB401', 1)
     t2 = blk.pad('TP402', 1)
-    pg.pour_union(blk, cx, VIN_RP, [(204.30, t2.y - t2.h / 2 - 0.05, 207.30, q_s.y + q_s.h / 2 + 0.05),
+    pg.pour_union(blk, cx, VIN_RP, [(RP_NORTH_X, t2.y - t2.h / 2 - 0.05, 207.30, RP_NORTH_Y),
+                                    (204.30, RP_NORTH_Y, 207.30, q_s.y + q_s.h / 2 + 0.05),
                                     (207.30, c3p.y - c3p.h / 2 - 0.05, fbp.x + fbp.w / 2, fbp.y + fbp.h / 2 + 0.05)],
                   name='VIN_RP')
     # RP_GATE: gate lead -> D402.A and R401.1
@@ -586,7 +591,7 @@ def draw_buck2(blk, cx, vr31):
     pg.pour_union(blk, cx, PRE, pre, name='+5V5_PRE out')
     vo = [(c36.x + 0.95, c38.y + 0.10), (c36.x + 0.95, c38.y - 0.90)]
     pg.vias(blk, cx, PRE, vo, power=True)
-    blk.track(PRE, [vo[1], vo[0], (vo[0][0], 101.30), (vo[0][0] - 1.70, PRE_PORT[1]), PRE_PORT], 0.80, layer='B.Cu')
+    blk.track(PRE, [vo[1], vo[0], (vo[0][0], 101.30), (vo[0][0] - 1.70, PRE_PORT[1]), PRE_PORT], PRE_W, layer='B.Cu')
     vs = (lvo.x + lvo.w / 2 + 0.70, lvo.y)                  # sense: east end of the output pour
     blk.via(PRE, *vs)
     r33a, c35a = blk.pad('R433', 1), blk.pad('C435', 1)
@@ -654,8 +659,11 @@ TP_NET = {'TP401': 'VIN_JACK', 'TP402': 'VIN_RP', 'TP403': 'VIN_PROT', 'TP404': 
           'TP414': 'GND', 'TP422': 'GND'}
 
 
-TP_LABEL_AT = {'TP409': [(214.60, 61.75, 90), (214.60, 62.00, 90)],   # south-west, between R411 and R412 / Q401
-               'TP414': [(213.00, 44.00, 0)]}                        # east of the pad, below C451
+TP_LABEL_AT = {'TP409': [(214.35, 61.75, 90), (214.60, 61.75, 90),   # south-west, between R411 and R412 / Q401
+                         (214.60, 62.00, 90)],
+               'TP414': [(213.00, 44.00, 0)],                        # east of the pad, below C451
+               'TP413': [(217.00, 63.95, 0), (217.05, 63.90, 0),     # south-west of the pad, between C417 and D403
+                         (217.10, 63.90, 0)]}
 
 
 def _crt(blk, ref):

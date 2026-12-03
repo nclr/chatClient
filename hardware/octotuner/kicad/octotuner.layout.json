@@ -30,8 +30,9 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell1",
@@ -39,15 +40,16 @@
     40.0,
     13.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 0
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell2",
@@ -55,15 +57,16 @@
     80.0,
     13.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 0
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell3",
@@ -71,15 +74,16 @@
     120.0,
     13.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 0
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell4",
@@ -87,15 +91,16 @@
     160.0,
     13.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 0
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell5",
@@ -103,15 +108,16 @@
     200.0,
     92.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 180
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell6",
@@ -119,15 +125,16 @@
     160.0,
     92.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 180
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell7",
@@ -135,15 +142,16 @@
     120.0,
     92.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 180
   },
   {
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 489,
-    "via": 174,
+    "text": 1,
+    "track": 498,
+    "via": 178,
     "zone": 2
    },
    "name": "cell8",
@@ -151,15 +159,15 @@
     80.0,
     92.0
    ],
-   "parts": 86,
+   "parts": 87,
    "rot": 180
   },
   {
    "items": {
     "keepout": 8,
     "text": 4,
-    "track": 146,
-    "via": 902,
+    "track": 145,
+    "via": 909,
     "zone": 11
    },
    "name": "rf",
@@ -173,8 +181,8 @@
   {
    "items": {
     "text": 7,
-    "track": 422,
-    "via": 79
+    "track": 423,
+    "via": 82
    },
    "name": "usb",
    "origin": [
@@ -187,8 +195,8 @@
   {
    "items": {
     "text": 4,
-    "track": 553,
-    "via": 101,
+    "track": 513,
+    "via": 149,
     "zone": 3
    },
    "name": "usb_leaves",
@@ -201,8 +209,8 @@
   },
   {
    "items": {
-    "track": 150,
-    "via": 47,
+    "track": 148,
+    "via": 46,
     "zone": 1
    },
    "name": "usb_leaves_b",
@@ -215,25 +223,25 @@
   },
   {
    "items": {
-    "text": 13,
-    "track": 120,
-    "via": 158,
-    "zone": 19
+    "text": 15,
+    "track": 114,
+    "via": 171,
+    "zone": 20
    },
    "name": "power",
    "origin": [
     0.0,
     0.0
    ],
-   "parts": 77,
+   "parts": 79,
    "rot": 0
   },
   {
    "items": {
     "graphic": 8,
     "text": 21,
-    "track": 16,
-    "via": 464,
+    "track": 19,
+    "via": 517,
     "zone": 2
    },
    "name": "integrate",
@@ -294,8 +302,8 @@
    ],
    "islands": [
     "planes:+3V3 L3 usb_a+usb_b+usb_root+usb_corridor: 1 outline(s), 0 hole(s)",
-    "usb_leaves:L3 GND under twist HUBA: now x 130.45-133.80",
-    "usb_leaves:L3 GND under twist HUBB: now x 146.75-151.35"
+    "usb_leaves:L3 GND under twist HUBA: now x 133.24-137.30",
+    "usb_leaves:L3 GND under twist HUBB: now x 146.14-150.20"
    ],
    "loops": {
     "TP423": [
@@ -309,7 +317,7 @@
    },
    "p5v5": {
     "layer": "B.Cu",
-    "length": 186.467,
+    "length": 181.386,
     "points": [
      [
       206.0,
@@ -321,50 +329,63 @@
      ],
      [
       205.5,
-      91.95
+      91.5
      ],
      [
       205.0,
-      91.45
+      91.0
      ],
      [
-      139.15,
-      91.45
+      201.6,
+      91.0
      ],
      [
-      139.0,
-      91.3
+      200.8,
+      91.8
      ],
      [
-      135.9,
-      91.3
+      178.3,
+      91.8
      ],
      [
-      135.75,
-      91.45
+      177.4,
+      90.9
      ],
      [
-      49.0,
-      91.45
+      176.6,
+      90.9
      ],
      [
-      48.0,
-      92.45
+      175.7,
+      91.8
      ],
      [
-      48.0,
-      99.0
+      138.3,
+      91.8
      ],
      [
-      47.0,
-      100.0
+      137.4,
+      90.9
+     ],
+     [
+      136.6,
+      90.9
+     ],
+     [
+      135.7,
+      91.8
+     ],
+     [
+      38.36,
+      91.8
      ],
      [
       38.0,
-      100.0
+      91.44
      ]
     ],
-    "width": 0.5
+    "r_mohm_20c": 89.1,
+    "width": 1.0
    },
    "pin1": [
     [
@@ -417,9 +438,9 @@
       25.6965
      ],
      [
-      234.0625,
+      233.5625,
       9.727625,
-      238.9375,
+      238.4375,
       12.272375
      ],
      [
@@ -435,10 +456,10 @@
       28.6965
      ],
      [
-      76.917857,
-      15.65175,
-      78.882143,
-      17.34825
+      77.017857,
+      16.75175,
+      78.982143,
+      18.44825
      ],
      [
       81.835714,
@@ -447,10 +468,10 @@
       28.6965
      ],
      [
-      116.917857,
-      15.65175,
-      118.882143,
-      17.34825
+      117.017857,
+      16.75175,
+      118.982143,
+      18.44825
      ],
      [
       121.835714,
@@ -459,10 +480,10 @@
       28.6965
      ],
      [
-      156.917857,
-      15.65175,
-      158.882143,
-      17.34825
+      157.017857,
+      16.75175,
+      158.982143,
+      18.44825
      ],
      [
       161.835714,
@@ -471,10 +492,10 @@
       28.6965
      ],
      [
-      196.917857,
-      15.65175,
-      198.882143,
-      17.34825
+      197.017857,
+      16.75175,
+      198.982143,
+      18.44825
      ],
      [
       194.235714,
@@ -483,10 +504,10 @@
       79.6965
      ],
      [
-      161.117857,
-      87.65175,
-      163.082143,
-      89.34825
+      161.017857,
+      86.55175,
+      162.982143,
+      88.24825
      ],
      [
       154.235714,
@@ -495,10 +516,10 @@
       79.6965
      ],
      [
-      121.117857,
-      87.65175,
-      123.082143,
-      89.34825
+      121.017857,
+      86.55175,
+      122.982143,
+      88.24825
      ],
      [
       114.235714,
@@ -507,10 +528,10 @@
       79.6965
      ],
      [
-      81.117857,
-      87.65175,
-      83.082143,
-      89.34825
+      81.017857,
+      86.55175,
+      82.982143,
+      88.24825
      ],
      [
       74.235714,
@@ -519,10 +540,10 @@
       79.6965
      ],
      [
-      41.117857,
-      87.65175,
-      43.082143,
-      89.34825
+      41.017857,
+      86.55175,
+      42.982143,
+      88.24825
      ]
     ],
     "texts": [
@@ -536,7 +557,7 @@
      [
       "USB",
       "F.SilkS",
-      236.5,
+      236.0,
       11.0,
       1.5
      ],
@@ -557,8 +578,8 @@
      [
       "T1",
       "F.SilkS",
-      77.9,
-      16.5,
+      78.0,
+      17.6,
       1.0
      ],
      [
@@ -571,8 +592,8 @@
      [
       "T2",
       "F.SilkS",
-      117.9,
-      16.5,
+      118.0,
+      17.6,
       1.0
      ],
      [
@@ -585,8 +606,8 @@
      [
       "T3",
       "F.SilkS",
-      157.9,
-      16.5,
+      158.0,
+      17.6,
       1.0
      ],
      [
@@ -599,8 +620,8 @@
      [
       "T4",
       "F.SilkS",
-      197.9,
-      16.5,
+      198.0,
+      17.6,
       1.0
      ],
      [
@@ -613,8 +634,8 @@
      [
       "T5",
       "F.SilkS",
-      162.1,
-      88.5,
+      162.0,
+      87.4,
       1.0
      ],
      [
@@ -627,8 +648,8 @@
      [
       "T6",
       "F.SilkS",
-      122.1,
-      88.5,
+      122.0,
+      87.4,
       1.0
      ],
      [
@@ -641,8 +662,8 @@
      [
       "T7",
       "F.SilkS",
-      82.1,
-      88.5,
+      82.0,
+      87.4,
       1.0
      ],
      [
@@ -655,16 +676,18 @@
      [
       "T8",
       "F.SilkS",
-      42.1,
-      88.5,
+      42.0,
+      87.4,
       1.0
      ]
     ]
    },
    "stitch": {
-    "border": 68,
-    "edge": 189,
-    "grid": 185
+    "border": 67,
+    "edge": 185,
+    "extra": 4,
+    "grid": 231,
+    "port": 8
    },
    "vmid": {
     "VMID_A": {
@@ -693,7 +716,7 @@
   }
  },
  "log": [
-  "V11: 2044 silkscreen stroke(s) below 0.15 mm in 886 footprint(s) widened to 0.15 mm (DRC: one lib_footprint_mismatch warning per such footprint, accepted by ruling V11)",
+  "V11: 2044 silkscreen stroke(s) below 0.15 mm in 886 footprint(s) widened to 0.15 mm (ruling V11)",
   "cell1 router: U1102.26 [+3V3_RTL_T1]: escape stub blocked",
   "cell2 router: U1202.26 [+3V3_RTL_T2]: escape stub blocked",
   "cell3 router: U1302.26 [+3V3_RTL_T3]: escape stub blocked",
@@ -1149,7 +1172,7 @@
    "name": "+5V5_PRE",
    "net": "/Power/RF5V/+5V5_PRE",
    "x": 38.0,
-   "y": 100.0
+   "y": 91.44
   },
   {
    "block": "usb",
@@ -2179,8 +2202,8 @@
    "block": "cell1",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell1",
@@ -2192,15 +2215,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell1",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell1",
@@ -2211,13 +2234,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T1": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2250,10 +2273,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -2261,7 +2284,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2274,7 +2297,7 @@
      "failed": [
       "U1102.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2285,10 +2308,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -2415,9 +2438,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2494,7 +2517,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2792,8 +2815,8 @@
    "block": "cell2",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell2",
@@ -2805,15 +2828,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell2",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell2",
@@ -2824,13 +2847,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T2": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2863,10 +2886,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -2874,7 +2897,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2887,7 +2910,7 @@
      "failed": [
       "U1202.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2898,10 +2921,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -3028,9 +3051,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3107,7 +3130,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3405,8 +3428,8 @@
    "block": "cell3",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell3",
@@ -3418,15 +3441,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell3",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell3",
@@ -3437,13 +3460,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T3": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3476,10 +3499,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -3487,7 +3510,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3500,7 +3523,7 @@
      "failed": [
       "U1302.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3511,10 +3534,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -3641,9 +3664,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3720,7 +3743,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4018,8 +4041,8 @@
    "block": "cell4",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell4",
@@ -4031,15 +4054,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell4",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell4",
@@ -4050,13 +4073,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T4": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4089,10 +4112,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -4100,7 +4123,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4113,7 +4136,7 @@
      "failed": [
       "U1402.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4124,10 +4147,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -4254,9 +4277,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4333,7 +4356,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4631,8 +4654,8 @@
    "block": "cell5",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell5",
@@ -4644,15 +4667,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell5",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell5",
@@ -4663,13 +4686,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T5": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4702,10 +4725,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -4713,7 +4736,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4726,7 +4749,7 @@
      "failed": [
       "U1502.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4737,10 +4760,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -4867,9 +4890,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4946,7 +4969,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5244,8 +5267,8 @@
    "block": "cell6",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell6",
@@ -5257,15 +5280,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell6",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell6",
@@ -5276,13 +5299,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T6": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5315,10 +5338,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -5326,7 +5349,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5339,7 +5362,7 @@
      "failed": [
       "U1602.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5350,10 +5373,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -5480,9 +5503,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5559,7 +5582,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5857,8 +5880,8 @@
    "block": "cell7",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell7",
@@ -5870,15 +5893,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell7",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell7",
@@ -5889,13 +5912,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T7": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5928,10 +5951,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -5939,7 +5962,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5952,7 +5975,7 @@
      "failed": [
       "U1702.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5963,10 +5986,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -6093,9 +6116,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6172,7 +6195,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6470,8 +6493,8 @@
    "block": "cell8",
    "kind": "ring vias",
    "net": "GND",
-   "placed": 50,
-   "skipped": 1
+   "placed": 51,
+   "skipped": 0
   },
   {
    "block": "cell8",
@@ -6483,15 +6506,15 @@
    "kind": "ring",
    "mask_segments": 6,
    "segments": 6,
-   "vias": 50,
-   "vias_skipped": 1
+   "vias": 51,
+   "vias_skipped": 0
   },
   {
    "block": "cell8",
    "kind": "fence",
    "net": "GND",
-   "placed": 8,
-   "skipped": 7
+   "placed": 7,
+   "skipped": 8
   },
   {
    "block": "cell8",
@@ -6502,13 +6525,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 255.009,
+   "length": 253.522,
    "nets": {
     "+1V2_ADC_T8": {
      "class": "Power",
      "connections": 3,
      "failed": [],
-     "length": 8.979,
+     "length": 8.668,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6541,10 +6564,10 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.35,
+     "length": 13.487,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 1,
      "status": "routed",
      "vias": 3
     },
@@ -6552,7 +6575,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 6.786,
+     "length": 6.673,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6565,7 +6588,7 @@
      "failed": [
       "U1802.26: escape stub blocked"
      ],
-     "length": 52.115,
+     "length": 52.446,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6576,10 +6599,10 @@
      "class": "Power",
      "connections": 1,
      "failed": [],
-     "length": 17.336,
+     "length": 17.052,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 2
     },
@@ -6706,9 +6729,9 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 41,
+     "connections": 39,
      "failed": [],
-     "length": 25.878,
+     "length": 24.293,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6785,7 +6808,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.482,
+     "length": 17.82,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7081,10 +7104,45 @@
   },
   {
    "block": "rf",
+   "kind": "cut-out exit vias (V5)",
+   "net": "GND",
+   "placed": 2,
+   "skipped": 0
+  },
+  {
+   "block": "rf",
    "kind": "cut-out stitching",
    "net": "GND",
    "placed": 25,
-   "skipped": 6
+   "skipped": 4
+  },
+  {
+   "block": "rf",
+   "kind": "cut-out stitching fill (V5)",
+   "net": "GND",
+   "placed": 1,
+   "skipped": 0
+  },
+  {
+   "block": "rf",
+   "kind": "cut-out stitching fill (V5)",
+   "net": "GND",
+   "placed": 1,
+   "skipped": 0
+  },
+  {
+   "block": "rf",
+   "kind": "cut-out stitching fill (V5)",
+   "net": "GND",
+   "placed": 1,
+   "skipped": 0
+  },
+  {
+   "block": "rf",
+   "kind": "cut-out stitching fill (V5)",
+   "net": "GND",
+   "placed": 1,
+   "skipped": 0
   },
   {
    "block": "rf",
@@ -7153,8 +7211,8 @@
    "block": "rf",
    "kind": "RF zone stitching",
    "net": "GND",
-   "placed": 341,
-   "skipped": 8
+   "placed": 342,
+   "skipped": 7
   },
   {
    "compensated": 0.7953,
@@ -7183,7 +7241,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 166.644,
+   "length": 162.178,
    "nets": {
     "+3V3": {
      "class": "Power",
@@ -7236,7 +7294,7 @@
      "length": 20.004,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 2,
+     "ripped": 0,
      "status": "routed",
      "vias": 0
     },
@@ -7244,18 +7302,18 @@
      "class": "Power",
      "connections": 13,
      "failed": [],
-     "length": 50.178,
+     "length": 48.907,
      "neck_length": 0.4,
      "notes": [],
      "ripped": 1,
      "status": "routed",
-     "vias": 9
+     "vias": 8
     },
     "/USB/Root/CFG_SEL0": {
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 4.026,
+     "length": 3.852,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7277,12 +7335,12 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 3.728,
+     "length": 4.918,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 0
+     "vias": 1
     },
     "/USB/Root/LEAFA_PWR": {
      "class": "Default",
@@ -7310,7 +7368,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 5.625,
+     "length": 5.014,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7387,10 +7445,10 @@
      "class": "Default",
      "connections": 3,
      "failed": [],
-     "length": 23.021,
+     "length": 18.289,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
      "vias": 4
     },
@@ -7398,7 +7456,7 @@
      "class": "Default",
      "connections": 3,
      "failed": [],
-     "length": 6.959,
+     "length": 9.441,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7407,14 +7465,14 @@
     },
     "GND": {
      "class": "Default",
-     "connections": 33,
+     "connections": 32,
      "failed": [],
-     "length": 20.878,
+     "length": 19.528,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 24
+     "vias": 25
     },
     "VBUS_UP": {
      "class": "Default",
@@ -7435,26 +7493,26 @@
     "/USB/USB_UP_N": "class USB90: route by waypoints",
     "/USB/USB_UP_P": "class USB90: route by waypoints"
    },
-   "vias": 51
+   "vias": 52
   },
   {
    "at": [
-    132.5,
-    1.25
+    137.0,
+    1.97
    ],
    "block": "usb_leaves",
    "bumps": 0,
    "end": [
-    132.5,
-    4.95
+    133.54,
+    1.97
    ],
    "island": false,
    "kind": "twist",
    "l4_n": 0.6,
-   "l4_p": 3.1856,
-   "len_n": 4.1556,
-   "len_p": 4.4124,
-   "length": 3.7,
+   "l4_p": 3.0159,
+   "len_n": 3.8659,
+   "len_p": 4.073,
+   "length": 3.46,
    "net_n": "/USB/HUBA_N",
    "net_p": "/USB/HUBA_P",
    "ok": true,
@@ -7463,14 +7521,14 @@
   },
   {
    "block": "usb_leaves",
-   "failed": 1,
+   "failed": 0,
    "grid": 0.05,
    "kind": "router",
    "layers": [
     "F.Cu",
     "B.Cu"
    ],
-   "length": 41.712,
+   "length": 30.168,
    "nets": {
     "+3V3": {
      "class": "Power",
@@ -7485,15 +7543,13 @@
     },
     "/USB/LeafA/+3V3_HUB1": {
      "class": "Power",
-     "connections": 7,
-     "failed": [
-      "U302.5: no free source terminal (pad or stub end is boxed in)"
-     ],
-     "length": 14.585,
-     "neck_length": 0.691,
+     "connections": 5,
+     "failed": [],
+     "length": 4.478,
+     "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
-     "status": "partial",
+     "status": "routed",
      "vias": 3
     },
     "/USB/LeafA/LED_K": {
@@ -7511,7 +7567,7 @@
      "class": "Default",
      "connections": 9,
      "failed": [],
-     "length": 6.321,
+     "length": 5.352,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7522,7 +7578,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 8.913,
+     "length": 8.563,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7533,7 +7589,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 6.756,
+     "length": 6.988,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7544,18 +7600,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 4.387,
-     "neck_length": 0.0,
-     "notes": [],
-     "ripped": 0,
-     "status": "routed",
-     "vias": 0
-    },
-    "PWR_EN_4": {
-     "class": "Default",
-     "connections": 0,
-     "failed": [],
-     "length": 0.0,
+     "length": 4.037,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7580,22 +7625,22 @@
   },
   {
    "at": [
-    150.75,
-    103.75
+    149.9,
+    103.03
    ],
    "block": "usb_leaves",
    "bumps": 0,
    "end": [
-    147.05,
-    103.75
+    146.44,
+    103.03
    ],
    "island": false,
    "kind": "twist",
    "l4_n": 0.6,
-   "l4_p": 3.1856,
-   "len_n": 4.1556,
-   "len_p": 4.4124,
-   "length": 3.7,
+   "l4_p": 3.0159,
+   "len_n": 3.8659,
+   "len_p": 4.073,
+   "length": 3.46,
    "net_n": "/USB/HUBB_N",
    "net_p": "/USB/HUBB_P",
    "ok": true,
@@ -7604,14 +7649,14 @@
   },
   {
    "block": "usb_leaves",
-   "failed": 1,
+   "failed": 0,
    "grid": 0.05,
    "kind": "router",
    "layers": [
     "F.Cu",
     "B.Cu"
    ],
-   "length": 48.8,
+   "length": 31.352,
    "nets": {
     "+3V3": {
      "class": "Power",
@@ -7626,74 +7671,50 @@
     },
     "/USB/LeafB/+3V3_HUB2": {
      "class": "Power",
-     "connections": 5,
-     "failed": [
-      "U303.5: no free source terminal (pad or stub end is boxed in)"
-     ],
-     "length": 18.282,
-     "neck_length": 0.691,
+     "connections": 2,
+     "failed": [],
+     "length": 1.274,
+     "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
-     "status": "partial",
-     "vias": 2
+     "status": "routed",
+     "vias": 1
     },
     "GND": {
      "class": "Default",
-     "connections": 8,
+     "connections": 9,
      "failed": [],
-     "length": 6.806,
+     "length": 5.581,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
      "vias": 6
     },
-    "PWR_EN_5": {
-     "class": "Default",
-     "connections": 1,
-     "failed": [],
-     "length": 0.495,
-     "neck_length": 0.0,
-     "notes": [],
-     "ripped": 0,
-     "status": "routed",
-     "vias": 0
-    },
     "PWR_EN_6": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 7.81,
+     "length": 8.562,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "PWR_EN_7": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 15.407,
+     "length": 15.935,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 0
-    },
-    "PWR_EN_8": {
-     "class": "Default",
-     "connections": 0,
-     "failed": [],
-     "length": 0.0,
-     "neck_length": 0.0,
-     "notes": [],
-     "ripped": 0,
-     "status": "routed",
-     "vias": 0
+     "vias": 1
     }
    },
-   "routed": 6,
+   "routed": 5,
    "skipped": {
     "/USB/HUBB_N": "class USB90: route by waypoints",
     "/USB/HUBB_P": "class USB90: route by waypoints",
@@ -7706,7 +7727,7 @@
     "USB_T8_N": "class USB90: route by waypoints",
     "USB_T8_P": "class USB90: route by waypoints"
    },
-   "vias": 10
+   "vias": 9
   },
   {
    "block": "power",
@@ -7740,8 +7761,8 @@
    "block": "power",
    "kind": "stitch",
    "net": "GND",
-   "placed": 4,
-   "skipped": 1
+   "placed": 5,
+   "skipped": 0
   },
   {
    "block": "power",
@@ -7751,16 +7772,5 @@
    "skipped": 0
   }
  ],
- "unplaced": [
-  "TP413",
-  "TP414",
-  "TP1101",
-  "TP1201",
-  "TP1301",
-  "TP1401",
-  "TP1501",
-  "TP1601",
-  "TP1701",
-  "TP1801"
- ]
+ "unplaced": []
 }

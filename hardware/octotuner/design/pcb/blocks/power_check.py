@@ -82,13 +82,16 @@ pairs = [  # (part pad, IC pad, what)
     (('C414', 2), ('U401', 11), 'C414 GND - PGND2 (pin 11)'), (('C414', 1), ('U401', 12), 'C414 VIN - VIN2 (pin 12)'),
     (('C413', 2), ('U401', 9), 'C413 GND - PGND1 (pin 9)'), (('C413', 1), ('U401', 8), 'C413 VIN - VIN1 (pin 8)'),
     (('C412', 1), ('U401', 12), 'C412 VIN - VIN2 (10 uF bulk)'), (('C411', 1), ('U401', 8), 'C411 VIN - VIN1 (10 uF bulk)'),
-    (('C415', 1), ('U401', 10), 'C415 SW - SW (boot)'), (('R411', 1), ('U401', 13), 'R411 - RBOOT (pin 13)'),
+    (('C412', 2), ('U401', 11), 'C412 GND - PGND2 (10 uF bulk)'), (('C411', 2), ('U401', 9), 'C411 GND - PGND1 (10 uF bulk)'),
+    (('C415', 1), ('U401', 10), 'C415 SW - SW (boot)'), (('C415', 2), ('U401', 14), 'C415 CBOOT - CBOOT (pin 14)'),
+    (('C415', 1), ('U401', 13), 'C415 SW pad - RBOOT pin 13 (beside)'), (('R411', 1), ('U401', 13), 'R411 - RBOOT (pin 13)'),
     (('R411', 2), ('U401', 14), 'R411 - CBOOT (pin 14)'), (('C416', 1), ('U401', 2), 'C416 - VCC (pin 2)'),
     (('C416', 2), ('U401', 3), 'C416 - AGND (pin 3)'), (('C417', 1), ('U401', 1), 'C417 - BIAS (pin 1)'),
     (('R417', 1), ('U401', 4), 'R417 (RFBB) - FB (pin 4)'), (('R413', 1), ('U401', 6), 'R413 (RT) - pin 6'),
     (('R414', 2), ('U401', 7), 'R414 (EN) - pin 7'), (('L401', 1), ('U401', 10), 'L401 SW land - SW pad'),
     (('C432', 1), ('U402', 3), 'C432 VIN - VIN (pin 3)'), (('C432', 2), ('U402', 4), 'C432 GND - GND (pin 4)'),
-    (('C431', 1), ('U402', 3), 'C431 VIN - VIN (10 uF bulk)'), (('R435', 2), ('U402', 6), 'R435 - BST (pin 6)'),
+    (('C431', 1), ('U402', 3), 'C431 VIN - VIN (10 uF bulk)'), (('C431', 2), ('U402', 4), 'C431 GND - GND (pin 4)'),
+    (('R435', 2), ('U402', 6), 'R435 - BST (pin 6)'),
     (('C433', 1), ('U402', 5), 'C433 SW - SW (pin 5)'), (('R434', 1), ('U402', 8), 'R434 (RFBB) - FB (pin 8)'),
     (('R436', 2), ('U402', 8), 'R436 - FB (pin 8)'), (('C434', 1), ('U402', 7), 'C434 (SS) - pin 7'),
     (('R432', 1), ('U402', 2), 'R432 (EN) - pin 2'), (('L402', 1), ('U402', 5), 'L402 SW land - SW pin'),
@@ -336,3 +339,216 @@ jack = sorted(f'{p.GetParentFootprint().GetReference()}.{p.GetNumber()}' for fp 
 print('11. GND_JACK island (sheet note: meets GND only through L403 2-3; no L1 GND under the jack-side half of L403)')
 print(f'   pads on GND_JACK: {", ".join(jack)}')
 print(f'   board GND fill on L1 under the jack-side half of L403 (x {T(c.x):.2f}-219.2, y 73.2-79.8): {gnd:.3f} mm2')
+
+# ================================================================== phase 3d (rulings V3, V9, V10, V14, V16, V23)
+from shapely.geometry import LineString, Point, box as sbox   # noqa: E402  (PyPI shapely, as octopcb.vchecks)
+
+vias_all = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+
+
+def vxy(v):
+    return T(v.GetPosition().x), T(v.GetPosition().y)
+
+
+def vsize(v):
+    return round(T(v.GetWidth(pcbnew.F_Cu)), 2), round(T(v.GetDrillValue()), 2)
+
+
+def shp(ps):
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    return unary_union([Polygon([(T(ps.Outline(i).CPoint(j).x), T(ps.Outline(i).CPoint(j).y))
+                                 for j in range(ps.Outline(i).PointCount())]) for i in range(ps.OutlineCount())])
+
+
+_land = {}
+
+
+def land_gap(v, p):
+    """Via copper edge to the copper of a land (true pad shape), mm."""
+    k = (p.GetParentFootprint().GetReference(), p.GetNumber())
+    if k not in _land:
+        _land[k] = shp(poly(p))
+    return _land[k].distance(Point(*vxy(v))) - T(v.GetWidth(pcbnew.F_Cu)) / 2
+
+
+def track_len(net, width=None, layer=None):
+    return sum(T(t.GetLength()) for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetNetname() == net
+               and (width is None or abs(T(t.GetWidth()) - width) < 1e-3)
+               and (layer is None or t.GetLayerName() == layer))
+
+
+def fill_shape(zname, layer):
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    polys = []
+    for z in b.Zones():
+        if z.GetZoneName() == zname and z.IsOnLayer(layer):
+            f = z.GetFilledPolysList(layer)
+            for i in range(f.OutlineCount()):
+                o = f.Outline(i)
+                polys.append(Polygon([(T(o.CPoint(j).x), T(o.CPoint(j).y)) for j in range(o.PointCount())]))
+    return unary_union(polys) if polys else None
+
+
+print('12. ruling V14: power stages')
+# FB401: VIN_PROT island and its power vias into the L4 strap
+fb2 = pad('FB401', 2)
+strap = fill_shape('VIN_PROT strap L4', pcbnew.B_Cu)
+isl = fill_shape('VIN_PROT FB401', pcbnew.F_Cu)
+fbv = [v for v in vias_all if v.GetNetname() == 'VIN_PROT' and isl is not None and isl.contains(Point(*vxy(v)))]
+in_strap = sum(1 for v in fbv if strap is not None and strap.buffer(1e-3).contains(Point(*vxy(v)).buffer(T(v.GetWidth(pcbnew.F_Cu)) / 2)))
+xb = isl.bounds if isl is not None else (0, 0, 0, 0)
+print(f'   FB401.2 island: L1 fill {isl.area:.2f} mm2, x {xb[0]:.2f}-{xb[2]:.2f}, y {xb[1]:.2f}-{xb[3]:.2f} (joins FB401.2 and C412.1); '
+      f'{len(fbv)} VIN_PROT vias {sorted({vsize(v) for v in fbv})} in it, {in_strap} of them inside the L4 strap fill; '
+      f'per via at 3.5 A: {3.5 / max(len(fbv), 1):.2f} A')
+# BUCK1 PGND vias by land edge distance
+gvs = [v for v in vias_all if v.GetNetname() == 'GND']
+for n in (11, 9):
+    p = pad('U401', n)
+    ds = sorted(round(land_gap(v, p), 3) for v in gvs if land_gap(v, p) <= 2.0)
+    print(f'   U401 pin {n} (PGND): GND vias by copper gap to the land: {ds} -> {sum(d <= 1.5 for d in ds)} within 1.5 mm, '
+          f'{len(ds)} within 2.0 mm')
+# boot loop
+p10, p13, p14 = pad('U401', 10), pad('U401', 13), pad('U401', 14)
+print(f'   boot: C415.2 (CBOOT) - pin 14 gap {edge(pad("C415", 2), p14):.3f} mm, C415.1 (SW) - pin 13 gap '
+      f'{edge(pad("C415", 1), p13):.3f} mm; tracks: SW pad 10 -> C415.1 {track_len("/Power/B1_SW", 0.30):.2f} mm '
+      f'(0.30 mm, under the package between pins 12 and 13), TP409 stub {track_len("/Power/B1_SW", 0.25):.2f} mm, '
+      f'pin 14 -> C415.2 {track_len("/Power/B1_CBOOT", 0.25):.2f} mm (0.25), R411.2 -> C415.2 '
+      f'{track_len("/Power/B1_CBOOT", 0.30):.2f} mm, RBOOT pin 13 -> R411.1 {track_len("/Power/B1_RBOOT"):.2f} mm (0.20)')
+sw_t = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetNetname() == '/Power/B1_SW']
+print(f'   B1_SW track copper area {sum(T(t.GetLength()) * T(t.GetWidth()) for t in sw_t):.2f} mm2 in {len(sw_t)} segments')
+# BUCK2 input
+p3, p4 = pad('U402', 3), pad('U402', 4)
+vin2 = fill_shape('VIN BUCK2', pcbnew.F_Cu)
+c32 = pad('C432', 1)
+xr = T(c32.GetBoundingBox().GetRight())
+x3 = T(p3.GetBoundingBox().GetLeft())
+body_part = vin2.intersection(sbox(0, 0, xr, 200))
+neck = vin2.intersection(sbox(xr + 0.05, 0, x3, 200))
+nb = neck.bounds if not neck.is_empty else (0, 0, 0, 0)
+bb2 = body_part.bounds
+print(f'   BUCK2 VIN copper: pour C431.1 - C432.1 x {bb2[0]:.2f}-{bb2[2]:.2f}, {bb2[3] - bb2[1]:.2f} mm wide (y {bb2[1]:.2f}-{bb2[3]:.2f}); '
+      f'from C432.1 to the land of pin 3 {x3 - xr:.2f} mm at {nb[3] - nb[1]:.2f} mm (the pin width: EN pin 2 and GND pin 4 '
+      f'sit 0.20 mm beside it)')
+for ref, n in (('U402', 4), ('C432', 2)):
+    p = pad(ref, n)
+    ds = sorted(round(land_gap(v, p), 3) for v in gvs if land_gap(v, p) <= 1.0)
+    print(f'   {ref}.{n} (GND): GND vias by copper gap to the land within 1.0 mm: {ds}')
+c31g = pad('C431', 2)
+print(f'   C431 GND pad faces pin 4: pad x {T(c31g.GetBoundingBox().GetLeft()):.2f}-{T(c31g.GetBoundingBox().GetRight()):.2f}, '
+      f'gap to pin 4 {edge(c31g, p4):.3f} mm, joined on L1 by the GND pour')
+
+print('13. ruling V9: body ring round the leadless packages (F.Fab outlines shrunk by half the line width; >= 1.0 mm, '
+      '0.65 mm accepted)')
+
+
+def body(fp):
+    xs, ys, w = [], [], 0
+    for g in fp.GraphicalItems():
+        if g.GetLayer() == pcbnew.F_Fab and g.Type() == pcbnew.PCB_SHAPE_T:
+            bb = g.GetBoundingBox()
+            w = max(w, T(g.GetWidth()))
+            xs += [T(bb.GetLeft()), T(bb.GetRight())]
+            ys += [T(bb.GetTop()), T(bb.GetBottom())]
+    if not xs:
+        return None
+    return sbox(min(xs) + w / 2, min(ys) + w / 2, max(xs) - w / 2, max(ys) - w / 2)
+
+
+for ic in ('U401', 'U404'):
+    bi = body(fps[ic])
+    near = sorted((round(bi.distance(body(f)), 3), r) for r, f in fps.items()
+                  if r != ic and not r.startswith('TP') and body(f) is not None and bi.distance(body(f)) < 2.0)
+    print(f'   {ic}: ' + ', '.join(f'{r} {d:.3f}' for d, r in near) + f'  (smallest {near[0][0]:.3f} mm)')
+
+print('14. ruling V10: test pads (pad edge to the nearest part body; >= 2.0 mm beside C404, J402, the inductors and '
+      'the jack, else >= 0.8 mm; a GND pad within 10 mm of every power test pad)')
+TALL = ('C404', 'J402', 'J401', 'L401', 'L402', 'L403')
+tps = sorted(r for r in fps if r.startswith('TP'))
+gtp = [r for r in tps if list(fps[r].Pads())[0].GetNetname() == 'GND']
+for r in tps:
+    q = list(fps[r].Pads())[0]
+    x, y = T(q.GetPosition().x), T(q.GetPosition().y)
+    disc = Point(x, y).buffer(T(q.GetSize().x) / 2, 64)
+    near = sorted((round(disc.distance(body(f)), 3), o) for o, f in fps.items() if not o.startswith('TP') and body(f) is not None)
+    tall = [(d, o) for d, o in near if o in TALL]
+    gd = sorted((round(math.hypot(x - T(fps[o].GetPosition().x), y - T(fps[o].GetPosition().y)), 2), o) for o in gtp if o != r)
+    ok = near[0][0] >= 0.8 and tall[0][0] >= 2.0 and (q.GetNetname() == 'GND' or gd[0][0] <= 10.0)
+    print(f'   {r} {q.GetNetname():18s} ({x:.2f}, {y:.2f}) D{2 * T(q.GetSize().x) / 2:.1f}: body {near[0][0]:.2f} ({near[0][1]}), '
+          f'tall {tall[0][0]:.2f} ({tall[0][1]}), GND pad {gd[0][0]:.2f} mm ({gd[0][1]})  {"ok" if ok else "FAIL"}')
+
+print('15. ruling V23 / V17: LEAFB_EN (usb blocks, from their constants) to the surge-path copper VIN_RP / VIN_FUSED')
+import importlib.util  # noqa: E402
+_here = Path(__file__).resolve().parent
+sys.path.insert(0, str(_here.parent))
+
+
+def _mod(name):
+    spec = importlib.util.spec_from_file_location(name, _here / f'{name}.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+ub, lb = _mod('usb'), _mod('usb_leaves_b')
+hx, top = lb.LEAF_EN_HOP_X, lb.LEAF_EN_HOP_TOP
+tx, xc = lb.LEAF_EN_TOP_X, lb.X_EN_COR
+px_, py_ = lb.LEAF_EN_PORT
+h1, h2 = lb.LEAF_EN_HOP_LOW
+en_l1 = [LineString([ub.LEAFB_EN_HOP, ub.LEAFB_EN_PORT]).buffer(0.10),
+         LineString([(tx, top), (tx, py_ + 0.4 + (px_ - tx)), (px_, py_ + 0.4), (px_, py_)]).buffer(0.10),
+         LineString([(hx, h2), (hx, h1)]).buffer(0.10)]
+en_vias = [Point(*ub.LEAFB_EN_HOP).buffer(0.225), Point(tx, top).buffer(0.225), Point(hx, h1).buffer(0.225),
+           Point(hx, h2).buffer(0.225)]
+en_l4 = [LineString([(tx, top), (xc, top + (tx - xc)), (xc, h1 - (hx - xc)), (hx, h1)]).buffer(0.10),
+         LineString([(ub.LEAFB_EN_RUN_X, 34.0), (ub.LEAFB_EN_RUN_X, ub.LEAFB_EN_HOP[1] - 0.30),
+                     (ub.LEAFB_EN_RUN_X + 0.30, ub.LEAFB_EN_HOP[1]), ub.LEAFB_EN_HOP]).buffer(0.10)]
+
+
+def net_copper(net, layer):
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    polys = []
+    for z in b.Zones():
+        if z.GetNetname() == net and z.IsOnLayer(layer) and not z.GetIsRuleArea():
+            f = z.GetFilledPolysList(layer)
+            for i in range(f.OutlineCount()):
+                o = f.Outline(i)
+                polys.append(Polygon([(T(o.CPoint(j).x), T(o.CPoint(j).y)) for j in range(o.PointCount())]))
+    for fp in b.GetFootprints():
+        for q in fp.Pads():
+            if q.GetNetname() == net and q.IsOnLayer(layer):
+                ps = poly(q, layer)
+                for i in range(ps.OutlineCount()):
+                    o = ps.Outline(i)
+                    polys.append(Polygon([(T(o.CPoint(j).x), T(o.CPoint(j).y)) for j in range(o.PointCount())]))
+    for t in b.GetTracks():
+        if t.GetNetname() == net and (t.Type() == pcbnew.PCB_VIA_T or t.GetLayer() == layer):
+            ps = poly(t, layer)
+            for i in range(ps.OutlineCount()):
+                o = ps.Outline(i)
+                polys.append(Polygon([(T(o.CPoint(j).x), T(o.CPoint(j).y)) for j in range(o.PointCount())]))
+    return unary_union(polys) if polys else None
+
+
+for lname, layer, items in (('L1', pcbnew.F_Cu, en_l1 + en_vias), ('L4', pcbnew.B_Cu, en_l4 + en_vias)):
+    for net in ('/Power/VIN_RP', '/Power/VIN_FUSED'):
+        cu = net_copper(net, layer)
+        if cu is None:
+            print(f'   {lname} {net}: no copper')
+            continue
+        d = min(cu.distance(i) for i in items)
+        print(f'   {lname} {net}: smallest gap to LEAFB_EN copper (tracks, vias, port) {d:.3f} mm  {"ok" if d >= 1.5 else "FAIL"}')
+rp = fill_shape('VIN_RP', pcbnew.F_Cu)
+north = rp.intersection(sbox(200, 0, 240, 48.49))     # the fill's joint with the wider part sits on y 48.50
+print(f'   VIN_RP L1 pour north of y 48.5: westmost x {north.bounds[0]:.3f} (ruling: >= 204.85)  '
+      f'{"ok" if north.bounds[0] >= 204.85 - 1e-3 else "FAIL"}')
+
+print('16. ruling V16: +5V5_PRE output run on L4 (power block part of the link)')
+pre = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetNetname() == '/Power/RF5V/+5V5_PRE'
+       and t.GetLayerName() == 'B.Cu' and T(t.GetWidth()) > 0.5]
+L = sum(T(t.GetLength()) for t in pre)
+w = sorted({round(T(t.GetWidth()), 2) for t in pre})
+r_mohm = 0.0172 * L / (w[0] * 0.035) if pre else 0            # rho 1.72e-8 Ohm m, 1 oz (35 um) outer copper, 20 C
+print(f'   {L:.2f} mm at {w} mm: {r_mohm:.1f} mOhm, {r_mohm * 0.150:.2f} mV at 150 mA')

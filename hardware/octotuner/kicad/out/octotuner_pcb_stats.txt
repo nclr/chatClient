@@ -1,16 +1,16 @@
-footprints 971, track segments 5319, vias 3143
+footprints 971, track segments 5346, vias 3298
 track length per net class (mm):
-  Default    5139.052   (B.Cu 1659.414, F.Cu 3479.638)
-  Power      3142.472   (B.Cu 964.483, F.Cu 2177.99)
+  Default    5262.936   (B.Cu 1650.303, F.Cu 3612.633)
+  Power      3133.333   (B.Cu 971.7, F.Cu 2161.633)
   RF50         99.175   (F.Cu 99.175)
   RF75        371.171   (F.Cu 371.171)
-  USB90      1336.752   (B.Cu 7.571, F.Cu 1329.181)
-vias (pad/drill: count): 0.45/0.2: 2836, 0.6/0.3: 307
-vias per net class: Default: 2737, Power: 398, USB90: 8
+  USB90      1328.713   (B.Cu 7.232, F.Cu 1321.481)
+vias (pad/drill: count): 0.45/0.2: 2989, 0.6/0.3: 309
+vias per net class: Default: 2887, Power: 403, USB90: 8
 controlled-impedance widths found (allowed: RF75 0.14, RF50 0.35, USB90 0.28 with 0.20 neck-down):
   RF75   0.14 mm: 371.171 mm
   RF50   0.35 mm: 99.175 mm
-  USB90  0.2 mm: 41.161 mm, 0.28 mm: 1295.591 mm
+  USB90  0.2 mm: 41.161 mm, 0.28 mm: 1287.552 mm
 controlled nets:
   /RF/LNA_IN             RF75       4.082 mm  layers F.Cu  vias 0
   /RF/LNA_OUT            RF50       4.806 mm  layers F.Cu  vias 0
@@ -18,10 +18,10 @@ controlled nets:
   /RF/LPF_2              RF50       1.975 mm  layers F.Cu  vias 0
   /RF/RF_ANT             RF75       6.600 mm  layers F.Cu  vias 0
   /RF/RF_LINK50          RF50      90.419 mm  layers F.Cu  vias 0
-  /USB/HUBA_N            USB90    107.297 mm  layers B.Cu,F.Cu  vias 2
-  /USB/HUBA_P            USB90    107.297 mm  layers B.Cu,F.Cu  vias 2
-  /USB/HUBB_N            USB90    148.492 mm  layers B.Cu,F.Cu  vias 2
-  /USB/HUBB_P            USB90    148.492 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBA_N            USB90    106.083 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBA_P            USB90    106.083 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBB_N            USB90    147.719 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBB_P            USB90    147.719 mm  layers B.Cu,F.Cu  vias 2
   /USB/USB_CONN_N        USB90     16.232 mm  layers F.Cu  vias 0
   /USB/USB_CONN_P        USB90     16.232 mm  layers F.Cu  vias 0
   /USB/USB_UP_N          USB90     11.488 mm  layers F.Cu  vias 0
@@ -42,31 +42,31 @@ controlled nets:
   TUN_RFIN_T6            RF75       2.828 mm  layers F.Cu  vias 0
   TUN_RFIN_T7            RF75       2.828 mm  layers F.Cu  vias 0
   TUN_RFIN_T8            RF75       2.828 mm  layers F.Cu  vias 0
-  USB_T1_N               USB90     87.810 mm  layers F.Cu  vias 0
-  USB_T1_P               USB90     87.810 mm  layers F.Cu  vias 0
-  USB_T2_N               USB90     49.048 mm  layers F.Cu  vias 0
-  USB_T2_P               USB90     49.048 mm  layers F.Cu  vias 0
-  USB_T3_N               USB90      9.554 mm  layers F.Cu  vias 0
-  USB_T3_P               USB90      9.554 mm  layers F.Cu  vias 0
-  USB_T4_N               USB90     47.613 mm  layers F.Cu  vias 0
-  USB_T4_P               USB90     47.613 mm  layers F.Cu  vias 0
-  USB_T5_N               USB90     47.613 mm  layers F.Cu  vias 0
-  USB_T5_P               USB90     47.613 mm  layers F.Cu  vias 0
-  USB_T6_N               USB90      9.554 mm  layers F.Cu  vias 0
-  USB_T6_P               USB90      9.554 mm  layers F.Cu  vias 0
-  USB_T7_N               USB90     47.351 mm  layers F.Cu  vias 0
-  USB_T7_P               USB90     47.351 mm  layers F.Cu  vias 0
-  USB_T8_N               USB90     86.324 mm  layers F.Cu  vias 0
-  USB_T8_P               USB90     86.324 mm  layers F.Cu  vias 0
-Power neck-downs (copper below 0.3 mm outside the lands, per pad; limit 3.0 mm, ARCHITECTURE L2): 257 pad(s), longest 2.9 mm at U1102.44 [+1V2_ADC_T1]
-  +1V2_ADC_T1            U1102.44 2.9, U1102.47 0.58
-  +1V2_ADC_T2            U1202.44 2.9, U1202.47 0.58
-  +1V2_ADC_T3            U1302.44 2.9, U1302.47 0.58
-  +1V2_ADC_T4            U1402.44 2.9, U1402.47 0.58
-  +1V2_ADC_T5            U1502.44 2.89, U1502.47 0.57
-  +1V2_ADC_T6            U1602.44 2.89, U1602.47 0.57
-  +1V2_ADC_T7            U1702.44 2.89, U1702.47 0.57
-  +1V2_ADC_T8            U1802.44 2.89, U1802.47 0.57
+  USB_T1_N               USB90     87.916 mm  layers F.Cu  vias 0
+  USB_T1_P               USB90     87.916 mm  layers F.Cu  vias 0
+  USB_T2_N               USB90     49.122 mm  layers F.Cu  vias 0
+  USB_T2_P               USB90     49.122 mm  layers F.Cu  vias 0
+  USB_T3_N               USB90      9.204 mm  layers F.Cu  vias 0
+  USB_T3_P               USB90      9.204 mm  layers F.Cu  vias 0
+  USB_T4_N               USB90     47.263 mm  layers F.Cu  vias 0
+  USB_T4_P               USB90     47.263 mm  layers F.Cu  vias 0
+  USB_T5_N               USB90     47.263 mm  layers F.Cu  vias 0
+  USB_T5_P               USB90     47.263 mm  layers F.Cu  vias 0
+  USB_T6_N               USB90      9.204 mm  layers F.Cu  vias 0
+  USB_T6_P               USB90      9.204 mm  layers F.Cu  vias 0
+  USB_T7_N               USB90     46.819 mm  layers F.Cu  vias 0
+  USB_T7_P               USB90     46.819 mm  layers F.Cu  vias 0
+  USB_T8_N               USB90     86.044 mm  layers F.Cu  vias 0
+  USB_T8_P               USB90     86.044 mm  layers F.Cu  vias 0
+Power neck-downs (copper below 0.3 mm outside the lands, per pad; limit 3.0 mm, ARCHITECTURE L2): 255 pad(s), longest 2.85 mm at U1102.44 [+1V2_ADC_T1]
+  +1V2_ADC_T1            U1102.44 2.85, U1102.47 0.58
+  +1V2_ADC_T2            U1202.44 2.85, U1202.47 0.58
+  +1V2_ADC_T3            U1302.44 2.85, U1302.47 0.58
+  +1V2_ADC_T4            U1402.44 2.85, U1402.47 0.58
+  +1V2_ADC_T5            U1502.44 2.84, U1502.47 0.57
+  +1V2_ADC_T6            U1602.44 2.84, U1602.47 0.57
+  +1V2_ADC_T7            U1702.44 2.84, U1702.47 0.57
+  +1V2_ADC_T8            U1802.44 2.84, U1802.47 0.57
   +1V2_PLL_T1            C1138.1 0.68, U1102.7 0.68
   +1V2_PLL_T2            C1238.1 0.68, U1202.7 0.68
   +1V2_PLL_T3            C1338.1 0.68, U1302.7 0.68
@@ -75,14 +75,14 @@ Power neck-downs (copper below 0.3 mm outside the lands, per pad; limit 3.0 mm, 
   +1V2_PLL_T6            C1638.1 0.68, U1602.7 0.68
   +1V2_PLL_T7            C1738.1 0.68, U1702.7 0.68
   +1V2_PLL_T8            C1838.1 0.68, U1802.7 0.68
-  +1V2_T1                C1130.1 1.67, C1131.1 1.7, C1132.1 0.8, C1133.1 2.33, U1102.12 1.67, U1102.20 1.2, U1102.23 0.5, U1102.28 0.8, U1102.34 2.33
-  +1V2_T2                C1230.1 1.67, C1231.1 1.7, C1232.1 0.8, C1233.1 2.33, U1202.12 1.67, U1202.20 1.2, U1202.23 0.5, U1202.28 0.8, U1202.34 2.33
-  +1V2_T3                C1330.1 1.67, C1331.1 1.7, C1332.1 0.8, C1333.1 2.32, U1302.12 1.67, U1302.20 1.2, U1302.23 0.5, U1302.28 0.8, U1302.34 2.32
-  +1V2_T4                C1430.1 1.67, C1431.1 1.7, C1432.1 0.8, C1433.1 2.32, U1402.12 1.67, U1402.20 1.2, U1402.23 0.5, U1402.28 0.8, U1402.34 2.32
-  +1V2_T5                C1530.1 1.68, C1531.1 1.7, C1532.1 0.8, C1533.1 2.32, U1502.12 1.68, U1502.20 1.2, U1502.23 0.5, U1502.28 0.8, U1502.34 2.32
-  +1V2_T6                C1630.1 1.68, C1631.1 1.7, C1632.1 0.8, C1633.1 2.32, U1602.12 1.68, U1602.20 1.2, U1602.23 0.5, U1602.28 0.8, U1602.34 2.32
-  +1V2_T7                C1730.1 1.67, C1731.1 1.7, C1732.1 0.81, C1733.1 2.32, U1702.12 1.67, U1702.20 1.2, U1702.23 0.5, U1702.28 0.81, U1702.34 2.32
-  +1V2_T8                C1830.1 1.67, C1831.1 1.7, C1832.1 0.8, C1833.1 2.33, U1802.12 1.67, U1802.20 1.2, U1802.23 0.5, U1802.28 0.8, U1802.34 2.33
+  +1V2_T1                C1130.1 1.67, C1131.1 1.7, C1132.1 0.8, C1133.1 1.57, U1102.12 1.67, U1102.20 1.2, U1102.23 0.5, U1102.28 0.8, U1102.34 1.57
+  +1V2_T2                C1230.1 1.67, C1231.1 1.7, C1232.1 0.8, C1233.1 1.56, U1202.12 1.67, U1202.20 1.2, U1202.23 0.5, U1202.28 0.8, U1202.34 1.56
+  +1V2_T3                C1330.1 1.67, C1331.1 1.7, C1332.1 0.8, C1333.1 1.55, U1302.12 1.67, U1302.20 1.2, U1302.23 0.5, U1302.28 0.8, U1302.34 1.55
+  +1V2_T4                C1430.1 1.67, C1431.1 1.7, C1432.1 0.8, C1433.1 1.55, U1402.12 1.67, U1402.20 1.2, U1402.23 0.5, U1402.28 0.8, U1402.34 1.55
+  +1V2_T5                C1530.1 1.68, C1531.1 1.7, C1532.1 0.8, C1533.1 1.55, U1502.12 1.68, U1502.20 1.2, U1502.23 0.5, U1502.28 0.8, U1502.34 1.55
+  +1V2_T6                C1630.1 1.68, C1631.1 1.7, C1632.1 0.8, C1633.1 1.55, U1602.12 1.68, U1602.20 1.2, U1602.23 0.5, U1602.28 0.8, U1602.34 1.55
+  +1V2_T7                C1730.1 1.67, C1731.1 1.7, C1732.1 0.81, C1733.1 1.55, U1702.12 1.67, U1702.20 1.2, U1702.23 0.5, U1702.28 0.81, U1702.34 1.55
+  +1V2_T8                C1830.1 1.67, C1831.1 1.7, C1832.1 0.8, C1833.1 1.57, U1802.12 1.67, U1802.20 1.2, U1802.23 0.5, U1802.28 0.8, U1802.34 1.57
   +1V2_USB_T1            C1140.1 0.92, U1102.42 0.92
   +1V2_USB_T2            C1240.1 0.92, U1202.42 0.92
   +1V2_USB_T3            C1340.1 0.92, U1302.42 0.92
@@ -115,10 +115,11 @@ Power neck-downs (copper below 0.3 mm outside the lands, per pad; limit 3.0 mm, 
   +3V3_TUN_T6            C1604.1 1.51, U1601.2 0.11, U1601.11 0.23, U1601.18 1.51
   +3V3_TUN_T7            C1704.1 1.51, U1701.2 0.11, U1701.11 0.23, U1701.18 1.51
   +3V3_TUN_T8            C1804.1 1.51, U1801.2 0.11, U1801.11 0.23, U1801.18 1.51
+  /Power/B1_SW           C415.1 0.95, TP409.1 0.95
   /Power/VMID_H          U404.4 1.61
-  /USB/LeafA/+3V3_HUB1   C334.1 1.14, C335.1 1.13, C336.1 1.16, U302.5 0.0, U302.10 0.31, U302.15 0.31, U302.23 0.8, U302.29 1.06, U302.36 1.16
-  /USB/LeafB/+3V3_HUB2   C354.1 1.14, C355.1 1.13, C356.1 1.17, R356.1 1.14, R364.1 1.52, R365.1 1.14, U303.5 0.0, U303.10 0.3, U303.15 0.3, U303.23 0.8, U303.29 1.06, U303.36 1.17
-  /USB/Root/+3V3_HUB0    C311.1 1.8, C312.1 2.54, C313.1 2.25, C314.1 0.55, C315.1 1.0, U301.5 1.8, U301.10 2.54, U301.15 2.25, U301.23 0.55, U301.29 1.0, U301.36 2.02
+  /USB/LeafA/+3V3_HUB1   C335.1 0.57, C336.1 0.77, U302.5 0.16, U302.10 0.31, U302.15 0.31, U302.23 0.36, U302.29 0.57, U302.36 0.77
+  /USB/LeafB/+3V3_HUB2   C355.1 0.57, C356.1 0.78, U303.5 0.17, U303.10 0.3, U303.15 0.3, U303.23 0.36, U303.29 0.57, U303.36 0.78
+  /USB/Root/+3V3_HUB0    C311.1 1.8, C312.1 2.54, C313.1 2.25, C314.1 0.55, C315.1 1.0, C316.1 0.55, U301.5 1.8, U301.10 2.54, U301.15 2.25, U301.23 0.55, U301.29 1.0, U301.36 0.8
   SW_LX_T1               U1102.24 0.51
   SW_LX_T2               U1202.24 0.51
   SW_LX_T3               U1302.24 0.51
@@ -127,7 +128,7 @@ Power neck-downs (copper below 0.3 mm outside the lands, per pad; limit 3.0 mm, 
   SW_LX_T6               U1602.24 0.51
   SW_LX_T7               U1702.24 0.51
   SW_LX_T8               U1802.24 0.51
-Power track below 0.3 mm, total per net (mm): +1V2_ADC_T1 4.266, +1V2_ADC_T2 4.266, +1V2_ADC_T3 4.266, +1V2_ADC_T4 4.266, +1V2_ADC_T5 4.266, +1V2_ADC_T6 4.266, +1V2_ADC_T7 4.266, +1V2_ADC_T8 4.266, +1V2_PLL_T1 1.286, +1V2_PLL_T2 1.286, +1V2_PLL_T3 1.286, +1V2_PLL_T4 1.286, +1V2_PLL_T5 1.286, +1V2_PLL_T6 1.286, +1V2_PLL_T7 1.286, +1V2_PLL_T8 1.286, +1V2_T1 9.716, +1V2_T2 9.716, +1V2_T3 9.716, +1V2_T4 9.716, +1V2_T5 9.716, +1V2_T6 9.716, +1V2_T7 9.716, +1V2_T8 9.716, +1V2_USB_T1 1.4, +1V2_USB_T2 1.4, +1V2_USB_T3 1.4, +1V2_USB_T4 1.4, +1V2_USB_T5 1.4, +1V2_USB_T6 1.4, +1V2_USB_T7 1.4, +1V2_USB_T8 1.4, +3V3_ADC_T1 2.385, +3V3_ADC_T2 2.385, +3V3_ADC_T3 2.385, +3V3_ADC_T4 2.385, +3V3_ADC_T5 2.385, +3V3_ADC_T6 2.385, +3V3_ADC_T7 2.385, +3V3_ADC_T8 2.385, +3V3_RTL_T1 4.66, +3V3_RTL_T2 4.66, +3V3_RTL_T3 4.66, +3V3_RTL_T4 4.66, +3V3_RTL_T5 4.66, +3V3_RTL_T6 4.66, +3V3_RTL_T7 4.66, +3V3_RTL_T8 4.66, +3V3_TUN_T1 3.476, +3V3_TUN_T2 3.476, +3V3_TUN_T3 3.476, +3V3_TUN_T4 3.476, +3V3_TUN_T5 3.476, +3V3_TUN_T6 3.476, +3V3_TUN_T7 3.476, +3V3_TUN_T8 3.476, /Power/VMID_H 1.825, /USB/LeafA/+3V3_HUB1 7.436, /USB/LeafB/+3V3_HUB2 10.536, /USB/Root/+3V3_HUB0 13.516, SW_LX_T1 0.904, SW_LX_T2 0.904, SW_LX_T3 0.904, SW_LX_T4 0.904, SW_LX_T5 0.904, SW_LX_T6 0.904, SW_LX_T7 0.904, SW_LX_T8 0.904
+Power track below 0.3 mm, total per net (mm): +1V2_ADC_T1 4.216, +1V2_ADC_T2 4.216, +1V2_ADC_T3 4.216, +1V2_ADC_T4 4.216, +1V2_ADC_T5 4.216, +1V2_ADC_T6 4.216, +1V2_ADC_T7 4.216, +1V2_ADC_T8 4.216, +1V2_PLL_T1 1.286, +1V2_PLL_T2 1.286, +1V2_PLL_T3 1.286, +1V2_PLL_T4 1.286, +1V2_PLL_T5 1.286, +1V2_PLL_T6 1.286, +1V2_PLL_T7 1.286, +1V2_PLL_T8 1.286, +1V2_T1 8.875, +1V2_T2 8.875, +1V2_T3 8.875, +1V2_T4 8.875, +1V2_T5 8.875, +1V2_T6 8.875, +1V2_T7 8.875, +1V2_T8 8.875, +1V2_USB_T1 1.4, +1V2_USB_T2 1.4, +1V2_USB_T3 1.4, +1V2_USB_T4 1.4, +1V2_USB_T5 1.4, +1V2_USB_T6 1.4, +1V2_USB_T7 1.4, +1V2_USB_T8 1.4, +3V3_ADC_T1 2.385, +3V3_ADC_T2 2.385, +3V3_ADC_T3 2.385, +3V3_ADC_T4 2.385, +3V3_ADC_T5 2.385, +3V3_ADC_T6 2.385, +3V3_ADC_T7 2.385, +3V3_ADC_T8 2.385, +3V3_RTL_T1 4.66, +3V3_RTL_T2 4.66, +3V3_RTL_T3 4.66, +3V3_RTL_T4 4.66, +3V3_RTL_T5 4.66, +3V3_RTL_T6 4.66, +3V3_RTL_T7 4.66, +3V3_RTL_T8 4.66, +3V3_TUN_T1 3.476, +3V3_TUN_T2 3.476, +3V3_TUN_T3 3.476, +3V3_TUN_T4 3.476, +3V3_TUN_T5 3.476, +3V3_TUN_T6 3.476, +3V3_TUN_T7 3.476, +3V3_TUN_T8 3.476, /Power/B1_SW 1.85, /Power/VMID_H 1.825, /USB/LeafA/+3V3_HUB1 4.664, /USB/LeafB/+3V3_HUB2 4.664, /USB/Root/+3V3_HUB0 12.702, SW_LX_T1 0.904, SW_LX_T2 0.904, SW_LX_T3 0.904, SW_LX_T4 0.904, SW_LX_T5 0.904, SW_LX_T6 0.904, SW_LX_T7 0.904, SW_LX_T8 0.904
 net-tied copper lines (invisible to the track rules; each one is a PROBLEM): none
 pin-escape zones (IC courtyard + 1.0 mm, ARCHITECTURE L3 / B1): ESCAPE_U1, ESCAPE_U1101, ESCAPE_U1102, ESCAPE_U1201, ESCAPE_U1202, ESCAPE_U1301, ESCAPE_U1302, ESCAPE_U1401, ESCAPE_U1402, ESCAPE_U1501, ESCAPE_U1502, ESCAPE_U1601, ESCAPE_U1602, ESCAPE_U1701, ESCAPE_U1702, ESCAPE_U1801, ESCAPE_U1802, ESCAPE_U301, ESCAPE_U302, ESCAPE_U303, ESCAPE_U304
 waived pin escapes (copper of another net inside a zone, closer to an RF75 / USB90 track than the rule; B1 limit 1.5 mm per IC and net): 22
@@ -149,11 +150,11 @@ waived pin escapes (copper of another net inside a zone, closer to an RF75 / USB
   U1802    +1V2_USB_T8               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T8_N
   U301     /USB/Root/+3V3_HUB0       1.076 mm, min gap 0.211 mm (rule "USB90 to other nets" 0.5 mm; 6 item(s), 0 via(s)) beside /USB/HUBB_P, /USB/USB_UP_N
   U301     /USB/Root/X0_OUT          0.484 mm, min gap 0.267 mm (rule "USB90 to other nets" 0.5 mm; 2 item(s), 0 via(s)) beside /USB/USB_UP_P
-  U302     /USB/LeafA/+3V3_HUB1      1.460 mm, min gap 0.227 mm (rule "USB90 to other nets" 0.5 mm; 5 item(s), 1 via(s)) beside /USB/HUBA_N, USB_T2_P, USB_T3_N
+  U302     /USB/LeafA/+3V3_HUB1      1.309 mm, min gap 0.217 mm (rule "USB90 to other nets" 0.5 mm; 5 item(s), 1 via(s)) beside /USB/HUBA_N, USB_T2_P, USB_T3_N
   U302     /USB/LeafA/X1_OUT         1.381 mm, min gap 0.270 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside /USB/HUBA_P
-  U303     /USB/LeafB/+3V3_HUB2      1.460 mm, min gap 0.227 mm (rule "USB90 to other nets" 0.5 mm; 5 item(s), 1 via(s)) beside /USB/HUBB_N, USB_T6_P, USB_T7_N
+  U303     /USB/LeafB/+3V3_HUB2      1.309 mm, min gap 0.217 mm (rule "USB90 to other nets" 0.5 mm; 5 item(s), 1 via(s)) beside /USB/HUBB_N, USB_T6_P, USB_T7_N
   U303     /USB/LeafB/X2_OUT         1.381 mm, min gap 0.270 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside /USB/HUBB_P
-nets that change layer: 173
+nets that change layer: 172
   +1V2_ADC_T1            Power    B.Cu,F.Cu  vias 3
   +1V2_ADC_T2            Power    B.Cu,F.Cu  vias 3
   +1V2_ADC_T3            Power    B.Cu,F.Cu  vias 3
@@ -225,9 +226,9 @@ nets that change layer: 173
   /USB/HUBA_P            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
   /USB/HUBB_N            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
   /USB/HUBB_P            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
-  /USB/LEAFA_EN          Default  B.Cu,F.Cu  vias 3
-  /USB/LEAFB_EN          Default  B.Cu,F.Cu  vias 7
-  /USB/LeafA/+3V3_HUB1   Power    B.Cu,F.Cu  vias 11
+  /USB/LEAFA_EN          Default  B.Cu,F.Cu  vias 4
+  /USB/LEAFB_EN          Default  B.Cu,F.Cu  vias 8
+  /USB/LeafA/+3V3_HUB1   Power    B.Cu,F.Cu  vias 12
   /USB/LeafA/CFG_SEL0    Default  B.Cu,F.Cu  vias 2
   /USB/LeafA/CFG_SEL1    Default  B.Cu,F.Cu  vias 2
   /USB/LeafA/NON_REM1    Default  B.Cu,F.Cu  vias 2
@@ -235,18 +236,17 @@ nets that change layer: 173
   /USB/LeafA/OCS_N4      Default  B.Cu,F.Cu  vias 2
   /USB/LeafA/PRTPWR1     Default  B.Cu,F.Cu  vias 2
   /USB/LeafA/PRTPWR2     Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/PRTPWR4     Default  B.Cu,F.Cu  vias 2
   /USB/LeafA/SUSP_IND    Default  B.Cu,F.Cu  vias 2
   /USB/LeafB/+3V3_HUB2   Power    B.Cu,F.Cu  vias 12
   /USB/LeafB/CFG_SEL0    Default  B.Cu,F.Cu  vias 2
   /USB/LeafB/CFG_SEL1    Default  B.Cu,F.Cu  vias 2
-  /USB/LeafB/NON_REM1    Default  B.Cu,F.Cu  vias 2
-  /USB/LeafB/OCS_N3      Default  B.Cu,F.Cu  vias 2
-  /USB/LeafB/OCS_N4      Default  B.Cu,F.Cu  vias 2
   /USB/LeafB/PRTPWR1     Default  B.Cu,F.Cu  vias 2
   /USB/LeafB/PRTPWR2     Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/PRTPWR4     Default  B.Cu,F.Cu  vias 2
   /USB/LeafB/SUSP_IND    Default  B.Cu,F.Cu  vias 2
   /USB/Root/+3V3_HUB0    Power    B.Cu,F.Cu  vias 9
-  /USB/Root/HS_IND       Default  B.Cu,F.Cu  vias 2
+  /USB/Root/HS_IND       Default  B.Cu,F.Cu  vias 3
   /USB/Root/LEAFA_PWR    Default  B.Cu,F.Cu  vias 2
   /USB/Root/LEAFB_PWR    Default  B.Cu,F.Cu  vias 2
   /USB/Root/NON_REM1     Default  B.Cu,F.Cu  vias 2
@@ -298,7 +298,7 @@ nets that change layer: 173
   PWR_EN_3               Default  B.Cu,F.Cu  vias 2
   PWR_EN_4               Default  B.Cu,F.Cu  vias 2
   PWR_EN_5               Default  B.Cu,F.Cu  vias 3
-  PWR_EN_6               Default  B.Cu,F.Cu  vias 4
+  PWR_EN_6               Default  B.Cu,F.Cu  vias 2
   PWR_EN_7               Default  B.Cu,F.Cu  vias 2
   PWR_EN_8               Default  B.Cu,F.Cu  vias 2
   T_SCL_T1               Default  B.Cu,F.Cu  vias 2
@@ -318,7 +318,7 @@ nets that change layer: 173
   T_SDA_T7               Default  B.Cu,F.Cu  vias 2
   T_SDA_T8               Default  B.Cu,F.Cu  vias 2
   VBUS_UP                Default  B.Cu,F.Cu  vias 2
-  VIN_PROT               Power    B.Cu,F.Cu  vias 15
+  VIN_PROT               Power    B.Cu,F.Cu  vias 19
   Y_P4_T1                Default  B.Cu,F.Cu  vias 2
   Y_P4_T2                Default  B.Cu,F.Cu  vias 2
   Y_P4_T3                Default  B.Cu,F.Cu  vias 2
@@ -328,136 +328,38 @@ nets that change layer: 173
   Y_P4_T7                Default  B.Cu,F.Cu  vias 2
   Y_P4_T8                Default  B.Cu,F.Cu  vias 2
 hub-to-hub twists (ARCHITECTURE B3: per line 0 or 2 vias, <= 4.0 mm on L4 over L3 GND, vias within 10.0 mm of the leaf hub): 
-  /USB/HUBA_P      vias 2, L4 3.186 mm, L4 over L3 GND: yes, farthest via 5.51 mm from U302.31
-  /USB/HUBA_N      vias 2, L4 0.600 mm, L4 over L3 GND: yes, farthest via 5.92 mm from U302.30
-  /USB/HUBB_P      vias 2, L4 3.186 mm, L4 over L3 GND: yes, farthest via 9.84 mm from U303.31
-  /USB/HUBB_N      vias 2, L4 0.600 mm, L4 over L3 GND: yes, farthest via 9.08 mm from U303.30
-parts at the long edges (ARCHITECTURE V1: lands and body >= 3.0 mm from y = 0 and y = 105; body = courtyard): 955 part(s) on the board, 24 closer, closest R356 0.625 mm (courtyard) from y = 105; mounting holes exempt: H401, H402, H403, H404, H405, H406
-USB90 pairs to the edge of the L2 GND plane (ARCHITECTURE V2: outer line >= 1.0 mm; 464 anti-pad(s) closed): 
-  /USB/HUBA        min   0.220 mm (/USB/HUBA_N at (132.65, 0.66)), 140.15 mm of track closer than 1.0 mm
-  /USB/HUBB        min   0.210 mm (/USB/HUBB_P at (150.29, 104.30)), 105.53 mm of track closer than 1.0 mm
+  /USB/HUBA_P      vias 2, L4 3.016 mm, L4 over L3 GND: yes, farthest via 5.48 mm from U302.31
+  /USB/HUBA_N      vias 2, L4 0.600 mm, L4 over L3 GND: yes, farthest via 4.4 mm from U302.30
+  /USB/HUBB_P      vias 2, L4 3.016 mm, L4 over L3 GND: yes, farthest via 8.94 mm from U303.31
+  /USB/HUBB_N      vias 2, L4 0.600 mm, L4 over L3 GND: yes, farthest via 8.23 mm from U303.30
+parts at the long edges (ARCHITECTURE V1: lands and body >= 3.0 mm from y = 0 and y = 105; body = courtyard): 965 part(s) on the board, 0 closer, closest R397 3.335 mm (courtyard) from y = 105; mounting holes exempt: H401, H402, H403, H404, H405, H406
+USB90 pairs to the edge of the L2 GND plane (ARCHITECTURE V2: outer line >= 1.0 mm; 489 anti-pad(s) closed): 
+  /USB/HUBA        min   1.039 mm (/USB/HUBA_N at (201.50, 1.48))
+  /USB/HUBB        min   1.040 mm (/USB/HUBB_P at (149.50, 103.52))
   /USB/USB_CONN    min   1.501 mm (/USB/USB_CONN_P at (233.95, 20.25))
   /USB/USB_UP      min  16.462 mm (/USB/USB_UP_P at (217.18, 20.10))
-  USB_T1           min   8.810 mm (USB_T1_P at (137.74, 9.25))
-  USB_T2           min   8.850 mm (USB_T2_P at (138.68, 9.25))
-  USB_T3           min   8.850 mm (USB_T3_P at (140.18, 9.25))
-  USB_T4           min   8.810 mm (USB_T4_P at (141.24, 9.25))
-  USB_T5           min   2.869 mm (USB_T5_P at (146.58, 93.46))
-  USB_T6           min   5.766 mm (USB_T6_N at (140.24, 88.90))
-  USB_T7           min   2.279 mm (USB_T7_N at (106.58, 92.87))
-  USB_T8           min   3.639 mm (USB_T8_N at (106.58, 94.23))
-vias at SMD lands (ARCHITECTURE V3: mask web >= 0.1 mm to every land's mask opening): 2977 via(s) checked, 166 EP_VIAS exempt, 62 below, smallest web -0.21 mm (/USB/LeafA/+3V3_HUB1 via at (134.65, 4.19) to C335.1)
+  USB_T1           min   8.720 mm (USB_T1_N at (79.82, 9.16))
+  USB_T2           min   9.200 mm (USB_T2_P at (138.68, 9.60))
+  USB_T3           min   9.200 mm (USB_T3_P at (140.18, 9.60))
+  USB_T4           min   9.159 mm (USB_T4_N at (140.76, 9.60))
+  USB_T5           min   9.159 mm (USB_T5_N at (141.24, 95.40))
+  USB_T6           min   9.199 mm (USB_T6_N at (140.18, 95.40))
+  USB_T7           min   9.199 mm (USB_T7_N at (138.68, 95.40))
+  USB_T8           min   9.159 mm (USB_T8_N at (137.74, 95.40))
+vias at SMD lands (ARCHITECTURE V3: mask web >= 0.1 mm to every land's mask opening): 3132 via(s) checked, 166 EP_VIAS exempt, 0 below, smallest web 0.104 mm (GND via at (204.65, 42.75) to C453.2)
 twist return paths (ARCHITECTURE V4: a GND via 0.6-1.0 mm from every twist via on L3 GND, >= 4 GND vias per island, L4 GND around the L4 pieces):
-  /USB/HUBA_N      via (131.95, 1.71): GND via at NONE in range (nearest 1.796 mm)
-  /USB/HUBA_N      via (131.95, 2.31): GND via at NONE in range (nearest 1.39 mm)
-  /USB/HUBA_P      via (131.95, 4.44): GND via at NONE in range (nearest 1.504 mm)
-  /USB/HUBA_P      via (133.05, 1.71): GND via at 0.751 mm
-  /USB/HUBA_P / /USB/HUBA_N: L3 GND island (130.45..133.8, 1.0..5.05): 3 GND via(s)
-  /USB/HUBA_P / /USB/HUBA_N: 238 of 238 ring points in L4 GND, 1 piece(s)
-  /USB/HUBB_N      via (149.69, 103.20): GND via at NONE in range (nearest 1.952 mm)
-  /USB/HUBB_N      via (150.29, 103.20): GND via at NONE in range (nearest 1.574 mm)
-  /USB/HUBB_P      via (147.56, 103.20): GND via at NONE in range (nearest 1.298 mm)
-  /USB/HUBB_P      via (150.29, 104.30): GND via at NONE in range (nearest 2.58 mm)
-  /USB/HUBB_P / /USB/HUBB_N: L3 GND island (146.75..151.35, 101.7..104.7): 2 GND via(s)
-  /USB/HUBB_P / /USB/HUBB_N: 0 of 238 ring points in L4 GND, 0 piece(s); other L4 copper at the gap: /USB/LEAFB_EN
-silkscreen (ARCHITECTURE V11: strokes >= 0.15 mm): 2044 stroke(s) (width: count 0.15 mm: 2035, 0.2 mm: 9), 159 visible text(s); 0 owner(s) with thinner strokes
-zone fill area (mm2): +3V3 In2.Cu: 4781.68, /Power/B1_SW F.Cu: 3.67, /Power/GND_JACK F.Cu: 76.74, /Power/RF5V/+5V5_PRE F.Cu: 23.86, /Power/RF5V/B2_SW F.Cu: 4.92, /Power/VIN_CM F.Cu: 21.17, /Power/VIN_FUSED B.Cu: 75.28, /Power/VIN_FUSED F.Cu: 85.06, /Power/VIN_RP F.Cu: 55.22, /RF/ATT_N F.Cu: 1.46, /RF/HPF_N1 F.Cu: 1.4, /RF/HPF_N2 F.Cu: 2.3, /RF/RF_ANT F.Cu: 11.22, /RF/RF_B F.Cu: 1.97, /RF/RF_DCB F.Cu: 1.99, /RF/RF_STAR F.Cu: 12.6, /USB/LeafA/+3V3_HUB1 In2.Cu: 135.34, /USB/LeafB/+3V3_HUB2 In2.Cu: 133.63, GND B.Cu: 22772.38, GND F.Cu: 18371.82, GND In1.Cu: 24473.36, GND In2.Cu: 6055.79, RF_A_T1 F.Cu: 0.98, RF_A_T2 F.Cu: 0.98, RF_A_T3 F.Cu: 0.98, RF_A_T4 F.Cu: 0.98, RF_A_T5 F.Cu: 0.98, RF_A_T6 F.Cu: 0.98, RF_A_T7 F.Cu: 0.98, RF_A_T8 F.Cu: 0.98, RF_B_T1 F.Cu: 0.52, RF_B_T2 F.Cu: 0.52, RF_B_T3 F.Cu: 0.52, RF_B_T4 F.Cu: 0.52, RF_B_T5 F.Cu: 0.52, RF_B_T6 F.Cu: 0.52, RF_B_T7 F.Cu: 0.52, RF_B_T8 F.Cu: 0.52, VIN_JACK F.Cu: 35.73, VIN_PROT B.Cu: 105.24, VIN_PROT F.Cu: 30.17, VMID B.Cu: 86.49, VMID F.Cu: 97.64, VMID In2.Cu: 11822.76
-PROBLEMS: 
-  V1: C321 at (136.20, 2.20): courtyard 1.70 mm from the long edge y = 0 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C322 at (142.30, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C334 at (138.75, 2.20): courtyard 1.70 mm from the long edge y = 0 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C335 at (135.00, 3.60): courtyard 2.65 mm from the long edge y = 0 (lands 2.84 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C354 at (139.75, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C355 at (143.50, 101.40): courtyard 2.64 mm from the long edge y = 105 (lands 2.84 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C384 at (146.10, 2.20): courtyard 1.70 mm from the long edge y = 0 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: C388 at (132.40, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R336 at (157.00, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R338 at (155.80, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R339 at (154.60, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R344 at (159.40, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R345 at (158.20, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R356 at (127.50, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R358 at (126.30, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R359 at (125.10, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R364 at (129.90, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R365 at (128.70, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R384 at (144.15, 2.20): courtyard 1.69 mm from the long edge y = 0 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R388 at (134.35, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R393 at (144.00, 3.50): courtyard 2.98 mm from the long edge y = 0 (lands 3.18 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R394 at (141.70, 2.20): courtyard 1.69 mm from the long edge y = 0 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R397 at (134.50, 101.50): courtyard 2.98 mm from the long edge y = 105 (lands 3.18 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V1: R398 at (136.80, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)
-  V2: pair /USB/HUBA: /USB/HUBA_N 0.22 mm from the edge of the L2 GND plane at (132.65, 0.66), 140.2 mm of the pair's track closer than 1.0 mm (ARCHITECTURE V2: the outer line keeps >= 1.0 mm)
-  V2: pair /USB/HUBB: /USB/HUBB_P 0.21 mm from the edge of the L2 GND plane at (150.29, 104.30), 105.5 mm of the pair's track closer than 1.0 mm (ARCHITECTURE V2: the outer line keeps >= 1.0 mm)
-  V3: via [Y_P4_T1] at (50.11, 27.55): 0.080 mm of mask to the opening of R1104.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T1] at (55.30, 16.40): 0.090 mm of mask to the opening of C1136.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T1] at (57.05, 16.40): 0.090 mm of mask to the opening of C1135.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T1] at (57.95, 16.40): 0.090 mm of mask to the opening of C1128.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T8] at (62.05, 88.60): 0.090 mm of mask to the opening of C1828.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T8] at (62.95, 88.60): 0.090 mm of mask to the opening of C1835.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T8] at (64.70, 88.60): 0.090 mm of mask to the opening of C1836.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T8] at (69.89, 77.45): 0.080 mm of mask to the opening of R1804.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T2] at (90.11, 27.55): 0.080 mm of mask to the opening of R1204.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T2] at (95.30, 16.40): 0.090 mm of mask to the opening of C1236.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T2] at (97.05, 16.40): 0.090 mm of mask to the opening of C1235.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T2] at (97.95, 16.40): 0.090 mm of mask to the opening of C1228.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T7] at (102.05, 88.60): 0.090 mm of mask to the opening of C1728.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T7] at (102.95, 88.60): 0.090 mm of mask to the opening of C1735.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T7] at (104.70, 88.60): 0.090 mm of mask to the opening of C1736.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T7] at (109.89, 77.45): 0.080 mm of mask to the opening of R1704.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (115.70, 53.75): 0.059 mm of mask to the opening of C12.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3] at (126.95, 96.85): 0.090 mm of mask to the opening of FB351.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (127.65, 6.15): copper inside the mask opening of Y302.4 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T3] at (130.11, 27.55): 0.080 mm of mask to the opening of R1304.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafA/+3V3_HUB1] at (134.65, 4.19): copper inside the mask opening of C335.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T3] at (135.30, 16.40): 0.090 mm of mask to the opening of C1336.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafB/+3V3_HUB2] at (135.75, 96.50): 0.050 mm of mask to the opening of U303.10 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafB/+3V3_HUB2] at (135.75, 99.00): 0.050 mm of mask to the opening of U303.15 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T3] at (137.05, 16.40): 0.090 mm of mask to the opening of C1335.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T3] at (137.95, 16.40): 0.090 mm of mask to the opening of C1328.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafB/+3V3_HUB2] at (138.65, 102.85): 0.090 mm of mask to the opening of C354.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafA/+3V3_HUB1] at (139.25, 9.90): copper inside the mask opening of U302.5 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafB/+3V3_HUB2] at (139.25, 95.09): copper inside the mask opening of U303.5 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafA/+3V3_HUB1] at (139.85, 2.15): 0.090 mm of mask to the opening of C334.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T6] at (142.05, 88.60): 0.090 mm of mask to the opening of C1628.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafA/+3V3_HUB1] at (142.75, 6.00): 0.050 mm of mask to the opening of U302.15 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafA/+3V3_HUB1] at (142.75, 8.50): 0.050 mm of mask to the opening of U302.10 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T6] at (142.95, 88.60): 0.090 mm of mask to the opening of C1635.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [/USB/LeafB/+3V3_HUB2] at (143.85, 100.81): copper inside the mask opening of C355.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T6] at (144.70, 88.60): 0.090 mm of mask to the opening of C1636.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T6] at (149.89, 77.45): 0.080 mm of mask to the opening of R1604.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (150.85, 98.85): copper inside the mask opening of Y303.4 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3] at (151.55, 8.15): 0.090 mm of mask to the opening of FB331.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T4] at (170.11, 27.55): 0.080 mm of mask to the opening of R1404.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T4] at (175.30, 16.40): 0.090 mm of mask to the opening of C1436.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T4] at (177.05, 16.40): 0.090 mm of mask to the opening of C1435.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T4] at (177.95, 16.40): 0.090 mm of mask to the opening of C1428.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+3V3_ADC_T5] at (182.05, 88.60): 0.090 mm of mask to the opening of C1528.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T5] at (182.95, 88.60): 0.090 mm of mask to the opening of C1535.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [+1V2_ADC_T5] at (184.70, 88.60): 0.090 mm of mask to the opening of C1536.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [Y_P4_T5] at (189.89, 77.45): 0.080 mm of mask to the opening of R1504.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [VIN_PROT] at (210.65, 54.55): 0.026 mm of mask to the opening of FB401.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [VIN_PROT] at (210.65, 55.65): 0.026 mm of mask to the opening of FB401.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [VMID] at (214.29, 37.65): 0.038 mm of mask to the opening of FB403.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [VIN_PROT] at (222.01, 89.20): 0.035 mm of mask to the opening of C431.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [VIN_PROT] at (222.01, 90.10): 0.035 mm of mask to the opening of C431.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (228.20, 35.10): 0.050 mm of mask to the opening of C421.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (228.20, 42.90): 0.050 mm of mask to the opening of C425.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (230.60, 35.10): 0.050 mm of mask to the opening of C422.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (230.60, 42.90): 0.050 mm of mask to the opening of C426.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (233.00, 35.10): 0.050 mm of mask to the opening of C422.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (233.00, 42.90): 0.050 mm of mask to the opening of C426.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (235.40, 35.10): 0.050 mm of mask to the opening of C424.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (235.40, 42.90): 0.050 mm of mask to the opening of C429.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (237.80, 35.10): 0.050 mm of mask to the opening of C424.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V3: via [GND] at (237.80, 42.90): 0.050 mm of mask to the opening of C429.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)
-  V4: /USB/HUBA_N via at (131.95, 1.71): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.80 mm)
-  V4: /USB/HUBA_N via at (131.95, 2.31): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.39 mm)
-  V4: /USB/HUBA_P via at (131.95, 4.44): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.50 mm)
-  V4: /USB/HUBA_P / /USB/HUBA_N: the L3 GND island at (130.45..133.80, 1.00..5.05) holds 3 GND via(s) (ARCHITECTURE V4: >= 4)
-  V4: /USB/HUBB_N via at (149.69, 103.20): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.95 mm)
-  V4: /USB/HUBB_N via at (150.29, 103.20): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.57 mm)
-  V4: /USB/HUBB_P via at (147.56, 103.20): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.30 mm)
-  V4: /USB/HUBB_P via at (150.29, 104.30): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 2.58 mm)
-  V4: /USB/HUBB_P / /USB/HUBB_N: the L3 GND island at (146.75..151.35, 101.70..104.70) holds 2 GND via(s) (ARCHITECTURE V4: >= 4)
-  V4: /USB/HUBB_P / /USB/HUBB_N: 238 of 238 points 0.5 mm around the L4 pieces are not in the L4 GND fill (first at (147.90, 103.84)); L4 copper of /USB/LEAFB_EN borders the gap: the L4 GND pour must surround the twist (ARCHITECTURE V4)
+  /USB/HUBA_N      via (136.00, 1.48): GND via at 0.808 mm
+  /USB/HUBA_N      via (136.60, 1.48): GND via at 0.808 mm
+  /USB/HUBA_P      via (133.99, 1.48): GND via at 0.757 mm
+  /USB/HUBA_P      via (136.60, 2.46): GND via at 0.84 mm
+  /USB/HUBA_P / /USB/HUBA_N: L3 GND island (133.24..137.3, 0.3..3.46): 5 GND via(s)
+  /USB/HUBA_P / /USB/HUBA_N: 228 of 228 ring points in L4 GND, 1 piece(s)
+  /USB/HUBB_N      via (148.90, 102.54): GND via at 0.864 mm
+  /USB/HUBB_N      via (149.50, 102.54): GND via at 0.864 mm
+  /USB/HUBB_P      via (146.89, 102.54): GND via at 0.84 mm
+  /USB/HUBB_P      via (149.50, 103.52): GND via at 0.75 mm
+  /USB/HUBB_P / /USB/HUBB_N: L3 GND island (146.14..150.2, 101.54..104.7): 7 GND via(s)
+  /USB/HUBB_P / /USB/HUBB_N: 228 of 228 ring points in L4 GND, 1 piece(s)
+silkscreen (ARCHITECTURE V11: strokes >= 0.15 mm): 2044 stroke(s) (width: count 0.15 mm: 2035, 0.2 mm: 9), 158 visible text(s); 0 owner(s) with thinner strokes
+zone fill area (mm2): +3V3 In2.Cu: 4712.94, /Power/B1_SW F.Cu: 3.67, /Power/GND_JACK F.Cu: 76.74, /Power/RF5V/+5V5_PRE F.Cu: 23.86, /Power/RF5V/B2_SW F.Cu: 4.92, /Power/VIN_CM F.Cu: 21.17, /Power/VIN_FUSED B.Cu: 75.28, /Power/VIN_FUSED F.Cu: 85.06, /Power/VIN_RP F.Cu: 53.4, /RF/ATT_N F.Cu: 1.44, /RF/HPF_N1 F.Cu: 1.39, /RF/HPF_N2 F.Cu: 2.35, /RF/RF_ANT F.Cu: 11.22, /RF/RF_B F.Cu: 1.97, /RF/RF_DCB F.Cu: 1.99, /RF/RF_STAR F.Cu: 12.6, /USB/LeafA/+3V3_HUB1 In2.Cu: 162.33, /USB/LeafB/+3V3_HUB2 In2.Cu: 144.51, GND B.Cu: 22715.81, GND F.Cu: 18320.13, GND In1.Cu: 24471.12, GND In2.Cu: 6054.11, RF_A_T1 F.Cu: 0.98, RF_A_T2 F.Cu: 0.98, RF_A_T3 F.Cu: 0.98, RF_A_T4 F.Cu: 0.98, RF_A_T5 F.Cu: 0.98, RF_A_T6 F.Cu: 0.98, RF_A_T7 F.Cu: 0.98, RF_A_T8 F.Cu: 0.98, RF_B_T1 F.Cu: 0.52, RF_B_T2 F.Cu: 0.52, RF_B_T3 F.Cu: 0.52, RF_B_T4 F.Cu: 0.52, RF_B_T5 F.Cu: 0.52, RF_B_T6 F.Cu: 0.52, RF_B_T7 F.Cu: 0.52, RF_B_T8 F.Cu: 0.52, VIN_JACK F.Cu: 35.73, VIN_PROT B.Cu: 83.07, VIN_PROT F.Cu: 39.93, VMID B.Cu: 86.49, VMID F.Cu: 97.64, VMID In2.Cu: 11780.48
+PROBLEMS: none

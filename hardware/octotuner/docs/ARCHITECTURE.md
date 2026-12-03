@@ -489,3 +489,19 @@ except where a ruling below changes them.
   or the fan becomes mandatory.
 - V19. **Stitching**: gaps along the hub-to-hub lanes close with V2; around J1, J301 and J401
   the footprints set the gaps; elsewhere <= 5 mm.
+
+Addendum after the cell and USB fix rounds (phase 3d):
+
+- V20. **Decoupling distances waived at the measured values**, each capacitor with its own GND
+  via: RTL2832U pins 43/44 (C1128 2.70 mm, C1135 2.89 mm; B1's pin-42 feed and the 0.4 mm fan
+  leave no 0402 slot nearer), R860 pin 11 (C1106 3.30 mm, boxed in by the clock, IF fan and
+  the B8 crystal guard), leaf-hub pin 5 (3.81 mm, between two port escapes under the B1
+  bound) and leaf-hub pin 23 (3.56 mm through its via and the L3 rail island, forced by V1).
+  These rails also carry their bead and bulk capacitor; no BOM change (no 0201 parts). The
+  optional PLLFILT/CRFILT capacitors stay where they are.
+- V21. **Cell test pads**: the cell ring's exposed GND strip, 1.25 mm from each TP1k01, is the
+  probe ground; this satisfies the GND-within-10-mm rule of V10 for the cells.
+- V22. **Accepted as measured**: T7/T8 at 0.60 mm for 1.7 mm beside the PWR_EN_6 port via
+  (the rest of the pair is spread to 0.91 mm); C315 0.80 mm from U301's body.
+- V23. **LEAFB_EN clearance (completes V17)**: the power block pulls its VIN_RP L1 pour back to
+  x >= 204.85 for y <= 48.5, which gives LEAFB_EN's via, L1 hop and port >= 1.5 mm.

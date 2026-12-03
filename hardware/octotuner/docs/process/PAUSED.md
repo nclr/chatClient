@@ -7,7 +7,11 @@
   / parity 0, stats PROBLEMS none with the new V-checks; independent verifier: no blocker,
   no major.
 
-## Running / next
+## Paused (2026-12-03)
+Phase 4 was stopped at its first step (final fixes V28-V30) before it changed any file; the
+board and all outputs are exactly as committed after phase 3d.
+
+## Next
 - Phase 4 (release): docs/process/phase4_workflow.js - last fixes V28-V30, then the JLCPCB
   fabrication package (tools/release_fab.py -> fab/) and the user docs (README, BRINGUP,
   LINUX) in parallel, then an independent release audit.

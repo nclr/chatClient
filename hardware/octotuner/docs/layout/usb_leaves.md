@@ -1,6 +1,7 @@
 # USB leaves block layout (strip A x 40-200 / y 0-13, notch x 200-204 / y 0-11, corridor x 200-204 / y 44-105, strip B x 40-200 / y 92-105)
 
-Status: **done, both leaves** (U302 / leaf A built and cleaned first, then U303 / leaf B). The standalone
+Status: **done, both leaves** (U302 / leaf A built and cleaned first, then U303 / leaf B). **Phase 3d:
+V1-V4 closed; V8 (T7/T8 near the hub), V13 (pin 5) and V17 partly open** (see "Phase 3d fixes"). The standalone
 board passes DRC with 0 errors, 0 unconnected items and 0 parity differences. The region check passes and
 the stats target reports PROBLEMS: none.
 
@@ -23,7 +24,96 @@ python3 -m octopcb.build --board standalone/usb_leaves/usb_leaves.kicad_pcb rend
 USB_LEAVES_ONLY=A python3 -m octopcb.build standalone usb_leaves  # one leaf only (debug; never the deliverable)
 ```
 
-## 1. Result of the last run (all numbers from that run)
+## Phase 3d fixes (FIXLIST_phase3d sections 3.1-3.5)
+
+These numbers come from the final run of `standalone usb_leaves` after these fixes. Sections 1-8 below are
+still the Phase 3c report. Where a number there differs from this section, this section is current.
+
+**Result.**
+- DRC: **0 errors, 47 warnings, 0 unconnected items, 0 parity differences**. The warnings are:
+  - 28 `track_dangling`, all at port ends.
+  - 18 `silk_overlap`. These are part outlines of neighbouring 0402s, 0.06-0.13 mm apart, which V11
+    accepts.
+  - 1 `via_dangling`: PWR_EN_6's via on its own port, as before.
+- Region check PASS, net check PASS, stats PROBLEMS none.
+- `USB_LEAVES_ONLY=A` gives 0 errors and 23 warnings. `USB_LEAVES_ONLY=B` gives 0 errors and 24 warnings.
+- PORTS are unchanged.
+
+| Id | What changed | Measured (Phase 3c, then now) |
+|---|---|---|
+| V1 (dfm_assembly-1/-2) | Leaf A: nothing sits north of U302 any more; its courtyard starts at y 3.36. C334 and C335 moved into the pocket inside the HUBA turn. The north pins now escape through via rows at y 2.85 / 3.25 into L4 trunks, which run to a strap row at y 4.5 east of the column block (R344 ... R339, R384 / C384). Leaf B is the mirror image, with its own strap row at y 100.5. C350 moved to y 95.55, and R381 / R385 moved 0.1 mm. | 24 parts closer than 3.0 mm (closest R356, 0.625 mm), **now 0**. The closest part is R397, at **3.335 mm** (courtyard to y 105). |
+| V2 (rf_si-1) | The HUBA lane moved to y 1.72 and the HUBB lane to y 103.28. The L1 GND strip between each lane and the board edge is stitched to L2 at a pitch of 3.0 mm or less: A has 25 vias at y 0.73 (x 133.9-200.9), B has 20 vias at y 104.27 (x 146.8-199.0). | HUBA was 0.22 mm, with 140.2 mm of track under 1.0 mm; now **1.039 mm**. HUBB was 0.21 mm, with 105.5 mm under 1.0 mm; now **1.040 mm**. T1-T8 are 9.16-9.20 mm from the plane edge. |
+| V3 | Vias moved off the lands: the C335 / C355 rail via, the north via rows, and C350's via, now at (130.35, 96.6). | 14 vias were below 0.10 mm (worst -0.21 mm). **Now 0 of 175** are below, and the smallest web is **0.105 mm**. |
+| V4 (rf_si-2) | The twists moved onto the edge lanes. HUBA is at (137.0, 1.97), travelling W. HUBB is at (149.9, 103.03); it was at (150.75, 103.75). Each twist has GND vias placed next to its own vias (`twist_returns`). LEAFB_EN left the twist: it now runs on L4 along y 101.05, outside the ring. | GND via distance per twist via: A **0.757-0.840 mm**, B **0.75-0.864 mm**. Before, there was none within 0.6-1.0 mm (the nearest was 1.39-1.95 mm). GND vias on each L3 island: A was 3, **now 5**; B was 2, **now 6**. L4 ring: A **228/228, one piece**; B was 0/238, **now 228/228, one piece**. B3: 2 vias per line, L4 3.016 / 0.600 mm. The farthest twist via from the hub pin is A 5.48 / 4.40 mm and B 8.94 / 8.23 mm (the limit is 10 mm). |
+| V8 (rf_si-6) | T1 / T2 now run on lanes y 10.86 / 12.56, and T7 / T8 on y 92.80 / 94.47. | T1/T2: the edge gap was 0.600 mm over 18.95 mm of lane; it is now **0.94 mm** on the lane, and at least 0.900 mm everywhere outside ESCAPE_U302. T7/T8: was 0.600 mm over 18.71 mm; now **0.91 mm** west of x 136.1. It is still **0.60 mm over 1.7 mm** (x 136.1-137.8), where T7 jogs 0.31 mm south to pass PWR_EN_6's port via (137, 92.0) at 0.505 mm and T8 bends into its pins (**partial**). Other neighbours: T2/T3 0.74, T3/T4 0.95, T5/T6 1.11, T6/T7 0.74 mm, at the borders of the escape zones. |
+| V13 (power_thermal-1) | Pin 36: C336 / C356 is at the pin. Pin 29: C335 / C355 moved into the pocket. Pin 5 is not changed, see the note below. | Pad edge to pad edge. Pin 36 to C336 / C356: 0.76 mm, **now 0.74**. Pin 29 to C335 / C355: 0.90 mm, **now 0.49**. Pin 5: nearest capacitor C336 at 3.81 mm, and C331 / C351 at 3.87 / 6.87 mm (**not closed**, unchanged). PLLFILT C338: 2.89, now 2.76. RBIAS R331: 1.80, now 1.71. CRFILT C337: 3.79, unchanged (optional). **Regression: pin 23 to C334 / C354 went from 0.79 to 3.56 mm.** V1 forces this: the north lands span y 3.65-4.55 and the courtyard starts at 3.36, so no capacitor fits north of the hub inside the 3.0 mm band. C334 now feeds pin 23 through the pin-23 via and the L3 rail island. |
+| V17 (power_thermal-7) | The LEAFB_EN L4 run in the corridor moved from x 203.0 to **x 202.6**. The L1 hop now leaves the root port (203.45, 44.0) on a 45-degree step to x 203.12, and its via moved from (203.45, 46.2) to **(203.12, 46.2)**. | To VIN_FUSED: 1.2 mm, **now 1.6 mm**. To VIN_RP: was 0.625 mm (via) and 0.75 mm (L1); now **0.955 mm** (via) and **1.08 mm** (L1). The port point itself is 1.40 mm away. **Partial**; see the note below. |
+| (other) | PWR_EN_6 / 7: the router now reaches the start vias on L4, so those vias were L4 stubs. `drop_stub_vias()` removes them after routing. | `via_dangling`: 3, **now 1** (as in Phase 3c). PWR_EN_6 has 2 vias (it had 4). |
+
+**Why V13 at pin 5 is not closed.**
+- Pin 5 is boxed in between the port 2 escape (pins 3/4) and the port 3 escape (pins 6/7). Both are 0.20 mm
+  necks inside ESCAPE_U302.
+- A capacitor at the pin would need about 2.7 mm of rail copper within 0.5 mm of those pairs.
+- B1 allows 1.5 mm per IC and net, and the rail already uses 1.309 mm of it.
+
+**Why V17 is not closed.**
+- The hop via must stay 0.5 mm from HUBB_P (x 202.24, USB90 rule). That needs a via centre at x 203.105 or
+  more.
+- 1.5 mm from the VIN_RP pour edge (x 204.3) needs x 202.575 or less.
+- The via cannot go north of y 45.9, because of the integrator's VMID_A tie on L4 (y 41.9-45.5).
+- HUBB stays on x 202, 1.5 mm from the L3 split at x 200.
+- Fix for the power owner or the integrator: pull the VIN_RP F.Cu pour back to **x >= 204.85 for
+  y <= 48.5** (0.55 mm). After that, every piece of LEAFB_EN is 1.5 mm or more away: via 1.505 mm, L1 hop
+  1.51 mm, port 1.84 mm.
+
+**Lengths now.** Leaf pin to port, identical on P and N, skew 0.000 everywhere.
+
+| Pair | Length (mm) | Leaf pin to RTL pin (+ cell 5.777) | Phase 3c |
+|---|---|---|---|
+| T1 | 81.290 | 87.07 | 87.81 |
+| T2 | 42.497 | 48.27 | 49.05 |
+| T3 | 3.427 | 9.20 | 9.55 |
+| T4 | 41.486 | 47.26 | 47.61 |
+| T5 | 41.486 | 47.26 | 47.61 |
+| T6 | 3.427 | 9.20 | 9.55 |
+| T7 | 41.042 | 46.82 | 47.35 |
+| T8 | 80.267 | 86.04 | 86.32 |
+| HUBA (leaf part) | 87.181 | root 18.902 + leaf = **106.08**, hub to hub | 107.30 |
+| HUBB (leaf part) | 124.323 | root 23.396 + leaf = **147.72**, hub to hub | 148.49 |
+
+All T pairs are 100 mm or less (the longest is T1 at 87.07 mm).
+
+**Other changed numbers.**
+- B1 waived copper: +3V3_HUBx is 1.309 mm (was 1.460), with a smallest gap of 0.217 mm. X1_OUT / X2_OUT is
+  1.381 mm, unchanged.
+- The longest Power neck-down is 0.78 mm, at C356.1.
+- Slow lines, L1 / L4 / vias:
+
+  | Net | L1 (mm) | L4 (mm) | Vias |
+  |---|---|---|---|
+  | LEAFA_EN | 2.84 | 75.82 | 2 |
+  | LEAFB_EN | 13.96 | 109.25 | 5 |
+  | PWR_EN_1 | 8.96 | 92.66 | 2 |
+  | PWR_EN_2 | 2.02 | 58.90 | 2 |
+  | PWR_EN_3 | 12.54 | 17.95 | 2 |
+  | PWR_EN_4 | 26.48 (L1 only) | - | 0 |
+  | PWR_EN_5 | 2.40 | 55.06 | 3 |
+  | PWR_EN_6 | 1.86 | 20.77 | 2 |
+  | PWR_EN_7 | 13.34 | 34.62 | 2 |
+  | PWR_EN_8 | 5.54 | 61.40 | 2 |
+
+- The L3 zones (In2.Cu, priority 12) for the integrator changed:
+  - Rail island +3V3_HUB1: (135.4, 1.0)-(158.0, 10.75), 8 corners.
+  - Rail island +3V3_HUB2: (124.2, 94.25)-(143.1, 104.0), 8 corners.
+  - GND under twist HUBA: (133.24, 0.1)-(137.3, 3.46).
+  - GND under twist HUBB: (146.14, 101.54)-(150.2, 104.9).
+
+  LEAFA_3V3 (151.55, 8.15) and LEAFB_3V3 (126.95, 96.85) did not move. layout.py `island_gaps` cuts the
+  board's L3 plane around these zones.
+- Renders I looked at: both hubs, the leaf-B west block, and the top of the corridor (x 198-206,
+  y 40-50).
+
+## 1. Result of the last run (Phase 3c; see Phase 3d fixes above)
 
 | Check | Result |
 |---|---|
@@ -228,10 +318,10 @@ via, the L4 lane at y 92.45, and the via on its port (137, 92).
    - HUBA, HUBB, LEAFA_EN and LEAFB_EN meet the root block's ports point for point.
    - The 16 pair ends and 8 PWR_EN ends meet the cell ports through `floorplan.cell_port`.
 2. **L3.** This block publishes four In2.Cu zones at priority 12:
-   - Rail island +3V3_HUB1, (134.3, 1.0)-(150.8, 10.3).
-   - Rail island +3V3_HUB2, (127.7, 94.7)-(144.2, 104.0).
-   - GND under twist HUBA, (130.45, 1.0)-(134.1, 5.05).
-   - GND under twist HUBB, (146.75, 101.7)-(151.35, 105.0).
+   - Rail island +3V3_HUB1, (135.4, 1.0)-(158.0, 10.75) (Phase 3d; 8 corners).
+   - Rail island +3V3_HUB2, (124.2, 94.25)-(143.1, 104.0) (Phase 3d; 8 corners).
+   - GND under twist HUBA, (133.24, 0.1)-(137.3, 3.46) (Phase 3d).
+   - GND under twist HUBB, (146.14, 101.54)-(150.2, 104.9) (Phase 3d).
 
    The board's L3 +3V3 plane must stay below them in priority, keep its clearance to them, and reach
    **LEAFA_3V3 (151.55, 8.15)** and **LEAFB_3V3 (126.95, 96.85)**. Those two power vias are the only feed
@@ -241,8 +331,11 @@ via, the L4 lane at y 92.45, and the via on its port (137, 92).
    router-drawn PWR_EN_7 F.Cu link at x 124 (3.95 mm from the centre, 0.95 mm outside the 6.0 mm pad).
 4. **GND pours on L1 / L4 and the L2 plane** come from the planes block. In the standalone they keep
    0.40 mm from every pair.
-5. **Full hub-link lengths** (root part + leaf part) are HUBA 107.3 mm and HUBB 148.5 mm. Please check
-   them again after integration.
+5. **Full hub-link lengths** (root part + leaf part) are HUBA 106.08 mm and HUBB 147.72 mm (Phase 3d).
+   Please check them again after integration.
+6. **V17 (Phase 3d).** Pull the VIN_RP F.Cu pour back to x >= 204.85 for y <= 48.5. Then LEAFB_EN's L1 hop
+   and its via at (203.12, 46.2) keep 1.5 mm from VIN_RP. Today they keep 0.955 mm (the via) and 1.08 mm
+   (L1). The L4 run (x 202.6) is already 1.6 mm from VIN_FUSED.
 
 ## 6. Deviations (with the reason)
 

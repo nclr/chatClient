@@ -1,6 +1,7 @@
 # USB root block layout (zone "USB root" x 200-240 / y 0-34, corridor stub x 200-204 / y 34-44)
 
-Status: **done for the root** (second round, rulings B1, B2, B9). The leaf hubs, strips A / B and the
+Status: **done for the root** (second round, rulings B1, B2, B9; Phase 3d: V13 pin 36, U306 text, see
+"Phase 3d fixes"). The leaf hubs, strips A / B and the
 corridor below y = 44 are a separate block (`blocks/usb_leaves.py`, its own report); they continue from the
 PORTS of section 4.
 
@@ -15,7 +16,49 @@ python3 blocks/usb_check.py                             # pair lengths, crystal,
 python3 -m octopcb.build --board standalone/usb/usb.kicad_pcb render --zoom 199,10,241,35
 ```
 
-## 1. Result of the last run (all numbers from that run)
+## Phase 3d fixes (FIXLIST_phase3d section 3.6)
+
+These numbers come from the final run of `standalone usb` and `usb_check.py`. Sections 1-9 below are still
+the earlier report. Where a number there differs from this section, this section is current.
+
+**Result.**
+- DRC: **0 errors, 12 warnings, 0 unconnected items, 0 parity differences**. The warnings are:
+  - 7 `track_dangling` at the port ends, as before.
+  - 5 `silk_overlap`, all part outlines that V11 accepts: R320 / D310 / D311 0.135 mm, and R312-R315
+    0.14 mm.
+  - The U306 text overlap is gone.
+- Region check PASS, net check PASS, stats PROBLEMS none.
+- Router: 22 nets, 0 incomplete, 162.2 mm, 52 vias.
+- The PORTS did not move. `usb_check.py` shows the copper ending on every port point.
+
+| Id | What changed | Measured (before, then now) |
+|---|---|---|
+| V13 (power_thermal-1), pin 36 | C316 left the NW column (y 23.35). It now sits at **(205.70, 22.45), rot 180**, with pad 1 directly above U301 pin 36. Pin 36 runs straight up into it. The rail enters the pin from the west at y 23.5, through a 0.20 mm neck and then 0.30 mm, from a 0.60 / 0.30 via at (204.0, 23.5); that via is 0.7 mm from HUBA_N and adds no B1 copper. C316's GND pad has its own via at (204.55, 22.9). | Pin 36 to C316, pad edge to pad edge: was 2.62 mm, **now 0.54 mm**. Neck at U301.36: was 2.02 mm, **now 0.80 mm**. Neck at C316.1: 0.55 mm. |
+| (room for C316) | Y301, C320 and C319 moved **0.40 mm north**: Y301 is at (205.9, 19.4), the NW column is C319 19.2 / C318 21.25 / R311 22.3. Pins 33-35 now run straight up east of C316 and turn west under the crystal. X_IN takes a 0.12 mm jog to x 207.68 to keep clear of X_OUT at x 208.05. RBIAS (0.15 mm) drops to R311 at x 204.5. | X_OUT, land end to pad: 3.80 mm, **now 4.19 mm** straight (spec rule 10 asks 5 mm or less; B9 allows 6.5 mm). Its copper went from 4.66 to 5.06 mm. X_IN: 3.08, now 3.36 mm straight (copper 3.61, now 4.79). Copper per net: X0_IN 5.61, now 6.79; X0_OUT 6.04, now 6.44; PLLFILT 4.96, now 5.84; RBIAS 3.99, now 5.08 mm. The pad distances did not change: C318 4.01 mm, R311 3.17 mm. Y301 to USB_UP_P: 0.97, now 1.03 mm. |
+| Router side effect | The +3V3_HUB0 rail now takes a different path. There is a new via at (205.55, 23.5) and an L4 run to (210.25, 21.8). | The via at (210.25, 21.8) is 0.520 mm from USB_UP_N, which passes the 0.5 mm rule. The B1 waived copper did not change: +3V3_HUB0 1.076 mm (gap 0.211 mm), X0_OUT 0.484 mm. |
+| New V11 text overlap (U306) | The U306 reference moved to (220.7, 27.8), above the part and 0.25 mm from U305's outline. | It was 0.145 mm over the U305 outline; **no overlap now**. |
+| V9 (dfm_assembly-5) | No change. The FIXLIST makes this optional. Moving C315 out to 1.0 mm would lengthen pin 29's decoupling path. | U301 to C315: 0.80 mm, which the FIXLIST accepts (>= 0.65). Pin 29 to C315: 0.75 mm. |
+| V1-V4 | No failure, before or now. | The closest part to the long edges is C320, at 15.695 mm. Distance to the plane edge: HUBA 3.219, HUBB 2.560, USB_CONN 1.501, USB_UP 11.360 mm. Smallest via web: 0.105 mm. |
+| V17 (with the leaves) | LEAFB_EN is unchanged on this side. The root's L1 stub to the port (203.45, 41.3-44.0) is 1.40 mm from VIN_RP at the port point. | It closes once the VIN_RP pour is pulled back to x >= 204.85 for y <= 48.5 (usb_leaves.md, Phase 3d). |
+
+**Not in this round.** I did not work these FIXLIST 3.6 decoupling items; my brief named only C316. The
+values below are pad edge to pad edge, from my measurement now:
+- U301 pins 10 and 15: 2.17 and 2.00 mm.
+- Pin 5: 1.69 mm.
+- U306 pin 3: 1.94 mm (FIXLIST value).
+- PLLFILT C318: 4.01 mm (optional).
+
+**Pair lengths.** These are unchanged, with skew 0.000 and no vias:
+- USB_CONN: 16.232 mm.
+- USB_UP: 11.488 mm.
+- HUBA root part: 18.902 mm. With the leaf part (87.181 mm) the whole hub link is **106.08 mm**.
+- HUBB root part: 23.396 mm. With the leaf part (124.323 mm) the whole hub link is **147.72 mm**.
+
+**Render I looked at.** The NW corner, x 199-212 / y 14-26, top and routes:
+- C316 sits between the U301 and Y301 courtyards.
+- The fan runs 33 / 34 / 35 from east to west and nothing crosses.
+
+## 1. Result of the last run (before Phase 3d; see Phase 3d fixes above)
 
 | Check | Result |
 |---|---|
@@ -91,7 +134,7 @@ B9). Parts moved in this round, each for one of the fixes:
 | HUBB_P / HUBB_N | /USB/HUBB_P, _N | 200.69 / 200.21, 44.00 | F.Cu | S | root port 2 -> leaf B down the corridor; **usb_leaves continues** |
 | +3V3 | +3V3 | 204.00, 40.00 | F.Cu | E | **integrator**: +3V3 from the hub LDO (power block); 0.50 mm L1 stub and two 0.60/0.30 vias into the L3 +3V3 plane |
 | LEAFA_EN | /USB/LEAFA_EN | 200.00, 12.00 | B.Cu | W | **integrator**: join on L4 to the leaf engineer's LEAFA_EN port (U302 RESET_N / VBUS_DET, C321, strip A) |
-| LEAFB_EN | /USB/LEAFB_EN | 202.30, 44.00 | B.Cu | S | **integrator**: join on L4 down the corridor to the leaf engineer's LEAFB_EN port (U303, C322, strip B) |
+| LEAFB_EN | /USB/LEAFB_EN | 203.45, 44.00 (integrator change, BOARD.md) | F.Cu | S | **integrator**: join on L4 down the corridor to the leaf engineer's LEAFB_EN port (U303, C322, strip B) |
 | +3V3_PLANE | +3V3 | 202.00, 36.00 | In2.Cu | C | the L3 +3V3 region of the usb zones (moved from (202, 60) into this block's region) |
 | GND | GND | 210.00, 10.00 | In1.Cu | C | L2 ground |
 
@@ -148,7 +191,7 @@ sense / reset chain (HUB_RST_N 19.9 mm, VBUS_OK 19.7 mm, VBUS_UP 14.3 mm, VBUS_S
 | D1 | J301 centre at y = 21, not "about y = 14" | accepted B9 (hole (236, 4) and fiducial (232, 12) keep-outs) |
 | D2 | J301 courtyard 0.78 mm beyond x = 240 (region tab) | accepted B9 (mid-mount mouth) |
 | D3 | HUBB runs at x 200.45 (the published port), so its N line's edge is 0.07 mm from the L3 split line x = 200 (cell VMID / usb +3V3) for 18 mm (y 26.4-44). Not under the split, L2 solid GND between | port fixed by the brief; moving it east would need the leaves engineer to move too. HUBA now keeps 0.52 mm from the same line |
-| D4 | C316 (VDDA33 pin 36) 3.17 mm and C318 (PLLFILT) 4.62 mm of copper from their pins | the crystal (B9) takes the space directly north of pins 32/33; the fan of pins 34-36 runs under it |
+| D4 | C318 (PLLFILT) 4.01 mm from its pin, pad edge to pad edge (Phase 3d: C316 is now at pin 36, 0.54 mm) | the crystal (B9) takes the space directly north of pins 32/33; the fan of pins 33-35 runs under it |
 | D5 | LEAFA_EN / LEAFB_EN 50.8 / 44.2 mm on L4 | slow enables; the routing topology of section 5 |
 | D6 | D310 / D311 swapped (HOST upper, HS lower); R320 / R321 moved from the hub to the LEDs | B9 (short LED lines) without crossing L4 trunks |
 | D7 | Region excludes the notch x 200-204 / y 0-11 | the HUBA port must lie on the border; the leaf-A continuation of HUBA turns there |

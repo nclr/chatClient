@@ -219,16 +219,25 @@ def draw_upstream(blk):
 # Positions relative to U301 (rot 0, centre U301_AT): land ends at +-3.2 mm from the centre.
 # Second round (rulings B1 / B9):
 #  * north-west: the crystal sits WEST of the X_OUT escape, so pin 32 runs straight up beside it into X_OUT
-#    (top-right pad) and pin 33 runs under the crystal into X_IN (bottom-left pad); pins 34..36 fan under the
-#    crystal to a column of their parts west of it (C318 PLLFILT, R311 RBIAS, C316 VDDA33), with the X_IN load
-#    capacitor C319 on top of that column and the X_OUT load capacitor C320 above the X_OUT pad;
+#    (top-right pad) and pin 33 runs under the crystal into X_IN (bottom-left pad); pins 34 / 35 run under the
+#    crystal to a column of their parts west of it (C318 PLLFILT, R311 RBIAS), with the X_IN load capacitor
+#    C319 on top of that column and the X_OUT load capacitor C320 above the X_OUT pad; C316 (VDDA33, pin 36)
+#    sits right above pin 36 (Phase 3d, ruling V13);
 #  * the HUBA trunk runs north along the west edge of the zone (HUBA_W), which makes room for that column;
 #  * west: pin 5 (VDDA33) turns south-west at once, away from HUBB, and pins 6..9 fan out in parallel to the
 #    port-disable straps (rows 1.05 mm apart).
-XTAL_AT = (205.9, 19.8)       # Y301 rot 0: X_IN (1) bottom-left, X_OUT (3) top-right
+# Phase 3d (ruling V13): C316 sits right above pin 36 between the U301 and Y301 courtyards; the crystal, C320
+# and C319 moved 0.40 mm north to open that band, and pins 33-35 run straight up east of C316 before they turn
+# west under the crystal.
+XTAL_SHIFT = 0.40
+XTAL_AT = (205.9, round(19.8 - XTAL_SHIFT, 3))   # Y301 rot 0: X_IN (1) bottom-left, X_OUT (3) top-right
 XO_X = 208.05                 # X_OUT escape: vertical at this x, 0.52 mm from the USB_UP_P track
-NW_COL = 202.8                # column of C319 / C318 / R311 / C316 (rot 180: pad 1 east)
-NW_ROWS = {'C319': 19.6, 'C318': 21.25, 'R311': 22.3, 'C316': 23.35}
+NW_COL = 202.8                # column of C319 / C318 / R311 (rot 180: pad 1 east)
+NW_ROWS = {'C319': round(19.6 - XTAL_SHIFT, 3), 'C318': 21.25, 'R311': 22.3}
+C316_AT = (205.70, 22.45)     # VDDA33 (pin 36), rot 180: pad 1 (rail) right above the pin, courtyard 0.05 mm
+                              # north of U301's
+RBIAS_DROP_X = 204.5          # RBIAS drops from its row under the crystal to R311 here (west of C316)
+C316_GND_VIA = (204.55, 22.9)
 WEST_COL = 202.15             # column of the port-disable straps R312..R315 (pad 2 east)
 C311_X = 202.65               # pin 5 capacitor, east of the column: its GND pad gets a via towards HUBB
 C311_Y = 26.75
@@ -240,9 +249,10 @@ def place_root_support(blk):
     P = lambda dx, dy: (round(cx + dx, 3), round(cy + dy, 3))
     # north-west: crystal, load capacitors, PLLFILT / RBIAS / VDDA33 column
     blk.place('Y301', *XTAL_AT, 0, ref_text='silk')
-    blk.place('C320', XTAL_AT[0] + 1.1, 17.05, 90)       # X_OUT load, pad 1 (X_OUT) down, on the X_OUT pad
+    blk.place('C320', XTAL_AT[0] + 1.1, round(17.05 - XTAL_SHIFT, 3), 90)   # X_OUT load, pad 1 (X_OUT) down
     for ref, y in NW_ROWS.items():
-        blk.place(ref, NW_COL, y, 180)                  # pad 1 (signal / rail) east, pad 2 (GND) west
+        blk.place(ref, NW_COL, y, 180)                  # pad 1 (signal) east, pad 2 (GND) west
+    blk.place('C316', *C316_AT, 180)                    # VDDA33 (pin 36), pad 1 east over the pin
     # north-east pocket under the upstream pair: pin 29 decoupling and the pin 28 (SUSP_IND) strap
     blk.place('C315', *P(2.9, -4.05), 0)                # VDDA33 (pin 29), pad 1 west
     blk.place('R317', *P(5.0, -3.3), 0)                 # SUSP_IND 47k to GND (strap NON_REM0 = 0)
@@ -352,23 +362,23 @@ def draw_root_escapes(blk):
     blk.track('/USB/Root/X0_OUT', xo, 0.20)
     c320 = blk.pad('C320', 1)                           # load capacitor right above the X_OUT pad
     blk.track('/USB/Root/X0_OUT', [(c320.x, yo.y - yo.h / 2 + 0.10), c320.xy], 0.20)
-    # ---- 33..36: parallel 45 degree fan from 0.05 mm beyond the land ends; horizontals under the crystal
-    ys0 = e - 0.05
+    # ---- 33..35: straight up from the land ends east of C316, one 45 degree corner each, then west under
+    # the crystal (outer pin = highest row, so nothing crosses); 36: straight up into C316 pad 1
     yx = blk.pad('Y301', 1)                             # X_IN (bottom-left)
-    rows = {33: yx.y + yx.h / 2 + 0.30,                 # X_IN 0.20 mm under the crystal's bottom pads
-            34: None, 35: None, 36: None}
-    rows[34] = round(rows[33] + 0.40, 3)                # PLLFILT
-    rows[35] = round(rows[34] + 0.35, 3)                # RBIAS (0.15 mm wide)
-    rows[36] = round(rows[35] + 0.45, 3)                # VDDA33 (Power: 0.20 mm clearance, 0.30 mm part)
+    rows = {33: round(yx.y + yx.h / 2 + 0.30, 3)}       # X_IN 0.20 mm under the crystal's bottom pads
+    rows[34] = round(rows[33] + 0.35, 3)                # PLLFILT
+    rows[35] = round(rows[34] + 0.325, 3)               # RBIAS (0.15 mm wide), 0.24 mm above C316's pads
+    cr = 0.25
+    jog = {33: 0.12, 34: 0.0, 35: 0.0}                 # X_IN first steps 0.12 west (0.17 mm from X_OUT's leg)
     turn = {}
-    for n in (33, 34, 35, 36):
+    for n in (33, 34, 35):
         p = pin(n)
-        x0 = p.x - (0.10 if n == 36 else 0.0)           # VDDA33 steps 0.1 west first (0.2 mm from RBIAS)
-        turn[n] = (round(x0 - (ys0 - rows[n]), 3), rows[n])
+        turn[n] = (round(p.x - jog[n] - cr, 3), rows[n])
     # X_IN: under the crystal's GND pad (bottom-right) into X_IN from below; load capacitor C319 west of it
     p33 = pin(33)
-    xin = [(p33.x, e + ins), (p33.x, ys0), turn[33], (yx.x + 0.55, rows[33]), (yx.x + 0.30, rows[33] - 0.25),
-           (yx.x + 0.30, yx.y + 0.15)]
+    x33 = round(p33.x - jog[33], 3)
+    xin = [(p33.x, e + ins), (p33.x, e - 0.05), (x33, e - 0.05 - jog[33]), (x33, rows[33] + cr), turn[33],
+           (yx.x + 0.55, rows[33]), (yx.x + 0.30, rows[33] - 0.25), (yx.x + 0.30, yx.y + 0.15)]
     blk.track('/USB/Root/X0_IN', xin, 0.20)
     c319 = blk.pad('C319', 1)                           # from the X_IN pad's upper-west part, 45 degrees up-west
     ce = c319.x + c319.w / 2 + 0.15                     # ... to 0.15 east of C319's pad, then into it
@@ -378,17 +388,26 @@ def draw_root_escapes(blk):
     p34, c318 = pin(34), blk.pad('C318', 1)
     k34 = rows[34] - c318.y
     xk = c318.x + c318.w / 2 + 0.15 + k34               # the rise ends 0.15 east of the pad (0.17 mm from X_IN)
-    blk.track('/USB/Root/PLLFILT', [(p34.x, e + ins), (p34.x, ys0), turn[34], (xk, rows[34]),
+    blk.track('/USB/Root/PLLFILT', [(p34.x, e + ins), (p34.x, rows[34] + cr), turn[34], (xk, rows[34]),
                                     (xk - k34, c318.y), c318.xy], 0.20)
-    # RBIAS: straight west into R311 (0.15 mm: 0.20 mm from the VDDA33 land / track beside it)
+    # RBIAS: west over C316, then 45 degrees down into R311 (0.15 mm)
     p35, r311 = pin(35), blk.pad('R311', 1)
-    blk.track('/USB/Root/RBIAS', [(p35.x, e + ins), (p35.x, ys0), turn[35], (r311.x, rows[35])], 0.15)
-    # VDDA33 (pin 36): west, then down to C316; 0.20 mm neck while it runs beside the fan, 0.30 mm after
+    k35 = r311.y - rows[35]
+    blk.track('/USB/Root/RBIAS', [(p35.x, e + ins), (p35.x, rows[35] + cr), turn[35], (RBIAS_DROP_X, rows[35]),
+                                  (RBIAS_DROP_X - k35, r311.y), r311.xy], 0.15)
+    # VDDA33 (pin 36): straight up into C316 pad 1 (ruling V13: 0.54 mm pad edge to pad edge); the rail comes
+    # in from the west side of the land (0.20 mm neck, then 0.30 mm) from a plane via west of the corner,
+    # 0.7 mm from HUBA_N (no B1 copper)
     p36, c316 = pin(36), blk.pad('C316', 1)
-    k36 = c316.y - rows[36]
-    xk = c316.x + c316.w / 2 + 0.30 + k36
-    blk.neck(rail, [p36.xy, (p36.x, ys0 + 0.10), (p36.x - 0.10, ys0), turn[36], (xk, rows[36])])
-    blk.track(rail, [(xk, rows[36]), (xk - k36, c316.y), c316.xy], 0.30)
+    blk.neck(rail, [p36.xy, (p36.x, c316.y)])
+    yr = 23.5
+    vr = (204.0, yr)
+    blk.neck(rail, [(p36.x, yr), (p36.x - p36.w / 2 - 0.25, yr)])
+    blk.track(rail, [(p36.x - p36.w / 2 - 0.25, yr), vr], 0.30)
+    blk.via(rail, vr, power=True)
+    g316 = blk.pad('C316', 2)                           # its GND pad: own via south-west of it
+    blk.track(GND, [g316.xy, C316_GND_VIA], 0.25)
+    blk.via(GND, C316_GND_VIA)
     # ---- 5 -> C311 pad 1: out of the land end, at once 45 degrees south-west (away from HUBB_P), west to C311
     p5 = pin(5)
     anchor(rail, p5)
@@ -501,9 +520,9 @@ def silk_root(blk):
     set_ref(blk, 'U304', 229.3, 15.6)
     set_ref(blk, 'L301', 218.1, 18.7)
     set_ref(blk, 'U301', 208.3, 30.75)                  # between the package and the south row
-    set_ref(blk, 'Y301', 204.6, 17.0)                   # north-west of the crystal, clear of C320
+    set_ref(blk, 'Y301', 204.6, round(17.0 - XTAL_SHIFT, 3))   # north-west of the crystal, clear of C320
     set_ref(blk, 'U305', 220.5, 22.55)                 # above the part (C303 between)
-    set_ref(blk, 'U306', 220.7, 27.7)                   # above the part
+    set_ref(blk, 'U306', 220.7, 27.8)                   # above the part (0.25 mm from U305's outline, V11)
     # LEDs: function labels east of the parts, reading upwards (polarity: the footprint's cathode bar)
     blk.text('HOST', 239.0, LED_Y[0] - 0.25, size=1.0, rot=90, justify='center')   # 0.8 mm apart
     blk.text('HS', 239.0, LED_Y[1] + 0.35, size=1.0, rot=90, justify='center')

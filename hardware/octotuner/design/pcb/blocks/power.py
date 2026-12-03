@@ -91,7 +91,8 @@ LDO_PARTS = ['FB403', 'C451', 'C452', 'U404', 'C453', 'C454']
 BUCK2_PARTS = ['U402', 'L402', 'C431', 'C432', 'C433', 'C434', 'C435', 'C436', 'C437', 'C438',
                'R431', 'R432', 'R433', 'R434', 'R435', 'R436']
 # TP406 (+5V5_PRE), TP407, TP421 belong to the rf block (ruling B7)
-TEST_PARTS = ['TP401', 'TP402', 'TP403', 'TP404', 'TP405', 'TP408', 'TP409', 'TP410', 'TP411', 'TP412', 'TP422']
+TEST_PARTS = ['TP401', 'TP402', 'TP403', 'TP404', 'TP405', 'TP408', 'TP409', 'TP410', 'TP411', 'TP412', 'TP413',
+              'TP414', 'TP422']
 
 
 def parts():
@@ -139,7 +140,7 @@ def place_input(blk):
     blk.place('Q401', qx, qy, 270, ref_text='hide')
     blk.place('F401', qx, qy + 8.70, 90, ref_text='hide')           # VIN_FUSED north (to the tab), VIN_CM south
     blk.place('D402', qx, qy - 7.25, 0, ref_text='hide')            # K (VIN_RP) west, A (RP_GATE) east
-    blk.place('R401', qx + 3.50, qy - 7.25, 0)                      # RP_GATE west, GND east
+    blk.place('R401', qx + 3.50, qy - 7.20, 0)                      # RP_GATE west, GND east (courtyard below C412)
     # VIN_RP strip runs north from the source lead (west) to the TVS; C403 and FB401 east of it
     blk.place('D401', qx - 0.40, qy - 15.40, 0, ref_text='hide')    # K (VIN_RP) west, A (GND) east
     blk.place('C403', qx + 0.50, qy - 12.00, 0)                     # VIN_RP west, GND east
@@ -150,15 +151,18 @@ def place_buck1(blk):
     blk.place('L401', *L1_AT, 90, ref_text='hide')
     blk.place('U401', *U1_AT, 90, ref_text='hide')
     # input capacitors: 100 nF directly at both VIN/PGND pin pairs (GND north at PGND, VIN south at VIN), 1.0 mm
-    # body gap to the package; the 10 uF behind them (VIN pads facing the 100 nF VIN pads)
+    # body gap to the package; the 10 uF beside them in the same orientation (V14, CIN2 of DS fig. 11-2): GND
+    # terminal north on the PGND row, VIN terminal south on the VIN band
     blk.place('C414', *U1(-3.15, -1.50), 90)
     blk.place('C413', *U1(+3.15, -1.50), 90)
-    blk.place('C412', *U1(-8.00, -1.40), 180)
-    blk.place('C411', *U1(+8.00, -1.40), 0)
-    # boot: SW leaves pin 10 under the package between pins 12 and 13 (DS 11.1) to C415's north pad;
-    # R411 vertical at pins 13 (north pad) / 14 (south pad); C415 south pad = CBOOT next to R411's south pad
-    blk.place('C415', *U1(-4.85, +1.40), 270)
-    blk.place('R411', *U1(-3.15, +1.85), 270)
+    blk.place('C412', *U1(-8.00, -1.10), 90)
+    blk.place('C411', *U1(+8.00, -1.10), 90)
+    # boot (V14): CBOOT C415 vertical directly west of pins 13 / 14 (1.0 mm land gap, 1.3 mm body gap): SW from
+    # pin 10 under the package between pins 12 and 13 (DS 11.1) into its north pad, CBOOT (pin 14) into its south
+    # pad; RBOOT (pin 13, between the two) runs under C415 between its pads to R411 west of it (R411.2 = CBOOT
+    # next to C415.2)
+    blk.place('C415', *U1(-3.45, +1.60), 270)
+    blk.place('R411', *U1(-6.00, +2.40), 0)
     # VCC / AGND, BIAS, feedback divider (south of pins 1-5), RT and EN (east of pins 6 / 7)
     blk.place('C416', *U1(-1.00, +4.20), 0)                  # VCC west (pin 2), GND east (pin 3 = AGND)
     blk.place('C417', *U1(-3.35, +4.95), 270)                # BIAS north, GND south
@@ -169,7 +173,7 @@ def place_buck1(blk):
     blk.place('C418', *U1(+4.10, +6.55), 180)                # FF west, VMID (sense) east
     blk.place('R413', *U1(+3.35, +1.15), 0)                  # RT west (pin 6), GND east
     blk.place('R414', *U1(+5.00, +0.00), 270)                # VIN_PROT north (on the VIN band), EN south
-    blk.place('R415', *U1(+6.50, +0.80), 0)                  # EN west, GND east
+    blk.place('R415', *U1(+6.25, +1.80), 0)                  # EN west, GND east (south of C411)
     for i in range(4):
         x = BANK_X0 + i * BANK_DX
         blk.place(['C421', 'C422', 'C423', 'C424'][i], x, BANK_YT, 90)     # VMID pad south
@@ -180,18 +184,21 @@ def place_buck1(blk):
 def place_ldo(blk):
     x, y = LDO_AT
     blk.place('U404', x, y, 0, ref_text='hide')
-    blk.place('C454', x - 2.05, y - 0.15, 270)               # +3V3 north (pin 1 line), GND south
-    blk.place('C453', x - 3.60, y + 0.30, 270)
-    blk.place('C452', x + 2.20, y - 0.15, 270)               # VMID_H north (pin 6 line), GND south
-    blk.place('C451', x + 3.70, y + 0.30, 270)
+    # V9: 1.0 mm body ring round the WSON (C454 0.20 mm and C452 0.05 mm further out than in phase 3c)
+    blk.place('C454', x - 2.25, y - 0.15, 270)               # +3V3 north (pin 1 line), GND south
+    blk.place('C453', x - 3.80, y + 0.30, 270)
+    blk.place('C452', x + 2.25, y - 0.15, 270)               # VMID_H north (pin 6 line), GND south
+    blk.place('C451', x + 3.80, y + 0.30, 270)
     blk.place('FB403', x + 3.70, y - 3.00, 180)              # VMID east, VMID_H west
     blk.place('R419', x - 1.50, y - 2.90, 90)                # +3V3 south, VMID_PG north (to TP405)
 
 
 def place_buck2(blk):
     blk.place('U402', *U2_AT, 0, ref_text='hide')
-    blk.place('C432', *U2(-1.90, +2.15), 0)                  # VIN west (from pin 3), GND east (under pin 4)
-    blk.place('C431', *U2(-5.90, +2.15), 180)                # VIN east (next to C432's VIN), GND west
+    # V14 (DS fig. 12-2): 100 nF vertical directly across pins 3 / 4 (VIN north level with pin 3, GND south level
+    # with pin 4); the 10 uF beside it in the same orientation (GND pad on the pin 4 side)
+    blk.place('C432', *U2(-2.15, +0.50), 270)
+    blk.place('C431', *U2(-4.60, +1.30), 270)
     blk.place('L402', *U2(+2.00, +7.45), 270, ref_text='hide')   # SW land north, +5V5_PRE land south
     blk.place('R435', *U2(+2.35, +0.25), 180)                # BST west (pin 6), BSTC east
     blk.place('C433', *U2(+4.10, +1.30), 90)                 # BSTC north, SW south
@@ -220,13 +227,15 @@ def place_tests(blk):
     blk.place('TP401', 220.50, 81.50, 0, ref_text='hide')   # VIN_JACK
     blk.place('TP402', 206.00, 46.00, 0, ref_text='hide')   # VIN_RP (north end of the VIN_RP strip)
     blk.place('TP403', 224.40, 66.50, 0, ref_text='hide')   # VIN_PROT
-    blk.place('TP404', 225.40, 35.75, 0, ref_text='hide')   # VMID (on the VMID pour)
+    blk.place('TP404', 222.60, 35.70, 0, ref_text='hide')   # VMID (on the VMID pour; GND TP411 within 10 mm)
     blk.place('TP405', *U1(+3.70, +3.30), 0, ref_text='hide')   # VMID_PG (on the PGOOD trace of U401)
     blk.place('TP408', 205.50, 35.40, 0, ref_text='hide')   # +3V3
-    blk.place('TP409', *U1(-6.70, +1.60), 0, ref_text='hide')   # B1_SW (end of the boot SW trace)
-    blk.place('TP410', 235.50, 58.85, 0, ref_text='hide')   # GND near BUCK1
+    blk.place('TP409', *U1(-5.30, +0.45), 0, ref_text='hide')   # B1_SW (beside C415's SW pad)
+    blk.place('TP410', 235.50, 57.60, 0, ref_text='hide')   # GND near BUCK1 (>= 2.0 mm from the C404 can)
     blk.place('TP411', 212.90, 35.40, 0, ref_text='hide')   # GND near the hub LDO
-    blk.place('TP412', 215.90, 92.60, 0, ref_text='hide')   # GND near BUCK2
+    blk.place('TP412', 216.90, 92.00, 0, ref_text='hide')   # GND near BUCK2 (>= 2.0 mm from J402)
+    blk.place('TP413', 219.80, 62.50, 0, ref_text='hide')   # GND (V10) for TP403 / TP405 / TP409
+    blk.place('TP414', 210.20, 44.00, 0, ref_text='hide')   # GND (V10) for TP402
     blk.place('TP422', 212.50, 86.00, 0, ref_text='hide')   # GND loop, converter area
 
 
@@ -271,11 +280,14 @@ def draw_input(blk, cx):
     blk.track(RP_GATE, [(q_g.x - 0.30, top + 0.20), (q_g.x - 0.30, da.y + 0.30), (da.x, da.y)], 0.40)
     blk.track(RP_GATE, [(q_g.x + 0.30, top + 0.20), (q_g.x + 0.30, r1.y + 0.30), (r1.x, r1.y)], 0.40)
     pg.vias(blk, cx, GND, [(blk.pad('R401', 2).x + 0.75, r1.y)])
-    # VIN_PROT out of FB401 straight into the L4 strap (2 power vias); TVS anode: own group of 4 power vias
-    fb2 = blk.pad('FB401', 2)
-    vx = fb2.x + fb2.w / 2 + 0.35
-    pg.pour_union(blk, cx, VIN, [(fb2.x - fb2.w / 2, fb2.y - 0.95, vx + 0.40, fb2.y + 0.95)], name='VIN_PROT FB401')
-    pg.vias(blk, cx, VIN, [(vx, fb2.y - 0.55), (vx, fb2.y + 0.55)], power=True)
+    # VIN_PROT out of FB401 (V14): island from FB401.2 east to C412's VIN pad (2.5 x 2.65 mm), 6 power vias into the
+    # L4 strap in two columns between the two lands, each >= 0.45 mm from a land edge (V3 web 0.125 mm)
+    fb2, c12v = blk.pad('FB401', 2), blk.pad('C412', 1)
+    xa, xb = round(fb2.x + fb2.w / 2 + 0.45, 3), round(c12v.x - c12v.w / 2 - 0.45, 3)
+    pg.pour_union(blk, cx, VIN, [(fb2.x - fb2.w / 2, 54.20, c12v.x - c12v.w / 2 + 0.05, 56.85)], name='VIN_PROT FB401')
+    fv = [(x, round(fb2.y + dy, 3)) for x in (xa, xb) for dy in (-0.45, 0.35, 1.15)]
+    pg.vias(blk, cx, VIN, fv, power=True)
+    cx.rep['fb401_vias'] = fv
     da2 = blk.pad('D401', 2)
     pg.vias(blk, cx, GND, [(da2.x + 1.75, da2.y - 0.60), (da2.x + 1.75, da2.y + 0.50), (da2.x + 0.85, da2.y + 1.80),
                            (da2.x - 0.35, da2.y + 1.80)], power=True)
@@ -303,38 +315,51 @@ def draw_buck1(blk, cx):
                              (ux + 1.30, land_s - 0.10), (ux + 0.70, sw_n - 0.30), (ux + 0.70, sw_n + 0.40)],
             name='B1_SW')
     cx.rep['sw_gap_mm'] = round(sw_n - land_s, 3)
-    # input loops: VIN bands C412 -> C414 -> pin 12 and pin 8 -> C413 -> C411 (+ R414.1); 2 power vias per bulk
+    # input loops: VIN bands pin 12 -> C414.1 -> C412.1 and pin 8 -> C413.1 (+ R414.1) -> C411.1; the bulk VIN pads
+    # (south terminals) are part of the bands, their GND pads (north) sit on the PGND row (V14)
     c12, c14, c13, c11 = (blk.pad(r, 1) for r in ('C412', 'C414', 'C413', 'C411'))
     yb0, yb1 = 54.85, 55.72
-    pg.pour_union(blk, cx, VIN, [(c12.x - c12.w / 2 - 0.10, 52.25, c12.x + c12.w / 2 + 0.10, c12.y + c12.h / 2 + 0.05),
+    pg.pour_union(blk, cx, VIN, [(c12.x - c12.w / 2 - 0.05, yb0, c12.x + c12.w / 2 + 0.05, c12.y + c12.h / 2),
                                  (c12.x, yb0, p12.x + p12.w / 2, yb1)], name='VIN west')
+    xe = round(c11.x + c11.w / 2 + 0.45, 3)                  # strap vias east of C411.1 (0.45 mm from the land)
     pg.pour_union(blk, cx, VIN, [(p8.x - p8.w / 2, yb0, c11.x, yb1 + 0.05),
-                                 (c11.x - c11.w / 2 - 0.10, 52.25, c11.x + c11.w / 2 + 0.10, c11.y + c11.h / 2 + 0.05)],
+                                 (c11.x - c11.w / 2 - 0.05, yb0, c11.x + c11.w / 2 + 0.05, c11.y + c11.h / 2),
+                                 (c11.x + c11.w / 2, c11.y - 0.85, xe + 0.45, c11.y + c11.h / 2 + 0.25)],
                   name='VIN east')
-    vy = 52.70
-    pg.vias(blk, cx, VIN, [(c12.x - 0.30, vy), (c12.x + 0.35, vy), (c11.x - 0.35, vy), (c11.x + 0.30, vy)], power=True)
+    bv = [(round(c12.x + c12.w / 2 + 0.45, 3), 55.30), (round(c11.x - c11.w / 2 - 0.55, 3), 55.30),
+          (xe, round(c11.y - 0.40, 3)), (xe, round(c11.y + 0.40, 3))]
+    pg.vias(blk, cx, VIN, bv, power=True)
     # PGND: the board's L1 GND pour joins C414.2 / pin 11 and C413.2 / pin 9; via rows between the 100 nF GND pads
-    # and the inductor land, one via between each 100 nF and its PGND pin (none in a land)
+    # and the inductor land, one via between each 100 nF and its PGND pin, and (V14) one more per side in the
+    # 0.73 mm gap between the 100 nF GND pad and the PGND pin (0.11 mm mask web to the pin, none in a land)
     gv = []
     for sgn in (-1, +1):
         gv += [(ux + sgn * x, 52.80) for x in (1.70, 2.50, 3.30, 4.10)]
-        gv += [(ux + sgn * 2.15, 53.55), (ux + sgn * 4.70, 53.70), (ux + sgn * 1.20, 53.40)]
+        gv += [(ux + sgn * 2.15, 53.55), (ux + sgn * 4.70, 53.70), (ux + sgn * 1.20, 53.40), (ux + sgn * 2.31, 54.35)]
     pg.vias(blk, cx, GND, gv)
-    # bulk GND pads: vias beside the outer lands
-    g12, g11 = blk.pad('C412', 2), blk.pad('C411', 2)
-    pg.vias(blk, cx, GND, [(g12.x - 0.30, 52.70), (g12.x + 0.40, 52.70), (g11.x + 0.95, g11.y - 0.80),
-                           (g11.x + 0.95, g11.y + 0.80)])
-    # boot: SW from pad 10 under the package between pins 12 and 13 to C415.1, on to TP409
+    # bulk GND pads (north): a row of three vias above each, one beside the outer end
+    bg = []
+    for g, sgn in ((blk.pad('C412', 2), -1), (blk.pad('C411', 2), +1)):
+        yv = round(g.y - g.h / 2 - 0.40, 3)
+        bg += [(round(g.x + dx, 3), yv) for dx in (-0.85, 0.0, 0.85)] + [(round(g.x + sgn * (g.w / 2 + 0.45), 3),
+                                                                          round(g.y - 0.05, 3))]
+    pg.vias(blk, cx, GND, bg)
+    # boot (V14, DS 11.1): SW from pad 10 under the package between pins 12 and 13 straight into C415.1 (north pad);
+    # CBOOT pin 14 -> C415.2 (south pad) on a riser beside pin 1; RBOOT pin 13 -> riser between C415 and the CBOOT
+    # riser -> under C415 between its pads -> R411.1; R411.2 (CBOOT) -> C415.2.  TP409 on a 0.25 mm stub west of C415.1
     c15sw, c15b, r11a, r11b = blk.pad('C415', 1), blk.pad('C415', 2), blk.pad('R411', 1), blk.pad('R411', 2)
     p13, p14 = P(13), P(14)
     ys = round((p12.y + p12.h / 2 + p13.y - p13.h / 2) / 2, 4)          # middle of the gap
     tp9 = blk.pad('TP409', 1)
     blk.track(B1_SW, [(sw.x, ys), (c15sw.x, ys), (c15sw.x, c15sw.y)], 0.30)
-    blk.track(B1_SW, [(c15sw.x, c15sw.y), (tp9.x + 0.55, c15sw.y + 0.25), (tp9.x, tp9.y)], 0.30, corner='45')
-    blk.track(B1_RBOOT, [(p13.x, p13.y), (r11a.x, p13.y)], 0.25)
-    xk = round(p14.x - p14.w / 2 - 0.35, 4)
-    blk.track(B1_CBOOT, [(p14.x, p14.y), (xk, p14.y), (xk, r11b.y), (r11b.x, r11b.y)], 0.25)
-    blk.track(B1_CBOOT, [(c15b.x, c15b.y), (c15b.x, r11b.y), (r11b.x, r11b.y)], 0.30)
+    blk.track(B1_SW, [(c15sw.x, tp9.y), (tp9.x, tp9.y)], 0.25)
+    xr = round(c15sw.x + c15sw.w / 2 + 0.31, 3)                         # RBOOT riser, 0.21 mm from the SW pad
+    xk = round(p14.x - p14.w / 2 - 0.31, 3)                             # CBOOT riser, 0.185 mm from pin 1
+    yc = round((c15sw.y + c15b.y) / 2, 3)                               # between C415's pads
+    blk.track(B1_RBOOT, [(p13.x, p13.y), (xr, p13.y), (xr, yc), (r11a.x, yc), (r11a.x, r11a.y)], 0.20)
+    blk.track(B1_CBOOT, [(p14.x, p14.y), (xk, p14.y), (xk, c15b.y), (c15b.x, c15b.y)], 0.25)
+    blk.track(B1_CBOOT, [(r11b.x, r11b.y), (c15b.x, r11b.y)], 0.30)
+    cx.rep['boot'] = {'xr': xr, 'xk': xk, 'yc': yc}
     # VCC / AGND / BIAS / FB / PGOOD / RT / EN (south and east of the package)
     p1, p2, p3, p4, p5, p6, p7 = (P(n) for n in (1, 2, 3, 4, 5, 6, 7))
     cv, cg = blk.pad('C416', 1), blk.pad('C416', 2)
@@ -371,7 +396,7 @@ def draw_buck1(blk, cx):
     ye = 56.45
     blk.track(B1_EN, [(p7.x, p7.y), (p7.x + p7.w / 2 + 0.05, p7.y), (p7.x + p7.w / 2 + 0.20, ye), (r14b.x, ye),
                       (r14b.x, r14b.y)], 0.20)
-    blk.track(B1_EN, [(r14b.x, r14b.y), (r15a.x - 0.30, r14b.y), (r15a.x, r15a.y)], 0.20)
+    blk.track(B1_EN, [(r14b.x, r14b.y), (r14b.x, round(r15a.y - (r15a.x - r14b.x), 3)), (r15a.x, r15a.y)], 0.20)
     pg.vias(blk, cx, GND, [(r15b.x, r15b.y + 0.85)])
 
 
@@ -388,9 +413,12 @@ def draw_vmid(blk, cx):
     vb = [(x, y) for y in VBLOCK_Y for x in VBLOCK_X]
     pg.vias(blk, cx, VMID, vb, power=True)
     cx.rep['vmid_vias_after_caps'] = len(vb)
-    # bank and C427 GND: vias between the outer (GND) lands
+    # bank and C427 GND: vias at the outer (GND) lands, 0.15 mm beyond their outer edge, level with the gaps between
+    # the lands (V3: the rounded land corners leave a 0.18 mm mask web; inside the gaps it was 0.05 mm)
     gx = [BANK_X0 - 1.20 + i * BANK_DX for i in range(5)]
-    pg.vias(blk, cx, GND, [(x, 35.10) for x in gx] + [(x, 42.90) for x in gx])
+    gt, gb = blk.pad('C421', 2), blk.pad('C425', 2)
+    yn, ysb = round(gt.y - gt.h / 2 - 0.15, 3), round(gb.y + gb.h / 2 + 0.15, 3)
+    pg.vias(blk, cx, GND, [(x, yn) for x in gx] + [(x, ysb) for x in gx])
     c27g = blk.pad('C427', 2)
     pg.vias(blk, cx, GND, [(c27g.x - 1.05, c27g.y), (c27g.x + 1.05, c27g.y)])
     # feedback sense (Kelvin at the via block): east edge on L1, then west south of TP410 to R416.1 / C418.1
@@ -422,8 +450,9 @@ def draw_ldo(blk, cx):
     blk.track(VMID_H, [(p4.x, p4.y), (xe, p4.y), (xe, y)], 0.20)
     fb2, fb1 = blk.pad('FB403', 2), blk.pad('FB403', 1)
     blk.track(VMID_H, [(fb2.x, fb2.y), (fb2.x, y)], 0.40)
-    pg.vias(blk, cx, VMID, [(fb1.x + 0.80, fb1.y)], power=True)
-    blk.track(VMID, [(fb1.x, fb1.y), (fb1.x + 0.80, fb1.y)], 0.40)
+    fvx = round(fb1.x + fb1.w / 2 + 0.45, 3)                   # V3: 0.125 mm mask web to FB403.1
+    pg.vias(blk, cx, VMID, [(fvx, fb1.y)], power=True)
+    blk.track(VMID, [(fb1.x, fb1.y), (fvx, fb1.y)], 0.40)
     ep = blk.pad('U404', 7)
     for q in (p2, p3):
         blk.track(GND, [(q.x, q.y), (ep.x - 0.30, q.y)], 0.25)
@@ -455,9 +484,9 @@ def draw_vin_l4(blk, cx):
     pairs' bands (TI: VIN strap on a lower layer), a branch to C404, and 0.8 mm lines to TP403, the LED, BUCK2
     and the fan link."""
     ux, uy = U1_AT
-    # full height at both ends (bulk capacitor vias at y 52.7), 2.5 mm high in the middle so that the PGND via
-    # rows of U401 (y 52.8-54.6) land in the L4 ground pour (thermal copper stitched to L4)
-    strap = [(209.60, 52.10, ux - 5.30, 57.30), (ux - 5.30, 54.80, ux + 5.30, 57.30), (ux + 5.30, 52.10, 232.40, 57.30)]
+    # y 54.15-57.3 at both ends (FB401 island vias, bulk VIN vias beside C412.1 / C411.1), 2.5 mm high in the middle
+    # so that the PGND via rows of U401 (y 52.8-54.6) and the bulk GND vias (y 52.45) land in the L4 ground pour
+    strap = [(209.60, 54.15, ux - 5.30, 57.30), (ux - 5.30, 54.80, ux + 5.30, 57.30), (ux + 5.30, 54.15, 232.40, 57.30)]
     c4p = blk.pad('C404', 1)
     branch = (c4p.x - 1.00, 57.30, c4p.x + 2.05, c4p.y - c4p.h / 2 - 0.30)
     pg.pour_union(blk, cx, VIN, strap + [branch], layer='B.Cu', name='VIN_PROT strap L4')
@@ -497,18 +526,22 @@ def draw_buck2(blk, cx, vr31):
     w = lambda p: p.x - p.w / 2                               # west end of a west-side pin
     e = lambda p: p.x + p.w / 2                               # east end of an east-side pin
     c32v, c32g, c31v, c31g = blk.pad('C432', 1), blk.pad('C432', 2), blk.pad('C431', 1), blk.pad('C431', 2)
-    # input loop: pin 3 -> C432.1 ... C432.2 -> pin 4 (both on L1, no via in the loop); VIN pour C431.1 / C432.1
-    blk.track(VIN, [(p3.x, p3.y), (w(p3) - 0.60, p3.y), (c32v.x + 0.10, c32v.y - c32v.h / 2 + 0.10)], 0.30)
-    blk.track(GND, [(p4.x, p4.y), (c32g.x + 0.10, p4.y), (c32g.x + 0.10, c32g.y)], 0.30)
-    pg.pour_union(blk, cx, VIN, [(c31v.x - c31v.w / 2, c32v.y - c32v.h / 2, c32v.x + c32v.w / 2, c32v.y + c32v.h / 2),
-                                 (c31v.x - c31v.w / 2, c31v.y - c31v.h / 2, c31v.x + c31v.w / 2, c31v.y + c31v.h / 2)],
-                  name='VIN BUCK2')
-    vx = round((c31v.x + c31v.w / 2 + c32v.x - c32v.w / 2) / 2, 2)
-    pg.vias(blk, cx, VIN, [(vx, c32v.y - 0.45), (vx, c32v.y + 0.45)], power=True)
-    blk.track(VIN, [vr31, (vr31[0], c31v.y - c31v.h / 2 - 0.40), (vx, c31v.y - c31v.h / 2 - 0.40),
-                    (vx, c32v.y + 0.45)], 0.80, layer='B.Cu')
-    pg.vias(blk, cx, GND, [(c32g.x + 0.95, c32g.y + 0.20), (c32g.x, c32g.y + 0.95), (c31g.x - 0.95, c31g.y - 0.60),
-                           (c31g.x - 0.95, c31g.y + 0.60)])
+    # input loop (V14): C432 vertical directly across pins 3 / 4, both joined on L1 by 0.60 mm of copper, no via in
+    # the loop.  VIN: one pour C431.1 - C432.1 (1.15 mm high) with a neck into pin 3 as high as the pin (EN pin 2
+    # and GND pin 4 sit 0.20 mm above / below it), 2 power vias to the L4 VIN line west of C431.1.  GND: one pour
+    # pin 4 - C432.2 - C431.2 with 2 GND vias at pin 4 / C432.2 and 2 below C431.2
+    yv0, yv1 = c31v.y - c31v.h / 2, p3.y + p3.h / 2
+    xw = round(c31v.x - c31v.w / 2 - 0.70, 3)                       # VIN vias west of C431.1
+    pg.pour_union(blk, cx, VIN, [(xw - 0.45, yv0, c32v.x + c32v.w / 2 + 0.025, yv1),
+                                 (c32v.x + c32v.w / 2 - 0.05, p3.y - p3.h / 2, p3.x, yv1)], name='VIN BUCK2')
+    vv = [(xw, round(c31v.y - 0.40, 3)), (xw, round(c31v.y + 0.40, 3))]
+    pg.vias(blk, cx, VIN, vv, power=True)
+    blk.track(VIN, [(xw, 83.60), vv[1]], 0.80, layer='B.Cu')       # from the L4 VIN line along y 83.6
+    pg.pour_union(blk, cx, GND, [(c31g.x - c31g.w / 2 - 0.10, p4.y - p4.h / 2, p4.x, c31g.y + c31g.h / 2 + 0.70)],
+                  name='GND BUCK2 input')
+    gv2 = [(round(w(p4) + 0.125, 3), round(p4.y + p4.h / 2 + 0.55, 3)), (c32g.x, round(c32g.y + c32g.h / 2 + 0.40, 3))]
+    pg.vias(blk, cx, GND, gv2 + [(round(c31g.x + dx, 3), round(c31g.y + c31g.h / 2 + 0.40, 3)) for dx in (-0.85, 0.85)])
+    cx.rep['b2_gnd_vias_pin4'] = gv2
     # SW: pin 5 -> L402's SW land, C433.1 -> land
     lsw = blk.pad('L402', 1)
     ltop = lsw.y - lsw.h / 2
@@ -534,10 +567,11 @@ def draw_buck2(blk, cx, vr31):
     blk.track(B2_FB, [(r34a.x, yfb), (c35b.x, yfb), (c35b.x, c35b.y)], 0.20)
     blk.track(B2_FBT, [(r36a.x, r36a.y), (r36a.x, r36a.y - 0.25), (r33b.x, r33b.y)], 0.20)
     pg.vias(blk, cx, GND, [(blk.pad('R434', 2).x, blk.pad('R434', 2).y - 0.85)])
-    # EN: pin 2 west, north past pin 1, to R432.1 / R431.2
+    # EN: pin 2 west, north between pin 1 and C432.1, to R432.1 / R431.2
     r32a, r31b = blk.pad('R432', 1), blk.pad('R431', 2)
-    xen = round(w(p2) - 0.35, 3)
-    blk.track(B2_EN, [(p2.x, p2.y), (xen, p2.y), (xen, r32a.y + 0.30), (r32a.x, r32a.y)], 0.20)
+    xen = round(w(p2) - 0.275, 3)
+    yen = round(r32a.y + (xen - r32a.x - 0.49), 3)
+    blk.track(B2_EN, [(p2.x, p2.y), (xen, p2.y), (xen, yen), (r32a.x + 0.49, r32a.y), (r32a.x, r32a.y)], 0.20)
     blk.track(B2_EN, [(r32a.x, r32a.y), (r31b.x, r31b.y)], 0.20)
     r32g = blk.pad('R432', 2)
     pg.vias(blk, cx, GND, [(r32g.x - 2.30, r32g.y)])
@@ -576,10 +610,11 @@ def draw_misc(blk, cx):
     blk.track(GND, [(d3k.x, d3k.y), (d3k.x + 1.00, d3k.y)], 0.40)
     r3b, j1 = blk.pad('R403', 2), blk.pad('J402', 1)
     blk.track(FAN_V, [(r3b.x, r3b.y), (r3b.x, j1.y - 1.60), (j1.x, j1.y - 1.60), (j1.x, j1.y)], 0.80)
-    for ref, n in (('TP410', 2), ('TP412', 3), ('TP422', 3)):          # TP410: the VMID sense line runs south of it
+    # GND test pads: TP410 (the VMID sense line runs south of it), TP412, TP422; V10 pads TP413 / TP414
+    for ref, sel in (('TP410', 'EN'), ('TP412', 'ENS'), ('TP422', 'ENS'), ('TP413', 'S'), ('TP414', 'S')):
         t = blk.pad(ref, 1)
-        pts = [(t.x + t.w / 2 + 0.55, t.y), (t.x, t.y - t.h / 2 - 0.55), (t.x, t.y + t.h / 2 + 0.55)]
-        pg.vias(blk, cx, GND, pts[:n])
+        pts = {'E': (t.x + t.w / 2 + 0.55, t.y), 'N': (t.x, t.y - t.h / 2 - 0.55), 'S': (t.x, t.y + t.h / 2 + 0.55)}
+        pg.vias(blk, cx, GND, [pts[k] for k in sel])
     # VMID_PG: U401 pin 5 via -> L4 west at y 59.05 and north at x 208.0 (west of the VIN strap, east of the VMID
     # tie) -> via beside R419 -> R419.2 / TP405 on L1
     pgv = cx.rep['pg_via']
@@ -615,7 +650,12 @@ FAN_SILK = 'FAN = VIN (9-20 V)  1 = +  2 = -'                # ruling S16, exact
 SILK_REFS = ['U401', 'U402', 'U404', 'J401', 'J402', 'L401', 'L402', 'L403', 'FB401', 'Q401', 'D401', 'D402',
              'D403', 'F401', 'C404']
 TP_NET = {'TP401': 'VIN_JACK', 'TP402': 'VIN_RP', 'TP403': 'VIN_PROT', 'TP404': 'VMID', 'TP405': 'VMID_PG',
-          'TP408': '+3V3', 'TP409': 'B1_SW', 'TP410': 'GND', 'TP411': 'GND', 'TP412': 'GND', 'TP422': 'GND'}
+          'TP408': '+3V3', 'TP409': 'B1_SW', 'TP410': 'GND', 'TP411': 'GND', 'TP412': 'GND', 'TP413': 'GND',
+          'TP414': 'GND', 'TP422': 'GND'}
+
+
+TP_LABEL_AT = {'TP409': [(214.60, 61.75, 90), (214.60, 62.00, 90)],   # south-west, between R411 and R412 / Q401
+               'TP414': [(213.00, 44.00, 0)]}                        # east of the pad, below C451
 
 
 def _crt(blk, ref):
@@ -649,12 +689,18 @@ def draw_silk(blk, cx):
     for ref in ('U401', 'U402', 'U404'):
         if ref == 'U401':                                        # south of the divider, keeps TP405's side free
             sk.group(ref, [('ref', ref)], [[(U1_AT[0] - 0.30 + dx, U1_AT[1] + 8.00, 0, 'center')] for dx in (0, -0.5, 0.5)])
+        if ref == 'U404':                                        # south-west of the LDO: TP414 / its label east
+            sk.group(ref, [('ref', ref)], [[(LDO_AT[0] - 2.05, LDO_AT[1] + 2.95, 0, 'center')]])
         if ref not in sk.placed:
             if ref in sk.failed:
                 sk.failed.remove(ref)
             part(ref)
     for ref, net in TP_NET.items():
         t = blk.pad(ref, 1)
+        if ref in TP_LABEL_AT:                                   # pads whose 5 mm scan finds no room (phase 3d)
+            if sk.group(ref + ' net only', [('text', net)], [[(x, y, r, 'center')] for x, y, r in TP_LABEL_AT[ref]]):
+                continue
+            sk.failed.remove(ref + ' net only')
         pts = pg.scan(t.x, t.y, 5.0, 0.25, keep_out=(t.x - 1.0, t.y - 1.0, t.x + 1.0, t.y + 1.0))
         rr = max(t.w, t.h) / 2 + 0.75                            # beside the pad first: right, left, above, below
         side = [(t.x + rr + 2.6, t.y), (t.x - rr - 2.6, t.y), (t.x, t.y - rr - 0.9), (t.x, t.y + rr + 0.9),

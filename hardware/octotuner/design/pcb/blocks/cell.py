@@ -17,7 +17,10 @@ is at its bottom-right corner; the LDO and the LED are at the USB edge right of 
 Rulings of ARCHITECTURE section 11 applied here (docs/layout/cell.md has the numbers):
   B1  RTL2832U pin 42 (+1V2_USB) escapes inside ESCAPE_U1102 straight into C1140, which now stands at
       the pin beside the USB pair (the pair leaves pads 40 / 41 as a 0.20 / 0.15 mm neck up to y 4.05);
-      pins 43..48 fan to a new 0402 row; the boxed-in supply caps are fed by vias on their pin routes.
+      pins 43..46 fan to a new 0402 row (pin 47's cap C1136 stands at the pin since phase 3d, ruling V13);
+      the boxed-in supply caps are fed by vias on their pin routes.
+  Phase 3d (docs/layout/cell.md section 10): V3 via webs, V7 ring via at x 15.0, V9 LDO body ring,
+  V10 test pad TP1101 at C1144, V13 C1105 / C1136 / C1133 at their pins, V15 two GND vias at U1104's pad.
   B4  nothing to do in the block: instances() is floorplan.cell_instances() (T5 at x 160-200, T8 at
       x 40-80); standalone/cell/replicate.py checks the 32 ports against floorplan.cell_port.
   B8  crystal guard of seven hand-placed GND vias within 1.3 mm of the crystal outline (guards()).
@@ -87,6 +90,12 @@ def place_refs(blk):
         f.SetPosition(V(*blk.to_board((x, y))))
         f.SetTextAngleDegrees(blk.tf.angle(rot) % 180)
         f.SetKeepUpright(True)
+    # TP1101 (ruling V10): the library's ${REFERENCE} user text on F.Fab would stand over the T9 ring
+    # (KiCad 9 does not keep a hidden flag on footprint user texts, so it is removed); the fab reference
+    # at the pad centre names the pad, the silk label "3V3" (cell_route) its rail
+    fp = blk.board.fp(blk.ref('TP1101'))
+    for g in [g for g in fp.GraphicalItems() if g.GetClass() == 'PCB_TEXT' and g.GetText() == '${REFERENCE}']:
+        fp.Remove(g)
 
 
 def build(blk, route=True):

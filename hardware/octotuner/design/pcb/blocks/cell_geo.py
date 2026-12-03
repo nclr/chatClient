@@ -71,9 +71,12 @@ def table():
     t['R1104'] = (9.60, 15.20, 0)                           # TCXO supply (DNP); Y_P4 reaches it on L4
     t['C1115'] = (9.60, 16.30, 180)                         # TCXO decoupling (DNP), pad 1 right
     # ---- R860 right side (pins 1..6) and the tuner I2C
-    t['C1109'] = (U_TUN[0] + 3.60, U_TUN[1] + 0.00, 0)  # DET1 1 uF (pin 4), shifted down 0.25
+    t['C1109'] = T(3.60, -0.15) + (0,)                    # DET1 1 uF (pin 4), courtyard just above C1105's
     t['C1110'] = (U_TUN[0] + 5.60, U_TUN[1] - 0.75, 0)  # DET2 100 nF (pin 5), second column
-    t['C1105'] = (U_TUN[0] + 5.60, U_TUN[1] + 0.75, 0)  # VCC pin 2 100 nF, second column
+    # VCC pin 2 100 nF at the pin (ruling V13): vertical, pad 1 on top on the pin-2 line (0.97 mm from the
+    # land end; its silk 0.15 mm clear of the R860 pin-1 mark), GND pad 2 below with its own via under it; the feed
+    # from C1107 joins the pin-2 line right of the cap (cell_route, XF_TUN)
+    t['C1105'] = T(3.65, 1.25) + (270,)
     # TUN_SDA row (y = Ty - 2.85, from pin 7) with its parts above it; TUN_SCL row (y = Ty - 1.75,
     # from pin 6) with its parts below it, right of C1110 / C1105
     t['C1121'] = (21.40, U_TUN[1] - 3.35, 90)              # TUN_SDA 33 pF, pad 1 below on the row
@@ -92,16 +95,21 @@ def table():
     t['L1102'] = (U_TUN[0] - 0.40, U_TUN[1] + 5.30, 180)   # TF1P (pad 1 <- pin 22) / TF2P (pad 2 <- pin 20)
 
     # ---- RTL2832U top (ruling B1): pin 42 straight up into C1140, which sits beside the USB pair
-    # with its pad 1 reaching into ESCAPE_U1102; pins 43 / 44 / 46 / 47 fan up-left to a row of
-    # 0402s at 0.95 mm pitch (courtyards 0.92) whose GND pads join the T9 ring; pin 48 (R12K)
+    # with its pad 1 reaching into ESCAPE_U1102; pins 43 / 44 / 46 fan up-left to a row of
+    # 0402s at 0.95 mm pitch (courtyards 0.92) whose GND pads join the T9 ring, pin 47's cap stands
+    # at the pin (phase 3d, V13); pin 48 (R12K)
     # leaves left along the land end to R1117.  Each boxed-in supply cap is fed through a via on
     # its pin route (L4 to the bead / bulk cap): see cell_route.draw, "RTL2832U top".
     ytop = U_RTL[1] - 6.05                                    # 2.95: beads and bulk caps further left
     yrow = U_RTL[1] - 6.70                                    # 2.30: the fan row (pad 2 top 0.04 from the ring)
-    for ref, dx in (('C1128', -1.20), ('C1135', -2.15), ('C1141', -3.10), ('C1136', -4.05), ('C1127', -5.00)):
+    for ref, dx in (('C1128', -1.20), ('C1135', -2.15), ('C1141', -3.10), ('C1127', -5.00)):
         t[ref] = (round(U_RTL[0] + dx, 4), yrow, 90)         # pad 1 below, facing the pin
+    # pin 47's +1V2_ADC 100 nF at the pin (ruling V13, phase 3d): out of the row into the corner left of
+    # the pin row, horizontal with pad 1 right on the pin-47 line (pad edge 1.06 mm from the land, body
+    # 1.05 mm from the QFN body); its slot in the row is free for the ring via at local x 15.0 (V7)
+    t['C1136'] = R(-3.40, -4.30) + (180,)
     t['C1140'] = R(-0.05, -5.00) + (90,)                      # +1V2_USB 100 nF at pin 42, pad 1 below
-    t['R1117'] = R(-4.45, -4.30) + (90,)                      # R12K 10 k: pad 1 (R12K) below, GND on top
+    t['R1117'] = R(-5.15, -4.15) + (90,)                      # R12K 10 k: pad 1 (R12K) below, GND on top
     t['C1139'] = (10.65, ytop, 90)                            # +1V2_USB 2.2 uF
     t['FB1106'] = (9.60, ytop, 90)                            # +1V2 -> +1V2_USB
     t['FB1103'] = (12.30, ytop + 2.05, 0)                     # +3V3 -> +3V3_ADC
@@ -123,7 +131,7 @@ def table():
     t['C1124'] = R(4.55, 2.30) + (0,)                         # +3V3_RTL 100 nF at pins 25 / 26
     t['C1132'] = R(4.45, 0.50) + (90,)                        # +1V2 100 nF (pin 28), vertical: lane runs on
     t['C1126'] = R(5.00, -0.95) + (0,)                        # +3V3_RTL 100 nF (pin 33)
-    t['C1133'] = R(5.80, -2.45) + (90,)                       # +1V2 100 nF (pin 34), vertical: lane runs on
+    t['C1133'] = R(5.00, -2.45) + (90,)                       # +1V2 100 nF (pin 34), vertical: lane runs on (V13: 1.4 mm)
     t['R1121'] = (31.20, 11.20, 0)                            # +3V3_RTL (pad 1) -> ENSWREG (pad 2); L4 from pin 27
     t['R1122'] = (31.20, 12.25, 180)                          # ENSWREG (pad 1, right) -> GND, DNP
     t['C1123'] = (28.60, 10.95, 0)                            # +3V3_RTL 10 uF (switcher input, via L4)
@@ -133,15 +141,17 @@ def table():
     t['R1115'] = (35.80, 21.35, 0)                            # EE_SCL pull-up (with the EEPROM)
     t['R1116'] = (35.80, 20.30, 0)                            # EE_SDA pull-up
     # ---- USB edge, right of the pair: LDO, LED
+    # (ruling V9, phase 3d: the bodies of C1146 / C1143 / C1145 stand >= 1.05 mm from the LDO body)
     t['U1104'] = (25.50, 3.60, 270)        # LDO: EN bottom-left, IN bottom-right, OUT top-right
-    t['C1146'] = (23.60, 4.95, 270)        # 1 nF at EN (pin 4, ruling S14); PWR_EN passes pad 1
-    t['C1143'] = (26.15, 6.00, 270)        # VMID_C 100 nF at IN (pad 1 on top)
+    t['C1146'] = (23.20, 4.40, 270)        # 1 nF at EN (pin 4, ruling S14); PWR_EN passes pad 1 (top)
+    t['C1143'] = (26.15, 6.15, 270)        # VMID_C 100 nF at IN (pad 1 on top)
     t['FB1107'] = (28.20, 4.60, 180)       # VMID (pad 1, right: vias to L3) -> VMID_C (pad 2)
     t['C1142'] = (28.20, 7.00, 270)        # VMID_C 10 uF
-    t['C1145'] = (27.75, 2.60, 0)          # +3V3_T1 100 nF at OUT
-    t['C1144'] = (30.50, 2.70, 0)          # +3V3_T1 10 uF
-    t['D1102'] = (35.50, 3.00, 0)          # in-use LED (pad 1 = K -> GPIO4)
-    t['R1119'] = (35.50, 4.60, 180)        # LED series resistor
+    t['C1145'] = (28.05, 2.60, 0)          # +3V3_T1 100 nF at OUT
+    t['C1144'] = (30.75, 2.70, 0)          # +3V3_T1 10 uF
+    t['TP1101'] = (33.60, 2.70, 0)         # +3V3_T1 test pad (ruling V10): bare 1 mm pad on the trunk corner
+    t['D1102'] = (36.20, 3.00, 0)          # in-use LED (pad 1 = K -> GPIO4)
+    t['R1119'] = (36.20, 4.60, 180)        # LED series resistor
     t['U1103'] = (34.20, 26.50, 0)         # EEPROM site (DNP), out of the way
     t['C1122'] = (36.60, 22.90, 0)         # EEPROM decoupling (DNP)
     return {k: (round(v[0], 4), round(v[1], 4), v[2]) for k, v in t.items()}

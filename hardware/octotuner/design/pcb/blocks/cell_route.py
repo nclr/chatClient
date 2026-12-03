@@ -7,6 +7,7 @@ jogs only.  Power nets leave fine-pitch pins as 0.20 mm necks and widen where th
 """
 SQ2 = 2 ** 0.5
 Y_P4_VIA = (15.35, 15.30)      # TCXO supply link (DNP option) drops to L4 here, left of the crystal
+XF_TUN = 21.40                 # +3V3_TUN feed from C1107 rises at this x into the pin-2 line (right of C1105)
 
 
 def _r(p):
@@ -29,11 +30,15 @@ def draw_rtl_top(blk):
                      inside ESCAPE_U1102: 1.40 mm, waived and counted by stats, limit 1.5 mm; it passes the
                      pad centre, so the router adds no escape stub of its own).  C1140 is fed
                      through a +1V2_USB via left of its pad 1 (L4 to C1139 / FB1106).
-    pins 43, 44, 46, 47  straight out, then 45 degrees up-left on parallel lines (x - y = 13.70, 13.13,
-                     12.55, 11.90: >= 0.40 mm centre to centre), then straight up into the row
-                     C1128 / C1135 / C1141 / C1136 (x 18.00 / 17.05 / 16.10 / 15.15).  The Power lines
-                     are 0.20 mm necks up to their feed via and 0.30 mm after it; the feed vias
-                     (+3V3_ADC at C1128, +1V2_ADC at C1135 and at C1136) take the rail to L4.
+    pins 43, 44, 46  straight out, then 45 degrees up-left on parallel lines (x - y = 13.70, 13.13,
+                     12.55: >= 0.40 mm centre to centre), then straight up into the row
+                     C1128 / C1135 / C1141 (x 18.00 / 17.05 / 16.10).  The Power lines are 0.20 mm necks
+                     up to their feed via and 0.30 mm after it; the feed vias (+3V3_ADC at C1128,
+                     +1V2_ADC at C1135, at y 3.45: mask web >= 0.10 mm to pad 1, ruling V3) take the
+                     rail to L4.
+    pin 47 +1V2_ADC  on the line x - y = 11.90 through pad 1 of C1136, which stands at the pin (ruling V13,
+                     phase 3d: horizontal, pad 1 right), on to its feed via at (15.15, 3.25); C1136 pad 2
+                     has its own GND via, which also takes R1117's GND pad.
     pin 48 R12K      leaves the land end to the left at y 5.70 and climbs 45 degrees into R1117 pad 1.
     GND              row pads 2 on a 0.5 mm bus merged with the T9 ring; C1140 pad 2 through a GND via
                      and a track to C1128 pad 2."""
@@ -67,24 +72,34 @@ def draw_rtl_top(blk):
         return {'pts': pts, 'neck_to': cut}
 
     # pin 43 +3V3_ADC -> C1128: the vertical runs at x 17.95 (0.05 left of the cap centre) to keep the
-    # +1V2_USB feed via 0.225 mm away; necked until y 4.10 (beside the pin 44 diagonal), via at 3.40
-    rep[43] = fan(43, '+3V3_ADC_T1', 13.70, 'C1128', w_after=0.30, via_y=3.40, neck_to=(17.95, 4.10))
-    # pin 44 +1V2_ADC -> C1135: necked to its feed via at (17.05, 3.40), 0.30 into the pad
-    rep[44] = fan(44, '+1V2_ADC_T1', 13.13, 'C1135', w_after=0.30, via_y=3.40, neck_to=(17.05, 3.40))
+    # +1V2_USB feed via 0.225 mm away; necked until y 4.10 (beside the pin 44 diagonal), via at 3.45
+    rep[43] = fan(43, '+3V3_ADC_T1', 13.70, 'C1128', w_after=0.30, via_y=3.45, neck_to=(17.95, 4.10))
+    # pin 44 +1V2_ADC -> C1135: necked to its feed via at (17.05, 3.45), 0.30 into the pad
+    rep[44] = fan(44, '+1V2_ADC_T1', 13.13, 'C1135', w_after=0.30, via_y=3.45, neck_to=(17.05, 3.45))
     # pin 46 VCMI -> C1141
     rep[46] = fan(46, 'VCMI_T1', 12.55, 'C1141')
-    # pin 47 +1V2_ADC -> C1136: 0.20 out of the pin row, 0.30 from (17.10, 5.20); feed via on the
-    # diagonal at (15.30, 3.40)
+    # pin 47 +1V2_ADC -> C1136 at the pin: 0.20 out of the pin row, 0.30 from (17.10, 5.20) on the same
+    # 45 degree line through pad 1 (vertex at the point of the line nearest the pad centre) on to the
+    # feed via at (15.15, 3.25)
     p47, c1136 = v(47), pad('C1136', 1)
     o47 = 11.90
     a = (p47.x, round(p47.x - o47, 4))
     k = diag(a, -0.30, -0.30)
     blk.track('+1V2_ADC_T1', [p47.xy, a, k], 0.20)
-    b = (c1136.x, round(c1136.x - o47, 4))
-    blk.track('+1V2_ADC_T1', [k, b, c1136.xy], 0.30)
-    v47 = (round(3.40 + o47, 4), 3.40)
+    d = (c1136.x - c1136.y) - o47
+    m = (round(c1136.x - d / 2, 4), round(c1136.y + d / 2, 4))
+    v47 = (15.15, round(15.15 - o47, 4))
+    blk.track('+1V2_ADC_T1', [k, m, v47], 0.30)
     blk.via('+1V2_ADC_T1', v47)
-    rep[47] = {'pts': [p47.xy, a, k, b, c1136.xy], 'via': v47}
+    # C1136 pad 2: 45 degrees up-left into its own GND via; R1117's GND pad joins the same via
+    c36g, r17g = pad('C1136', 2), pad('R1117', 2)
+    e = diag(c36g.xy, -0.30, -0.30)
+    g47 = (e[0], round(e[1] - 0.42, 4))
+    blk.track('GND', [c36g.xy, e, g47], 0.30)
+    blk.via('GND', g47)
+    f = diag(r17g.xy, abs(g47[1] - r17g.y), g47[1] - r17g.y)        # 45 degrees up-right, then right
+    blk.track('GND', [r17g.xy, f, g47], 0.25)
+    rep[47] = {'pts': [p47.xy, a, k, m, v47], 'via': v47, 'gnd_via': g47}
     # pin 48 R12K: along the land end to the left, then 45 degrees up into R1117 pad 1
     p48, r1117 = v(48), pad('R1117', 1)
     y48 = round(ye + 0.05, 4)
@@ -101,7 +116,7 @@ def draw_rtl_top(blk):
     blk.track('+1V2_USB_T1', [vf, e], 0.30)
     rep[42] = {'track': [p42.xy, (p42.x, top)], 'feed_via': vf, 'C1140_pad1': c40.xy}
     # GND: the row pads 2 on a 0.5 mm bus that overlaps the inner edge of the T9 ring
-    g = [pad(r, 2) for r in ('C1127', 'C1136', 'C1141', 'C1135', 'C1128')]
+    g = [pad(r, 2) for r in ('C1127', 'C1141', 'C1135', 'C1128')]
     yb = 1.75
     blk.track('GND', [(g[0].x, yb), (g[-1].x, yb)], 0.50)          # overlaps every pad 2 (y 1.54-2.10)
     # C1140 pad 2: up, 45 degrees through a GND via into C1128 pad 2
@@ -168,10 +183,16 @@ def draw(blk):
     blk.track('DET2_T1', [p5.xy, pad('C1110', 1).xy])
     c1109 = pad('C1109', 1)
     blk.track('DET1_T1', [p4.xy, (c1109.x, p4.y)])
-    c1105 = pad('C1105', 1)
+    # pin 2 (+3V3_TUN) straight on through pad 1 of C1105 (vertical, at the pin: ruling V13) to the
+    # feed rising at XF_TUN; C1105 pad 2 has its own GND via right under it (clear of the L4 link at y 24.45)
+    c1105, c1105g = pad('C1105', 1), pad('C1105', 2)
     a = _r(p2.end(0.10))
     blk.neck('+3V3_TUN_T1', [p2.xy, a])
-    blk.track('+3V3_TUN_T1', [a, c1105.xy], 0.30)
+    blk.track('+3V3_TUN_T1', [a, c1105.xy, (XF_TUN, p2.y)], 0.30)
+    g2 = (c1105g.x, round(c1105g.y + 0.72, 4))
+    blk.track('GND', [c1105g.xy, g2], 0.30)
+    blk.via('GND', g2)
+    rep['C1105_gnd_via'] = g2
     # ---- left side: fan to 1.1 mm spacing, parts in column A; pins 14 / 15 run on to column B
     p13, p14, p15, p16, p17, p18 = u(13), u(14), u(15), u(16), u(17), u(18)
     r1106 = pad('R1106', 1)
@@ -311,7 +332,7 @@ def draw(blk):
     # ---- right side.  Pins 25 / 26 are joined at their outer ends and leave as one lane into
     # C1124; ENSWREG (27) drops to L4 next to C1124; pin 28 runs through the pad of the vertical
     # C1132 on to the 1.2 V trunk; LED_K (30) and the +3V3_RTL feed of pin 33 drop to L4 in the
-    # 1 mm band in front of the pins; pin 34 jogs to y - 0.4 and runs through C1133 to the trunk.
+    # 1 mm band in front of the pins; pin 34 jogs to y - 0.3 and runs through C1133 to the trunk.
     c1124, c1132, c1126, c1133 = pad('C1124', 1), pad('C1132', 1), pad('C1126', 1), pad('C1133', 1)
     p25, p26, p27, p28, p30, p33, p34 = v(25), v(26), v(27), v(28), v(30), v(33), v(34)
     xo = round(p25.x + p25.length / 2 - 0.10, 4)                 # inside the outer ends of the lands
@@ -336,7 +357,7 @@ def draw(blk):
     blk.track('+3V3_RTL_T1', [(v33[0], p33.y), v33], 0.20)
     blk.via('+3V3_RTL_T1', v33)
     a = (round(p34.x + p34.length / 2 + 0.15, 4), p34.y)
-    b = diag(a, 0.40, -0.40)
+    b = diag(a, 0.30, -0.30)                                     # lane at y 7.30: 0.24 mm below C1143 (V9)
     blk.neck('+1V2_T1', [p34.xy, a, b, (c1133.x, b[1])])
     blk.track('+1V2_T1', [(c1133.x, b[1]), (xt, b[1])], 0.30)
     l4_2b = (xt, round(l4_2.y - l4_2.h / 2 + 0.20, 4))
@@ -371,9 +392,20 @@ def draw(blk):
     # ================================================================ LDO U1104 (rotated 270)
     w = lambda n: pad('U1104', n)                                    # noqa: E731
     en, vin, vout = w(4), w(6), w(1)
+    # PWR_EN: from the port straight down into C1146 pad 1 (top), right along its centre line, then
+    # 45 degrees down to the EN pin's row and into pin 4
     c1146 = pad('C1146', 1)
-    a = (23.00, round(c1146.y - 0.50, 4))
-    blk.track('PWR_EN_1', [(23.00, 0.0), a, diag(a, 0.50, 0.50), (en.x, round(a[1] + 0.50, 4)), en.xy])
+    e = (round(en.x - 0.50, 4), en.y)
+    dd = round(en.y - c1146.y, 4)
+    blk.track('PWR_EN_1', [(23.00, 0.0), (23.00, c1146.y), (round(e[0] - dd, 4), c1146.y), e, en.xy])
+    # ruling V15: two more GND vias at the exposed pad, left and right of it between the pin rows,
+    # each joined to the pad by a 0.30 mm L1 track (the pad has its two vias inside, EP_VIAS)
+    ep = w(7)
+    gl, gr = (round(ep.x - 1.35, 4), ep.y), (round(ep.x + 1.30, 4), ep.y)
+    for g, x_in in ((gl, round(ep.x - 0.55, 4)), (gr, round(ep.x + 0.55, 4))):
+        blk.via('GND', g)
+        blk.track('GND', [g, (x_in, g[1])], 0.30)
+    rep['U1104_EP_gnd_vias'] = [gl, gr]
     c1143, fb7_2, fb7_1, c1142 = pad('C1143', 1), pad('FB1107', 2), pad('FB1107', 1), pad('C1142', 1)
     blk.track('VMID_C_T1', [vin.xy, (vin.x, c1143.y)], 0.40)
     blk.track('VMID_C_T1', [vin.xy, (fb7_2.x, vin.y)], 0.40)
@@ -392,10 +424,16 @@ def draw(blk):
     # with branches to FB1102 (+3V3_RTL) and FB1101 (+3V3_TUN); FB1103 (+3V3_ADC) is the router's
     XT3 = 32.60
     yl = round(c1145.y + 1.30, 4)
-    a = (round(c1145.x - 0.35, 4), c1145.y)
+    a = (round(c1145.x - 0.12, 4), c1145.y)                    # 0.275 mm right of the EP's right GND via
     blk.track('+3V3_T1', [a, (a[0], yl), (c1144.x, yl), c1144.xy], 0.30)
     fb2, fb1 = pad('FB1102', 1), pad('FB1101', 1)
     blk.track('+3V3_T1', [(c1144.x, yl), (XT3, yl), (XT3, fb1.y), fb1.xy], 0.50)
+    # ruling V10: test pad TP1101 right of C1144, joined to the trunk corner (down, then 45 degrees);
+    # silk label under it
+    tp = pad('TP1101', 1)
+    blk.track('+3V3_T1', [tp.xy, (tp.x, round(yl - (tp.x - XT3), 4)), (XT3, yl)], 0.30)
+    blk.text('3V3', tp.x, round(tp.y + 2.05, 4))
+    rep['TP1101'] = tp.xy
     blk.track('+3V3_T1', [(XT3, fb2.y), fb2.xy], 0.40)
     rep['+3V3_T1_trunk_mm'] = round((XT3 - c1144.x) + (fb1.y - yl) + (XT3 - fb1.x), 3)
 
@@ -405,7 +443,7 @@ def draw(blk):
     # bottom track to R1101 (pin 23), far-left trunk to R1109 / R1104, short L4 hop to C1106 (pin 11)
     fb1_2, c1107 = pad('FB1101', 2), pad('C1107', 1)
     YF = 25.00
-    XF = 21.20
+    XF = XF_TUN
     blk.track('+3V3_TUN_T1', [fb1_2.xy, (fb1_2.x, c1107.y)], 0.40)
     blk.track('+3V3_TUN_T1', [(round(c1107.x - 0.20, 4), c1107.y), (round(c1107.x - 0.20, 4), YF), (XF, YF),
                               (XF, p2.y)], 0.30)
@@ -441,7 +479,7 @@ def draw(blk):
     # ================================================================ Y_P4 (TCXO option, DNP parts)
     y4, r1104_2, c1115_1 = pad('Y1101', 4), pad('R1104', 2), pad('C1115', 1)
     vy1 = Y_P4_VIA
-    vy2 = (r1104_2.x, round(r1104_2.y - 0.65, 4))
+    vy2 = (r1104_2.x, round(r1104_2.y - 0.70, 4))                   # mask web 0.13 mm to the pad (V3)
     blk.track('Y_P4_T1', [(round(y4.x - 0.60, 4), vy1[1]), vy1])
     blk.via('Y_P4_T1', vy1)
     blk.via('Y_P4_T1', vy2)

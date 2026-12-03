@@ -505,3 +505,33 @@ Addendum after the cell and USB fix rounds (phase 3d):
   (the rest of the pair is spread to 0.91 mm); C315 0.80 mm from U301's body.
 - V23. **LEAFB_EN clearance (completes V17)**: the power block pulls its VIN_RP L1 pour back to
   x >= 204.85 for y <= 48.5, which gives LEAFB_EN's via, L1 hop and port >= 1.5 mm.
+
+Addendum after the phase 3d verification (full board: DRC 0 errors / 0 unconnected / parity 0,
+stats PROBLEMS none with all V-checks; independent verifier: no blocker, no major):
+
+- V24. **Accepted as measured**: R411 (100R, the deliberate slow-edge resistor) 4.6 mm from
+  RBOOT pin 13 on a 7 mm 0.20 mm track. With 100 ohm in series the track inductance adds about
+  70 ps, nothing against the intended slow edges, and C415 now sits at pins 10/14 as the
+  datasheet asks. The track stays on L1 over solid L2 under the switch-node distance rules.
+  U401 pin 2 to C416 1.67 mm accepted. Cell 6's LDO GND island (20.6 mm2, six GND vias within
+  1.5 mm of the exposed pad) falls under the V15 waiver. C334/C335/C354/C355 at 0.95 mm from
+  the leaf hub bodies fall under V9's 0.65 mm floor (moving them outward would break V1).
+- V25. **Mounting holes** H401-H406 are exempt from V1: they are plated GND holes, not
+  assembled parts, and see no depanelling stress.
+- V26. **+5V5_PRE headroom**: V16's 0.25 V worst-case budget replaces S15's 0.3 V figure; it is
+  0.318 V over 0-85 C and 0.291 V only in the -40..150 C reference corner. R436 unchanged.
+- V27. **Probe ground**: the GND-within-10-mm rule of V10 applies to rail test pads (ripple
+  and noise measurements). The USB-zone pads carry slow logic (VBUS, reset, enables) and use
+  any GND point: the test loops TP421-TP424, the mounting holes or the USB-C shell.
+- V28. **Pads near High-Speed lines**: outside the B1 zones, pads of other nets (GND exempt)
+  keep >= 0.5 mm from USB90 tracks and >= 0.6 mm from RF75 tracks, like tracks and vias; the
+  rule file's controlled-impedance clearance rules are extended to pads, and every hit is
+  fixed or listed. To fix now: C339.1 (leaf crystal input X1_IN, 0.47 mm from USB_T1_N) and
+  C350.1 (0.225 mm from USB_T8_P).
+- V29. **L2 web at via rows**: vias whose anti-pads would merge into an L2 slot within 1 mm of
+  a USB90 or RF track are spaced so an L2 web >= 0.15 mm survives between anti-pads: the leaf A
+  strap-via row (x 137.4-141.6, y 2.45-3.72, now a 4.26 x 1.27 mm slot 0.35 mm from HUBA_P) is
+  staggered or moved.
+- V30. **Last stitching gaps**: GND vias at the board edge x = 240, y 38-40 (or the VMID via
+  block moved 1.2 mm west), around the L401 body perimeter, near (231.25, 94.25), and one in
+  the HUBB south strip at about (200.75, 104.27) so its pitch is <= 3 mm.

@@ -411,3 +411,81 @@ USB root zone's placement are accepted; the rulings below unblock what is left.
   a GND guard. The long router-drawn LED lines should be redrawn short by hand.
 - B10. **Power block**: continues from the partial files of the interrupted run
   (blocks/power.py, power_geo.py); its brief is unchanged.
+
+## 12. Rulings on the layout reviews (phase 3c)
+
+State reviewed: all 961 parts placed, kicad-cli DRC 0 errors / 0 unconnected / parity 0
+(57 warnings: 47 silk_overlap of 0402 library outlines, 10 lib_footprint_mismatch from silk
+edits), stats PROBLEMS none. Three independent reviewers (findings in
+docs/layout/REVIEWS_phase3c.md) found **no blocker**, two majors (DFM) and nineteen minors.
+Rail drops measured by a DC solve: VMID 17.5 mV to the farthest cell (allowance 30 mV), +3V3
+7.1 mV, +5V5_PRE 33 mV. The integration deviations I1-I14 of docs/layout/BOARD.md are
+accepted (the fiducial clear area is a 3 mm diameter, the usual reading for a 1 mm fiducial),
+except where a ruling below changes them.
+
+- V1. **Parts keep 3.0 mm from the long edges** (DFM major; spec 05 4.3/6: the board is
+  delivered with JLCPCB-added rails, which can only go on the long edges because J1, J301 and
+  J401 overhang the short ones). Every part's lands and body stay >= 3.0 mm from y = 0 and
+  y = 105; the stats target fails the build otherwise. C404 at 1.4 mm from x = 240 is accepted
+  (no rail there). Order notes (phase 4): mouse-bite rails on the long edges, never V-cut.
+- V2. **High-Speed pairs near the board edge** (SI). On this stack-up the L1-L2 dielectric is
+  0.21 mm, so the field is contained within about 5h: the outer line of a pair keeps >= 1.0 mm
+  from the L2 plane edge (replacing spec 03 rule 2's generic 2 mm), with an L1 GND strip
+  stitched at <= 3 mm pitch between pair and edge where it fits. The V1 band is part-free, so
+  the hub-to-hub lanes live there.
+- V3. **No via in or at a pad** (DFM major). Except the EP_VIAS of exposed pads, every via's
+  copper keeps a solder-mask web of >= 0.10 mm to the mask opening of any SMD land; the stats
+  target checks it. To fix: C335/C355 pad 1, U302/U303 pin 5, FB401, C431, FB403, Y302/Y303.
+- V4. **Twist return path** (completes B3). Each twist signal via has a GND via within 1.0 mm
+  (centre >= 0.60 mm from it) landing on the L3 GND island; each island has >= 4 GND vias; no
+  other net may encircle a twist on L4 (the L4 GND pour must be continuous around the L4
+  pieces). The stats target checks the 1 mm condition.
+- V5. **S26 cut-out stitching**: no gap along the cut-out outline over 2.5 mm, in particular
+  either side of the point where LNA_IN leaves it.
+- V6. **Star island in the match model**: the RF match model includes the island copper
+  (about +1.6 pF, computed from the board). Restated figures: worst return loss 9.83 dB over
+  470-862 MHz, 8.35 dB over 174-230 MHz, 7.79 dB in the tolerance run. The S24 gates
+  (>= 8 dB UHF, >= 7 dB band III) stand; L9 stays 13 nH, 15 nH is the first tuning step.
+- V7. **Cell ring**: the ring via missing beside the ADC decouplers (cell-local (14.0, 0.25))
+  is added in the cell, so all eight get it; the silk references move off the ring.
+- V8. **Spec 03 deviations accepted** with the reviewer's estimates: T1/T2 and T7/T8 at a
+  0.60 mm edge gap over about 36 mm (NEXT about -45 dB, 2 mV on 400 mV); HUBA/HUBB at 0.24 mm
+  for 2.35 mm at the root fan-out; hub crystals 0.72-0.97 mm from a pair; HUBB 148.5 mm (about
+  0.75 dB at 240 MHz); leaf X_IN 7.95 mm from its pin (about 0.85 pF stray, pulling far inside
+  the USB +-500 ppm budget). Pairs spread to 0.9 mm where V1/V2 leave room. Covered at the first
+  article by High-Speed enumeration of all eight tuners and the S28 eye check.
+- V9. **Leadless-package body ring** (spec 05 4.6, AOI and rework): the cell LDO neighbours
+  C1x43/C1x45/C1x46 move to >= 1.0 mm (one cell edit, all eight); at U404, U301 and U401 the
+  same where it costs under 0.5 mm of decoupling distance, otherwise >= 0.65 mm is accepted.
+- V10. **Test pads**: access is by hand probe, not bed-of-nails, so >= 0.8 mm pad-to-body is
+  accepted, except beside parts taller than 3 mm (C404, J402, the power inductors): >= 2.0 mm.
+  Authorised schematic amendment (test pads only; bare pads with no BOM line, like S17): one
+  pad on +3V3_T1 at the cell LDO output (the cell copy gives all eight) and two GND pads in the
+  power zone so that every power test pad has GND within 10 mm (about (219, 62) and (215, 40)).
+- V11. **Silkscreen strokes** >= 0.15 mm (JLCPCB minimum): the toolkit widens the 0.12 mm
+  footprint strokes on the board and checks it in stats; the lib_footprint_mismatch warnings
+  this causes are accepted as a class. The 0402 silk_overlap warnings are accepted (library
+  outlines only, no text).
+- V12. **Stencil**: the F.Paste output omits every DNP pad (phase 4).
+- V13. **Decoupling at the pin** (target <= 1.5 mm pad edge to pad edge): C1k05/C1k06 at R860
+  pins 2/11, C1k28/C1k35 at RTL2832U pins 43/44/47, C316 at root pin 36, C336/C356 at leaf
+  pin 5 where V1/V2 leave room. The optional PLLFILT/CRFILT capacitors come last.
+- V14. **Power stages**: FB401.2 copper extended with >= 4 vias of 0.60/0.30 into the L4
+  strap; BUCK1: C411/C412 turned so their GND terminals face PGND, one more GND via per PGND
+  side within 1.5 mm, CBOOT C415 next to pins 13/14 (SW under the device per the datasheet);
+  BUCK2: C432 directly across pins 3/4, VIN copper >= 1.0 mm wide, two GND vias at pin 4 /
+  C432.2, C431 turned with its GND pad towards pin 4.
+- V15. **Cell LDO exposed pad**: two more GND vias at the exposed pad; in cells 2, 3, 5 and 6
+  the integration copper (VMID ties, PWR_EN) pulled back about 0.5 mm to open the GND island.
+  The 50 mm2 copper rule is waived at the estimated Tj <= 86 C worst case.
+- V16. **+5V5_PRE link**: widened to >= 1.0 mm on L4 wherever the route allows (target drop
+  <= 20 mV at 150 mA). Headroom budget: 5.345 V minimum - link - FB402 - 5.05 V maximum
+  >= 0.25 V worst case, 0.48 V typical; R436 stays the tuning part (S28).
+- V17. **Surge path beside HUBB** accepted with the stitched GND strip and solid L2 between
+  them (minimum gap 1.92 mm); LEAFB_EN moves >= 1.5 mm from VIN_RP / VIN_FUSED copper.
+- V18. **Thermal**: P6 holds at typical load with about 9 K margin at the hottest crystals
+  (cells 4 and 5). First-article gate: thermocouples on Y1401 and Y1501 at 35 C ambient with
+  all eight tuners streaming must read <= 65 C; otherwise the free-air statement becomes 30 C
+  or the fan becomes mandatory.
+- V19. **Stitching**: gaps along the hub-to-hub lanes close with V2; around J1, J301 and J401
+  the footprints set the gaps; elsewhere <= 5 mm.

@@ -17,9 +17,12 @@ twist is X, the other Y:
 Per line: 2 vias, L4 pieces of about 0.6 mm (Y) and 3.2 mm (X) at the default spread (B3: <= 4 mm).
 No two P / N segments on L1 are parallel AND facing each other at a gap other than the pair gap: KiCad's
 diff-pair coupling test treats any such pair of segments as coupled, at any distance, and reported
-diff_pair_gap errors for an earlier construction.  Two GND stitching vias sit beside the twist and an L3
+diff_pair_gap errors for an earlier construction.  Four GND stitching vias sit beside the twist and an L3
 GND island (``box``) lies under it: the L4 pieces are referenced to L3 (spec 03 6.2 rule 2), which under
-the USB strips is the +3V3 plane.
+the USB strips is the +3V3 plane.  Ruling V4 (return path): every signal via has a GND via whose centre is
+0.60 - 1.00 mm from it (0.76 mm for the two vias of X, 0.81 mm for both vias of Y), the island holds four
+GND vias, and the L4 GND pour must surround the L4 pieces ("build stats" checks all three,
+vchecks.twist_returns).
 """
 import math
 
@@ -40,7 +43,7 @@ def geometry(start, d, spread=0.55, half_pitch=0.24, extra_x=0.0):
     REST of the link: the bumps make the whole link equal.  Returns a dict:
       x_l1_in, x_l4, x_l1_out, y_l1_in, y_l4, y_l1_out   polylines per line and layer
       vias_x, vias_y        the two via positions of each line
-      gnd_vias              two GND stitching vias beside the twist
+      gnd_vias              four GND stitching vias beside the twist (ruling V4)
       box                   polygon of the L3 GND island under the twist
       end                   end point on the centre line (both lines back at +-half_pitch)
       length                length of the twist along d; len_x / len_y the line lengths inside it;
@@ -87,7 +90,10 @@ def geometry(start, d, spread=0.55, half_pitch=0.24, extra_x=0.0):
     box = [P(-0.3, sp + 1.0), P(s_end + 0.3, sp + 1.0), P(s_end + 0.3, -sp - 1.0), P(-0.3, -sp - 1.0)]
     return {'x_l1_in': xa, 'x_l4': x4, 'x_l1_out': xb, 'y_l1_in': ya, 'y_l4': y4, 'y_l1_out': yb,
             'vias_x': [P(s0, sp), P(s1, -sp)], 'vias_y': [P(s0, -sp), P(vy2_s, -sp)],
-            'gnd_vias': [P(s0 - 0.1, sp + 0.75), P(s1 + 0.1, -sp - 0.75)],
+            # ruling V4: X's vias (s0, +sp), (s1, -sp) get the first and the last GND via (0.76 mm), Y's vias
+            # (s0, -sp), (vy2_s, -sp) share the second (0.81 mm from both); the third makes four per island
+            'gnd_vias': [P(s0 - 0.1, sp + 0.75), P(s0 + 0.3, -sp - 0.75), P((sy + s1) / 2, sp + 0.75),
+                         P(s1 + 0.1, -sp - 0.75)],
             'end': P(s_end, 0.0), 'length': round(s_end, 6), 'box': box, 'bumps': nb,
             'len_x': geom.length(xa) + geom.length(x4) + geom.length(xb),
             'len_y': geom.length(ya) + geom.length(y4) + geom.length(yb),

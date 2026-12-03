@@ -25,7 +25,10 @@ LAYER_ID = {'F.Cu': pcbnew.F_Cu, 'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_C
 LAYER_IDX = {name: i for i, name in enumerate(rules.CU)}
 ID_IDX = {LAYER_ID[n]: i for n, i in LAYER_IDX.items()}
 
-VIA_PAD_GAP = 0.10          # own-net via pad to own-net SMD pad (no via in an SMD pad, spec 05 3.6)
+# own-net via pad to own-net SMD pad (no via in an SMD pad, spec 05 3.6; ruling V3: the tented via keeps a
+# 0.10 mm mask web to the land's mask opening = land + 0.025 mm, plus 0.005 mm for KiCad's arc approximation).
+# Was 0.10 mm before ruling V3 (a 0.075 mm web).
+VIA_PAD_GAP = round(rules.MASK_EXPANSION + rules.VIA_MASK_WEB + 0.005, 4)    # 0.13 mm
 EDGE_TRACK = 0.50           # rule "Tracks to board edge"
 EDGE_COPPER = 0.30          # rule "JLC copper to routed edge"
 HOLE_VIA_VIA = 0.20         # rule "JLC hole to hole, vias"

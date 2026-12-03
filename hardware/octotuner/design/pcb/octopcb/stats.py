@@ -1,12 +1,15 @@
 """Board statistics: track length per net class, vias, controlled-impedance widths found on the
-board versus the allowed geometry (ARCHITECTURE M2), nets that change layer, and the length of
-Power neck-downs per pad (ARCHITECTURE L2).  Every entry of 'problems' fails the build."""
+board versus the allowed geometry (ARCHITECTURE M2), nets that change layer, the length of
+Power neck-downs per pad (ARCHITECTURE L2), and the checks of the rulings V1 - V4 and V11
+(octopcb/vchecks.py: parts at the long edges, USB pairs at the L2 plane edge, vias at SMD lands,
+the return path of the hub-to-hub twists, silkscreen strokes).  Every entry of 'problems' fails
+the build."""
 import math
 from collections import defaultdict
 
 import pcbnew
 
-from . import geom, rules, shapes
+from . import geom, rules, shapes, vchecks
 
 TO_MM = pcbnew.ToMM
 CU_NAME = {pcbnew.F_Cu: 'F.Cu', pcbnew.In1_Cu: 'In1.Cu', pcbnew.In2_Cu: 'In2.Cu', pcbnew.B_Cu: 'B.Cu'}
@@ -449,6 +452,11 @@ def collect(board):
         if 'In1.Cu' in ls:
             # no rule of the rule file forbids it
             problems.append(f'net {net or "(none)"} has tracks on In1.Cu: L2 is unbroken GND (ARCHITECTURE 7.1)')
+    vr = {'v1_edge_keepout': vchecks.edge_keepout(board), 'v2_pair_plane_edges': vchecks.pair_plane_edges(board),
+          'v3_via_mask_webs': vchecks.via_mask_webs(board), 'v4_twist_returns': vchecks.twist_returns(board),
+          'v11_silk_strokes': vchecks.silk_strokes(board)}
+    for r in vr.values():
+        problems += r['problems']
     zones = defaultdict(float)
     for z in b.Zones():
         if z.GetIsRuleArea():
@@ -478,6 +486,7 @@ def collect(board):
         'hub_twists': twists,
         'zone_fill_mm2': {f'{n} {la}': round(a, 2) for (n, la), a in sorted(zones.items())},
         'footprints': b.GetFootprints().size() if hasattr(b.GetFootprints(), 'size') else len(list(b.GetFootprints())),
+        'rulings_v': {k: {kk: vv for kk, vv in r.items() if kk != 'problems'} for k, r in vr.items()},
         'problems': problems,
     }
 
@@ -537,8 +546,58 @@ def text(st):
         if r['vias'] or r['l4']:
             out.append(f"  {r['net']:16s} vias {r['vias']}, L4 {r['l4']:.3f} mm, L4 over L3 GND: {r['island']}, "
                        f"farthest via {r['via_dist']} mm from {r['hub']}")
+    out += v_text(st.get('rulings_v') or {})
     if st['zone_fill_mm2']:
         out.append('zone fill area (mm2): ' + ', '.join(f'{k}: {v}' for k, v in st['zone_fill_mm2'].items()))
     out.append('PROBLEMS: ' + ('none' if not st['problems'] else ''))
     out += [f'  {p}' for p in st['problems']]
     return '\n'.join(out)
+
+
+def v_text(v):
+    """Summary lines of the checks of rulings V1 - V4 and V11 (each violation is in PROBLEMS)."""
+    out = []
+    r = v.get('v1_edge_keepout')
+    if r:
+        m = r.get('min')
+        out.append(f"parts at the long edges (ARCHITECTURE V1: lands and body >= {rules.EDGE_KEEP} mm from y = 0 and "
+                   f"y = 105; body = courtyard): {r['checked']} part(s) on the board, {len(r['rows'])} closer"
+                   + (f", closest {m['ref']} {m['dist']} mm ({m['by']}) from {m['edge']}" if m else '')
+                   + (f"; mounting holes exempt: {', '.join(r['exempt'])}" if r['exempt'] else '')
+                   + (f"; no courtyard (lands only): {', '.join(r['no_courtyard'])}" if r['no_courtyard'] else ''))
+    r = v.get('v2_pair_plane_edges')
+    if r:
+        out.append(f"USB90 pairs to the edge of the L2 GND plane (ARCHITECTURE V2: outer line >= {rules.PAIR_PLANE_EDGE} mm; "
+                   f"{r['antipads_closed']} anti-pad(s) closed): " + ('none' if not r['pairs'] else ''))
+        for p in r['pairs']:
+            out.append(f"  {p['pair']:16s} min {p['dist']:7.3f} mm ({p['net']} at ({p['at'][0]:.2f}, {p['at'][1]:.2f}))"
+                       + (f", {p['short']} mm of track closer than {rules.PAIR_PLANE_EDGE} mm" if p['short'] else ''))
+    r = v.get('v3_via_mask_webs')
+    if r:
+        m = r.get('min')
+        out.append(f"vias at SMD lands (ARCHITECTURE V3: mask web >= {rules.VIA_MASK_WEB} mm to every land's mask "
+                   f"opening): {r['checked']} via(s) checked, {r['exempt']} EP_VIAS exempt, {len(r['rows'])} below"
+                   + (f", smallest web {m['web']} mm ({m['via']} via at ({m['at'][0]:.2f}, {m['at'][1]:.2f}) to {m['pad']})"
+                      if m else ''))
+    r = v.get('v4_twist_returns')
+    if r and r['rows']:
+        out.append(f"twist return paths (ARCHITECTURE V4: a GND via {rules.TWIST_GND_VIA_MIN}-{rules.TWIST_GND_VIA_MAX} mm "
+                   f"from every twist via on L3 GND, >= {rules.TWIST_ISLAND_VIAS} GND vias per island, L4 GND around the "
+                   f"L4 pieces):")
+        for x in r['rows']:
+            if 'via' in x:
+                out.append(f"  {x['net']:16s} via ({x['via'][0]:.2f}, {x['via'][1]:.2f}): GND via at "
+                           + (f"{x['gnd_via']} mm" if x['gnd_via'] is not None else f"NONE in range (nearest {x['nearest_gnd']} mm)"))
+            elif 'island' in x:
+                b = x['island']
+                out.append(f"  {x['link']}: L3 GND island ({b[0]}..{b[2]}, {b[1]}..{b[3]}): {x['gnd_vias']} GND via(s)")
+            else:
+                out.append(f"  {x['link']}: {x['l4_ring_points'] - x['outside_l4_gnd']} of {x['l4_ring_points']} ring points "
+                           f"in L4 GND, {x['l4_gnd_pieces']} piece(s)"
+                           + (f"; other L4 copper at the gap: {', '.join(x['other_l4_nets'])}" if x['other_l4_nets'] else ''))
+    r = v.get('v11_silk_strokes')
+    if r:
+        out.append(f"silkscreen (ARCHITECTURE V11: strokes >= {rules.SILK_MIN_W} mm): {r['strokes']} stroke(s) (width: count "
+                   + ', '.join(f'{w} mm: {n}' for w, n in r['widths'].items()) + f"), {r['texts']} visible text(s); "
+                   f"{len(r['rows'])} owner(s) with thinner strokes")
+    return out

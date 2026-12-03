@@ -469,7 +469,9 @@ python3 tools/bom_verify.py            # live JLCPCB catalogue; --offline rebuil
   eight identical cells; and, in its section 8, the audit rulings S11-S17 of ARCHITECTURE section 8
   pin by pin (ESD clamp rail off VBUS_UP, root strap network, root OCS_N pull-ups, stagger capacitors
   and the 1 nF at every LDO EN pin, BUCK2 feedback recomputed from the fitted values, fan link and
-  silkscreen field, the nine test pads). Exit code 1 on any failure. The expectation table was
+  silkscreen field, the nine test pads), in its section 9 the RF rulings S18 / S19, and in its section 10 the
+  layout-review ruling V10 (TP1101..TP1801 on +3V3_T1..T8 at the cell LDO output, GND pads TP413 / TP414 on the
+  Power sheet, all on the bare 1.0 mm S17 pad without paste, the complete test-pad list). Exit code 1 on any failure. The expectation table was
   proved both ways: 0 failures on the current netlist, 63 on the netlist before the rulings.
 - `tools/bom_verify.py`: one catalogue query per C-number, MPN and package comparison, library
   class, stock, cost, search for Basic alternatives; writes `docs/BOM_VERIFICATION.md` and

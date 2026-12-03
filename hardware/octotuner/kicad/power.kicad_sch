@@ -4879,6 +4879,28 @@
 		)
 		(uuid "061ba659-1e09-544f-8d88-318b63b86b89")
 	)
+	(wire
+		(pts
+			(xy 429.26 162.56)
+			(xy 429.26 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0817aa90-5b15-5411-9413-7d6e650ed4b8")
+	)
+	(wire
+		(pts
+			(xy 429.26 182.88)
+			(xy 429.26 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c04f031f-d64c-555d-ac69-d600d002bde4")
+	)
 	(rectangle
 		(start 15.24 15.24)
 		(end 226.06 119.38)
@@ -5114,16 +5136,16 @@
 		)
 		(uuid "fc5c89ae-27b6-5bc4-9a6e-266f4f8bb706")
 	)
-	(text "1.5 mm pads (spec 04 section 8 item 10); TP409 on the switch node is 1.0 mm\nand sits on the B1_SW pour itself (no stub). TP410/TP411: ground pads within\n10 mm of the rail pads. TP406/TP407 (+5V5_PRE, +5V_RF) are on page RF5V.\nThe cell rails +3V3_T1..T8 are inside the tuner cells."
+	(text "1.5 mm pads (spec 04 section 8 item 10); TP409 on the switch node is 1.0 mm\nand sits on the B1_SW pour itself (no stub). TP410/TP411: ground pads within\n10 mm of the rail pads. TP406/TP407 (+5V5_PRE, +5V_RF) are on page RF5V.\nTP413/TP414: 1.0 mm GND pads (ruling V10) so that every power test pad\nhas GND within 10 mm. The cell rails +3V3_T1..T8 have their own\ntest pads inside the tuner cells (TP1101..TP1801, ruling V10)."
 		(exclude_from_sim no)
-		(at 426.72 152.4 0)
+		(at 426.72 195.58 0)
 		(effects
 			(font
 				(size 1.5 1.5)
 			)
 			(justify left top)
 		)
-		(uuid "320f5bc8-c7fd-5cbc-ad89-5a19267a0f0f")
+		(uuid "f5234584-afd2-59b8-83e5-f965c1b9ecb0")
 	)
 	(text "Further pages of the power subsystem"
 		(exclude_from_sim no)
@@ -16986,6 +17008,342 @@
 			(project "octotuner"
 				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f"
 					(reference "TP411")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 429.26 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b4585820-90bf-593e-8703-156b5f34a3bd")
+		(property "Reference" "#PWR15076"
+			(at 429.26 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 429.26 168.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 429.26 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 429.26 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 429.26 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1a060c7a-9d98-5b22-8a85-686d0b0d9bb1")
+		)
+		(instances
+			(project "octotuner"
+				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f"
+					(reference "#PWR15076")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 429.26 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "048c0c6a-a2cb-53bb-8e7e-23787e8a038f")
+		(property "Reference" "TP413"
+			(at 428.498 155.096 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TP"
+			(at 428.498 157.096 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Test point, bare 1.0 mm GND pad, top side (ARCHITECTURE V10, same pad as S17): GND within 10 mm of every power test pad"
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" ""
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Net" "GND"
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Place" "about (219, 62), near TP403 / TP405 / TP409"
+			(at 429.26 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "078f68bb-89e7-5829-953a-bfcafd0b8b89")
+		)
+		(instances
+			(project "octotuner"
+				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f"
+					(reference "TP413")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 429.26 185.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "65b08e20-f7e4-57b1-bdc9-f2519abc2835")
+		(property "Reference" "#PWR15077"
+			(at 429.26 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 429.26 188.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 429.26 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 429.26 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 429.26 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fe70af73-b631-5868-b434-50516cf69267")
+		)
+		(instances
+			(project "octotuner"
+				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f"
+					(reference "#PWR15077")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 429.26 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "d21c1ced-0f6b-55f9-bde3-375a67f9ceb9")
+		(property "Reference" "TP414"
+			(at 428.498 175.416 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TP"
+			(at 428.498 177.416 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Test point, bare 1.0 mm GND pad, top side (ARCHITECTURE V10, same pad as S17): GND within 10 mm of every power test pad"
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" ""
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Net" "GND"
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Place" "about (215, 40), between TP402 and TP404"
+			(at 429.26 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "53145ff5-9cb7-5b0b-a840-a8f0a013c71c")
+		)
+		(instances
+			(project "octotuner"
+				(path "/53abd6f1-1b6d-50b6-ac80-655528270ad7/3840f112-6769-5ae9-b310-d8c36ba5059f"
+					(reference "TP414")
 					(unit 1)
 				)
 			)

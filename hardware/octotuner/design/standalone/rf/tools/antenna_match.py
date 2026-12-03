@@ -23,6 +23,9 @@ What is modelled (every number has its source next to it in the code):
     minicircuits.com; fixture TB-313, port extension to the device);
   * the 50 ohm link to the centre of the board, the low-pass / impedance step, the resistive star with seven
     branches terminated in 75 ohm and one 75 ohm branch line to the tuner port that is reported.
+  * after layout (ruling V6): the copper of the RF_STAR island (pads + island pour) through island_c() and the
+    parameter Cisl, which design/pcb/blocks/rf_match.py measures on the board; Cisl = 0 (the default, and this
+    script's own report) keeps the pre-layout land sum at the star.
 
 What is NOT modelled (see docs/footprints/rf.md section 7 for the consequences): the inside of the F connector,
 coupling between lands and between the unshielded inductors, the tuner's real input impedance (75 ohm assumed),
@@ -180,6 +183,19 @@ def fringe_table(recompute=False, log=print):
     return tab
 
 
+def island_c(area_mm2, perim_mm, width_mm, gap=0.40):
+    """Copper capacitance [pF] of a large L1 island over solid L2 (ruling V6, the RF_STAR island): parallel plate on
+    the area plus a fringe term per mm of outline.  The fringe comes from the same 2-D field solution as the lands
+    (fd_cprime), for a strip as wide as the island with the L1 ground pour at `gap` from its edge:
+    f = (C' - CPP_L2 * w) / 2.  Corners and the coupling to the neighbouring branch lands are not counted.
+    area / perimeter: the union of the zone fill and the pads of the net on F.Cu, as the layout tools measure it.
+    Returns (C [pF], plate part [pF], fringe per mm [pF/mm])."""
+    c, wq = fd_cprime(width_mm, True, g=gap)
+    f = (c - CPP_L2 * wq) / 2
+    plate = CPP_L2 * area_mm2
+    return plate + f * perim_mm, plate, f
+
+
 class Lands:
     def __init__(self, tab, margin=MARGIN):
         self.tab, self.margin = tab, margin
@@ -240,6 +256,7 @@ BASE = dict(
     link_mm=85.0,    # mm  RF_LINK50: U1 at the antenna edge -> low-pass at the board centre (ARCHITECTURE 7.1 / 7.3)
     branch_mm=60.0,  # mm  75 ohm line star -> tuner port (shortest about 25, longest about 115: spec 05 2.4)
     dCant=0.0, dCb=0.0,   # pF  error of the land estimate on the antenna cluster and on RF_B (tolerance run)
+    Cisl=0.0,        # pF  RF_STAR copper as laid out (pads + island pour, island_c()); 0 = the lands only (pre-layout)
     case='S18',
 )
 
@@ -393,7 +410,8 @@ def downstream(f, p, lands, member=S2P_NOM, stab=True, lna=True):
     n.lqw15('f1', 'f2', p['Lb'])                                                             # L7
     n.C('f2', 'gnd', p['Cc'] + cl('LQW15', 'C0402', 'LQW15'), esr=p['esr0402'], esl_nh=e4)   # C12 + lands
     n.lqw15('f2', 'star', p['Lm'])                                                           # L8
-    n.C('star', 'gnd', cl('LQW15') + 9 * cl('R0402'), esr=0.05)       # RF_STAR island: L8.2, R19.1, R11-R18 pads
+    cstar = cl('LQW15') + 9 * cl('R0402')                             # RF_STAR lands: L8.2, R19.1, R11-R18 pads
+    n.C('star', 'gnd', p['Cisl'] if p['Cisl'] > 0 else cstar, esr=0.05)   # V6: the island copper includes the lands
     n.R('star', 'gnd', 1e4)                                           # R19
     n.R('star', 'gnd', (75.0 + 74.4) / 7)                             # seven branches, each 75R + a terminated line
     n.Z('star', 'r0', 75.0 + 1j * n.w * e4 * 1e-9)                    # the branch that is reported
@@ -464,7 +482,7 @@ F_TAB = np.array([88, 108, 174, 200, 230, 470, 560, 650, 740, 800, 862]) * 1e6
 
 class Model:
     """Caches the downstream 2-port per (frequency grid, S2P file, downstream parameters)."""
-    DKEYS = ('Ca', 'La', 'Cb', 'Lb', 'Cc', 'Lm', 'link_mm', 'branch_mm', 'esl0402', 'esr0402')
+    DKEYS = ('Ca', 'La', 'Cb', 'Lb', 'Cc', 'Lm', 'link_mm', 'branch_mm', 'esl0402', 'esr0402', 'Cisl')
 
     def __init__(self, lands):
         self.lands, self.cache = lands, {}
@@ -544,7 +562,9 @@ def tolerance(model, p, n=1500, seed=20261202, link_tol=5.0):
        antenna cluster and +-0.3 pF on the RF_B cluster, gas tube 0.3-0.5 pF, TVS 0.3-0.55 pF, J1 pin +-0.1 pF,
        ESL 0.3-0.5 nH (0402) / 0.5-0.8 nH (0805), exit track 0.5-1.5 nH, cluster copper 0.1-0.6 nH, tracks
        +-50 %, 50 ohm link length +-link_tol mm (routing + eeff) and impedance +-7 %, LNA file drawn from the nine
-       4.75 / 5.0 / 5.25 V x -45 / +25 / +85 C files.  Returns arrays (n, len(F_OPT)) of return loss and gain."""
+       4.75 / 5.0 / 5.25 V x -45 / +25 / +85 C files; when Cisl is set (layout), the star island copper +-10 %
+       (prepreg thickness and Dk), drawn last so that a run with Cisl = 0 keeps every earlier draw.
+       Returns arrays (n, len(F_OPT)) of return loss and gain."""
     global S2P_FILES
     if S2P_FILES is None:
         S2P_FILES = s2p_supply_files()
@@ -569,6 +589,8 @@ def tolerance(model, p, n=1500, seed=20261202, link_tol=5.0):
             l9_scale = u(0.98, 1.02)
             LINE50['z0'] = z50 * u(0.93, 1.07)
             member = S2P_FILES[int(rng.integers(len(S2P_FILES)))]
+            if p['Cisl'] > 0:
+                q['Cisl'] = rel(p['Cisl'], 0.10)
             yd = downstream(F_OPT, q, model.lands, member)
             if p['L9']:
                 # the tolerance of L9 is applied through the loss-free series term so that the catalogue Q / SRF stay

@@ -7,7 +7,7 @@
   "exclusion"
  ],
  "kicad_version": "9.0.9",
- "ok": true,
+ "ok": false,
  "parity_ignored": 0,
  "parity_run": true,
  "schematic_parity": [],
@@ -15,66 +15,76 @@
  "summary": {
   "by_region": [
    [
+    "(outside any region)",
+    "warning",
+    1
+   ],
+   [
     "cell1",
     "warning",
-    5
+    7
    ],
    [
     "cell2",
     "warning",
-    5
+    7
    ],
    [
     "cell3",
     "warning",
-    5
+    7
    ],
    [
     "cell4",
     "warning",
-    5
+    7
    ],
    [
     "cell5",
     "warning",
-    5
+    7
    ],
    [
     "cell6",
     "warning",
-    5
+    7
    ],
    [
     "cell7",
     "warning",
-    5
+    7
    ],
    [
     "cell8",
     "warning",
-    5
+    7
    ],
    [
     "power",
     "warning",
-    1
+    4
    ],
    [
     "rf",
     "warning",
-    1
+    3
+   ],
+   [
+    "usb",
+    "warning",
+    6
    ],
    [
     "usb_leaves",
     "warning",
-    15
+    17
    ]
   ],
   "by_type": [
    [
     "silk_overlap",
     "warning",
-    47
+    77
    ],
    [
     "lib_footprint_mismatch",
@@ -85,430 +95,366 @@
   "errors": 0,
   "parity": 0,
   "parity_by_type": [],
-  "unconnected": 0,
-  "unconnected_by_net": [],
-  "unconnected_by_region": [],
-  "unconnected_not_allowed": 0,
-  "warnings": 57
+  "unconnected": 10,
+  "unconnected_by_net": [
+   [
+    "+3V3_T1",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T2",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T3",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T4",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T5",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T6",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T7",
+    "NOT allowed",
+    1
+   ],
+   [
+    "+3V3_T8",
+    "NOT allowed",
+    1
+   ],
+   [
+    "GND",
+    "NOT allowed",
+    2
+   ]
+  ],
+  "unconnected_by_region": [
+   [
+    "(outside any region)",
+    3
+   ],
+   [
+    "cell1",
+    1
+   ],
+   [
+    "cell4",
+    1
+   ],
+   [
+    "cell5",
+    1
+   ],
+   [
+    "cell6",
+    1
+   ],
+   [
+    "cell7",
+    1
+   ],
+   [
+    "cell8",
+    1
+   ],
+   [
+    "rf",
+    1
+   ]
+  ],
+  "unconnected_not_allowed": 10,
+  "warnings": 87
  },
- "unconnected_items": [],
+ "unconnected_items": [
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [+3V3_T1] on F.Cu, length 18.5000 mm",
+     "pos": {
+      "x": 72.6,
+      "y": 16.9
+     },
+     "uuid": "8c4c2e45-cf2f-436c-9e8a-e9a63caebb21"
+    },
+    {
+     "description": "Pad 1 [+3V3_T1] of TP1101 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 186.75
+     },
+     "uuid": "0148050e-0935-4d8e-982c-f002033bdda7"
+    }
+   ],
+   "nets": [
+    "+3V3_T1"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [+3V3_T2] of TP1201 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 203.15
+     },
+     "uuid": "45fe1408-2fc2-4597-8028-a7716b3e153e"
+    },
+    {
+     "description": "Track [+3V3_T2] on F.Cu, length 18.5000 mm",
+     "pos": {
+      "x": 112.6,
+      "y": 16.9
+     },
+     "uuid": "843b5f2e-3d92-4a90-868e-834a43068a85"
+    }
+   ],
+   "nets": [
+    "+3V3_T2"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [+3V3_T3] of TP1301 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 219.6
+     },
+     "uuid": "03798f9e-f0cc-4a4f-b2a5-28dcd80a472e"
+    },
+    {
+     "description": "Track [+3V3_T3] on F.Cu, length 18.5000 mm",
+     "pos": {
+      "x": 152.6,
+      "y": 16.9
+     },
+     "uuid": "330dad9d-93ce-4f79-8c71-a570e105aff7"
+    }
+   ],
+   "nets": [
+    "+3V3_T3"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [+3V3_T4] on F.Cu, length 18.5000 mm",
+     "pos": {
+      "x": 192.6,
+      "y": 16.9
+     },
+     "uuid": "0677173b-5dd2-4135-a0f1-80f429808b94"
+    },
+    {
+     "description": "Pad 1 [+3V3_T4] of TP1401 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 236.0
+     },
+     "uuid": "af4ad61c-ce70-4927-8676-84202bbe27ff"
+    }
+   ],
+   "nets": [
+    "+3V3_T4"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Track [+3V3_T5] on F.Cu, length 1.8000 mm",
+     "pos": {
+      "x": 173.65,
+      "y": 89.95
+     },
+     "uuid": "29083cbc-a7d7-4288-8798-e783c897d52c"
+    },
+    {
+     "description": "Pad 1 [+3V3_T5] of TP1501 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 252.45
+     },
+     "uuid": "8c30405e-b246-4561-a29c-157d8f0b0a1c"
+    }
+   ],
+   "nets": [
+    "+3V3_T5"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [+3V3_T6] of FB1603 on F.Cu",
+     "pos": {
+      "x": 148.185,
+      "y": 87.0
+     },
+     "uuid": "c0e3059c-8b85-4ba3-85f1-4c324ac38b66"
+    },
+    {
+     "description": "Pad 1 [+3V3_T6] of TP1601 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 268.85
+     },
+     "uuid": "993c9680-91f0-44ab-ac79-94ef9472b8c9"
+    }
+   ],
+   "nets": [
+    "+3V3_T6"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [+3V3_T7] of FB1703 on F.Cu",
+     "pos": {
+      "x": 108.185,
+      "y": 87.0
+     },
+     "uuid": "20d6effc-771d-4f98-97c9-52ccdf04c1da"
+    },
+    {
+     "description": "Pad 1 [+3V3_T7] of TP1701 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 285.25
+     },
+     "uuid": "e4bb4e91-00fc-4b45-9024-e188ef505dca"
+    }
+   ],
+   "nets": [
+    "+3V3_T7"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [+3V3_T8] of FB1803 on F.Cu",
+     "pos": {
+      "x": 68.185,
+      "y": 87.0
+     },
+     "uuid": "caac19aa-c7e8-4678-9dd0-2329127fb5ec"
+    },
+    {
+     "description": "Pad 1 [+3V3_T8] of TP1801 on F.Cu",
+     "pos": {
+      "x": 215.6,
+      "y": 301.7
+     },
+     "uuid": "91cbc0f2-a477-452b-9f54-261c02592397"
+    }
+   ],
+   "nets": [
+    "+3V3_T8"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Via [GND] on F.Cu - B.Cu",
+     "pos": {
+      "x": 25.0,
+      "y": 104.1
+     },
+     "uuid": "0e19be2e-75ff-4c1a-96d1-1475ec20f477"
+    },
+    {
+     "description": "Pad 1 [GND] of TP413 on F.Cu",
+     "pos": {
+      "x": 25.75,
+      "y": 135.75
+     },
+     "uuid": "adb4275c-62d5-4a0b-9fa6-6cf7a501ec9a"
+    }
+   ],
+   "nets": [
+    "GND"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  },
+  {
+   "allowed": false,
+   "description": "Missing connection between items",
+   "items": [
+    {
+     "description": "Pad 1 [GND] of TP413 on F.Cu",
+     "pos": {
+      "x": 25.75,
+      "y": 135.75
+     },
+     "uuid": "adb4275c-62d5-4a0b-9fa6-6cf7a501ec9a"
+    },
+    {
+     "description": "Pad 1 [GND] of TP414 on F.Cu",
+     "pos": {
+      "x": 28.45,
+      "y": 135.75
+     },
+     "uuid": "3e49b5a7-8a9c-4a99-b352-818d25242bac"
+    }
+   ],
+   "nets": [
+    "GND"
+   ],
+   "severity": "error",
+   "type": "unconnected_items"
+  }
+ ],
  "violations": [
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1841 on F.Silkscreen",
-     "pos": {
-      "x": 63.54,
-      "y": 89.592164
-     },
-     "uuid": "7de7d976-5aed-44f5-94c1-62fee0dd445e"
-    },
-    {
-     "description": "Segment of C1835 on F.Silkscreen",
-     "pos": {
-      "x": 63.31,
-      "y": 89.592164
-     },
-     "uuid": "c02e256d-24f2-4fdb-9bc8-3d9f302bb8d5"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1836 on F.Silkscreen",
-     "pos": {
-      "x": 64.49,
-      "y": 89.592164
-     },
-     "uuid": "85404c31-ceb0-4adb-9f08-4874e9bcc993"
-    },
-    {
-     "description": "Segment of C1841 on F.Silkscreen",
-     "pos": {
-      "x": 64.26,
-      "y": 89.592164
-     },
-     "uuid": "d4b3a9f7-3ac5-40d2-b639-910690b682ac"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1328 on F.Silkscreen",
-     "pos": {
-      "x": 137.64,
-      "y": 15.407836
-     },
-     "uuid": "553c2810-88f4-4d18-8bff-06db4e0ee191"
-    },
-    {
-     "description": "Segment of C1335 on F.Silkscreen",
-     "pos": {
-      "x": 137.41,
-      "y": 15.407836
-     },
-     "uuid": "706019ec-4af6-441d-ba68-d52786a188a0"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1327 on F.Silkscreen",
-     "pos": {
-      "x": 134.56,
-      "y": 15.407836
-     },
-     "uuid": "55fc9124-724b-4f6f-9230-31d9e8c006c3"
-    },
-    {
-     "description": "Segment of C1336 on F.Silkscreen",
-     "pos": {
-      "x": 134.79,
-      "y": 15.407836
-     },
-     "uuid": "be0dc871-a34d-4774-8a15-0a0d4ad2783d"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1341 on F.Silkscreen",
-     "pos": {
-      "x": 135.74,
-      "y": 15.407836
-     },
-     "uuid": "7758251b-8ecd-42d1-9912-b6fb45aabb09"
-    },
-    {
-     "description": "Segment of C1336 on F.Silkscreen",
-     "pos": {
-      "x": 135.51,
-      "y": 15.407836
-     },
-     "uuid": "f3be2664-ed8f-4ba0-808f-1178f3437545"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of R362 on F.Silkscreen",
-     "pos": {
-      "x": 131.346359,
-      "y": 97.02
-     },
-     "uuid": "4282fbe2-323a-4fc8-97ff-48d42ce8f2d7"
-    },
-    {
-     "description": "Segment of C351 on F.Silkscreen",
-     "pos": {
-      "x": 131.607836,
-      "y": 96.76
-     },
-     "uuid": "47c3bae6-e06d-4e59-9242-4813a9708f62"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of C357 on F.Silkscreen",
-     "pos": {
-      "x": 131.607836,
-      "y": 98.04
-     },
-     "uuid": "a17725aa-fcdd-40be-8a84-7762b8f2bdf8"
-    },
-    {
-     "description": "Segment of R362 on F.Silkscreen",
-     "pos": {
-      "x": 131.346359,
-      "y": 97.78
-     },
-     "uuid": "b3aff0f0-cc4a-4783-96b6-6056ea445438"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of C352 on F.Silkscreen",
-     "pos": {
-      "x": 134.607836,
-      "y": 96.86
-     },
-     "uuid": "4554287b-a4bb-457a-96f4-3d3faf5c3067"
-    },
-    {
-     "description": "Segment of R395 on F.Silkscreen",
-     "pos": {
-      "x": 134.653641,
-      "y": 97.12
-     },
-     "uuid": "7b456ec8-f17f-41a9-a4e4-b36bf14f0aaa"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)",
-   "items": [
-    {
-     "description": "Segment of R387 on F.Silkscreen",
-     "pos": {
-      "x": 134.653641,
-      "y": 100.88
-     },
-     "uuid": "12a637f1-ffc4-41a2-bb53-b4dfad9846db"
-    },
-    {
-     "description": "Segment of R397 on F.Silkscreen",
-     "pos": {
-      "x": 134.653641,
-      "y": 101.12
-     },
-     "uuid": "530d454d-a9e8-43cc-9661-72192b6dd221"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of C357 on F.Silkscreen",
-     "pos": {
-      "x": 131.607836,
-      "y": 98.76
-     },
-     "uuid": "6fad1740-204e-4aed-88d4-7e0e41002c4d"
-    },
-    {
-     "description": "Segment of R396 on F.Silkscreen",
-     "pos": {
-      "x": 131.653641,
-      "y": 99.02
-     },
-     "uuid": "d747c9f2-6072-4086-8cb4-33bac0defce2"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)",
-   "items": [
-    {
-     "description": "Segment of R363 on F.Silkscreen",
-     "pos": {
-      "x": 131.346359,
-      "y": 100.02
-     },
-     "uuid": "bb574638-88b8-4320-8e65-241e036b94dc"
-    },
-    {
-     "description": "Segment of R396 on F.Silkscreen",
-     "pos": {
-      "x": 131.653641,
-      "y": 99.78
-     },
-     "uuid": "c3dcc3f5-c532-494a-9ccf-a9ee24850936"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1828 on F.Silkscreen",
-     "pos": {
-      "x": 62.36,
-      "y": 89.592164
-     },
-     "uuid": "4e1777ab-6fba-41a6-87ac-7c7420e18604"
-    },
-    {
-     "description": "Segment of C1835 on F.Silkscreen",
-     "pos": {
-      "x": 62.59,
-      "y": 89.592164
-     },
-     "uuid": "8364cb3b-0d93-429c-8111-5fdadc5f008e"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1836 on F.Silkscreen",
-     "pos": {
-      "x": 65.21,
-      "y": 89.592164
-     },
-     "uuid": "36cfa3f8-7bc3-4c5d-b177-8b3df567af53"
-    },
-    {
-     "description": "Segment of C1827 on F.Silkscreen",
-     "pos": {
-      "x": 65.44,
-      "y": 89.592164
-     },
-     "uuid": "a916376a-ac1d-4a86-bab8-21236c1a6012"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1736 on F.Silkscreen",
-     "pos": {
-      "x": 104.49,
-      "y": 89.592164
-     },
-     "uuid": "1362b9f3-e7a8-46dc-9a6e-853fe22a0e83"
-    },
-    {
-     "description": "Segment of C1741 on F.Silkscreen",
-     "pos": {
-      "x": 104.26,
-      "y": 89.592164
-     },
-     "uuid": "f04e1a9f-4246-4ffb-a346-f8c15b645d06"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1727 on F.Silkscreen",
-     "pos": {
-      "x": 105.44,
-      "y": 89.592164
-     },
-     "uuid": "41fc79f0-c82c-47fb-b1c2-847a0efe814c"
-    },
-    {
-     "description": "Segment of C1736 on F.Silkscreen",
-     "pos": {
-      "x": 105.21,
-      "y": 89.592164
-     },
-     "uuid": "af5c1810-bbb2-4369-a271-cc1354bb0ca2"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1728 on F.Silkscreen",
-     "pos": {
-      "x": 102.36,
-      "y": 89.592164
-     },
-     "uuid": "832d31eb-7eec-4b3d-844e-6b458b38f773"
-    },
-    {
-     "description": "Segment of C1735 on F.Silkscreen",
-     "pos": {
-      "x": 102.59,
-      "y": 89.592164
-     },
-     "uuid": "9c25aeaa-d4ae-4429-be20-47fe55c52301"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1735 on F.Silkscreen",
-     "pos": {
-      "x": 103.31,
-      "y": 89.592164
-     },
-     "uuid": "8a5475ec-71bf-4642-ac02-42a81f123229"
-    },
-    {
-     "description": "Segment of C1741 on F.Silkscreen",
-     "pos": {
-      "x": 103.54,
-      "y": 89.592164
-     },
-     "uuid": "ac4bf320-e332-4fa0-a8a4-aa3912123b89"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1528 on F.Silkscreen",
-     "pos": {
-      "x": 182.36,
-      "y": 89.592164
-     },
-     "uuid": "0f8c40b5-ae2d-4ec7-aa2e-0a432859526d"
-    },
-    {
-     "description": "Segment of C1535 on F.Silkscreen",
-     "pos": {
-      "x": 182.59,
-      "y": 89.592164
-     },
-     "uuid": "2c14737c-38c2-43f3-ae22-84ae627f97f0"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
     {
      "description": "Segment of C1535 on F.Silkscreen",
@@ -516,7 +462,7 @@
       "x": 183.31,
       "y": 89.592164
      },
-     "uuid": "8983db07-1af3-4dfb-9ae6-ede006cd693c"
+     "uuid": "37d9c505-012f-40cf-9540-7d53be40a181"
     },
     {
      "description": "Segment of C1541 on F.Silkscreen",
@@ -524,7 +470,444 @@
       "x": 183.54,
       "y": 89.592164
      },
-     "uuid": "d3b65313-677c-48b2-a936-5695759cef59"
+     "uuid": "dba5bc02-7525-4d65-a5ed-2a3d7a68ed4f"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1536 on F.Silkscreen",
+     "pos": {
+      "x": 184.49,
+      "y": 89.592164
+     },
+     "uuid": "1a12f451-2936-4816-ad30-b15fd70af20d"
+    },
+    {
+     "description": "Segment of C1541 on F.Silkscreen",
+     "pos": {
+      "x": 184.26,
+      "y": 89.592164
+     },
+     "uuid": "673451c0-7044-4434-bf4f-13c9ce257ef0"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1521 on F.Silkscreen",
+     "pos": {
+      "x": 168.953641,
+      "y": 80.42
+     },
+     "uuid": "567ae78a-7d69-4c27-9169-51aa1a42d469"
+    },
+    {
+     "description": "Segment of R1522 on F.Silkscreen",
+     "pos": {
+      "x": 168.646359,
+      "y": 80.13
+     },
+     "uuid": "8d722d57-b0a2-4d46-99f2-bb34ac889bf2"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1448 mm)",
+   "items": [
+    {
+     "description": "Reference field of U306",
+     "pos": {
+      "x": 220.7,
+      "y": 27.7
+     },
+     "uuid": "0ec87ab6-fef4-4d00-b6a6-1dbf5d8ccda5"
+    },
+    {
+     "description": "Segment of U305 on F.Silkscreen",
+     "pos": {
+      "x": 221.235,
+      "y": 26.86
+     },
+     "uuid": "aef3d708-9b99-4426-be24-5a3d5d326409"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1350 mm)",
+   "items": [
+    {
+     "description": "Segment of R320 on F.Silkscreen",
+     "pos": {
+      "x": 236.846359,
+      "y": 29.62
+     },
+     "uuid": "73b2d2ec-7758-4b41-aa89-d39dfd347b3b"
+    },
+    {
+     "description": "Segment of D311 on F.Silkscreen",
+     "pos": {
+      "x": 235.015,
+      "y": 29.335
+     },
+     "uuid": "a2cc4032-4e63-4484-bee1-5aa483848ef6"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1350 mm)",
+   "items": [
+    {
+     "description": "Segment of R320 on F.Silkscreen",
+     "pos": {
+      "x": 236.846359,
+      "y": 30.38
+     },
+     "uuid": "ad97c1c6-ff30-4f75-bec3-dfab02912e8c"
+    },
+    {
+     "description": "Segment of D310 on F.Silkscreen",
+     "pos": {
+      "x": 237.3,
+      "y": 30.665
+     },
+     "uuid": "fd5e15e1-4ef3-43d4-a96a-0f246b7ff0d7"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1436 on F.Silkscreen",
+     "pos": {
+      "x": 174.79,
+      "y": 15.407836
+     },
+     "uuid": "c9747111-391c-456a-b7ec-270e20556a6c"
+    },
+    {
+     "description": "Segment of C1427 on F.Silkscreen",
+     "pos": {
+      "x": 174.56,
+      "y": 15.407836
+     },
+     "uuid": "d23a9843-5c3f-4a35-a9ce-8bed86af3819"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1441 on F.Silkscreen",
+     "pos": {
+      "x": 175.74,
+      "y": 15.407836
+     },
+     "uuid": "a69ecc42-bc8f-44ca-bbc0-2058ee0c5793"
+    },
+    {
+     "description": "Segment of C1436 on F.Silkscreen",
+     "pos": {
+      "x": 175.51,
+      "y": 15.407836
+     },
+     "uuid": "d90aa196-d60a-42bf-9d20-8f87d0e6c26a"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1435 on F.Silkscreen",
+     "pos": {
+      "x": 177.41,
+      "y": 15.407836
+     },
+     "uuid": "55a72d53-8fd9-4fea-b87d-92a82c95069c"
+    },
+    {
+     "description": "Segment of C1428 on F.Silkscreen",
+     "pos": {
+      "x": 177.64,
+      "y": 15.407836
+     },
+     "uuid": "703cd744-0bd8-4f43-adf1-53fcf4d9fb54"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1435 on F.Silkscreen",
+     "pos": {
+      "x": 176.69,
+      "y": 15.407836
+     },
+     "uuid": "c61e74c8-fe9e-4336-815f-d0551b0a5156"
+    },
+    {
+     "description": "Segment of C1441 on F.Silkscreen",
+     "pos": {
+      "x": 176.46,
+      "y": 15.407836
+     },
+     "uuid": "c85e8b41-323a-470e-bf84-27875f58b675"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1416 on F.Silkscreen",
+     "pos": {
+      "x": 195.646359,
+      "y": 33.68
+     },
+     "uuid": "c3ff8965-1623-4cac-8f44-d02bb7713785"
+    },
+    {
+     "description": "Segment of R1415 on F.Silkscreen",
+     "pos": {
+      "x": 195.646359,
+      "y": 33.97
+     },
+     "uuid": "c78f9a5f-9751-4c0a-9658-1d363d59f2e3"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R314 on F.Silkscreen",
+     "pos": {
+      "x": 201.996359,
+      "y": 30.28
+     },
+     "uuid": "212b8dce-d284-46be-8bdc-d63abc05815f"
+    },
+    {
+     "description": "Segment of R315 on F.Silkscreen",
+     "pos": {
+      "x": 201.996359,
+      "y": 30.57
+     },
+     "uuid": "5ff47e4b-6af8-496e-b7a2-250cfba1ea2c"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R314 on F.Silkscreen",
+     "pos": {
+      "x": 201.996359,
+      "y": 29.52
+     },
+     "uuid": "99869299-0935-49c5-a255-721f51b518a2"
+    },
+    {
+     "description": "Segment of R313 on F.Silkscreen",
+     "pos": {
+      "x": 201.996359,
+      "y": 29.23
+     },
+     "uuid": "a2a9eaaa-bbc7-47c4-ba5e-4653cff25d60"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R312 on F.Silkscreen",
+     "pos": {
+      "x": 201.996359,
+      "y": 28.18
+     },
+     "uuid": "380e01c0-a8ed-442b-80d2-ad01297ef9b5"
+    },
+    {
+     "description": "Segment of R313 on F.Silkscreen",
+     "pos": {
+      "x": 201.996359,
+      "y": 28.47
+     },
+     "uuid": "a1a00eb1-9fd0-4062-a4a8-034dbf86d9db"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1422 on F.Silkscreen",
+     "pos": {
+      "x": 191.353641,
+      "y": 24.87
+     },
+     "uuid": "68bca45e-b822-4cd6-ba38-96d8ee811957"
+    },
+    {
+     "description": "Segment of R1421 on F.Silkscreen",
+     "pos": {
+      "x": 191.046359,
+      "y": 24.58
+     },
+     "uuid": "c3b49413-5ac1-4653-9877-ec9260ee204a"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R416 on F.Silkscreen",
+     "pos": {
+      "x": 223.553641,
+      "y": 61.88
+     },
+     "uuid": "33229858-1f9c-4901-ad2c-77346e9e2bf3"
+    },
+    {
+     "description": "Segment of R418 on F.Silkscreen",
+     "pos": {
+      "x": 223.553641,
+      "y": 62.17
+     },
+     "uuid": "c6dd616a-748a-4adf-b39b-3be1b28f4d53"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R432 on F.Silkscreen",
+     "pos": {
+      "x": 222.753641,
+      "y": 85.52
+     },
+     "uuid": "c1610ca4-109e-4343-85c5-d293b3c8054a"
+    },
+    {
+     "description": "Segment of R431 on F.Silkscreen",
+     "pos": {
+      "x": 222.446359,
+      "y": 85.23
+     },
+     "uuid": "e69e0464-21a0-41dc-8dd6-f9dc31a78bed"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R434 on F.Silkscreen",
+     "pos": {
+      "x": 226.88,
+      "y": 85.303641
+     },
+     "uuid": "04617a39-3dc3-4e2b-8a23-da00ff488b17"
+    },
+    {
+     "description": "Segment of R436 on F.Silkscreen",
+     "pos": {
+      "x": 227.17,
+      "y": 84.996359
+     },
+     "uuid": "c13dd025-2f36-4123-b8ae-314b6665ee42"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1300 mm)",
+   "items": [
+    {
+     "description": "Segment of C382 on F.Silkscreen",
+     "pos": {
+      "x": 152.492164,
+      "y": 5.24
+     },
+     "uuid": "49393087-a129-4200-a34a-55fef17f87cf"
+    },
+    {
+     "description": "Segment of C383 on F.Silkscreen",
+     "pos": {
+      "x": 152.492164,
+      "y": 4.96
+     },
+     "uuid": "89c9bc02-bf08-45a4-aaba-f424a3093206"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1322 on F.Silkscreen",
+     "pos": {
+      "x": 151.353641,
+      "y": 24.87
+     },
+     "uuid": "4746c48c-139b-4df7-b359-8b40cd613337"
+    },
+    {
+     "description": "Segment of R1321 on F.Silkscreen",
+     "pos": {
+      "x": 151.046359,
+      "y": 24.58
+     },
+     "uuid": "fd9fe605-dc2f-4cbd-8c26-1e603f21c68b"
     }
    ],
    "severity": "warning",
@@ -534,20 +917,20 @@
    "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
    "items": [
     {
-     "description": "Segment of C1628 on F.Silkscreen",
+     "description": "Segment of C337 on F.Silkscreen",
      "pos": {
-      "x": 142.36,
-      "y": 89.592164
+      "x": 146.892164,
+      "y": 6.24
      },
-     "uuid": "5b0f86b4-da0d-44d1-8fed-8b22483db12e"
+     "uuid": "3531d6c9-c9a5-44c7-8512-3ab912fe1241"
     },
     {
-     "description": "Segment of C1635 on F.Silkscreen",
+     "description": "Segment of R392 on F.Silkscreen",
      "pos": {
-      "x": 142.59,
-      "y": 89.592164
+      "x": 146.846359,
+      "y": 5.98
      },
-     "uuid": "d891a517-aa3c-4401-b3c2-684bb937083a"
+     "uuid": "640fabab-6fd7-4f78-8241-562a66407caa"
     }
    ],
    "severity": "warning",
@@ -557,43 +940,20 @@
    "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
    "items": [
     {
-     "description": "Segment of C1627 on F.Silkscreen",
+     "description": "Segment of C337 on F.Silkscreen",
      "pos": {
-      "x": 145.44,
-      "y": 89.592164
+      "x": 146.892164,
+      "y": 6.96
      },
-     "uuid": "0f2a9ec6-0d26-42f8-8122-09557add7c54"
+     "uuid": "4c13a74e-024e-4e62-8c81-71530f4481c9"
     },
     {
-     "description": "Segment of C1636 on F.Silkscreen",
+     "description": "Segment of R342 on F.Silkscreen",
      "pos": {
-      "x": 145.21,
-      "y": 89.592164
+      "x": 147.153641,
+      "y": 7.22
      },
-     "uuid": "97375642-5e5a-4c57-8630-4715cf0bf4e8"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1641 on F.Silkscreen",
-     "pos": {
-      "x": 144.26,
-      "y": 89.592164
-     },
-     "uuid": "8dbd956e-d70f-4db8-bef3-daa0050820d9"
-    },
-    {
-     "description": "Segment of C1636 on F.Silkscreen",
-     "pos": {
-      "x": 144.49,
-      "y": 89.592164
-     },
-     "uuid": "f4d98b15-b131-4cd3-ac98-7d46e7c53ba2"
+     "uuid": "f0710c9a-a03f-44d9-8ed5-562c91f27cea"
     }
    ],
    "severity": "warning",
@@ -603,27 +963,625 @@
    "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
    "items": [
     {
-     "description": "Segment of C356 on F.Silkscreen",
+     "description": "Segment of R393 on F.Silkscreen",
      "pos": {
-      "x": 143.86,
-      "y": 95.557836
+      "x": 143.846359,
+      "y": 3.88
      },
-     "uuid": "0b3c2848-44f3-4988-a4ff-8b703bc59554"
+     "uuid": "34bafbb6-1c3b-41a6-8faa-c4a73292bf2b"
     },
+    {
+     "description": "Segment of R383 on F.Silkscreen",
+     "pos": {
+      "x": 143.846359,
+      "y": 4.12
+     },
+     "uuid": "d80984f4-93b6-45f1-9df6-e6d71c4eb21a"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
+   "items": [
+    {
+     "description": "Segment of R392 on F.Silkscreen",
+     "pos": {
+      "x": 146.846359,
+      "y": 5.22
+     },
+     "uuid": "5185c0b2-4480-436c-beac-2e5991e9d77f"
+    },
+    {
+     "description": "Segment of R343 on F.Silkscreen",
+     "pos": {
+      "x": 147.153641,
+      "y": 4.98
+     },
+     "uuid": "562c48db-a43f-43d7-bc07-b371fb282654"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "items": [
+    {
+     "description": "Segment of C332 on F.Silkscreen",
+     "pos": {
+      "x": 143.892164,
+      "y": 8.14
+     },
+     "uuid": "94d8d026-bbde-428b-a5c4-83ddbeb87fd1"
+    },
+    {
+     "description": "Segment of R391 on F.Silkscreen",
+     "pos": {
+      "x": 143.846359,
+      "y": 7.88
+     },
+     "uuid": "a888b597-bbd8-496c-b695-c5923b857c17"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1316 on F.Silkscreen",
+     "pos": {
+      "x": 155.646359,
+      "y": 33.68
+     },
+     "uuid": "bf3cea00-ddd0-4e19-8ff7-1acb073deba1"
+    },
+    {
+     "description": "Segment of R1315 on F.Silkscreen",
+     "pos": {
+      "x": 155.646359,
+      "y": 33.97
+     },
+     "uuid": "fa6c245d-6e1f-40b6-ac9e-42909b075677"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1327 on F.Silkscreen",
+     "pos": {
+      "x": 134.56,
+      "y": 15.407836
+     },
+     "uuid": "3ef848d6-3f0e-4a8e-99ae-b3b9b87c85a2"
+    },
+    {
+     "description": "Segment of C1336 on F.Silkscreen",
+     "pos": {
+      "x": 134.79,
+      "y": 15.407836
+     },
+     "uuid": "5d2f1640-a15f-4a19-90b3-6cc480926495"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1341 on F.Silkscreen",
+     "pos": {
+      "x": 135.74,
+      "y": 15.407836
+     },
+     "uuid": "9ded6f79-4660-447a-82af-a1c4300ed6d7"
+    },
+    {
+     "description": "Segment of C1336 on F.Silkscreen",
+     "pos": {
+      "x": 135.51,
+      "y": 15.407836
+     },
+     "uuid": "d5d1724c-1f49-4cf9-a338-a1ebdb74e20f"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1335 on F.Silkscreen",
+     "pos": {
+      "x": 136.69,
+      "y": 15.407836
+     },
+     "uuid": "6270aa2d-afc3-4148-b7c3-5f4548584caf"
+    },
+    {
+     "description": "Segment of C1341 on F.Silkscreen",
+     "pos": {
+      "x": 136.46,
+      "y": 15.407836
+     },
+     "uuid": "c489d464-aab9-47f6-8c57-7bbe924df3e2"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1335 on F.Silkscreen",
+     "pos": {
+      "x": 137.41,
+      "y": 15.407836
+     },
+     "uuid": "c1fddc62-77ac-41f8-a649-f49e391e65d3"
+    },
+    {
+     "description": "Segment of C1328 on F.Silkscreen",
+     "pos": {
+      "x": 137.64,
+      "y": 15.407836
+     },
+     "uuid": "d63b56f7-095e-4b73-b358-22c196550e04"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0600 mm)",
+   "items": [
+    {
+     "description": "Segment of C338 on F.Silkscreen",
+     "pos": {
+      "x": 133.46,
+      "y": 9.442164
+     },
+     "uuid": "52640a03-088b-44a2-83d8-173babfa491b"
+    },
+    {
+     "description": "Segment of R331 on F.Silkscreen",
+     "pos": {
+      "x": 133.67,
+      "y": 9.396359
+     },
+     "uuid": "fd7c0a13-fa78-4d20-97d2-6ae3ab8ce6e3"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0600 mm)",
+   "items": [
+    {
+     "description": "Segment of C336 on F.Silkscreen",
+     "pos": {
+      "x": 134.64,
+      "y": 9.442164
+     },
+     "uuid": "6ebdd35d-af3c-466e-bfc0-56a91b79ae1a"
+    },
+    {
+     "description": "Segment of R331 on F.Silkscreen",
+     "pos": {
+      "x": 134.43,
+      "y": 9.396359
+     },
+     "uuid": "fcc120cc-5ce4-4582-bf43-37cc0e4ebdc7"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1481 mm)",
+   "items": [
+    {
+     "description": "Segment of D3 on F.Silkscreen",
+     "pos": {
+      "x": 16.49,
+      "y": 61.54
+     },
+     "uuid": "33c77747-14f6-4bf4-8e6c-97d55ec63536"
+    },
+    {
+     "description": "Segment of C3 on F.Silkscreen",
+     "pos": {
+      "x": 16.592164,
+      "y": 61.26
+     },
+     "uuid": "c02905e2-c5ee-42cb-a4b4-0b95cc9e6373"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1300 mm)",
+   "items": [
+    {
+     "description": "Segment of C3 on F.Silkscreen",
+     "pos": {
+      "x": 16.592164,
+      "y": 61.26
+     },
+     "uuid": "c02905e2-c5ee-42cb-a4b4-0b95cc9e6373"
+    },
+    {
+     "description": "Segment of D3 on F.Silkscreen",
+     "pos": {
+      "x": 17.71,
+      "y": 61.54
+     },
+     "uuid": "e403a2ed-2e0c-4913-8c1e-b8ca35c6d1a4"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1816 on F.Silkscreen",
+     "pos": {
+      "x": 44.353641,
+      "y": 71.32
+     },
+     "uuid": "b8276270-4a85-4df3-bc35-70cd804ff656"
+    },
+    {
+     "description": "Segment of R1815 on F.Silkscreen",
+     "pos": {
+      "x": 44.353641,
+      "y": 71.03
+     },
+     "uuid": "c6e82131-0d1c-4d09-a5f5-94a88fbedead"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1821 on F.Silkscreen",
+     "pos": {
+      "x": 48.953641,
+      "y": 80.42
+     },
+     "uuid": "c71b9546-4cd5-4620-9db1-84e00a14053a"
+    },
+    {
+     "description": "Segment of R1822 on F.Silkscreen",
+     "pos": {
+      "x": 48.646359,
+      "y": 80.13
+     },
+     "uuid": "ffd53dc7-b297-4130-8a2f-edcd863635d3"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)",
+   "items": [
+    {
+     "description": "Reference field of TP413",
+     "pos": {
+      "x": 25.75,
+      "y": 134.302
+     },
+     "uuid": "60649433-6e5e-49c0-8dcc-7522cfb04e61"
+    },
+    {
+     "description": "Reference field of TP414",
+     "pos": {
+      "x": 28.45,
+      "y": 134.302
+     },
+     "uuid": "766a207d-b82f-42e5-ba0d-2e1401e35142"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1835 on F.Silkscreen",
+     "pos": {
+      "x": 62.59,
+      "y": 89.592164
+     },
+     "uuid": "2017a90f-c313-4ede-9058-0e8d0d3a0bfb"
+    },
+    {
+     "description": "Segment of C1828 on F.Silkscreen",
+     "pos": {
+      "x": 62.36,
+      "y": 89.592164
+     },
+     "uuid": "3d77d511-71e9-48f8-b2a2-e92fae18c436"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1827 on F.Silkscreen",
+     "pos": {
+      "x": 65.44,
+      "y": 89.592164
+     },
+     "uuid": "a9ba1db5-d673-4c8f-8aef-a2b4c5c866f8"
+    },
+    {
+     "description": "Segment of C1836 on F.Silkscreen",
+     "pos": {
+      "x": 65.21,
+      "y": 89.592164
+     },
+     "uuid": "d315eac7-5cf1-467e-a9f1-342043445ddd"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1835 on F.Silkscreen",
+     "pos": {
+      "x": 63.31,
+      "y": 89.592164
+     },
+     "uuid": "254e6e45-a54e-4462-a61d-fd0f1fa08b99"
+    },
+    {
+     "description": "Segment of C1841 on F.Silkscreen",
+     "pos": {
+      "x": 63.54,
+      "y": 89.592164
+     },
+     "uuid": "6f6cf906-c879-419c-9a3b-ea305d95b0dc"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1841 on F.Silkscreen",
+     "pos": {
+      "x": 64.26,
+      "y": 89.592164
+     },
+     "uuid": "44b6a5d0-a7a5-41a9-9de4-15fea393131a"
+    },
+    {
+     "description": "Segment of C1836 on F.Silkscreen",
+     "pos": {
+      "x": 64.49,
+      "y": 89.592164
+     },
+     "uuid": "4d2f8325-5a54-4ec6-8811-80fd02d35263"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1615 on F.Silkscreen",
+     "pos": {
+      "x": 124.353641,
+      "y": 71.03
+     },
+     "uuid": "43be3b42-3de7-49ac-86c8-4765872212f3"
+    },
+    {
+     "description": "Segment of R1616 on F.Silkscreen",
+     "pos": {
+      "x": 124.353641,
+      "y": 71.32
+     },
+     "uuid": "e4d9459d-726e-4d38-ae21-7d78065eb1b1"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1741 on F.Silkscreen",
+     "pos": {
+      "x": 103.54,
+      "y": 89.592164
+     },
+     "uuid": "98a10d61-8fbf-44df-a5dd-c624bb592215"
+    },
+    {
+     "description": "Segment of C1735 on F.Silkscreen",
+     "pos": {
+      "x": 103.31,
+      "y": 89.592164
+     },
+     "uuid": "9ccc43d0-7074-4f11-a157-24e534b7ea11"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1741 on F.Silkscreen",
+     "pos": {
+      "x": 104.26,
+      "y": 89.592164
+     },
+     "uuid": "230251d9-3559-4fe1-8365-c6ebd3c7afed"
+    },
+    {
+     "description": "Segment of C1736 on F.Silkscreen",
+     "pos": {
+      "x": 104.49,
+      "y": 89.592164
+     },
+     "uuid": "e46a5998-664b-4884-b24d-008cb06d6cda"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1727 on F.Silkscreen",
+     "pos": {
+      "x": 105.44,
+      "y": 89.592164
+     },
+     "uuid": "2ebf0b51-4a7b-4bba-b593-38e01cb2c6d2"
+    },
+    {
+     "description": "Segment of C1736 on F.Silkscreen",
+     "pos": {
+      "x": 105.21,
+      "y": 89.592164
+     },
+     "uuid": "e71235eb-11e9-4e7e-bb47-2bce52e4dd04"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1735 on F.Silkscreen",
+     "pos": {
+      "x": 102.59,
+      "y": 89.592164
+     },
+     "uuid": "73d40653-7e67-4d02-9265-87a9dd692221"
+    },
+    {
+     "description": "Segment of C1728 on F.Silkscreen",
+     "pos": {
+      "x": 102.36,
+      "y": 89.592164
+     },
+     "uuid": "f36f3f6e-76d7-4142-afbe-b8e0818958d0"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1721 on F.Silkscreen",
+     "pos": {
+      "x": 88.953641,
+      "y": 80.42
+     },
+     "uuid": "82f531b0-3b48-4732-a6bc-5fa7af000549"
+    },
+    {
+     "description": "Segment of R1722 on F.Silkscreen",
+     "pos": {
+      "x": 88.646359,
+      "y": 80.13
+     },
+     "uuid": "f78c23ff-2297-472c-9fac-fe0f82a6b327"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1716 on F.Silkscreen",
+     "pos": {
+      "x": 84.353641,
+      "y": 71.32
+     },
+     "uuid": "c0ab9b8a-fed8-4594-8011-83a6715f9bcb"
+    },
+    {
+     "description": "Segment of R1715 on F.Silkscreen",
+     "pos": {
+      "x": 84.353641,
+      "y": 71.03
+     },
+     "uuid": "e70879e5-3416-455c-a44c-727212c869a8"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0600 mm)",
+   "items": [
     {
      "description": "Segment of R351 on F.Silkscreen",
      "pos": {
       "x": 144.07,
       "y": 95.603641
      },
-     "uuid": "dc6e87e5-e716-44cb-8767-51c20597c8a1"
+     "uuid": "47c19b7b-53b1-4f73-acf9-905a801fdc42"
+    },
+    {
+     "description": "Segment of C356 on F.Silkscreen",
+     "pos": {
+      "x": 143.86,
+      "y": 95.557836
+     },
+     "uuid": "6b61b83f-0fd0-4237-96a3-72666346f8d6"
     }
    ],
    "severity": "warning",
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0600 mm)",
    "items": [
     {
      "description": "Segment of C358 on F.Silkscreen",
@@ -631,7 +1589,7 @@
       "x": 145.04,
       "y": 95.557836
      },
-     "uuid": "49327d1f-29e7-487d-84f8-da0d36831f6a"
+     "uuid": "23378e66-75a8-48d2-b512-8a2df654d4b9"
     },
     {
      "description": "Segment of R351 on F.Silkscreen",
@@ -639,7 +1597,122 @@
       "x": 144.83,
       "y": 95.603641
      },
-     "uuid": "d8af0385-827c-49bf-bf1b-eb3d6b087e6a"
+     "uuid": "83002dfa-e56c-41a1-9da2-442591ff6b02"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1628 on F.Silkscreen",
+     "pos": {
+      "x": 142.36,
+      "y": 89.592164
+     },
+     "uuid": "61f77b5b-01f5-47b3-9c1b-54d9ad21a755"
+    },
+    {
+     "description": "Segment of C1635 on F.Silkscreen",
+     "pos": {
+      "x": 142.59,
+      "y": 89.592164
+     },
+     "uuid": "e6d6a7b8-8780-4396-99ba-91b7855ebd46"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1641 on F.Silkscreen",
+     "pos": {
+      "x": 143.54,
+      "y": 89.592164
+     },
+     "uuid": "bea08986-fc37-4eb4-b836-b27464206ec2"
+    },
+    {
+     "description": "Segment of C1635 on F.Silkscreen",
+     "pos": {
+      "x": 143.31,
+      "y": 89.592164
+     },
+     "uuid": "c3e71bb3-7b0a-479e-9e33-93cc960400a3"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1636 on F.Silkscreen",
+     "pos": {
+      "x": 144.49,
+      "y": 89.592164
+     },
+     "uuid": "22389c38-2267-4d73-9207-03651deb26a1"
+    },
+    {
+     "description": "Segment of C1641 on F.Silkscreen",
+     "pos": {
+      "x": 144.26,
+      "y": 89.592164
+     },
+     "uuid": "4f9c062b-2034-4b6e-938c-5eec38a124aa"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1627 on F.Silkscreen",
+     "pos": {
+      "x": 145.44,
+      "y": 89.592164
+     },
+     "uuid": "6b55db44-b897-491c-827f-5051b7a12108"
+    },
+    {
+     "description": "Segment of C1636 on F.Silkscreen",
+     "pos": {
+      "x": 145.21,
+      "y": 89.592164
+     },
+     "uuid": "c7afc93a-cac3-4235-9242-4ccc0e62bb8b"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
+   "items": [
+    {
+     "description": "Segment of R387 on F.Silkscreen",
+     "pos": {
+      "x": 134.653641,
+      "y": 100.88
+     },
+     "uuid": "52e8b56b-a029-4ac1-b619-0bc7117b04c5"
+    },
+    {
+     "description": "Segment of R397 on F.Silkscreen",
+     "pos": {
+      "x": 134.653641,
+      "y": 101.12
+     },
+     "uuid": "d9b9ead7-e4c5-4aec-9fcb-3f83a6d01ae4"
     }
    ],
    "severity": "warning",
@@ -649,20 +1722,20 @@
    "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
    "items": [
     {
-     "description": "Segment of C1228 on F.Silkscreen",
+     "description": "Segment of C351 on F.Silkscreen",
      "pos": {
-      "x": 97.64,
-      "y": 15.407836
+      "x": 131.607836,
+      "y": 96.76
      },
-     "uuid": "7e8ceef4-cc6a-4e04-ab16-c7a75562ea95"
+     "uuid": "af0ac4b2-40f5-4dd2-b214-394ba539c918"
     },
     {
-     "description": "Segment of C1235 on F.Silkscreen",
+     "description": "Segment of R362 on F.Silkscreen",
      "pos": {
-      "x": 97.41,
-      "y": 15.407836
+      "x": 131.346359,
+      "y": 97.02
      },
-     "uuid": "ac24bbaf-1964-4ce1-a70a-c577a352f621"
+     "uuid": "eb84656f-7716-48ba-821e-f260e30cdea0"
     }
    ],
    "severity": "warning",
@@ -672,73 +1745,280 @@
    "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
    "items": [
     {
-     "description": "Segment of C1241 on F.Silkscreen",
+     "description": "Segment of C357 on F.Silkscreen",
      "pos": {
-      "x": 96.46,
-      "y": 15.407836
+      "x": 131.607836,
+      "y": 98.04
      },
-     "uuid": "62829f39-ad33-4ea3-a4ee-fdb4045d29c9"
+     "uuid": "b3380198-6e89-47a0-8416-5aa76ba20cc1"
     },
+    {
+     "description": "Segment of R362 on F.Silkscreen",
+     "pos": {
+      "x": 131.346359,
+      "y": 97.78
+     },
+     "uuid": "eeef106a-4143-4e57-9e2e-a282e87eef72"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "items": [
+    {
+     "description": "Segment of C352 on F.Silkscreen",
+     "pos": {
+      "x": 134.607836,
+      "y": 96.86
+     },
+     "uuid": "65181834-d8c4-4efd-b614-7c6eb89cbb09"
+    },
+    {
+     "description": "Segment of R395 on F.Silkscreen",
+     "pos": {
+      "x": 134.653641,
+      "y": 97.12
+     },
+     "uuid": "ed2cdc9b-f94d-47c8-9ecd-b936ab99d70b"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "items": [
+    {
+     "description": "Segment of R396 on F.Silkscreen",
+     "pos": {
+      "x": 131.653641,
+      "y": 99.02
+     },
+     "uuid": "9aefdf25-4954-497d-8545-69dbc9b8526d"
+    },
+    {
+     "description": "Segment of C357 on F.Silkscreen",
+     "pos": {
+      "x": 131.607836,
+      "y": 98.76
+     },
+     "uuid": "c1d1de86-5b12-48bc-a725-1c44b91e2ea9"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
+   "items": [
+    {
+     "description": "Segment of R363 on F.Silkscreen",
+     "pos": {
+      "x": 131.346359,
+      "y": 100.02
+     },
+     "uuid": "8578dcfd-7564-4793-bf07-52ac0fa5aee6"
+    },
+    {
+     "description": "Segment of R396 on F.Silkscreen",
+     "pos": {
+      "x": 131.653641,
+      "y": 99.78
+     },
+     "uuid": "f8ce8135-7c1a-4cd0-8d0c-3bbd5acd1a42"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1622 on F.Silkscreen",
+     "pos": {
+      "x": 128.646359,
+      "y": 80.13
+     },
+     "uuid": "69dc48a8-a1f6-4236-8ed3-87f711580a31"
+    },
+    {
+     "description": "Segment of R1621 on F.Silkscreen",
+     "pos": {
+      "x": 128.953641,
+      "y": 80.42
+     },
+     "uuid": "a90577a1-1a60-44c2-86ce-63c0f5a9ea0d"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1300 mm)",
+   "items": [
+    {
+     "description": "Segment of C387 on F.Silkscreen",
+     "pos": {
+      "x": 126.007836,
+      "y": 100.04
+     },
+     "uuid": "7ee929eb-5a83-4284-9d06-83a2afe35c1f"
+    },
+    {
+     "description": "Segment of C386 on F.Silkscreen",
+     "pos": {
+      "x": 126.007836,
+      "y": 99.76
+     },
+     "uuid": "99a7ca02-cd25-4e61-b7b1-75f80def3aff"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
     {
      "description": "Segment of C1235 on F.Silkscreen",
      "pos": {
       "x": 96.69,
       "y": 15.407836
      },
-     "uuid": "7dcf844d-6be8-449f-9649-73a339bad415"
+     "uuid": "5566e06f-8533-4244-bc1b-bcf0f7083759"
+    },
+    {
+     "description": "Segment of C1241 on F.Silkscreen",
+     "pos": {
+      "x": 96.46,
+      "y": 15.407836
+     },
+     "uuid": "80b7482d-2c4f-47c6-ba43-cdb5fe401217"
     }
    ],
    "severity": "warning",
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
     {
-     "description": "Segment of C1227 on F.Silkscreen",
+     "description": "Segment of C1235 on F.Silkscreen",
      "pos": {
-      "x": 94.56,
+      "x": 97.41,
       "y": 15.407836
      },
-     "uuid": "1e0cab53-296a-44d6-9936-82ecfd2549e3"
+     "uuid": "c8d339e5-5519-464e-97e3-3b93360d1ca2"
     },
     {
-     "description": "Segment of C1236 on F.Silkscreen",
+     "description": "Segment of C1228 on F.Silkscreen",
      "pos": {
-      "x": 94.79,
+      "x": 97.64,
       "y": 15.407836
      },
-     "uuid": "3ea592d2-d3dc-488d-b206-bd05b497a0fd"
+     "uuid": "dca3d63b-4506-46d4-93af-472292bcd18e"
     }
    ],
    "severity": "warning",
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
-    {
-     "description": "Segment of C1236 on F.Silkscreen",
-     "pos": {
-      "x": 95.51,
-      "y": 15.407836
-     },
-     "uuid": "21133229-25d1-4134-8a4d-576eaa0c8cbe"
-    },
     {
      "description": "Segment of C1241 on F.Silkscreen",
      "pos": {
       "x": 95.74,
       "y": 15.407836
      },
-     "uuid": "780c3aea-e8f4-404d-83ca-c5137333ca62"
+     "uuid": "499cc6dc-f8f8-4df5-a5a1-22709f0a5cba"
+    },
+    {
+     "description": "Segment of C1236 on F.Silkscreen",
+     "pos": {
+      "x": 95.51,
+      "y": 15.407836
+     },
+     "uuid": "850a8177-ede4-42df-b08e-e80936807f5a"
     }
    ],
    "severity": "warning",
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
+    {
+     "description": "Segment of C1236 on F.Silkscreen",
+     "pos": {
+      "x": 94.79,
+      "y": 15.407836
+     },
+     "uuid": "3fd79875-020b-4d2e-b802-abb4a944f7c0"
+    },
+    {
+     "description": "Segment of C1227 on F.Silkscreen",
+     "pos": {
+      "x": 94.56,
+      "y": 15.407836
+     },
+     "uuid": "aff4bab8-28ad-4aa7-9c4b-4a61150a5651"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1215 on F.Silkscreen",
+     "pos": {
+      "x": 115.646359,
+      "y": 33.97
+     },
+     "uuid": "18348f71-06de-4f12-a2e1-c6a4602e59d7"
+    },
+    {
+     "description": "Segment of R1216 on F.Silkscreen",
+     "pos": {
+      "x": 115.646359,
+      "y": 33.68
+     },
+     "uuid": "c66e331c-a4c3-4763-9aa1-02f38aad7f57"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1221 on F.Silkscreen",
+     "pos": {
+      "x": 111.046359,
+      "y": 24.58
+     },
+     "uuid": "c8b58ed3-9d15-4c4b-b484-5be6fd6ada55"
+    },
+    {
+     "description": "Segment of R1222 on F.Silkscreen",
+     "pos": {
+      "x": 111.353641,
+      "y": 24.87
+     },
+     "uuid": "d9ae6fc4-c6b9-4950-b3f0-72a8221f84d3"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
     {
      "description": "Segment of C1136 on F.Silkscreen",
@@ -761,7 +2041,7 @@
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
     {
      "description": "Segment of C1135 on F.Silkscreen",
@@ -784,30 +2064,7 @@
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1135 on F.Silkscreen",
-     "pos": {
-      "x": 57.41,
-      "y": 15.407836
-     },
-     "uuid": "254e6d3c-d081-4f1b-837f-2ceaf465c1b0"
-    },
-    {
-     "description": "Segment of C1128 on F.Silkscreen",
-     "pos": {
-      "x": 57.64,
-      "y": 15.407836
-     },
-     "uuid": "5d91bcbb-65d9-4f8e-9568-27debb998a14"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
     {
      "description": "Segment of C1136 on F.Silkscreen",
@@ -830,349 +2087,157 @@
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
    "items": [
     {
-     "description": "Segment of C1536 on F.Silkscreen",
+     "description": "Segment of C1135 on F.Silkscreen",
      "pos": {
-      "x": 184.49,
-      "y": 89.592164
+      "x": 57.41,
+      "y": 15.407836
      },
-     "uuid": "a16e0581-d03b-43d4-8bf3-3027b06dd2d9"
+     "uuid": "254e6d3c-d081-4f1b-837f-2ceaf465c1b0"
     },
     {
-     "description": "Segment of C1541 on F.Silkscreen",
+     "description": "Segment of C1128 on F.Silkscreen",
      "pos": {
-      "x": 184.26,
-      "y": 89.592164
+      "x": 57.64,
+      "y": 15.407836
      },
-     "uuid": "a56052eb-7ae6-4a5d-8438-c3043755ee05"
+     "uuid": "5d91bcbb-65d9-4f8e-9568-27debb998a14"
     }
    ],
    "severity": "warning",
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
    "items": [
     {
-     "description": "Segment of C1527 on F.Silkscreen",
+     "description": "Segment of R1122 on F.Silkscreen",
      "pos": {
-      "x": 185.44,
-      "y": 89.592164
+      "x": 71.353641,
+      "y": 24.87
      },
-     "uuid": "af5af4fb-7c6a-418f-91ba-45790165dfd0"
+     "uuid": "acd3aa4c-b555-4ae1-90d1-81cee5927fe2"
     },
+    {
+     "description": "Segment of R1121 on F.Silkscreen",
+     "pos": {
+      "x": 71.046359,
+      "y": 24.58
+     },
+     "uuid": "cadbef30-aac6-4d97-aeee-76240710a5ba"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1115 on F.Silkscreen",
+     "pos": {
+      "x": 75.646359,
+      "y": 33.97
+     },
+     "uuid": "c988fe2c-51a0-4c33-89ef-055e080ec4f2"
+    },
+    {
+     "description": "Segment of R1116 on F.Silkscreen",
+     "pos": {
+      "x": 75.646359,
+      "y": 33.68
+     },
+     "uuid": "d4d7a28d-5042-4975-aa49-0c1a32f8f796"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
+   "items": [
+    {
+     "description": "Segment of R1516 on F.Silkscreen",
+     "pos": {
+      "x": 164.353641,
+      "y": 71.32
+     },
+     "uuid": "5bc89e6b-c7b9-44a6-b214-123abf817312"
+    },
+    {
+     "description": "Segment of R1515 on F.Silkscreen",
+     "pos": {
+      "x": 164.353641,
+      "y": 71.03
+     },
+     "uuid": "e05053a3-c3f9-41b1-b76a-09b4ad0eb3c0"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
     {
      "description": "Segment of C1536 on F.Silkscreen",
      "pos": {
       "x": 185.21,
       "y": 89.592164
      },
-     "uuid": "f4226a59-6ab0-4c4c-a9e1-c9096e65b69c"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
+     "uuid": "0aaa7b28-1b49-45ee-a603-e073915d3a8c"
+    },
     {
-     "description": "Segment of C1641 on F.Silkscreen",
+     "description": "Segment of C1527 on F.Silkscreen",
      "pos": {
-      "x": 143.54,
+      "x": 185.44,
       "y": 89.592164
      },
-     "uuid": "69242cba-0a59-4be6-a841-b9d857e106be"
-    },
+     "uuid": "9bfe3b44-46f7-4c4b-8ffa-1acb60366db2"
+    }
+   ],
+   "severity": "warning",
+   "type": "silk_overlap"
+  },
+  {
+   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0800 mm)",
+   "items": [
     {
-     "description": "Segment of C1635 on F.Silkscreen",
+     "description": "Segment of C1535 on F.Silkscreen",
      "pos": {
-      "x": 143.31,
+      "x": 182.59,
       "y": 89.592164
      },
-     "uuid": "7583dd94-2a9d-44c6-bf5b-3f89429f51c4"
+     "uuid": "096485b3-36d7-451a-a54c-bf0f474648b1"
+    },
+    {
+     "description": "Segment of C1528 on F.Silkscreen",
+     "pos": {
+      "x": 182.36,
+      "y": 89.592164
+     },
+     "uuid": "83b5aee6-8af7-4765-89a7-34627d3205b5"
     }
    ],
    "severity": "warning",
    "type": "silk_overlap"
   },
   {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)",
+   "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
    "items": [
     {
-     "description": "Segment of R392 on F.Silkscreen",
+     "description": "Footprint U1202",
      "pos": {
-      "x": 146.846359,
-      "y": 5.22
+      "x": 99.2,
+      "y": 22.0
      },
-     "uuid": "572435f1-f75c-437f-ae4c-b682f210a939"
-    },
-    {
-     "description": "Segment of R343 on F.Silkscreen",
-     "pos": {
-      "x": 147.153641,
-      "y": 4.98
-     },
-     "uuid": "6123bd36-992d-42e1-a970-a3ceee564a4e"
+     "uuid": "29c80208-6684-4784-802a-eb7d1b0372af"
     }
    ],
    "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of R392 on F.Silkscreen",
-     "pos": {
-      "x": 146.846359,
-      "y": 5.98
-     },
-     "uuid": "651ac079-023c-4e69-a060-e5b1a1bbcc47"
-    },
-    {
-     "description": "Segment of C337 on F.Silkscreen",
-     "pos": {
-      "x": 146.892164,
-      "y": 6.24
-     },
-     "uuid": "7f441fd5-178d-48f1-94e9-a212cb48814e"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)",
-   "items": [
-    {
-     "description": "Segment of R393 on F.Silkscreen",
-     "pos": {
-      "x": 143.846359,
-      "y": 3.88
-     },
-     "uuid": "22913695-515d-4f87-a02d-c173f31b1e4e"
-    },
-    {
-     "description": "Segment of R383 on F.Silkscreen",
-     "pos": {
-      "x": 143.846359,
-      "y": 4.12
-     },
-     "uuid": "5b48de72-1f7c-4e3c-b287-8ee6ab822750"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of C337 on F.Silkscreen",
-     "pos": {
-      "x": 146.892164,
-      "y": 6.96
-     },
-     "uuid": "3fe3126f-8ccb-4ee8-969e-f012dbec4647"
-    },
-    {
-     "description": "Segment of R342 on F.Silkscreen",
-     "pos": {
-      "x": 147.153641,
-      "y": 7.22
-     },
-     "uuid": "c9478ee6-0d42-41b4-a4b3-ba4d6e9cb3e0"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1400 mm)",
-   "items": [
-    {
-     "description": "Segment of R391 on F.Silkscreen",
-     "pos": {
-      "x": 143.846359,
-      "y": 7.88
-     },
-     "uuid": "05885f48-04d3-4463-b4d9-fd41eeda03c3"
-    },
-    {
-     "description": "Segment of C332 on F.Silkscreen",
-     "pos": {
-      "x": 143.892164,
-      "y": 8.14
-     },
-     "uuid": "69ab6150-e7f6-4823-9ed3-c313170fde48"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
-   "items": [
-    {
-     "description": "Segment of C338 on F.Silkscreen",
-     "pos": {
-      "x": 133.46,
-      "y": 9.442164
-     },
-     "uuid": "95801754-6f75-4226-b303-6d452ff7b979"
-    },
-    {
-     "description": "Segment of R331 on F.Silkscreen",
-     "pos": {
-      "x": 133.67,
-      "y": 9.396359
-     },
-     "uuid": "f04c1e28-dbf5-47f8-b660-de2155c65740"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.0900 mm)",
-   "items": [
-    {
-     "description": "Segment of R331 on F.Silkscreen",
-     "pos": {
-      "x": 134.43,
-      "y": 9.396359
-     },
-     "uuid": "107d9607-e6b9-4baa-a20a-56eb37aaceda"
-    },
-    {
-     "description": "Segment of C336 on F.Silkscreen",
-     "pos": {
-      "x": 134.64,
-      "y": 9.442164
-     },
-     "uuid": "4110920c-0b4a-4aac-b4c2-fe07a6a0a7e2"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1341 on F.Silkscreen",
-     "pos": {
-      "x": 136.46,
-      "y": 15.407836
-     },
-     "uuid": "454993e8-b98c-46b0-b00c-36bda2bd159c"
-    },
-    {
-     "description": "Segment of C1335 on F.Silkscreen",
-     "pos": {
-      "x": 136.69,
-      "y": 15.407836
-     },
-     "uuid": "e65eb46b-3476-492d-9a69-64a4237e9892"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1436 on F.Silkscreen",
-     "pos": {
-      "x": 175.51,
-      "y": 15.407836
-     },
-     "uuid": "27d5a93a-c1da-43e4-b3a0-45820a48a74e"
-    },
-    {
-     "description": "Segment of C1441 on F.Silkscreen",
-     "pos": {
-      "x": 175.74,
-      "y": 15.407836
-     },
-     "uuid": "d9ffed11-6370-4748-ac2e-2cd527bd93b4"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1436 on F.Silkscreen",
-     "pos": {
-      "x": 174.79,
-      "y": 15.407836
-     },
-     "uuid": "b8e2fd8b-9a1f-4bef-84e4-a357f9226c4e"
-    },
-    {
-     "description": "Segment of C1427 on F.Silkscreen",
-     "pos": {
-      "x": 174.56,
-      "y": 15.407836
-     },
-     "uuid": "cb406ced-bb39-4b8b-b2b6-c9ffccb11fd4"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1428 on F.Silkscreen",
-     "pos": {
-      "x": 177.64,
-      "y": 15.407836
-     },
-     "uuid": "19cb9e30-cc51-4771-b541-708b85d76735"
-    },
-    {
-     "description": "Segment of C1435 on F.Silkscreen",
-     "pos": {
-      "x": 177.41,
-      "y": 15.407836
-     },
-     "uuid": "369bc0fc-0bff-4002-8417-1c6e597f7f33"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
-  },
-  {
-   "description": "Silkscreen overlap (board setup constraints silk clearance 0.1500 mm; actual 0.1100 mm)",
-   "items": [
-    {
-     "description": "Segment of C1435 on F.Silkscreen",
-     "pos": {
-      "x": 176.69,
-      "y": 15.407836
-     },
-     "uuid": "645a8841-faf8-4939-bb04-9005770ea06f"
-    },
-    {
-     "description": "Segment of C1441 on F.Silkscreen",
-     "pos": {
-      "x": 176.46,
-      "y": 15.407836
-     },
-     "uuid": "f36ef6e2-092b-4d31-bf1c-9957cfcb90e6"
-    }
-   ],
-   "severity": "warning",
-   "type": "silk_overlap"
+   "type": "lib_footprint_mismatch"
   },
   {
    "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
@@ -1183,7 +2248,7 @@
       "x": 139.2,
       "y": 22.0
      },
-     "uuid": "16ce4f98-04c4-4172-99f5-3eb7bce29c5d"
+     "uuid": "2c01cc44-75bf-480a-9496-efb0ea0f9c04"
     }
    ],
    "severity": "warning",
@@ -1193,12 +2258,12 @@
    "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
    "items": [
     {
-     "description": "Footprint U1502",
+     "description": "Footprint U1602",
      "pos": {
-      "x": 180.8,
+      "x": 140.8,
       "y": 83.0
      },
-     "uuid": "2c139865-a555-47c9-9698-815ae2838d88"
+     "uuid": "5d23a29b-e569-460d-94b3-e951091ede5a"
     }
    ],
    "severity": "warning",
@@ -1208,27 +2273,12 @@
    "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
    "items": [
     {
-     "description": "Footprint U1402",
+     "description": "Footprint U1102",
      "pos": {
-      "x": 179.2,
+      "x": 59.2,
       "y": 22.0
      },
-     "uuid": "5bd24aa3-a9ec-43d3-a4a2-924e45a27ac9"
-    }
-   ],
-   "severity": "warning",
-   "type": "lib_footprint_mismatch"
-  },
-  {
-   "description": "Footprint 'BarrelJack_CUI_PJ-102AH_Horizontal' does not match copy in library 'Connector_BarrelJack'.",
-   "items": [
-    {
-     "description": "Footprint J401",
-     "pos": {
-      "x": 226.3,
-      "y": 78.0
-     },
-     "uuid": "67fa5f46-17d2-4b3e-8570-274be9ce3e39"
+     "uuid": "6708dc75-7b71-4313-b80f-9ff217c4a8e8"
     }
    ],
    "severity": "warning",
@@ -1258,7 +2308,7 @@
       "x": 60.8,
       "y": 83.0
      },
-     "uuid": "8ade012e-8851-4780-addb-5d03c4751089"
+     "uuid": "73d74116-e5c1-463a-be9e-720078dc38fb"
     }
    ],
    "severity": "warning",
@@ -1268,12 +2318,27 @@
    "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
    "items": [
     {
-     "description": "Footprint U1602",
+     "description": "Footprint U1502",
      "pos": {
-      "x": 140.8,
+      "x": 180.8,
       "y": 83.0
      },
-     "uuid": "d74c187b-0503-4f60-9fe6-fe49c705d6e0"
+     "uuid": "9edfd439-6713-43c7-89e9-3da0e686a401"
+    }
+   ],
+   "severity": "warning",
+   "type": "lib_footprint_mismatch"
+  },
+  {
+   "description": "Footprint 'BarrelJack_CUI_PJ-102AH_Horizontal' does not match copy in library 'Connector_BarrelJack'.",
+   "items": [
+    {
+     "description": "Footprint J401",
+     "pos": {
+      "x": 226.3,
+      "y": 78.0
+     },
+     "uuid": "b5f7c59e-f96e-4d70-a77b-b494af124d4c"
     }
    ],
    "severity": "warning",
@@ -1283,27 +2348,12 @@
    "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
    "items": [
     {
-     "description": "Footprint U1202",
+     "description": "Footprint U1402",
      "pos": {
-      "x": 99.2,
+      "x": 179.2,
       "y": 22.0
      },
-     "uuid": "e41b2d1b-af04-47e2-b9df-b94fa0fa80fc"
-    }
-   ],
-   "severity": "warning",
-   "type": "lib_footprint_mismatch"
-  },
-  {
-   "description": "Footprint 'QFN-48-1EP_6x6mm_P0.4mm_EP4.3x4.3mm_MaskedStreets' does not match copy in library 'octo_tuner'.",
-   "items": [
-    {
-     "description": "Footprint U1102",
-     "pos": {
-      "x": 59.2,
-      "y": 22.0
-     },
-     "uuid": "f140e23f-75dc-412c-8395-86ef41bfa438"
+     "uuid": "bd4d264a-b9c2-4fcc-a922-3b9739ee2f96"
     }
    ],
    "severity": "warning",
@@ -1318,7 +2368,7 @@
       "x": 100.8,
       "y": 83.0
      },
-     "uuid": "f4af578e-df7f-4e42-98ce-a519c187ef5f"
+     "uuid": "fc969716-66c4-41b4-a0a4-2745b900a2c2"
     }
    ],
    "severity": "warning",

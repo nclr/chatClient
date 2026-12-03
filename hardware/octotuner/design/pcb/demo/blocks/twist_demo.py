@@ -17,7 +17,7 @@ REGION = geom.rect(76.0, 6.8, 85.6, 12.6)
 PORTS = []
 ALLOW_UNCONNECTED = ['/USB/HUBA_P', '/USB/HUBA_N']      # both ends open on purpose (see above)
 HUBA_P, HUBA_N = '/USB/HUBA_P', '/USB/HUBA_N'
-Y = 9.0                                                   # centre line of the pair piece
+Y = 10.0                                                  # centre line of the pair piece (9.0 before ruling V1 moved the hub 1.1 mm south)
 X_IN = 85.40                                              # east end of the piece (outside ESCAPE_U302)
 X_TWIST = 85.30                                           # the twist starts here, travelling west
 

@@ -396,7 +396,7 @@
   "ESCAPE_U303",
   "ESCAPE_U304"
  ],
- "footprints": 961,
+ "footprints": 971,
  "hub_twists": [
   {
    "hub": "U302.31",
@@ -760,7 +760,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T1",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -770,7 +770,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T2",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -780,7 +780,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T3",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -790,7 +790,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T4",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -800,7 +800,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T5",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -810,7 +810,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T6",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -820,7 +820,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T7",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -830,7 +830,7 @@
     "F.Cu"
    ],
    "net": "+3V3_ADC_T8",
-   "vias": 4
+   "vias": 2
   },
   {
    "b3_twist": false,
@@ -1590,7 +1590,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T1",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1600,7 +1600,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T2",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1610,7 +1610,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T3",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1620,7 +1620,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T4",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1630,7 +1630,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T5",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1640,7 +1640,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T6",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1650,7 +1650,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T7",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -1660,7 +1660,7 @@
     "F.Cu"
    ],
    "net": "EE_SDA_T8",
-   "vias": 4
+   "vias": 3
   },
   {
    "b3_twist": false,
@@ -2164,17 +2164,17 @@
   }
  ],
  "length_by_class": {
-  "Default": 5088.857,
-  "Power": 3178.812,
+  "Default": 5139.052,
+  "Power": 3142.472,
   "RF50": 99.175,
   "RF75": 371.171,
   "USB90": 1336.752
  },
  "length_by_class_layer": {
-  "Default B.Cu": 1643.079,
-  "Default F.Cu": 3445.778,
-  "Power B.Cu": 999.506,
-  "Power F.Cu": 2179.305,
+  "Default B.Cu": 1659.414,
+  "Default F.Cu": 3479.638,
+  "Power B.Cu": 964.483,
+  "Power F.Cu": 2177.99,
   "RF50 F.Cu": 99.175,
   "RF75 F.Cu": 371.171,
   "USB90 B.Cu": 7.571,
@@ -3795,18 +3795,1355 @@
    "pad": "U1802.24"
   }
  ],
- "problems": [],
- "tracks": 5420,
+ "problems": [
+  "V1: C321 at (136.20, 2.20): courtyard 1.70 mm from the long edge y = 0 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C322 at (142.30, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C334 at (138.75, 2.20): courtyard 1.70 mm from the long edge y = 0 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C335 at (135.00, 3.60): courtyard 2.65 mm from the long edge y = 0 (lands 2.84 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C354 at (139.75, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C355 at (143.50, 101.40): courtyard 2.64 mm from the long edge y = 105 (lands 2.84 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C384 at (146.10, 2.20): courtyard 1.70 mm from the long edge y = 0 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: C388 at (132.40, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.89 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R336 at (157.00, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R338 at (155.80, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R339 at (154.60, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R344 at (159.40, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R345 at (158.20, 3.50): courtyard 2.52 mm from the long edge y = 0 (lands 2.72 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R356 at (127.50, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R358 at (126.30, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R359 at (125.10, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R364 at (129.90, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R365 at (128.70, 103.40): courtyard 0.62 mm from the long edge y = 105 (lands 0.82 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R384 at (144.15, 2.20): courtyard 1.69 mm from the long edge y = 0 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R388 at (134.35, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R393 at (144.00, 3.50): courtyard 2.98 mm from the long edge y = 0 (lands 3.18 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R394 at (141.70, 2.20): courtyard 1.69 mm from the long edge y = 0 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R397 at (134.50, 101.50): courtyard 2.98 mm from the long edge y = 105 (lands 3.18 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V1: R398 at (136.80, 102.80): courtyard 1.69 mm from the long edge y = 105 (lands 1.88 mm) (ARCHITECTURE V1: lands and body >= 3.0 mm; body = courtyard)",
+  "V2: pair /USB/HUBA: /USB/HUBA_N 0.22 mm from the edge of the L2 GND plane at (132.65, 0.66), 140.2 mm of the pair's track closer than 1.0 mm (ARCHITECTURE V2: the outer line keeps >= 1.0 mm)",
+  "V2: pair /USB/HUBB: /USB/HUBB_P 0.21 mm from the edge of the L2 GND plane at (150.29, 104.30), 105.5 mm of the pair's track closer than 1.0 mm (ARCHITECTURE V2: the outer line keeps >= 1.0 mm)",
+  "V3: via [Y_P4_T1] at (50.11, 27.55): 0.080 mm of mask to the opening of R1104.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T1] at (55.30, 16.40): 0.090 mm of mask to the opening of C1136.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T1] at (57.05, 16.40): 0.090 mm of mask to the opening of C1135.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T1] at (57.95, 16.40): 0.090 mm of mask to the opening of C1128.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T8] at (62.05, 88.60): 0.090 mm of mask to the opening of C1828.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T8] at (62.95, 88.60): 0.090 mm of mask to the opening of C1835.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T8] at (64.70, 88.60): 0.090 mm of mask to the opening of C1836.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T8] at (69.89, 77.45): 0.080 mm of mask to the opening of R1804.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T2] at (90.11, 27.55): 0.080 mm of mask to the opening of R1204.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T2] at (95.30, 16.40): 0.090 mm of mask to the opening of C1236.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T2] at (97.05, 16.40): 0.090 mm of mask to the opening of C1235.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T2] at (97.95, 16.40): 0.090 mm of mask to the opening of C1228.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T7] at (102.05, 88.60): 0.090 mm of mask to the opening of C1728.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T7] at (102.95, 88.60): 0.090 mm of mask to the opening of C1735.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T7] at (104.70, 88.60): 0.090 mm of mask to the opening of C1736.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T7] at (109.89, 77.45): 0.080 mm of mask to the opening of R1704.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (115.70, 53.75): 0.059 mm of mask to the opening of C12.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3] at (126.95, 96.85): 0.090 mm of mask to the opening of FB351.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (127.65, 6.15): copper inside the mask opening of Y302.4 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T3] at (130.11, 27.55): 0.080 mm of mask to the opening of R1304.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafA/+3V3_HUB1] at (134.65, 4.19): copper inside the mask opening of C335.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T3] at (135.30, 16.40): 0.090 mm of mask to the opening of C1336.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafB/+3V3_HUB2] at (135.75, 96.50): 0.050 mm of mask to the opening of U303.10 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafB/+3V3_HUB2] at (135.75, 99.00): 0.050 mm of mask to the opening of U303.15 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T3] at (137.05, 16.40): 0.090 mm of mask to the opening of C1335.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T3] at (137.95, 16.40): 0.090 mm of mask to the opening of C1328.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafB/+3V3_HUB2] at (138.65, 102.85): 0.090 mm of mask to the opening of C354.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafA/+3V3_HUB1] at (139.25, 9.90): copper inside the mask opening of U302.5 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafB/+3V3_HUB2] at (139.25, 95.09): copper inside the mask opening of U303.5 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafA/+3V3_HUB1] at (139.85, 2.15): 0.090 mm of mask to the opening of C334.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T6] at (142.05, 88.60): 0.090 mm of mask to the opening of C1628.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafA/+3V3_HUB1] at (142.75, 6.00): 0.050 mm of mask to the opening of U302.15 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafA/+3V3_HUB1] at (142.75, 8.50): 0.050 mm of mask to the opening of U302.10 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T6] at (142.95, 88.60): 0.090 mm of mask to the opening of C1635.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [/USB/LeafB/+3V3_HUB2] at (143.85, 100.81): copper inside the mask opening of C355.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T6] at (144.70, 88.60): 0.090 mm of mask to the opening of C1636.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T6] at (149.89, 77.45): 0.080 mm of mask to the opening of R1604.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (150.85, 98.85): copper inside the mask opening of Y303.4 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3] at (151.55, 8.15): 0.090 mm of mask to the opening of FB331.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T4] at (170.11, 27.55): 0.080 mm of mask to the opening of R1404.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T4] at (175.30, 16.40): 0.090 mm of mask to the opening of C1436.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T4] at (177.05, 16.40): 0.090 mm of mask to the opening of C1435.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T4] at (177.95, 16.40): 0.090 mm of mask to the opening of C1428.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+3V3_ADC_T5] at (182.05, 88.60): 0.090 mm of mask to the opening of C1528.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T5] at (182.95, 88.60): 0.090 mm of mask to the opening of C1535.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [+1V2_ADC_T5] at (184.70, 88.60): 0.090 mm of mask to the opening of C1536.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [Y_P4_T5] at (189.89, 77.45): 0.080 mm of mask to the opening of R1504.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [VIN_PROT] at (210.65, 54.55): 0.026 mm of mask to the opening of FB401.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [VIN_PROT] at (210.65, 55.65): 0.026 mm of mask to the opening of FB401.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [VMID] at (214.29, 37.65): 0.038 mm of mask to the opening of FB403.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [VIN_PROT] at (222.01, 89.20): 0.035 mm of mask to the opening of C431.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [VIN_PROT] at (222.01, 90.10): 0.035 mm of mask to the opening of C431.1 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (228.20, 35.10): 0.050 mm of mask to the opening of C421.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (228.20, 42.90): 0.050 mm of mask to the opening of C425.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (230.60, 35.10): 0.050 mm of mask to the opening of C422.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (230.60, 42.90): 0.050 mm of mask to the opening of C426.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (233.00, 35.10): 0.050 mm of mask to the opening of C422.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (233.00, 42.90): 0.050 mm of mask to the opening of C426.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (235.40, 35.10): 0.050 mm of mask to the opening of C424.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (235.40, 42.90): 0.050 mm of mask to the opening of C429.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (237.80, 35.10): 0.050 mm of mask to the opening of C424.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V3: via [GND] at (237.80, 42.90): 0.050 mm of mask to the opening of C429.2 (ARCHITECTURE V3: >= 0.1 mm; only the EP_VIAS of exposed pads are exempt)",
+  "V4: /USB/HUBA_N via at (131.95, 1.71): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.80 mm)",
+  "V4: /USB/HUBA_N via at (131.95, 2.31): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.39 mm)",
+  "V4: /USB/HUBA_P via at (131.95, 4.44): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.50 mm)",
+  "V4: /USB/HUBA_P / /USB/HUBA_N: the L3 GND island at (130.45..133.80, 1.00..5.05) holds 3 GND via(s) (ARCHITECTURE V4: >= 4)",
+  "V4: /USB/HUBB_N via at (149.69, 103.20): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.95 mm)",
+  "V4: /USB/HUBB_N via at (150.29, 103.20): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.57 mm)",
+  "V4: /USB/HUBB_P via at (147.56, 103.20): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 1.30 mm)",
+  "V4: /USB/HUBB_P via at (150.29, 104.30): no GND via with its centre 0.60 - 1.00 mm away (nearest GND via 2.58 mm)",
+  "V4: /USB/HUBB_P / /USB/HUBB_N: the L3 GND island at (146.75..151.35, 101.70..104.70) holds 2 GND via(s) (ARCHITECTURE V4: >= 4)",
+  "V4: /USB/HUBB_P / /USB/HUBB_N: 238 of 238 points 0.5 mm around the L4 pieces are not in the L4 GND fill (first at (147.90, 103.84)); L4 copper of /USB/LEAFB_EN borders the gap: the L4 GND pour must surround the twist (ARCHITECTURE V4)"
+ ],
+ "rulings_v": {
+  "v11_silk_strokes": {
+   "rows": [],
+   "strokes": 2044,
+   "texts": 159,
+   "widths": {
+    "0.15": 2035,
+    "0.2": 9
+   }
+  },
+  "v1_edge_keepout": {
+   "checked": 955,
+   "exempt": [
+    "H401",
+    "H402",
+    "H403",
+    "H404",
+    "H405",
+    "H406"
+   ],
+   "min": {
+    "by": "courtyard",
+    "dist": 0.625,
+    "edge": "y = 105",
+    "ref": "R356"
+   },
+   "no_courtyard": [],
+   "rows": [
+    {
+     "at": [
+      136.2,
+      2.2
+     ],
+     "by": "courtyard",
+     "dist": 1.695,
+     "edge": "y = 0",
+     "lands": 1.89,
+     "ref": "C321"
+    },
+    {
+     "at": [
+      142.3,
+      102.8
+     ],
+     "by": "courtyard",
+     "dist": 1.695,
+     "edge": "y = 105",
+     "lands": 1.89,
+     "ref": "C322"
+    },
+    {
+     "at": [
+      138.75,
+      2.2
+     ],
+     "by": "courtyard",
+     "dist": 1.695,
+     "edge": "y = 0",
+     "lands": 1.89,
+     "ref": "C334"
+    },
+    {
+     "at": [
+      135.0,
+      3.6
+     ],
+     "by": "courtyard",
+     "dist": 2.645,
+     "edge": "y = 0",
+     "lands": 2.84,
+     "ref": "C335"
+    },
+    {
+     "at": [
+      139.75,
+      102.8
+     ],
+     "by": "courtyard",
+     "dist": 1.695,
+     "edge": "y = 105",
+     "lands": 1.89,
+     "ref": "C354"
+    },
+    {
+     "at": [
+      143.5,
+      101.4
+     ],
+     "by": "courtyard",
+     "dist": 2.645,
+     "edge": "y = 105",
+     "lands": 2.84,
+     "ref": "C355"
+    },
+    {
+     "at": [
+      146.1,
+      2.2
+     ],
+     "by": "courtyard",
+     "dist": 1.695,
+     "edge": "y = 0",
+     "lands": 1.89,
+     "ref": "C384"
+    },
+    {
+     "at": [
+      132.4,
+      102.8
+     ],
+     "by": "courtyard",
+     "dist": 1.695,
+     "edge": "y = 105",
+     "lands": 1.89,
+     "ref": "C388"
+    },
+    {
+     "at": [
+      157.0,
+      3.5
+     ],
+     "by": "courtyard",
+     "dist": 2.525,
+     "edge": "y = 0",
+     "lands": 2.72,
+     "ref": "R336"
+    },
+    {
+     "at": [
+      155.8,
+      3.5
+     ],
+     "by": "courtyard",
+     "dist": 2.525,
+     "edge": "y = 0",
+     "lands": 2.72,
+     "ref": "R338"
+    },
+    {
+     "at": [
+      154.6,
+      3.5
+     ],
+     "by": "courtyard",
+     "dist": 2.525,
+     "edge": "y = 0",
+     "lands": 2.72,
+     "ref": "R339"
+    },
+    {
+     "at": [
+      159.4,
+      3.5
+     ],
+     "by": "courtyard",
+     "dist": 2.525,
+     "edge": "y = 0",
+     "lands": 2.72,
+     "ref": "R344"
+    },
+    {
+     "at": [
+      158.2,
+      3.5
+     ],
+     "by": "courtyard",
+     "dist": 2.525,
+     "edge": "y = 0",
+     "lands": 2.72,
+     "ref": "R345"
+    },
+    {
+     "at": [
+      127.5,
+      103.4
+     ],
+     "by": "courtyard",
+     "dist": 0.625,
+     "edge": "y = 105",
+     "lands": 0.82,
+     "ref": "R356"
+    },
+    {
+     "at": [
+      126.3,
+      103.4
+     ],
+     "by": "courtyard",
+     "dist": 0.625,
+     "edge": "y = 105",
+     "lands": 0.82,
+     "ref": "R358"
+    },
+    {
+     "at": [
+      125.1,
+      103.4
+     ],
+     "by": "courtyard",
+     "dist": 0.625,
+     "edge": "y = 105",
+     "lands": 0.82,
+     "ref": "R359"
+    },
+    {
+     "at": [
+      129.9,
+      103.4
+     ],
+     "by": "courtyard",
+     "dist": 0.625,
+     "edge": "y = 105",
+     "lands": 0.82,
+     "ref": "R364"
+    },
+    {
+     "at": [
+      128.7,
+      103.4
+     ],
+     "by": "courtyard",
+     "dist": 0.625,
+     "edge": "y = 105",
+     "lands": 0.82,
+     "ref": "R365"
+    },
+    {
+     "at": [
+      144.15,
+      2.2
+     ],
+     "by": "courtyard",
+     "dist": 1.685,
+     "edge": "y = 0",
+     "lands": 1.88,
+     "ref": "R384"
+    },
+    {
+     "at": [
+      134.35,
+      102.8
+     ],
+     "by": "courtyard",
+     "dist": 1.685,
+     "edge": "y = 105",
+     "lands": 1.88,
+     "ref": "R388"
+    },
+    {
+     "at": [
+      144.0,
+      3.5
+     ],
+     "by": "courtyard",
+     "dist": 2.985,
+     "edge": "y = 0",
+     "lands": 3.18,
+     "ref": "R393"
+    },
+    {
+     "at": [
+      141.7,
+      2.2
+     ],
+     "by": "courtyard",
+     "dist": 1.685,
+     "edge": "y = 0",
+     "lands": 1.88,
+     "ref": "R394"
+    },
+    {
+     "at": [
+      134.5,
+      101.5
+     ],
+     "by": "courtyard",
+     "dist": 2.985,
+     "edge": "y = 105",
+     "lands": 3.18,
+     "ref": "R397"
+    },
+    {
+     "at": [
+      136.8,
+      102.8
+     ],
+     "by": "courtyard",
+     "dist": 1.685,
+     "edge": "y = 105",
+     "lands": 1.88,
+     "ref": "R398"
+    }
+   ]
+  },
+  "v2_pair_plane_edges": {
+   "antipads_closed": 464,
+   "filled": true,
+   "pairs": [
+    {
+     "at": [
+      132.651,
+      0.66
+     ],
+     "dist": 0.22,
+     "net": "/USB/HUBA_N",
+     "pair": "/USB/HUBA",
+     "short": 140.15
+    },
+    {
+     "at": [
+      150.29,
+      104.3
+     ],
+     "dist": 0.21,
+     "net": "/USB/HUBB_P",
+     "pair": "/USB/HUBB",
+     "short": 105.53
+    },
+    {
+     "at": [
+      233.95,
+      20.25
+     ],
+     "dist": 1.501,
+     "net": "/USB/USB_CONN_P",
+     "pair": "/USB/USB_CONN",
+     "short": 0.0
+    },
+    {
+     "at": [
+      217.175,
+      20.1
+     ],
+     "dist": 16.462,
+     "net": "/USB/USB_UP_P",
+     "pair": "/USB/USB_UP",
+     "short": 0.0
+    },
+    {
+     "at": [
+      137.74,
+      9.25
+     ],
+     "dist": 8.81,
+     "net": "USB_T1_P",
+     "pair": "USB_T1",
+     "short": 0.0
+    },
+    {
+     "at": [
+      138.675,
+      9.25
+     ],
+     "dist": 8.85,
+     "net": "USB_T2_P",
+     "pair": "USB_T2",
+     "short": 0.0
+    },
+    {
+     "at": [
+      140.175,
+      9.25
+     ],
+     "dist": 8.85,
+     "net": "USB_T3_P",
+     "pair": "USB_T3",
+     "short": 0.0
+    },
+    {
+     "at": [
+      141.24,
+      9.25
+     ],
+     "dist": 8.81,
+     "net": "USB_T4_P",
+     "pair": "USB_T4",
+     "short": 0.0
+    },
+    {
+     "at": [
+      146.584,
+      93.46
+     ],
+     "dist": 2.869,
+     "net": "USB_T5_P",
+     "pair": "USB_T5",
+     "short": 0.0
+    },
+    {
+     "at": [
+      140.24,
+      88.897
+     ],
+     "dist": 5.766,
+     "net": "USB_T6_N",
+     "pair": "USB_T6",
+     "short": 0.0
+    },
+    {
+     "at": [
+      106.584,
+      92.87
+     ],
+     "dist": 2.279,
+     "net": "USB_T7_N",
+     "pair": "USB_T7",
+     "short": 0.0
+    },
+    {
+     "at": [
+      106.584,
+      94.23
+     ],
+     "dist": 3.639,
+     "net": "USB_T8_N",
+     "pair": "USB_T8",
+     "short": 0.0
+    }
+   ]
+  },
+  "v3_via_mask_webs": {
+   "checked": 2977,
+   "exempt": 166,
+   "min": {
+    "at": [
+     134.65,
+     4.19
+    ],
+    "pad": "C335.1",
+    "via": "/USB/LeafA/+3V3_HUB1",
+    "web": -0.21
+   },
+   "rows": [
+    {
+     "at": [
+      50.11,
+      27.55
+     ],
+     "pad": "R1104.2",
+     "pad_net": "Y_P4_T1",
+     "side": "F",
+     "via": "Y_P4_T1",
+     "web": 0.08
+    },
+    {
+     "at": [
+      55.3,
+      16.4
+     ],
+     "pad": "C1136.1",
+     "pad_net": "+1V2_ADC_T1",
+     "side": "F",
+     "via": "+1V2_ADC_T1",
+     "web": 0.09
+    },
+    {
+     "at": [
+      57.05,
+      16.4
+     ],
+     "pad": "C1135.1",
+     "pad_net": "+1V2_ADC_T1",
+     "side": "F",
+     "via": "+1V2_ADC_T1",
+     "web": 0.09
+    },
+    {
+     "at": [
+      57.95,
+      16.4
+     ],
+     "pad": "C1128.1",
+     "pad_net": "+3V3_ADC_T1",
+     "side": "F",
+     "via": "+3V3_ADC_T1",
+     "web": 0.09
+    },
+    {
+     "at": [
+      62.05,
+      88.6
+     ],
+     "pad": "C1828.1",
+     "pad_net": "+3V3_ADC_T8",
+     "side": "F",
+     "via": "+3V3_ADC_T8",
+     "web": 0.09
+    },
+    {
+     "at": [
+      62.95,
+      88.6
+     ],
+     "pad": "C1835.1",
+     "pad_net": "+1V2_ADC_T8",
+     "side": "F",
+     "via": "+1V2_ADC_T8",
+     "web": 0.09
+    },
+    {
+     "at": [
+      64.7,
+      88.6
+     ],
+     "pad": "C1836.1",
+     "pad_net": "+1V2_ADC_T8",
+     "side": "F",
+     "via": "+1V2_ADC_T8",
+     "web": 0.09
+    },
+    {
+     "at": [
+      69.89,
+      77.45
+     ],
+     "pad": "R1804.2",
+     "pad_net": "Y_P4_T8",
+     "side": "F",
+     "via": "Y_P4_T8",
+     "web": 0.08
+    },
+    {
+     "at": [
+      90.11,
+      27.55
+     ],
+     "pad": "R1204.2",
+     "pad_net": "Y_P4_T2",
+     "side": "F",
+     "via": "Y_P4_T2",
+     "web": 0.08
+    },
+    {
+     "at": [
+      95.3,
+      16.4
+     ],
+     "pad": "C1236.1",
+     "pad_net": "+1V2_ADC_T2",
+     "side": "F",
+     "via": "+1V2_ADC_T2",
+     "web": 0.09
+    },
+    {
+     "at": [
+      97.05,
+      16.4
+     ],
+     "pad": "C1235.1",
+     "pad_net": "+1V2_ADC_T2",
+     "side": "F",
+     "via": "+1V2_ADC_T2",
+     "web": 0.09
+    },
+    {
+     "at": [
+      97.95,
+      16.4
+     ],
+     "pad": "C1228.1",
+     "pad_net": "+3V3_ADC_T2",
+     "side": "F",
+     "via": "+3V3_ADC_T2",
+     "web": 0.09
+    },
+    {
+     "at": [
+      102.05,
+      88.6
+     ],
+     "pad": "C1728.1",
+     "pad_net": "+3V3_ADC_T7",
+     "side": "F",
+     "via": "+3V3_ADC_T7",
+     "web": 0.09
+    },
+    {
+     "at": [
+      102.95,
+      88.6
+     ],
+     "pad": "C1735.1",
+     "pad_net": "+1V2_ADC_T7",
+     "side": "F",
+     "via": "+1V2_ADC_T7",
+     "web": 0.09
+    },
+    {
+     "at": [
+      104.7,
+      88.6
+     ],
+     "pad": "C1736.1",
+     "pad_net": "+1V2_ADC_T7",
+     "side": "F",
+     "via": "+1V2_ADC_T7",
+     "web": 0.09
+    },
+    {
+     "at": [
+      109.89,
+      77.45
+     ],
+     "pad": "R1704.2",
+     "pad_net": "Y_P4_T7",
+     "side": "F",
+     "via": "Y_P4_T7",
+     "web": 0.08
+    },
+    {
+     "at": [
+      115.7,
+      53.75
+     ],
+     "pad": "C12.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.059
+    },
+    {
+     "at": [
+      126.95,
+      96.85
+     ],
+     "pad": "FB351.1",
+     "pad_net": "+3V3",
+     "side": "F",
+     "via": "+3V3",
+     "web": 0.09
+    },
+    {
+     "at": [
+      127.65,
+      6.15
+     ],
+     "pad": "Y302.4",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.0
+    },
+    {
+     "at": [
+      130.11,
+      27.55
+     ],
+     "pad": "R1304.2",
+     "pad_net": "Y_P4_T3",
+     "side": "F",
+     "via": "Y_P4_T3",
+     "web": 0.08
+    },
+    {
+     "at": [
+      134.65,
+      4.19
+     ],
+     "pad": "C335.1",
+     "pad_net": "/USB/LeafA/+3V3_HUB1",
+     "side": "F",
+     "via": "/USB/LeafA/+3V3_HUB1",
+     "web": -0.21
+    },
+    {
+     "at": [
+      135.3,
+      16.4
+     ],
+     "pad": "C1336.1",
+     "pad_net": "+1V2_ADC_T3",
+     "side": "F",
+     "via": "+1V2_ADC_T3",
+     "web": 0.09
+    },
+    {
+     "at": [
+      135.75,
+      96.5
+     ],
+     "pad": "U303.10",
+     "pad_net": "/USB/LeafB/+3V3_HUB2",
+     "side": "F",
+     "via": "/USB/LeafB/+3V3_HUB2",
+     "web": 0.05
+    },
+    {
+     "at": [
+      135.75,
+      99.0
+     ],
+     "pad": "U303.15",
+     "pad_net": "/USB/LeafB/+3V3_HUB2",
+     "side": "F",
+     "via": "/USB/LeafB/+3V3_HUB2",
+     "web": 0.05
+    },
+    {
+     "at": [
+      137.05,
+      16.4
+     ],
+     "pad": "C1335.1",
+     "pad_net": "+1V2_ADC_T3",
+     "side": "F",
+     "via": "+1V2_ADC_T3",
+     "web": 0.09
+    },
+    {
+     "at": [
+      137.95,
+      16.4
+     ],
+     "pad": "C1328.1",
+     "pad_net": "+3V3_ADC_T3",
+     "side": "F",
+     "via": "+3V3_ADC_T3",
+     "web": 0.09
+    },
+    {
+     "at": [
+      138.65,
+      102.85
+     ],
+     "pad": "C354.1",
+     "pad_net": "/USB/LeafB/+3V3_HUB2",
+     "side": "F",
+     "via": "/USB/LeafB/+3V3_HUB2",
+     "web": 0.09
+    },
+    {
+     "at": [
+      139.25,
+      9.905
+     ],
+     "pad": "U302.5",
+     "pad_net": "/USB/LeafA/+3V3_HUB1",
+     "side": "F",
+     "via": "/USB/LeafA/+3V3_HUB1",
+     "web": -0.045
+    },
+    {
+     "at": [
+      139.25,
+      95.095
+     ],
+     "pad": "U303.5",
+     "pad_net": "/USB/LeafB/+3V3_HUB2",
+     "side": "F",
+     "via": "/USB/LeafB/+3V3_HUB2",
+     "web": -0.045
+    },
+    {
+     "at": [
+      139.85,
+      2.15
+     ],
+     "pad": "C334.1",
+     "pad_net": "/USB/LeafA/+3V3_HUB1",
+     "side": "F",
+     "via": "/USB/LeafA/+3V3_HUB1",
+     "web": 0.09
+    },
+    {
+     "at": [
+      142.05,
+      88.6
+     ],
+     "pad": "C1628.1",
+     "pad_net": "+3V3_ADC_T6",
+     "side": "F",
+     "via": "+3V3_ADC_T6",
+     "web": 0.09
+    },
+    {
+     "at": [
+      142.75,
+      6.0
+     ],
+     "pad": "U302.15",
+     "pad_net": "/USB/LeafA/+3V3_HUB1",
+     "side": "F",
+     "via": "/USB/LeafA/+3V3_HUB1",
+     "web": 0.05
+    },
+    {
+     "at": [
+      142.75,
+      8.5
+     ],
+     "pad": "U302.10",
+     "pad_net": "/USB/LeafA/+3V3_HUB1",
+     "side": "F",
+     "via": "/USB/LeafA/+3V3_HUB1",
+     "web": 0.05
+    },
+    {
+     "at": [
+      142.95,
+      88.6
+     ],
+     "pad": "C1635.1",
+     "pad_net": "+1V2_ADC_T6",
+     "side": "F",
+     "via": "+1V2_ADC_T6",
+     "web": 0.09
+    },
+    {
+     "at": [
+      143.85,
+      100.81
+     ],
+     "pad": "C355.1",
+     "pad_net": "/USB/LeafB/+3V3_HUB2",
+     "side": "F",
+     "via": "/USB/LeafB/+3V3_HUB2",
+     "web": -0.21
+    },
+    {
+     "at": [
+      144.7,
+      88.6
+     ],
+     "pad": "C1636.1",
+     "pad_net": "+1V2_ADC_T6",
+     "side": "F",
+     "via": "+1V2_ADC_T6",
+     "web": 0.09
+    },
+    {
+     "at": [
+      149.89,
+      77.45
+     ],
+     "pad": "R1604.2",
+     "pad_net": "Y_P4_T6",
+     "side": "F",
+     "via": "Y_P4_T6",
+     "web": 0.08
+    },
+    {
+     "at": [
+      150.85,
+      98.85
+     ],
+     "pad": "Y303.4",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.0
+    },
+    {
+     "at": [
+      151.55,
+      8.15
+     ],
+     "pad": "FB331.1",
+     "pad_net": "+3V3",
+     "side": "F",
+     "via": "+3V3",
+     "web": 0.09
+    },
+    {
+     "at": [
+      170.11,
+      27.55
+     ],
+     "pad": "R1404.2",
+     "pad_net": "Y_P4_T4",
+     "side": "F",
+     "via": "Y_P4_T4",
+     "web": 0.08
+    },
+    {
+     "at": [
+      175.3,
+      16.4
+     ],
+     "pad": "C1436.1",
+     "pad_net": "+1V2_ADC_T4",
+     "side": "F",
+     "via": "+1V2_ADC_T4",
+     "web": 0.09
+    },
+    {
+     "at": [
+      177.05,
+      16.4
+     ],
+     "pad": "C1435.1",
+     "pad_net": "+1V2_ADC_T4",
+     "side": "F",
+     "via": "+1V2_ADC_T4",
+     "web": 0.09
+    },
+    {
+     "at": [
+      177.95,
+      16.4
+     ],
+     "pad": "C1428.1",
+     "pad_net": "+3V3_ADC_T4",
+     "side": "F",
+     "via": "+3V3_ADC_T4",
+     "web": 0.09
+    },
+    {
+     "at": [
+      182.05,
+      88.6
+     ],
+     "pad": "C1528.1",
+     "pad_net": "+3V3_ADC_T5",
+     "side": "F",
+     "via": "+3V3_ADC_T5",
+     "web": 0.09
+    },
+    {
+     "at": [
+      182.95,
+      88.6
+     ],
+     "pad": "C1535.1",
+     "pad_net": "+1V2_ADC_T5",
+     "side": "F",
+     "via": "+1V2_ADC_T5",
+     "web": 0.09
+    },
+    {
+     "at": [
+      184.7,
+      88.6
+     ],
+     "pad": "C1536.1",
+     "pad_net": "+1V2_ADC_T5",
+     "side": "F",
+     "via": "+1V2_ADC_T5",
+     "web": 0.09
+    },
+    {
+     "at": [
+      189.89,
+      77.45
+     ],
+     "pad": "R1504.2",
+     "pad_net": "Y_P4_T5",
+     "side": "F",
+     "via": "Y_P4_T5",
+     "web": 0.08
+    },
+    {
+     "at": [
+      210.65,
+      54.55
+     ],
+     "pad": "FB401.2",
+     "pad_net": "VIN_PROT",
+     "side": "F",
+     "via": "VIN_PROT",
+     "web": 0.026
+    },
+    {
+     "at": [
+      210.65,
+      55.65
+     ],
+     "pad": "FB401.2",
+     "pad_net": "VIN_PROT",
+     "side": "F",
+     "via": "VIN_PROT",
+     "web": 0.026
+    },
+    {
+     "at": [
+      214.287,
+      37.65
+     ],
+     "pad": "FB403.1",
+     "pad_net": "VMID",
+     "side": "F",
+     "via": "VMID",
+     "web": 0.038
+    },
+    {
+     "at": [
+      222.01,
+      89.2
+     ],
+     "pad": "C431.1",
+     "pad_net": "VIN_PROT",
+     "side": "F",
+     "via": "VIN_PROT",
+     "web": 0.035
+    },
+    {
+     "at": [
+      222.01,
+      90.1
+     ],
+     "pad": "C431.1",
+     "pad_net": "VIN_PROT",
+     "side": "F",
+     "via": "VIN_PROT",
+     "web": 0.035
+    },
+    {
+     "at": [
+      228.2,
+      35.1
+     ],
+     "pad": "C421.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      228.2,
+      42.9
+     ],
+     "pad": "C425.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      230.6,
+      35.1
+     ],
+     "pad": "C422.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      230.6,
+      42.9
+     ],
+     "pad": "C426.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      233.0,
+      35.1
+     ],
+     "pad": "C422.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      233.0,
+      42.9
+     ],
+     "pad": "C426.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      235.4,
+      35.1
+     ],
+     "pad": "C424.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      235.4,
+      42.9
+     ],
+     "pad": "C429.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      237.8,
+      35.1
+     ],
+     "pad": "C424.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    },
+    {
+     "at": [
+      237.8,
+      42.9
+     ],
+     "pad": "C429.2",
+     "pad_net": "GND",
+     "side": "F",
+     "via": "GND",
+     "web": 0.05
+    }
+   ]
+  },
+  "v4_twist_returns": {
+   "rows": [
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBA_P / /USB/HUBA_N",
+     "nearest_gnd": 1.796,
+     "net": "/USB/HUBA_N",
+     "via": [
+      131.95,
+      1.71
+     ]
+    },
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBA_P / /USB/HUBA_N",
+     "nearest_gnd": 1.39,
+     "net": "/USB/HUBA_N",
+     "via": [
+      131.95,
+      2.31
+     ]
+    },
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBA_P / /USB/HUBA_N",
+     "nearest_gnd": 1.504,
+     "net": "/USB/HUBA_P",
+     "via": [
+      131.95,
+      4.44
+     ]
+    },
+    {
+     "gnd_via": 0.751,
+     "link": "/USB/HUBA_P / /USB/HUBA_N",
+     "nearest_gnd": 0.751,
+     "net": "/USB/HUBA_P",
+     "via": [
+      133.05,
+      1.71
+     ]
+    },
+    {
+     "gnd_vias": 3,
+     "island": [
+      130.45,
+      1.0,
+      133.8,
+      5.05
+     ],
+     "link": "/USB/HUBA_P / /USB/HUBA_N"
+    },
+    {
+     "l4_gnd_pieces": 1,
+     "l4_ring_points": 238,
+     "link": "/USB/HUBA_P / /USB/HUBA_N",
+     "other_l4_nets": [],
+     "outside_l4_gnd": 0
+    },
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBB_P / /USB/HUBB_N",
+     "nearest_gnd": 1.952,
+     "net": "/USB/HUBB_N",
+     "via": [
+      149.69,
+      103.2
+     ]
+    },
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBB_P / /USB/HUBB_N",
+     "nearest_gnd": 1.574,
+     "net": "/USB/HUBB_N",
+     "via": [
+      150.29,
+      103.2
+     ]
+    },
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBB_P / /USB/HUBB_N",
+     "nearest_gnd": 1.298,
+     "net": "/USB/HUBB_P",
+     "via": [
+      147.56,
+      103.2
+     ]
+    },
+    {
+     "gnd_via": null,
+     "link": "/USB/HUBB_P / /USB/HUBB_N",
+     "nearest_gnd": 2.58,
+     "net": "/USB/HUBB_P",
+     "via": [
+      150.29,
+      104.3
+     ]
+    },
+    {
+     "gnd_vias": 2,
+     "island": [
+      146.75,
+      101.7,
+      151.35,
+      104.7
+     ],
+     "link": "/USB/HUBB_P / /USB/HUBB_N"
+    },
+    {
+     "l4_gnd_pieces": 0,
+     "l4_ring_points": 238,
+     "link": "/USB/HUBB_P / /USB/HUBB_N",
+     "other_l4_nets": [
+      "/USB/LEAFB_EN"
+     ],
+     "outside_l4_gnd": 238
+    }
+   ]
+  }
+ },
+ "tracks": 5319,
  "vias": {
-  "0.45/0.2": 2869,
-  "0.6/0.3": 323
+  "0.45/0.2": 2836,
+  "0.6/0.3": 307
  },
  "vias_by_class": {
-  "Default": 2770,
-  "Power": 414,
+  "Default": 2737,
+  "Power": 398,
   "USB90": 8
  },
- "vias_total": 3192,
+ "vias_total": 3143,
  "waived_escapes": [
   {
    "area": "ESCAPE_U1101",
@@ -4127,7 +5464,7 @@
    "0.12": 154.338,
    "0.14": 8.256,
    "0.15": 109.339,
-   "0.2": 3572.164,
+   "0.2": 3622.359,
    "0.25": 29.631,
    "0.3": 148.176,
    "0.4": 5.954,
@@ -4137,7 +5474,7 @@
   "Power": {
    "0.2": 253.72,
    "0.25": 4.34,
-   "0.3": 2188.943,
+   "0.3": 2152.604,
    "0.4": 170.437,
    "0.5": 449.797,
    "0.6": 17.475,
@@ -4155,7 +5492,7 @@
   }
  },
  "zone_fill_mm2": {
-  "+3V3 In2.Cu": 4780.86,
+  "+3V3 In2.Cu": 4781.68,
   "/Power/B1_SW F.Cu": 3.67,
   "/Power/GND_JACK F.Cu": 76.74,
   "/Power/RF5V/+5V5_PRE F.Cu": 23.86,
@@ -4171,11 +5508,11 @@
   "/RF/RF_B F.Cu": 1.97,
   "/RF/RF_DCB F.Cu": 1.99,
   "/RF/RF_STAR F.Cu": 12.6,
-  "/USB/LeafA/+3V3_HUB1 In2.Cu": 135.43,
-  "/USB/LeafB/+3V3_HUB2 In2.Cu": 133.64,
-  "GND B.Cu": 22750.26,
-  "GND F.Cu": 18626.93,
-  "GND In1.Cu": 24458.13,
+  "/USB/LeafA/+3V3_HUB1 In2.Cu": 135.34,
+  "/USB/LeafB/+3V3_HUB2 In2.Cu": 133.63,
+  "GND B.Cu": 22772.38,
+  "GND F.Cu": 18371.82,
+  "GND In1.Cu": 24473.36,
   "GND In2.Cu": 6055.79,
   "RF_A_T1 F.Cu": 0.98,
   "RF_A_T2 F.Cu": 0.98,
@@ -4198,6 +5535,6 @@
   "VIN_PROT F.Cu": 30.17,
   "VMID B.Cu": 86.49,
   "VMID F.Cu": 97.64,
-  "VMID In2.Cu": 11793.78
+  "VMID In2.Cu": 11822.76
  }
 }

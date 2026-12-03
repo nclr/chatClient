@@ -354,5 +354,14 @@
     "symbol": "Device:R",
     "footprint": "Resistor_SMD:R_0402_1005Metric",
     "note": "No C-number on purpose: nothing is ordered for this site. Fit only after IF level measurement."
+  },
+  "tun_tp_1mm0": {
+    "mpn": "",
+    "lcsc": "",
+    "value": "TP",
+    "bom": false,
+    "description": "Test point, bare 1.0 mm pad, top side, on the cell 3.3 V rail at the LDO output (ARCHITECTURE V10, same pad as S17)",
+    "symbol": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
   }
 }

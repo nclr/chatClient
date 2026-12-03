@@ -27,6 +27,8 @@ Changes against the component table of spec 01 (all from ARCHITECTURE):
   S14 C46 = 1 nF from the LDO EN pin (the PWR_EN port net) to GND, at U4 pin 4, against edges coupled into the
       100 k enable line.  It is the only part on PWR_EN inside the cell; with the 100 k of the USB sheet it adds
       0.1 ms to the enable time constant (0.01 .. 0.04 ms turn-on delay on its own)
+  V10 TP1 = 1.0 mm bare test pad (no BOM line, no paste; the S17 pad) on +3V3_Tk at the LDO output capacitor:
+      TP1101 .. TP1801 on the board
 """
 from octo import NC
 
@@ -79,6 +81,8 @@ def build(design):
     cap('C44', 'tun_c_10u_0805', V33)
     cap('C45', 'tun_c_100n', V33)
     cap('C46', 'tun_c_1n', 'PWR_EN', fields={'Place': 'at U4 pin 4'})         # S14: EN pin to GND, in the cell
+    sh.part('TP1', 'tun_tp_1mm0', fields={'Net': '+3V3_Tk',                   # V10: 1.0 mm pad on the cell rail
+                                          'Place': 'at U1x04 output capacitor (C1x44 / C1x45)'}).pin(1, V33)
     sh.pwr_flag(n('VMID_C'))                          # LDO input sits behind FB7
     sh.note('PWR_EN comes from the leaf hub PRTPWR pin through 100 k\n'
             '(USB sheet; 10 k strap pull-down at the hub pin and the\n'
@@ -87,7 +91,9 @@ def build(design):
             'C46 1 nF sits AT U4 PIN 4 (EN): the line is high-impedance,\n'
             'the capacitor shunts edges coupled into it (ruling S14).\n'
             'Nothing else may load PWR_EN: no pull-up, no pull-down.\n'
-            'U4 pins 2, 5 (NC) and the thermal pad go to GND.')
+            'U4 pins 2, 5 (NC) and the thermal pad go to GND.\n'
+            'TP1: 1.0 mm test pad on +3V3_Tk at the U4 output capacitor\n'
+            '(ruling V10; bare pad, not in the BOM).')
 
     # ------------------------------------------------------------------ 3.3 V distribution
     sh.block('3.3 V distribution (one bead per domain)', col_height=COLH)

@@ -32,6 +32,8 @@ Authority: docs/research/04_power.md sections 3, 5, 8 as amended by docs/ARCHITE
     S16 R403 is an 0805 jumper (C17477: < 50 mohm, rated 2 A, 5 A overload; the 0402 link was rated 1 A);
         silkscreen at J402 "FAN = VIN (9-20 V)  1 = +  2 = -" (field "Silk"): the header carries the adapter voltage.
     M5  6 x M3 mounting holes;  spec 05 4.3: 3 fiducials;  spec 05 7.1: 4 ground loops.
+    V10 two more GND test pads TP413 (about (219, 62), near TP403 / TP405 / TP409) and TP414 (about (215, 40),
+        between TP402 and TP404): 1.0 mm bare pads like S17, so that every power test pad has GND within 10 mm.
 
 Interface (ARCHITECTURE section 4): power nets VIN_JACK, VIN_PROT, VMID, +3V3, +5V_RF, GND.  No ports, no global
 signal nets.  Every other net is local to its page (/Power/<name>, /Power/RF5V/<name>).
@@ -93,8 +95,8 @@ def _helpers(sh):
     def cap(ref, key, net, place=None):
         sh.two(ref, key, net, GND, fields={'Place': place} if place else None)
 
-    def tp(ref, net, key='pwr_tp_1mm5'):
-        sh.part(ref, key, fields={'Net': net}).pin(1, net)
+    def tp(ref, net, key='pwr_tp_1mm5', place=None):
+        sh.part(ref, key, fields={'Net': net, **({'Place': place} if place else {})}).pin(1, net)
     return cap, tp
 
 
@@ -225,10 +227,14 @@ def build(design):
     tp('TP409', 'B1_SW', key='pwr_tp_1mm0')              # small: frequency measurement only
     tp('TP410', GND)
     tp('TP411', GND)
+    tp('TP413', GND, key='pwr_tp_1mm0_gnd', place='about (219, 62), near TP403 / TP405 / TP409')     # V10
+    tp('TP414', GND, key='pwr_tp_1mm0_gnd', place='about (215, 40), between TP402 and TP404')       # V10
     sh.note('1.5 mm pads (spec 04 section 8 item 10); TP409 on the switch node is 1.0 mm\n'
             'and sits on the B1_SW pour itself (no stub). TP410/TP411: ground pads within\n'
             '10 mm of the rail pads. TP406/TP407 (+5V5_PRE, +5V_RF) are on page RF5V.\n'
-            'The cell rails +3V3_T1..T8 are inside the tuner cells.')
+            'TP413/TP414: 1.0 mm GND pads (ruling V10) so that every power test pad\n'
+            'has GND within 10 mm. The cell rails +3V3_T1..T8 have their own\n'
+            'test pads inside the tuner cells (TP1101..TP1801, ruling V10).')
 
     sh.block('Further pages of the power subsystem')
     sh.add(_rf5v(design), 'RF5V')

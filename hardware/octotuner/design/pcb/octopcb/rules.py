@@ -146,6 +146,18 @@ TWIST_L4_MAX = 4.0
 TWIST_HUB_DIST = 10.0
 TWIST_ISLAND_MARGIN = 0.20      # mm around each L4 piece that L3 GND must cover (about the L3-L4 prepreg, 0.21 mm)
 
+# Rulings on the phase-3c layout reviews (ARCHITECTURE section 12), measured by "build stats"
+# (octopcb/vchecks.py); every violation is a stats PROBLEM.
+EDGE_KEEP = 3.0                 # V1: lands and body (courtyard as the proxy) >= 3.0 mm from y = 0 and y = 105
+PAIR_PLANE_EDGE = 1.0           # V2: outer line of a USB90 pair to the edge of the L2 GND plane (filled)
+ANTIPAD_GROW = 0.40             # V2: a fill hole within this of a via / plated hole is an anti-pad, not an edge
+VIA_MASK_WEB = MASK_MIN_WEB     # V3: solder mask between a via's copper and an SMD land's mask opening
+TWIST_GND_VIA_MIN = 0.60        # V4: a GND via centre 0.60 .. 1.00 mm from every twist signal via, on L3 GND
+TWIST_GND_VIA_MAX = 1.00
+TWIST_ISLAND_VIAS = 4           # V4: GND vias per L3 GND island of a twist
+TWIST_L4_RING = POUR_GAP + 0.10  # V4: the ring around the L4 pieces that must lie in the L4 GND fill
+SILK_MIN_W = 0.15               # V11: silkscreen stroke (JLCPCB minimum); footprints widened on load (pcb.py)
+
 # Extra distance a ROUTER track keeps from a track of these classes (track-to-track custom rules).
 TRACK_TO_TRACK = {'RF75': RF75_OTHER_GAP, 'USB90': USB_OTHER_GAP}
 # No-via corridor around controlled-impedance tracks (keeps anti-pads out of their L2 reference): the

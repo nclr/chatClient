@@ -27,6 +27,7 @@ import pcbnew
 
 from octopcb import floorplan, geom
 from octopcb.pcb import FROM_MM, TO_MM
+from octopcb.shapes import VIA_PAD_GAP
 
 NAME = 'rf'
 
@@ -90,6 +91,16 @@ BRANCH = {1: (144.0, 49.0), 2: (108.0, 47.0), 3: (72.0, 47.0), 4: (36.0, 49.0),
 CUT_MARGIN = 0.75           # rf.md 7.2: each land of the cut-out grown by 0.75 mm
 NODE_CLEAR = 0.40           # clearance of the RF node copper zones (L1 ground pour >= 0.40 mm, as for RF tracks)
 GND_W = 0.30                # ground straps from shunt pads to their vias
+VIA_R = 0.225               # 0.45 mm GND via
+# ruling V5 (S26 stitching): every gap between ring vias along the cut-out outline <= 2.5 mm.  Ring vias are the GND
+# vias whose centre lies RING_BAND outside the outline (docs/footprints/rf.md 7.2-3: 0.3-0.6 mm, plus the 0.05 mm
+# grid); the ring walk is filled wherever a gap is above RING_FILL.  The RF exit at C2 gets one via on each side,
+# EXIT_OFF beyond the C2 centre line; S1 keeps their copper CUT_LAND_GAP from the nine cut-out lands.
+RING_BAND = (0.25, 0.65)
+RING_FILL = 2.0
+RING_MAX = 2.5
+EXIT_OFF = 0.35
+CUT_LAND_GAP = 0.50
 
 
 # ---------------------------------------------------------------------- small helpers
@@ -156,6 +167,46 @@ def circle(c, r, n=40):
 
 def snap(v, g=0.05):
     return round(round(v / g) * g, 4)
+
+
+def snap_up(v, g=0.05):
+    return round(math.ceil(v / g - 1e-9) * g, 4)
+
+
+def ring_param(poly, q):
+    """(s, d, inside): arc length along the closed outline ``poly`` of the point nearest to q, the distance to it,
+    and whether q lies inside the outline."""
+    best = (1e9, 0.0)
+    acc = 0.0
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        L = geom.dist(a, b)
+        t = 0.0 if L == 0 else max(0.0, min(1.0, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L ** 2))
+        d = geom.dist(q, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        if d < best[0]:
+            best = (d, acc + t * L)
+        acc += L
+    return best[1], best[0], geom.point_in_poly(poly, q[0], q[1])
+
+
+def ring_gaps(poly, vias, band=RING_BAND):
+    """Ruling V5: the vias of the stitching ring (centre outside the outline, ``band`` from it) in order along the
+    outline, and every gap between consecutive ones measured along the outline (closed).
+    Returns (perimeter, [(s, via)], [(gap, via_a, via_b)] sorted largest first)."""
+    per = sum(geom.dist(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly)))
+    ring = []
+    for q in vias:
+        s, d, inside = ring_param(poly, q)
+        if not inside and band[0] - 1e-6 <= d <= band[1] + 1e-6:
+            ring.append((s, q, d))
+    ring.sort()
+    gaps = []
+    for i, (s, q, _) in enumerate(ring):
+        s2, q2, _ = ring[(i + 1) % len(ring)]
+        gaps.append(((s2 - s) % per if len(ring) > 1 else per, q, q2))
+    gaps.sort(key=lambda g: -g[0])
+    return per, ring, gaps
 
 
 def polar(c, r, ang):
@@ -277,13 +328,25 @@ def place_front(blk):
     # high-pass and pad: series parts C2 C3 R4 C4 on the row with touching courtyards, shunts at the nodes
     blk.place('C3', snap(c2.x + 1.37), y, 0)
     c3 = blk.pad('C3', 1)
-    blk.place('L2', snap((c2.x + c3.x) / 2), snap(y + 1.35), 270)          # vertical, below (at right angles to L9)
+    # L2 (HPF_N1 shunt) vertical ABOVE the row, its land 1 on the N1 row east of the RF exit (ruling V5, phase 3d):
+    # the S26 cut-out ends on the C2 centre line, and the exit needs a GND via on both sides of it (EXIT_OFF beyond
+    # the centre line).  Below the row the via sits between R2.1 (S1: 0.5 mm) and nothing; above it, between D1.1
+    # and L2's land, which keeps NODE_CLEAR + 0.05 from the via's copper.  (Phase 3c: L2 hung below at x 15.75,
+    # where its land left no room for a via on either side between R2.1 / D1.1 and itself.)
+    xexit = c2a.x + 0.48 + EXIT_OFF
+    sz = [p.GetSize() for p in blk.board.fp(blk.ref('L2')).Pads() if str(p.GetNumber()) == '1'][0]
+    l2w = TO_MM(max(sz.x, sz.y))                       # the land's long side lies along x when L2 stands vertical
+    blk.place('L2', snap_up(xexit + VIA_R + NODE_CLEAR + 0.05 + l2w / 2), snap(y - 1.35), 90)
+    assert abs(blk.pad('L2', 1).w - l2w) < 1e-6
     blk.place('R4', snap(c3.x + 2.38), y, 0)
     r4 = blk.pad('R4', 1)
     c3b = blk.pad('C3', 2)
-    xn2 = (c3b.x + r4.x) / 2
-    blk.place('L3', snap(xn2 + 0.425), snap(y - 1.0), 0)                   # horizontal, above (at right angles to L2)
-    blk.place('D3', snap(c3b.x - 0.10), snap(y + 1.45), 270)               # reserve TVS (DNP) below
+    # L3 (HPF_N2 shunt) horizontal above the row, at right angles to L2 and >= 1.5 mm from its body (spec 02 rule
+    # 4): with L2 now above the row as well, L3 moves east along R4 pad 1 (its land 1 stays on the N2 row)
+    blk.place('L3', snap_up(blk.pad('L2', 1).x + 0.35 + 1.50 + 0.55), snap(y - 1.0), 0)   # F.Fab half sizes
+    assert box(blk.pad('L3', 1))[0] < box(r4)[2] - 0.15, 'L3 land 1 must stay on the HPF_N2 row'
+    # reserve TVS (DNP) below; 0.05 mm lower than phase 3c so that its silk clears C3's widened (V11) outline
+    blk.place('D3', snap(c3b.x - 0.10), snap(y + 1.50), 270)
     blk.place('R3', snap(r4.x + 0.30), snap(y + 1.45), 270)                # pad shunt (DNP) below
     blk.place('C4', snap(r4.x + 2.43), y, 0)
     r4b, c4a = blk.pad('R4', 2), blk.pad('C4', 1)
@@ -313,7 +376,8 @@ def route_front(blk, cx):
                                     (box(r2a)[0], rb_row[3], box(r2a)[2], box(r2a)[1])])
     c2b, c3a, l2a = blk.pad('C2', 2), blk.pad('C3', 1), blk.pad('L2', 1)
     row = (box(c2b)[0], box(c2b)[1], box(c3a)[2], box(c2b)[3])
-    cx.node(N1, [c2b, c3a], extra=[row, box(l2a), (box(l2a)[0], row[3], box(l2a)[2], box(l2a)[1])])
+    # L2 hangs above the row (V5): the join runs up from the row to its land, no wider than the row reaches
+    cx.node(N1, [c2b, c3a], extra=[row, box(l2a), (box(l2a)[0], box(l2a)[3], min(box(l2a)[2], row[2]), row[1])])
     c3b, r4a, l3a, d3a, r3a = (blk.pad('C3', 2), blk.pad('R4', 1), blk.pad('L3', 1), blk.pad('D3', 1),
                                blk.pad('R3', 1))
     row = (box(c3b)[0], min(box(c3b)[1], box(r4a)[1]), box(r4a)[2], max(box(c3b)[3], box(r4a)[3]))
@@ -375,19 +439,100 @@ def cutout(blk, cx):
     f.Simplify()
     z = blk.keepout('F.Cu', outline, tracks=False, vias=False, copper=True, name='rf:L1 no-pour in cut-out')
     copy_polyset(z.Outline(), f)                       # same outline, with the node copper as holes
-    # stitching ring 0.55 mm outside the outline
+    xs = [p[0] for p in outline]
+    ys = [p[1] for p in outline]
+    cx.rep['cutout'] = {'outline': outline, 'bbox': [min(xs), min(ys), max(xs), max(ys)],
+                        'area_mm2': round(ps.Area() / 1e12, 3)}
+
+    def ring_ok(q):
+        """A ring via: clear of RF copper and other lands (keep_clear), its copper CUT_LAND_GAP from the nine
+        cut-out lands (S1), its centre inside RING_BAND outside the outline."""
+        if not keep_clear(blk, cx, [q]):
+            return False
+        if any(math.hypot(max(b[0] - q[0], 0, q[0] - b[2]), max(b[1] - q[1], 0, q[1] - b[3])) < VIA_R + CUT_LAND_GAP
+               for b in (box(p) for p in lands)):
+            return False
+        _, d, inside = ring_param(outline, q)
+        return not inside and RING_BAND[0] <= d <= RING_BAND[1]
+
+    # ruling V5: the RF exit (C2 pad 1 inside, pad 2 outside the outline) gets a ring via on each side, as close to
+    # the C2 centre line as the HPF_N1 row allows (NODE_CLEAR from its copper), EXIT_OFF beyond the centre line
+    c2a, c2b = blk.pad('C2', 1), blk.pad('C2', 2)
+    xe = snap(xcut + EXIT_OFF)
+    dy = VIA_R + NODE_CLEAR + 0.01
+    exits = [(xe, round(math.floor((box(c2b)[1] - dy) / 0.05 + 1e-9) * 0.05, 4)), (xe, snap_up(box(c2b)[3] + dy))]
+    for q in exits:
+        if not ring_ok(q):
+            raise ValueError(f'rf: V5 exit via at {q} is not clear')
+    placed, _ = blk._try_vias(GND, exits, 0.45, 0.20, 'cut-out exit vias (V5)')
+    if len(placed) != 2:
+        raise ValueError(f'rf: V5 exit vias, only {placed} placed')
+    cx.rep['cutout']['exit_vias'] = placed
+    # stitching ring 0.55 mm outside the outline (phase 3b walk, 1.2 mm steps)
     ring = pcbnew.SHAPE_POLY_SET(ps)
     ring.Inflate(FROM_MM(0.55), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, FROM_MM(0.005))
     rl = outlines(ring)[0]
     cands = []
     for x, yy, _, _ in geom.walk(rl + [rl[0]], 1.2, start=0.6):
-        cands.append((snap(x), snap(yy)))
-    placed, skipped = blk._try_vias(GND, cands, 0.45, 0.20, 'cut-out stitching')
-    xs = [p[0] for p in outline]
-    ys = [p[1] for p in outline]
-    cx.rep['cutout'] = {'outline': outline, 'bbox': [min(xs), min(ys), max(xs), max(ys)],
-                        'area_mm2': round(ps.Area() / 1e12, 3), 'stitch_vias': len(placed)}
+        if min(geom.dist((x, yy), q) for q in exits) >= 0.75:     # the exit vias take the place of nearer ones
+            cands.append((snap(x), snap(yy)))
+    walked, _ = blk._try_vias(GND, cands, 0.45, 0.20, 'cut-out stitching')
+    # fill: while a gap along the outline is above RING_FILL, add the clear candidate (rings 0.35 / 0.45 / 0.55 mm
+    # outside, 0.05 mm grid) that splits it most evenly, preferring 0.75 mm or more from every GND via
+    fine = []
+    for off in (0.35, 0.45, 0.55):
+        r2 = pcbnew.SHAPE_POLY_SET(ps)
+        r2.Inflate(FROM_MM(off), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, FROM_MM(0.005))
+        rr = outlines(r2)[0]
+        fine += [(snap(x), snap(yy)) for x, yy, _, _ in geom.walk(rr + [rr[0]], 0.10, start=0.0)]
+    fine = sorted(set(fine))
+    fills, given_up = [], set()
+    for _ in range(16):
+        gv = gnd_via_points(blk)
+        per, _, gaps = ring_gaps(outline, gv)
+        gaps = [x for x in gaps if x[0] > RING_FILL and (x[1], x[2]) not in given_up]
+        if not gaps:
+            break
+        g, a, b = gaps[0]
+        sa, sb = ring_param(outline, a)[0], ring_param(outline, b)[0]
+        best = None
+        for q in fine:
+            s = ring_param(outline, q)[0]
+            u = (s - sa) % per
+            if not 0.0 < u < g:
+                continue
+            near = min(geom.dist(q, v) for v in gv)
+            if near < 0.45 or max(u, g - u) > RING_MAX:
+                continue
+            # both parts <= RING_FILL if possible, then the most room to the other vias (up to 0.75), then evenness
+            key = (max(u, g - u) <= RING_FILL, round(min(near, 0.75), 2), round(min(u, g - u), 3))
+            if best is None or key > best[0]:
+                if ring_ok(q):
+                    best = (key, q)
+        if best is None:                               # nothing fits in this gap (e.g. RF_ANT under the J1 body)
+            given_up.add((a, b))
+            continue
+        ok, _ = blk._try_vias(GND, [best[1]], 0.45, 0.20, 'cut-out stitching fill (V5)')
+        if not ok:
+            fine.remove(best[1])
+            continue
+        fills += ok
+    per, ring_vias, gaps = ring_gaps(outline, gnd_via_points(blk))
+    if gaps and gaps[0][0] > RING_MAX:
+        raise ValueError(f'rf: V5 cut-out stitching gap {gaps[0][0]:.2f} mm between {gaps[0][1]} and {gaps[0][2]}')
+    cx.rep['cutout'].update(stitch_vias=len(walked), fill_vias=fills, ring_vias=len(ring_vias),
+                            largest_gap=round(gaps[0][0], 3), perimeter=round(per, 3))
     return outline
+
+
+def gnd_via_points(blk):
+    """Centres of every GND via the block has placed so far (the block frame is the board frame)."""
+    out = []
+    for kind, it in blk.items:
+        if kind == 'via' and str(it.GetNetname()) == GND:
+            p = it.GetPosition()
+            out.append((round(TO_MM(p.x), 4), round(TO_MM(p.y), 4)))
+    return out
 
 
 def j1_specials(blk):
@@ -626,8 +771,10 @@ def route_spine(blk, cx):
     # ground vias of the shunt parts
     for ref in ('C10', 'C11', 'R19'):
         cx.gnd_vias(blk.pad(ref, 2))
-    c12 = blk.pad('C12', 2)                            # C12: vias to the south-west, clear of the RF_T5 line
-    vs = [(snap(c12.x - 0.60), snap(c12.y + 0.25)), (snap(c12.x - 0.60), snap(c12.y + 0.95))]
+    c12 = blk.pad('C12', 2)                            # C12: vias to the south-west, clear of the RF_T8 line;
+    # ruling V3: the upper via keeps 0.10 mm of mask web to C12.2 (copper gap VIA_PAD_GAP 0.13 mm; phase 3c: 0.06)
+    xv = snap(c12.x - c12.w / 2 - VIA_PAD_GAP - VIA_R - 0.025)
+    vs = [(xv, snap(c12.y + 0.25)), (xv, snap(c12.y + 0.95))]
     for q in vs:
         blk.via(GND, q)
     blk.track(GND, [c12.xy, vs[0], vs[1]], GND_W)

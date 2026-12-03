@@ -79,15 +79,22 @@ class Board:
             if name in netnames:
                 b.Add(pcbnew.NETINFO_ITEM(b, name))
         nets = b.GetNetsByName()
+        widened = []                         # (ref, strokes) widened to rules.SILK_MIN_W (ruling V11)
         for r in want:
             c = netlist.comps[r]
             if c.exclude_from_board:
                 continue
             fp = _load_footprint(c)
             _dress_footprint(fp, c, nets)
+            n = widen_silk(fp)
+            if n:
+                widened.append((r, n))
             b.Add(fp)
         b.SynchronizeNetsAndNetClasses(True)
         self = cls(path, b, netlist)
+        if widened:
+            self.log.append(f'V11: {sum(n for _, n in widened)} silkscreen stroke(s) below {rules.SILK_MIN_W} mm in '
+                            f'{len(widened)} footprint(s) widened to {rules.SILK_MIN_W} mm (ruling V11)')
         if park:
             self.park()
         return self
@@ -391,6 +398,30 @@ def _set_field(fp, name, text, visible=False):
         f.SetTextThickness(FROM_MM(0.15))
         fp.Add(f)
     return f
+
+
+def widen_silk(fp):
+    """Ruling V11: JLCPCB prints no silkscreen stroke below 0.15 mm, and the KiCad libraries draw footprint
+    outlines at 0.12 mm.  Every stroke of a footprint on F.SilkS / B.SilkS (line, arc, circle, rectangle,
+    polygon outline) below rules.SILK_MIN_W is set to it when the footprint is loaded; a filled shape
+    without a stroke is a printed area and stays as it is; texts are left alone (the rule file's
+    "JLC silkscreen text" / board text minimum 0.15 mm already holds them).  The board copy then differs
+    from the library in stroke width only.  DRC effect, measured on the full board with kicad-cli 9.0.9:
+    no lib_footprint_mismatch warning for the widened footprints (its footprint comparison does not flag a
+    stroke width; ruling V11 would accept them as a class), but 29 more silk_overlap warnings, because the
+    outlines of neighbouring 0402 / 0603 parts come 0.03 mm closer (47 -> 76).  "build stats" checks the
+    result (vchecks.silk_strokes).  Returns the number of strokes widened."""
+    wmin = FROM_MM(rules.SILK_MIN_W)
+    n = 0
+    for g in fp.GraphicalItems():
+        if g.GetClass() != 'PCB_SHAPE' or g.GetLayer() not in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            continue
+        w = g.GetWidth()
+        if w >= wmin or (w <= 0 and g.IsFilled()):
+            continue
+        g.SetWidth(wmin)
+        n += 1
+    return n
 
 
 def _dress_footprint(fp, c, nets):

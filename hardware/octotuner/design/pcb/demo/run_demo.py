@@ -3,7 +3,9 @@
 1. demo/layout.py -> demo/out/demo.kicad_pcb, zone fill, DRC with the real rule file and schematic
    parity, statistics, images.  Must be clean.
 2. NEGATIVE test on a copy (demo/out/negative.kicad_pcb): planted violations, each of which DRC
-   must report.  The step passes only if every planted violation is found.
+   must report.  The step passes only if every planted violation is found.  Two more copies:
+   negative_b1 (edges of the pin-escape zones, ruling B1) and negative_v (rulings V1 - V4 and V11,
+   checked by "build stats": a planted fault and a clean case at the limit for each).
 """
 import json
 import math
@@ -235,7 +237,8 @@ def plant():
                    ('U302', '/USB/LeafA/+3V3_HUB1', 0.0, 1.5)))
     # ---- added with ruling B1 (escape zone = courtyard + 1.0 mm; vias of other nets count like tracks
     # outside the zones, GND exempt; the waived length is bounded by stats).  The pair USB_T1_P / N leaves
-    # U302 westwards on y = 4.99 / 4.51 (0.28 mm); north of it the courtyard ends at x = 86.555 (y < 4.125).
+    # U302 westwards on y = 6.09 / 5.61 (0.28 mm); north of it the courtyard ends at x = 86.555 (y < 5.225).
+    # (1.1 mm further south than before ruling V1: usb_demo.PAIR_Y = 5.85)
     zone = board.escape_courtyards().get('U302')
     assert zone is not None, 'the proof board has no ESCAPE_U302'
 
@@ -248,11 +251,11 @@ def plant():
             if not ps.IsEmpty():
                 return False
         return True
-    n_top = 4.51 - 0.14                                 # north edge of USB_T1_N
-    p_bot = 4.99 + 0.14                                 # south edge of USB_T1_P
+    n_top = 5.61 - 0.14                                 # north edge of USB_T1_N
+    p_bot = 6.09 + 0.14                                 # south edge of USB_T1_P
     cy_x = 86.555                                       # U302 courtyard, west edge north of the land row
-    assert board.courtyard('U302').Contains(pcbnew.VECTOR2I(FROM_MM(cy_x + 0.001), FROM_MM(4.0))) and \
-        not board.courtyard('U302').Contains(pcbnew.VECTOR2I(FROM_MM(cy_x - 0.001), FROM_MM(4.0)))
+    assert board.courtyard('U302').Contains(pcbnew.VECTOR2I(FROM_MM(cy_x + 0.001), FROM_MM(5.1))) and \
+        not board.courtyard('U302').Contains(pcbnew.VECTOR2I(FROM_MM(cy_x - 0.001), FROM_MM(5.1)))
     # 22. an other-net track 1.3 mm beyond the courtyard (0.3 mm beyond the grown zone), 0.30 mm from the pair
     w = 0.15
     made = blk.track('IRRC_T1', [(83.6, n_top - 0.30 - w / 2), (cy_x - 1.3 - w / 2, n_top - 0.30 - w / 2)], w)
@@ -280,17 +283,19 @@ def plant():
     expect.append(('... together 2.0 mm (1.55 track + 0.45 via): a stats problem (B1: 1.5 mm per IC and net)', 'stats', '',
                    ('U302 / net EE_SDA_T1: 2.00 mm', 'ARCHITECTURE B1 allows 1.5 mm per IC and net')))
     # 26. a track that pokes out of the zone is checked in full: ONE segment (raw, not split by the toolkit)
-    # from inside the courtyard to 0.36 mm beyond the zone, 0.30 mm south of the pair; also the
-    # counter-evidence for intersectsCourtyard() (see negative())
+    # from inside the courtyard (west edge x = 86.355 at the land row) to 0.15 mm beyond the zone (its
+    # end cap), 0.30 mm south of the pair; also the counter-evidence for intersectsCourtyard() (see
+    # negative()).  0.10 mm wide and ending at x = 85.25 so that it keeps 0.16 mm from the GND via of
+    # C331.2 at (84.95, 6.90) (router via-to-pad gap 0.13 mm since ruling V3) and is not re-netted to GND.
     seg = pcbnew.PCB_TRACK(board.b)
-    seg.SetStart(pcbnew.VECTOR2I(FROM_MM(86.3), FROM_MM(p_bot + 0.30 + 0.10)))
-    seg.SetEnd(pcbnew.VECTOR2I(FROM_MM(85.0), FROM_MM(p_bot + 0.30 + 0.10)))
-    seg.SetWidth(FROM_MM(0.20))
+    seg.SetStart(pcbnew.VECTOR2I(FROM_MM(86.38), FROM_MM(p_bot + 0.30 + 0.05)))
+    seg.SetEnd(pcbnew.VECTOR2I(FROM_MM(85.25), FROM_MM(p_bot + 0.30 + 0.05)))
+    seg.SetWidth(FROM_MM(0.10))
     seg.SetLayer(pcbnew.F_Cu)
     seg.SetNet(board.net('VCMI_T1'))
     board.b.Add(seg)
     assert not enclosed([seg])
-    expect.append(('VCMI_T1 from inside the U302 courtyard to 0.36 mm beyond the zone, unsplit (B1: checked in full)',
+    expect.append(('VCMI_T1 from inside the U302 courtyard to 0.15 mm beyond the zone, unsplit (B1: checked in full)',
                    'violations', 'clearance', ('USB90 to other nets', 'Track [VCMI_T1]', 'Track [USB_T1_P]')))
     # 27. / 28. RF75: an other-net via 0.40 mm from an RF_T1 track ("RF75 to other nets" 0.60 mm), a GND via
     # 0.30 mm from it ("RF75 to coplanar ground" names GND zones and tracks only: GND vias are exempt)
@@ -364,6 +369,10 @@ def evaluate(rep, st, expect):
             hits = [f"{ic} / {net}: {L} mm waived, min gap {min(r['gap'] for r in rows)} mm"] if rows else []
             good = bool(rows) and lo < L <= hi and not any(f'{ic} / net {net}:' in p for p in st['problems'])
             vtype = 'stats'
+        elif section == 'stats_absent':                 # stats must NOT report it
+            hits = [p for p in st['problems'] if all(n in p for n in needles)]
+            vtype = 'stats'
+            good = not hits
         elif section == 'absent':                       # DRC must NOT report it
             texts_ = [n for n in needles if isinstance(n, str)]
             pos = [n for n in needles if isinstance(n, tuple)]
@@ -374,7 +383,7 @@ def evaluate(rep, st, expect):
             hits = [texts(v) for v in rep.get(section, [])
                     if (section == 'unconnected_items' or v.get('type') == vtype) and all(n in texts(v) for n in needles)]
             good = bool(hits)
-        if section == 'absent':
+        if section in ('absent', 'stats_absent'):
             print(f"  {'SILENT  ' if good else 'REPORTED'} {label}")
         else:
             print(f"  {'FLAGGED ' if good else 'MISSED  '} {label}")
@@ -387,22 +396,24 @@ def evaluate(rep, st, expect):
 def negative_zone_edges():
     """Ruling B1, two more cases on a second copy of the clean board (the free space beside the U302 pair is
     taken by the plants of the main copy): a via of another net STRADDLING the border of ESCAPE_U302, 0.30 mm
-    from USB_T1_P, is checked in full; an ARC of another net entirely inside the zone, 0.30 mm from USB_T1_N, is
+    from USB_T1_N, is checked in full; an ARC of another net entirely inside the zone, 0.30 mm from USB_T1_P, is
     waived like a straight track (KiCad's A.Type of an arc is 'track') and counted by stats."""
     neg2 = OUT / 'negative_b1.kicad_pcb'
     for suffix in ('.kicad_pcb', '.kicad_pro', '.kicad_dru', '.layout.json'):
         shutil.copy(BOARD.with_suffix(suffix), neg2.with_suffix(suffix))
     board = Board.load(neg2, seed='negative-b1')
     blk = Block(board, 'negative_b1')
-    zone_x = 85.355                                     # west edge of ESCAPE_U302 at y 4.125 .. 8.875
-    blk.via('T_SCL_T1', zone_x, 4.99 + 0.14 + 0.30 + 0.225)
-    y = 4.51 - 0.14 - 0.30 - 0.05
-    arc = blk.arc('VCMI_T1', (85.6, y), (85.95, y - 0.05), (86.3, y), width=0.10)
+    zone_x = 85.355                                     # west edge of ESCAPE_U302 at y 5.225 .. 9.975
+    # the via north of the pair, the arc south of it: south of the pair beside the zone border sits the GND
+    # via of C331.2 at (84.95, 6.90), which a via there would touch
+    blk.via('T_SCL_T1', zone_x, 5.61 - 0.14 - 0.30 - 0.225)
+    y = 6.09 + 0.14 + 0.30 + 0.05
+    arc = blk.arc('VCMI_T1', (85.6, y), (85.95, y + 0.05), (86.3, y), width=0.10)
     board.fill()
     board.save()
-    expect = [('T_SCL_T1 via straddling the ESCAPE_U302 border, 0.30 mm from USB_T1_P (B1: checked in full)', 'violations',
-               'clearance', ('USB90 to other nets', 'Via [T_SCL_T1]', 'Track [USB_T1_P]')),
-              ('VCMI_T1 arc inside ESCAPE_U302, 0.30 mm from USB_T1_N: waived by DRC like a track', 'absent', 'clearance',
+    expect = [('T_SCL_T1 via straddling the ESCAPE_U302 border, 0.30 mm from USB_T1_N (B1: checked in full)', 'violations',
+               'clearance', ('USB90 to other nets', 'Via [T_SCL_T1]', 'Track [USB_T1_N]')),
+              ('VCMI_T1 arc inside ESCAPE_U302, 0.30 mm from USB_T1_P: waived by DRC like a track', 'absent', 'clearance',
                ('USB90 to other nets', '[VCMI_T1]')),
               ('... and counted by stats with its length (0.71 mm)', 'waived', '', ('U302', 'VCMI_T1', 0.6, 0.8))]
     meta = build.read_meta(neg2)
@@ -411,6 +422,110 @@ def negative_zone_edges():
     st = stats.collect(Board.load(neg2, seed='negative-b1-stats'))
     print(f'NEGATIVE test, second copy ({neg2.name}): zone edges (ruling B1)')
     return evaluate(rep, st, expect)
+
+
+def negative_v():
+    """Rulings V1 - V4 and V11 (phase-3c reviews, checked by "build stats" only, octopcb/vchecks.py) on a third
+    copy of the clean board: for each check a planted fault that must be a stats PROBLEM and a clean case just
+    inside the limit that must stay silent (the clean board itself is the other clean case: its stats have no
+    problem at all)."""
+    neg3 = OUT / 'negative_v.kicad_pcb'
+    for suffix in ('.kicad_pcb', '.kicad_pro', '.kicad_dru', '.layout.json'):
+        shutil.copy(BOARD.with_suffix(suffix), neg3.with_suffix(suffix))
+    board = Board.load(neg3, seed='negative-v')
+    blk = Block(board, 'negative_v')                    # identity frame: board coordinates
+    expect = []
+
+    def move(ref, x=None, y=None):
+        fp = board.fp(ref)
+        p = fp.GetPosition()
+        fp.SetPosition(pcbnew.VECTOR2I(FROM_MM(x) if x is not None else p.x, FROM_MM(y) if y is not None else p.y))
+
+    def cy_top(ref):
+        fp = board.fp(ref)
+        fp.BuildCourtyardCaches()
+        return pcbnew.ToMM(fp.GetCourtyard(pcbnew.F_CrtYd).BBox().GetTop())
+    # V1: the 10u bulk C330 with its courtyard 2.95 mm from y = 0 (fires); C335 with its courtyard exactly 3.00 mm
+    # from it (silent); C334 parked above the board, outside the outline (silent: not placed)
+    for ref, top in (('C330', 2.95), ('C335', 3.00)):
+        y = pcbnew.ToMM(board.fp(ref).GetPosition().y)
+        move(ref, y=round(y + top - cy_top(ref), 6))
+        assert abs(cy_top(ref) - top) < 1e-6, (ref, cy_top(ref))
+    move('C334', y=-5.0)
+    expect.append(('C330 courtyard 2.95 mm from the long edge y = 0 (V1)', 'stats', '',
+                   ('V1: C330', 'courtyard 2.95 mm from the long edge y = 0')))
+    expect.append(('C335 courtyard exactly 3.00 mm from y = 0 (V1 limit): silent', 'stats_absent', '', 'V1: C335'))
+    expect.append(('C334 parked above the board (not placed): silent (V1)', 'stats_absent', '', 'V1: C334'))
+    # V2: the L2 GND plane stops 0.30 mm inside the north edge (y = 0).  USB_T8_P / N run with the outer line
+    # 0.90 mm from it (fires); USB_T1_P 1.05 mm from it, with an EE_SCL_T1 via 0.30 mm beside the line whose
+    # anti-pad in L2 comes within 0.2 mm of it (silent: an anti-pad is a perforation, not the plane edge)
+    blk.track('USB_T8_P', [(44.0, 0.30 + 0.90 + 0.14), (48.0, 0.30 + 0.90 + 0.14)], 0.28)
+    blk.track('USB_T8_N', [(44.0, 0.30 + 0.90 + 0.14 + 0.48), (48.0, 0.30 + 0.90 + 0.14 + 0.48)], 0.28)
+    y1 = 0.30 + 1.05 + 0.14
+    blk.track('USB_T1_P', [(50.0, y1), (55.0, y1)], 0.28)
+    blk.via('EE_SCL_T1', 52.5, y1 + 0.14 + 0.30 + 0.225)
+    expect.append(('USB_T8 pair 0.90 mm from the edge of the L2 plane (V2)', 'stats', '',
+                   ('V2: pair USB_T8: USB_T8_P 0.90 mm from the edge of the L2 GND plane',)))
+    expect.append(('USB_T1_P 1.05 mm from the plane edge, an anti-pad 0.2 mm beside it: silent (V2)', 'stats_absent', '',
+                   'V2: pair USB_T1:'))
+    # V3: a +1V2_ADC_T1 via 0.10 mm (copper) beyond the end of its own land C1135.1: 0.075 mm of mask (fires);
+    # a +3V3 via 0.13 mm beyond FB331.1: 0.105 mm (silent); a GND via in a mask window of U302's exposed pad,
+    # not at an EP_VIAS position (fires); the EP_VIAS via at the centre of that pad (silent: exempt)
+    q = blk.pad('C1135', 1)
+    blk.via(q.net, *q.end(0.10 + 0.225))
+    expect.append(('via 0.10 mm beyond its own land C1135.1: 0.075 mm mask web (V3)', 'stats', '',
+                   ('V3: via [+1V2_ADC_T1]', '0.075 mm of mask to the opening of C1135.1')))
+    q = blk.pad('FB331', 1)
+    blk.via(q.net, *q.end(0.13 + 0.225))
+    expect.append(('via 0.13 mm beyond its own land FB331.1: 0.105 mm mask web: silent (V3)', 'stats_absent', '',
+                   ('V3: via [+3V3]', 'FB331.1')))
+    u = blk.pad('U302', 37)
+    blk.via('GND', u.x + 1.0, u.y + 1.0)
+    expect.append(('GND via in a mask window of the U302 exposed pad, not an EP_VIAS position (V3)', 'stats', '',
+                   (f'V3: via [GND] at ({u.x + 1.0:.2f}, {u.y + 1.0:.2f})', 'copper inside the mask opening of U302')))
+    expect.append(('the EP_VIAS via at the centre of the U302 exposed pad: silent (V3: exempt)', 'stats_absent', '',
+                   f'V3: via [GND] at ({u.x:.2f}, {u.y:.2f})'))
+    # V4: remove the GND via the twist of twist_demo shares between HUBA_N's two vias (two vias without a GND
+    # via, three GND vias left on the island), and run an LED_A_T1 track on L4 0.20 mm beside HUBA_P's L4 piece
+    # (the L4 GND pour no longer surrounds it)
+    gv = [t for t in board.b.GetTracks() if t.GetClass() == 'PCB_VIA' and str(t.GetNetname()) == 'GND'
+          and abs(pcbnew.ToMM(t.GetPosition().x) - 84.54) < 0.005 and abs(pcbnew.ToMM(t.GetPosition().y) - 8.70) < 0.005]
+    assert len(gv) == 1, 'the twist GND via at (84.54, 8.70) is not on the clean board'
+    board.b.Remove(gv[0])
+    expect.append(('twist GND via removed: HUBA_N via at (84.84, 9.45) without a GND via 0.60-1.00 mm (V4)', 'stats', '',
+                   'V4: /USB/HUBA_N via at (84.84, 9.45): no GND via'))
+    expect.append(('... and the one at (84.24, 9.45) (V4)', 'stats', '', 'V4: /USB/HUBA_N via at (84.24, 9.45): no GND via'))
+    expect.append(('... and the L3 island holds 3 GND vias (V4: >= 4)', 'stats', '',
+                   ('V4: /USB/HUBA_P / /USB/HUBA_N: the L3 GND island', 'holds 3 GND via(s)')))
+    expect.append(('HUBA_P via at (84.84, 10.55) keeps its GND via at 0.76 mm: silent (V4)', 'stats_absent', '',
+                   'V4: /USB/HUBA_P via at (84.84, 10.55)'))
+    blk.track('LED_A_T1', [(84.40, 10.55 + 0.14 + 0.20 + 0.10), (83.60, 10.55 + 0.14 + 0.20 + 0.10)], 0.20, layer='B.Cu')
+    expect.append(('LED_A_T1 on L4 0.20 mm beside the twist: L4 GND no longer surrounds it (V4)', 'stats', '',
+                   ('V4: /USB/HUBA_P / /USB/HUBA_N:', 'not in the L4 GND fill', 'L4 copper of LED_A_T1')))
+    # V11: a 0.12 mm and a 0.15 mm line on the board silkscreen, one footprint stroke of C1136 back to 0.12 mm
+    for w, y in ((0.12, 30.0), (0.15, 31.0)):
+        ln = pcbnew.PCB_SHAPE(board.b, pcbnew.SHAPE_T_SEGMENT)
+        ln.SetStart(pcbnew.VECTOR2I(FROM_MM(46.0), FROM_MM(y)))
+        ln.SetEnd(pcbnew.VECTOR2I(FROM_MM(50.0), FROM_MM(y)))
+        ln.SetWidth(FROM_MM(w))
+        ln.SetLayer(pcbnew.F_SilkS)
+        board.b.Add(ln)
+    g = [x for x in board.fp('C1136').GraphicalItems() if x.GetClass() == 'PCB_SHAPE' and x.GetLayer() == pcbnew.F_SilkS]
+    g[0].SetWidth(FROM_MM(0.12))
+    expect.append(('board silkscreen line 0.12 mm (V11); the 0.15 mm line beside it is not counted', 'stats', '',
+                   'V11: board silkscreen: 1 silk stroke(s) below 0.15 mm (thinnest 0.120 mm, first at (46.00, 30.00))'))
+    expect.append(('one silk stroke of C1136 at 0.12 mm (V11)', 'stats', '', 'V11: C1136: 1 silk stroke(s) below 0.15 mm'))
+    expect.append(('C1135 keeps its widened 0.15 mm strokes: silent (V11)', 'stats_absent', '', 'V11: C1135:'))
+    board.fill()
+    board.save()
+    renetted = blk.check_nets()
+    if renetted:
+        raise RuntimeError('negative V test: KiCad re-netted planted copper:\n' + '\n'.join(renetted))
+    st = stats.collect(Board.load(neg3, seed='negative-v-stats'))
+    n_abs = sum(1 for e in expect if e[1] == 'stats_absent')
+    print(f'NEGATIVE test, third copy ({neg3.name}): rulings V1 - V4, V11 ({len(expect) - n_abs} planted faults, '
+          f'{n_abs} clean cases; stats only)')
+    return evaluate({}, st, expect)
 
 
 def negative(details=20):
@@ -456,6 +571,7 @@ def negative(details=20):
     print(f"  plant 26 with intersectsCourtyard('U*') in place of the escape zones: {n_cy} of {n_enc} violation(s) "
           f"reported ({'it hides a track that pokes out of the courtyard: not usable' if n_cy < n_enc else 'no difference'})")
     ok &= negative_zone_edges()
+    ok &= negative_v()
     print('  negative test:', 'PASS (every planted violation was reported, every waived one stayed silent)' if ok
           else 'FAIL')
     return ok

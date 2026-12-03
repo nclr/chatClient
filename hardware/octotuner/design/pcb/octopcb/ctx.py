@@ -558,7 +558,8 @@ class Block:
         (unit vector, LOCAL), ``p_left``: True if net_p is on the LEFT of travel before the twist (it
         ends on the right).  ``extra_p``: how much longer net_p is than net_n in the rest of the link
         (the twist's 45 degree bumps make the whole link equal).  Draws both lines on L1 / L4 with two
-        through vias per line, two GND stitching vias (``gnd_vias``) and an L3 GND island (zone on In2.Cu,
+        through vias per line, four GND stitching vias (``gnd_vias``; ruling V4: one 0.60 - 1.00 mm from
+        every signal via, four per island) and an L3 GND island (zone on In2.Cu,
         priority 12) under the whole twist (``island``).  Returns (end point on the centre line, report);
         the report (also in Block.reports) holds the line lengths inside the twist, the L4 lengths and
         the via counts.  Raises if an L4 piece would exceed rules.TWIST_L4_MAX (B3: 4 mm per line).

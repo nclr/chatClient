@@ -30,6 +30,10 @@ Checks
      antenna-side nets pin by pin, high-pass values unchanged, U1 on the plain three-land footprint.  For S19 the
      check also opens the footprint file the netlist names for U1 (lib/octo_rf.pretty): the EP_VIAS field with
      seven positions lives there, not in the netlist
+ 10  the layout-review ruling V10 (docs/ARCHITECTURE.md section 12): one 1.0 mm bare test pad TP1k01 on +3V3_Tk in
+     every cell (the net of the LDO output U1k04 pin 1 and its capacitors C1k44 / C1k45), and two 1.0 mm GND pads
+     TP413 / TP414 on the Power sheet with their 'Place' fields; the pads use the S17 footprint, which has no paste
+     layer (the stock footprint file is opened), carry no BOM line and are not DNP; the complete test-pad list
 """
 import argparse
 import collections
@@ -744,6 +748,64 @@ def check_rulings(nl, rp):
     rp.info(', '.join(f'{tp} = {net.split("/")[-1]}' for tp, net in sorted(TEST_PADS.items())))
 
 
+# ruling V10: GND pads on the Power sheet, reference -> text the 'Place' field must contain
+V10_GND_PADS = {'TP413': '(219, 62)', 'TP414': '(215, 40)'}
+TP_FOOTPRINT = 'TestPoint:TestPoint_Pad_D1.0mm'          # the S17 pad
+# every test pad / loop on the board after ruling V10, reference -> net
+TEST_PADS_ALL = dict(TEST_PADS)
+TEST_PADS_ALL.update({'TP401': 'VIN_JACK', 'TP402': '/Power/VIN_RP', 'TP403': 'VIN_PROT', 'TP404': 'VMID',
+                      'TP405': '/Power/VMID_PG', 'TP406': '/Power/RF5V/+5V5_PRE', 'TP407': '+5V_RF', 'TP408': '+3V3',
+                      'TP409': '/Power/B1_SW', 'TP410': 'GND', 'TP411': 'GND', 'TP412': 'GND', 'TP413': 'GND',
+                      'TP414': 'GND', 'TP421': 'GND', 'TP422': 'GND', 'TP423': 'GND', 'TP424': 'GND'})
+TEST_PADS_ALL.update({f'TP{cell(k, 1)}': f'+3V3_T{k}' for k in CELLS})
+
+
+def check_v10(nl, rp):
+    """Ruling V10: +3V3_Tk test pad in every cell, two more GND pads in the power zone."""
+    rp.head('10  Layout-review ruling V10: test pads (docs/ARCHITECTURE.md section 12)')
+    c = nl.comp
+    mod = Path('/usr/share/kicad/footprints') / 'TestPoint.pretty' / (TP_FOOTPRINT.split(':')[1] + '.kicad_mod')
+    txt = mod.read_text(encoding='utf-8') if mod.exists() else ''
+    pads = re.findall(r'\(pad "[^"]*" (\w+).*?\(layers ([^)]*)\)', txt, re.S)
+    rp.check(len(pads) == 1 and pads[0][0] == 'smd' and 'F.Paste' not in pads[0][1] and 'F.Cu' in pads[0][1]
+             and 'F.Mask' in pads[0][1], f'V10: {TP_FOOTPRINT} is one bare SMD pad on F.Cu + F.Mask, no paste layer',
+             f'{mod}: {pads}')
+    m = re.search(r'\(pad "1" smd circle.*?\(size ([\d.]+) ([\d.]+)\)', txt, re.S)
+    rp.check(m is not None and float(m.group(1)) == float(m.group(2)) == 1.0, 'V10: the pad is 1.0 mm round (the S17 pad)',
+             m.group(0)[:60] if m else 'no pad size')
+
+    def bare(ref, net, sheet):
+        x = c.get(ref)
+        return rp.check(x is not None and nl.net(ref, '1') == net and x['footprint'] == TP_FOOTPRINT and x['nobom']
+                        and not x['dnp'] and x['sheet'] == sheet and x['value'] == 'TP' and {p for r, p in nl.at if r == ref} == {'1'},
+                        f'V10: {ref} is a 1.0 mm non-BOM test pad on {net} (sheet {sheet})',
+                        'missing' if x is None else f"{nl.net(ref, '1')} {x['footprint']} nobom={x['nobom']} dnp={x['dnp']} {x['sheet']}")
+    for k in CELLS:
+        tp, ldo = f'TP{cell(k, 1)}', f'U{cell(k, 4)}'
+        v33 = f'+3V3_T{k}'
+        if not bare(tp, v33, f'/T{k}/'):
+            continue
+        rp.check(nl.net(ldo, '1') == v33 and 'OUT' in nl.func(ldo, '1'), f'V10: {v33} is the output of the cell LDO {ldo} (pin 1 OUT)',
+                 f"{nl.net(ldo, '1')} {nl.func(ldo, '1')}")
+        caps = {f'C{cell(k, 44)}', f'C{cell(k, 45)}'}
+        rp.check(all(nl.net(r, '1') == v33 and nl.net(r, '2') == 'GND' and not c[r]['dnp'] for r in caps),
+                 f'V10: the LDO output capacitors {", ".join(sorted(caps))} sit on {v33} (the pad goes beside them)')
+        place = c[tp]['fields'].get('Place', '')
+        rp.check('U1x04 output capacitor' in place, f"V10: {tp} field Place names the U1x04 output capacitor", repr(place))
+    for tp, where in sorted(V10_GND_PADS.items()):
+        if bare(tp, 'GND', '/Power/'):
+            place = c[tp]['fields'].get('Place', '')
+            rp.check(where in place, f'V10: {tp} field Place = about {where}', repr(place))
+    tps = {r: nl.net(r, '1') for r in c if kind(r) == 'TP'}
+    rp.check(tps == TEST_PADS_ALL, 'V10: the board carries exactly the expected test pads and loops',
+             f'unexpected {sorted(set(tps) - set(TEST_PADS_ALL))}, missing {sorted(set(TEST_PADS_ALL) - set(tps))}, '
+             f'other net {sorted(r for r in tps if r in TEST_PADS_ALL and tps[r] != TEST_PADS_ALL[r])}')
+    rp.check(all(c[r]['nobom'] and not c[r]['dnp'] for r in tps if c[r]['footprint'].startswith('TestPoint:TestPoint_Pad')),
+             'V10: every bare test pad is excluded from the BOM and is not DNP')
+    rp.info(', '.join(f'TP{cell(k, 1)} = +3V3_T{k}' for k in CELLS) + '; TP413 / TP414 = GND; '
+            f'{len(tps)} test pads and loops on the board')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('netlist', nargs='?', default=str(HERE.parent.parent / 'kicad' / 'out' / 'octotuner.net'))
@@ -763,6 +825,7 @@ def main(argv=None):
     check_books(nl, rp)
     check_rulings(nl, rp)
     check_rf_rulings(nl, rp)
+    check_v10(nl, rp)
     rp.lines.append('')
     rp.lines.append(f'{rp.ok} checks ok, {rp.failed} failed: ' + ('ALL CHECKS PASSED' if not rp.failed else 'FAILED'))
     text = '\n'.join(rp.lines) + '\n'

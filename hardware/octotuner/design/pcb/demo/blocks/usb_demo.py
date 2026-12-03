@@ -17,8 +17,12 @@ PORTS = [                                                  # where the pair leav
 ]
 # nets of U302 whose other parts are not on the proof board: nothing to connect, listed for the record
 ALLOW_UNCONNECTED = []
-PAIR_Y = 4.75                                              # the pair runs east at this height
+PAIR_Y = 5.85                                              # the pair runs east at this height
 HUB_X = 49.8                                               # makes the pair 40 mm from pad to pad
+# Ruling V1: every part keeps 3.0 mm (lands and courtyard) from the long edge y = 0.  Strip A is 13 mm
+# tall, the hub with a 0402 facing each pin needs about 11.6 mm: the two north-side caps lie along the
+# pin row instead (pad 1 straight above the pin, courtyard against the hub's courtyard: 0.5 mm land to
+# land) and the hub sits 1.1 mm lower than before the ruling (PAIR_Y was 4.75).
 
 
 def parts():
@@ -36,8 +40,11 @@ def build(blk, route=True):
     assert dm.net == blk.net('USB_T1_N') and dp.net == blk.net('USB_T1_P')
     # decoupling at the rail pins, each placed relative to its pin (distance beyond the pad end,
     # shift to the left of the escape direction, facing pad)
-    for ref, pin in (('C331', 5), ('C332', 10), ('C333', 15), ('C334', 23), ('C335', 29), ('C336', 36)):
+    for ref, pin in (('C331', 5), ('C332', 10), ('C333', 15), ('C334', 23)):
         blk.place_facing(ref, blk.pad('U302', pin), 1.20, 0.0, pad='1')    # one 100n per rail pin
+    for ref, pin, side in (('C335', 29, 1), ('C336', 36, -1)):             # north row: along the row (V1)
+        q = blk.pad('U302', pin)
+        blk.place(ref, q.x + side * 0.48, round(q.end(0.81)[1], 2), 0 if side > 0 else 180)
     blk.place('C330', HUB_X + 6.4, PAIR_Y - 1.0, 90)                       # 10u bulk
     blk.place('FB331', HUB_X + 6.4, PAIR_Y + 2.2, 90)                      # +3V3 (pad 1) -> +3V3_HUB1
     blk.ep_vias('U302')                                                    # 9 GND vias in the masked cross

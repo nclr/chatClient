@@ -18,6 +18,11 @@ Prints:
   * every via's edge distance to the nearest RF75 / RF50 track (GND vias should keep 0.40 mm: their anti-pads cut
     L2; other nets 0.60 mm, which DRC checks outside the escape zones since ruling B1)
   * ruling B7: test points TP406 / TP407 / TP421 (position, net, copper joined to the pad, nearest part body)
+  * ruling V5: GND vias ringing the S26 cut-out (centre rf.RING_BAND outside the outline) and the gaps between them
+    along the closed outline (limit rf.RING_MAX), the nearest ring via either side of the row exit at C2 with its
+    copper distance to RF node copper and to the cut-out lands
+  * spec 02 rule 4: edge-to-edge gaps between the bodies (F.Fab) of the shunt inductors L2 / L3 / L4 and of the
+    low-pass L6 / L7 / L8, and whether neighbours are at right angles
 """
 import math
 import sys
@@ -401,6 +406,76 @@ def b4_b7(path):
               f'the nearest other courtyard ({near[1]})')
 
 
+def v5_inductors(path):
+    """Ruling V5 (S26 stitching) and spec 02 rule 4 (shunt inductors), measured on the board file."""
+    sys.path.insert(0, str(HERE.parent))
+    sys.path.insert(0, str(HERE))
+    import rf
+    b = pcbnew.LoadBoard(str(path))
+    outline = None
+    for z in b.Zones():
+        if z.GetIsRuleArea() and str(z.GetZoneName()).startswith('rf:L2 cut-out'):
+            outline = polys(z.Outline())[0]
+    gv = [(TO_MM(v.GetPosition().x), TO_MM(v.GetPosition().y)) for v in b.GetTracks()
+          if v.GetClass() == 'PCB_VIA' and str(v.GetNetname()) == 'GND']
+    per, ring, gaps = rf.ring_gaps(outline, gv)
+    ds = [d for _, _, d in ring]
+    print(f'ruling V5: S26 cut-out outline {per:.2f} mm; {len(ring)} ring vias (GND, centre {rf.RING_BAND[0]}-'
+          f'{rf.RING_BAND[1]} mm outside; measured {min(ds):.3f}-{max(ds):.3f} mm); gaps along the outline, largest '
+          f'first (limit {rf.RING_MAX} mm):')
+    for g, a, c in gaps[:5]:
+        print(f'  {g:5.2f} mm  ({a[0]:.2f}, {a[1]:.2f}) -> ({c[0]:.2f}, {c[1]:.2f}), straight '
+              f'{math.hypot(a[0] - c[0], a[1] - c[1]):.2f} mm')
+    print(f'  RESULT: largest gap {gaps[0][0]:.2f} mm -> {"PASS" if gaps[0][0] <= rf.RING_MAX else "FAIL"}')
+    # the RF exit: where the row leaves the outline (C2 centre line), the nearest ring via on each side
+    c2 = {p.GetNumber(): p for p in b.FindFootprintByReference('C2').Pads()}
+    ex = ((TO_MM(c2['1'].GetPosition().x) + TO_MM(c2['2'].GetPosition().x)) / 2, TO_MM(c2['1'].GetPosition().y))
+    se = rf.ring_param(outline, ex)[0]
+    for side, sgn in (('north', -1), ('south', +1)):
+        cand = [(abs(s - se), q, d) for s, q, d in ring if (q[1] - ex[1]) * sgn > 0]
+        u, q, d = min(cand)
+        # copper of the via to the nearest RF copper (pads and node zones of RF75 / RF50 nets) and to the cut-out lands
+        rfd, land = 1e9, 1e9
+        for fp in b.GetFootprints():
+            for p in fp.Pads():
+                n = str(p.GetNetname())
+                if not n or n == 'GND' or not p.IsOnLayer(pcbnew.F_Cu):
+                    continue
+                bb = p.GetBoundingBox()
+                x0, y0, x1, y1 = [TO_MM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom())]
+                dd = math.hypot(max(x0 - q[0], 0, q[0] - x1), max(y0 - q[1], 0, q[1] - y1)) - 0.225
+                rfd = min(rfd, dd)
+                if (fp.GetReference(), p.GetNumber()) in (('GDT1', '1'), ('R1', '1'), ('C1', '1'), ('C1', '2'),
+                                                          ('L9', '1'), ('L9', '2'), ('D1', '1'), ('R2', '1'), ('C2', '1')):
+                    land = min(land, dd)
+        for z in b.Zones():
+            if z.GetIsRuleArea() or str(z.GetNetname()) == 'GND' or not z.IsOnLayer(pcbnew.F_Cu):
+                continue
+            for poly in polys(z.GetFilledPolysList(pcbnew.F_Cu)):
+                for a, c in zip(poly, poly[1:] + poly[:1]):
+                    rfd = min(rfd, seg_dist(q, a, c) - 0.225)
+        print(f'  exit at ({ex[0]:.2f}, {ex[1]:.2f}), {side}: via ({q[0]:.2f}, {q[1]:.2f}), {u:.2f} mm along the outline '
+              f'from the exit, centre {d:.3f} mm outside; copper {rfd:.3f} mm from the nearest other-net copper '
+              f'(RF node), {land:.3f} mm from the nearest cut-out land (S1 >= 0.5)')
+    # spec 02 rule 4: shunt inductors at right angles, >= 1.5 mm apart (F.Fab body outlines); LPF L6 / L7 / L8 too
+    body = {}
+    for ref in ('L2', 'L3', 'L4', 'L6', 'L7', 'L8'):
+        fp = b.FindFootprintByReference(ref)
+        xs, ys = [], []
+        for g in fp.GraphicalItems():
+            if g.GetLayer() == pcbnew.F_Fab:
+                bb = g.GetBoundingBox()
+                xs += [TO_MM(bb.GetLeft()), TO_MM(bb.GetRight())]
+                ys += [TO_MM(bb.GetTop()), TO_MM(bb.GetBottom())]
+        body[ref] = (min(xs), min(ys), max(xs), max(ys), round(fp.GetOrientationDegrees()) % 180)
+    rows = []
+    for a, c in (('L2', 'L3'), ('L3', 'L4'), ('L2', 'L4'), ('L6', 'L7'), ('L7', 'L8')):
+        A, C = body[a], body[c]
+        gap = math.hypot(max(A[0] - C[2], 0, C[0] - A[2]), max(A[1] - C[3], 0, C[1] - A[3]))
+        rows.append(f'{a}/{c} {gap:.2f} mm ({"at right angles" if A[4] != C[4] else "PARALLEL"})')
+    print('spec 02 rule 4: inductor bodies (F.Fab) edge to edge: ' + ', '.join(rows))
+
+
 def silkfab(path):
     sys.path.insert(0, str(HERE.parent))
     from octopcb import render
@@ -420,5 +495,6 @@ if __name__ == '__main__':
     board = args[0] if args else HERE.parent / 'standalone' / 'rf' / 'rf.kicad_pcb'
     main(board)
     b4_b7(board)
+    v5_inductors(board)
     if '--render' in sys.argv:
         silkfab(board)

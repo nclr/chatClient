@@ -1,4 +1,4 @@
-OctoTuner netlist sanity check: octotuner.net, 961 components, 691 nets, 2729 pins
+OctoTuner netlist sanity check: octotuner.net, 971 components, 691 nets, 2739 pins
 
 1  IC supply pins
   315 supply / ground pins of 43 ICs on the intended nets; 100 distinct supply nets, each with a fitted capacitor to GND and a DC path to its source
@@ -29,7 +29,7 @@ OctoTuner netlist sanity check: octotuner.net, 961 components, 691 nets, 2729 pi
   1 x USB2514BI pin 21 OCS_N4: root OCS_N4, port disabled
   128 open pins, all flagged no-connect; no named single-pin net
   nets with one FITTED pin in the default BOM: Y_P4_T1..T8 only (crystal pad 4 (lid, joined to pad 2 inside the crystal); R4 / C15 are the TCXO option)
-  25 test points / ground loops, each on a net with other pins: TP301=VBUS_UP, TP302=VBUS_OK, TP303=HUB_RST_N, TP304=LEAFA_EN, TP305=LEAFB_EN, TP381=PWR_EN_1, TP384=PWR_EN_4, TP385=PWR_EN_5, TP388=PWR_EN_8, TP401=VIN_JACK, TP402=VIN_RP, TP403=VIN_PROT, TP404=VMID, TP405=VMID_PG, TP406=+5V5_PRE, TP407=+5V_RF, TP408=+3V3, TP409=B1_SW, TP410=GND, TP411=GND, TP412=GND, TP421=GND, TP422=GND, TP423=GND, TP424=GND
+  35 test points / ground loops, each on a net with other pins: TP1101=+3V3_T1, TP1201=+3V3_T2, TP1301=+3V3_T3, TP1401=+3V3_T4, TP1501=+3V3_T5, TP1601=+3V3_T6, TP1701=+3V3_T7, TP1801=+3V3_T8, TP301=VBUS_UP, TP302=VBUS_OK, TP303=HUB_RST_N, TP304=LEAFA_EN, TP305=LEAFB_EN, TP381=PWR_EN_1, TP384=PWR_EN_4, TP385=PWR_EN_5, TP388=PWR_EN_8, TP401=VIN_JACK, TP402=VIN_RP, TP403=VIN_PROT, TP404=VMID, TP405=VMID_PG, TP406=+5V5_PRE, TP407=+5V_RF, TP408=+3V3, TP409=B1_SW, TP410=GND, TP411=GND, TP412=GND, TP413=GND, TP414=GND, TP421=GND, TP422=GND, TP423=GND, TP424=GND
 
 3  Nets with exactly two pins
    100  U pin with one resistor (pull, strap, series or bias)
@@ -54,8 +54,8 @@ OctoTuner netlist sanity check: octotuner.net, 961 components, 691 nets, 2729 pi
   RF_STAR carries L8, R19 and R11..R18 only; each RF_Tk = one 75R star resistor + C1 of cell k; inside each cell C1 - BAV99 - C2 - L1 - R860 pin 24
 
 7  Book-keeping
-  961 components: Power 97, RF 41, T1 86, T2 86, T3 86, T4 86, T5 86, T6 86, T7 86, T8 86, USB 135
-  52 DNP parts as expected (6 per cell: C15 C22 R4 R8 R22 U3; D3 R3 R5 C435); 30 non-BOM items (test pads, holes, fiducials); cells T2..T8 identical to T1
+  971 components: Power 99, RF 41, T1 87, T2 87, T3 87, T4 87, T5 87, T6 87, T7 87, T8 87, USB 135
+  52 DNP parts as expected (6 per cell: C15 C22 R4 R8 R22 U3; D3 R3 R5 C435); 40 non-BOM items (test pads, holes, fiducials); cells T2..T8 identical to T1
 
 8  Audit rulings S11-S17 (docs/ARCHITECTURE.md section 8)
   /USB/ESD_VCLAMP = C306.1, U304.5;  VBUS_UP = C301.1, J301.A4, J301.A9, J301.B4, J301.B9, R303.1, R307.1, TP301.1
@@ -70,4 +70,7 @@ OctoTuner netlist sanity check: octotuner.net, 961 components, 691 nets, 2729 pi
   /RF/RF_ANT = C1.1, GDT1.1, J1.1, R1.1;  /RF/RF_DCB = C1.2, L9.1;  /RF/RF_B = C2.1, D1.1, L9.2, R2.1
   L9 13nH LQW15AN13NG00D C341684 on octo_rf:L_Murata_LQW15AN_0402;  U1 on octo_rf:SOT-89-3_MiniCircuits_DF782, EP_VIAS = 0,-1.3;0,1.3;1.27,-1.3;1.27,1.3;2.9,-1.3;2.9,0;2.9,1.3
 
-1663 checks ok, 0 failed: ALL CHECKS PASSED
+10  Layout-review ruling V10: test pads (docs/ARCHITECTURE.md section 12)
+  TP1101 = +3V3_T1, TP1201 = +3V3_T2, TP1301 = +3V3_T3, TP1401 = +3V3_T4, TP1501 = +3V3_T5, TP1601 = +3V3_T6, TP1701 = +3V3_T7, TP1801 = +3V3_T8; TP413 / TP414 = GND; 35 test pads and loops on the board
+
+1713 checks ok, 0 failed: ALL CHECKS PASSED

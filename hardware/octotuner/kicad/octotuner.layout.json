@@ -30,8 +30,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell1",
@@ -46,8 +46,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell2",
@@ -62,8 +62,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell3",
@@ -78,8 +78,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell4",
@@ -94,8 +94,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell5",
@@ -110,8 +110,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell6",
@@ -126,8 +126,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell7",
@@ -142,8 +142,8 @@
    "items": {
     "graphic": 6,
     "keepout": 3,
-    "track": 501,
-    "via": 180,
+    "track": 489,
+    "via": 174,
     "zone": 2
    },
    "name": "cell8",
@@ -173,8 +173,8 @@
   {
    "items": {
     "text": 7,
-    "track": 426,
-    "via": 80
+    "track": 422,
+    "via": 79
    },
    "name": "usb",
    "origin": [
@@ -187,7 +187,7 @@
   {
    "items": {
     "text": 4,
-    "track": 554,
+    "track": 553,
     "via": 101,
     "zone": 3
    },
@@ -693,6 +693,7 @@
   }
  },
  "log": [
+  "V11: 2044 silkscreen stroke(s) below 0.15 mm in 886 footprint(s) widened to 0.15 mm (DRC: one lib_footprint_mismatch warning per such footprint, accepted by ruling V11)",
   "cell1 router: U1102.26 [+3V3_RTL_T1]: escape stub blocked",
   "cell2 router: U1202.26 [+3V3_RTL_T2]: escape stub blocked",
   "cell3 router: U1302.26 [+3V3_RTL_T3]: escape stub blocked",
@@ -2210,7 +2211,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T1": {
      "class": "Power",
@@ -2249,7 +2250,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -2260,12 +2261,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T1": {
      "class": "Power",
@@ -2273,7 +2274,7 @@
      "failed": [
       "U1102.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2287,7 +2288,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -2383,7 +2384,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2394,18 +2395,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T1": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2416,12 +2417,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T1": {
      "class": "Default",
@@ -2493,7 +2494,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2785,7 +2786,7 @@
     "USB_T1_N": "class USB90: route by waypoints",
     "USB_T1_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell2",
@@ -2823,7 +2824,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T2": {
      "class": "Power",
@@ -2862,7 +2863,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -2873,12 +2874,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T2": {
      "class": "Power",
@@ -2886,7 +2887,7 @@
      "failed": [
       "U1202.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -2900,7 +2901,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -2996,7 +2997,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3007,18 +3008,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T2": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3029,12 +3030,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T2": {
      "class": "Default",
@@ -3106,7 +3107,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3398,7 +3399,7 @@
     "USB_T2_N": "class USB90: route by waypoints",
     "USB_T2_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell3",
@@ -3436,7 +3437,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T3": {
      "class": "Power",
@@ -3475,7 +3476,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -3486,12 +3487,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T3": {
      "class": "Power",
@@ -3499,7 +3500,7 @@
      "failed": [
       "U1302.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3513,7 +3514,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -3609,7 +3610,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3620,18 +3621,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T3": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -3642,12 +3643,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T3": {
      "class": "Default",
@@ -3719,7 +3720,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4011,7 +4012,7 @@
     "USB_T3_N": "class USB90: route by waypoints",
     "USB_T3_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell4",
@@ -4049,7 +4050,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T4": {
      "class": "Power",
@@ -4088,7 +4089,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -4099,12 +4100,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T4": {
      "class": "Power",
@@ -4112,7 +4113,7 @@
      "failed": [
       "U1402.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4126,7 +4127,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -4222,7 +4223,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4233,18 +4234,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T4": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4255,12 +4256,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T4": {
      "class": "Default",
@@ -4332,7 +4333,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4624,7 +4625,7 @@
     "USB_T4_N": "class USB90: route by waypoints",
     "USB_T4_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell5",
@@ -4662,7 +4663,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T5": {
      "class": "Power",
@@ -4701,7 +4702,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -4712,12 +4713,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T5": {
      "class": "Power",
@@ -4725,7 +4726,7 @@
      "failed": [
       "U1502.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4739,7 +4740,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -4835,7 +4836,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4846,18 +4847,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T5": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -4868,12 +4869,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T5": {
      "class": "Default",
@@ -4945,7 +4946,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5237,7 +5238,7 @@
     "USB_T5_N": "class USB90: route by waypoints",
     "USB_T5_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell6",
@@ -5275,7 +5276,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T6": {
      "class": "Power",
@@ -5314,7 +5315,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -5325,12 +5326,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T6": {
      "class": "Power",
@@ -5338,7 +5339,7 @@
      "failed": [
       "U1602.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5352,7 +5353,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -5448,7 +5449,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5459,18 +5460,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T6": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5481,12 +5482,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T6": {
      "class": "Default",
@@ -5558,7 +5559,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5850,7 +5851,7 @@
     "USB_T6_N": "class USB90: route by waypoints",
     "USB_T6_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell7",
@@ -5888,7 +5889,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T7": {
      "class": "Power",
@@ -5927,7 +5928,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -5938,12 +5939,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T7": {
      "class": "Power",
@@ -5951,7 +5952,7 @@
      "failed": [
       "U1702.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -5965,7 +5966,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -6061,7 +6062,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6072,18 +6073,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T7": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6094,12 +6095,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T7": {
      "class": "Default",
@@ -6171,7 +6172,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6463,7 +6464,7 @@
     "USB_T7_N": "class USB90: route by waypoints",
     "USB_T7_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "cell8",
@@ -6501,7 +6502,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 254.231,
+   "length": 255.009,
    "nets": {
     "+1V2_ADC_T8": {
      "class": "Power",
@@ -6540,7 +6541,7 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 11.663,
+     "length": 13.35,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -6551,12 +6552,12 @@
      "class": "Power",
      "connections": 2,
      "failed": [],
-     "length": 13.16,
+     "length": 6.786,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 1,
+     "ripped": 0,
      "status": "routed",
-     "vias": 3
+     "vias": 1
     },
     "+3V3_RTL_T8": {
      "class": "Power",
@@ -6564,7 +6565,7 @@
      "failed": [
       "U1802.26: escape stub blocked"
      ],
-     "length": 52.122,
+     "length": 52.115,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6578,7 +6579,7 @@
      "length": 17.336,
      "neck_length": 0.0,
      "notes": [],
-     "ripped": 0,
+     "ripped": 1,
      "status": "routed",
      "vias": 2
     },
@@ -6674,7 +6675,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 28.275,
+     "length": 28.521,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6685,18 +6686,18 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 9.427,
+     "length": 9.367,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 2
+     "vias": 1
     },
     "ENSWREG_T8": {
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 9.017,
+     "length": 11.665,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -6707,12 +6708,12 @@
      "class": "Default",
      "connections": 41,
      "failed": [],
-     "length": 23.406,
+     "length": 25.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 34
+     "vias": 31
     },
     "IFN_F_T8": {
      "class": "Default",
@@ -6784,7 +6785,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 17.316,
+     "length": 17.482,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7076,7 +7077,7 @@
     "USB_T8_N": "class USB90: route by waypoints",
     "USB_T8_P": "class USB90: route by waypoints"
    },
-   "vias": 74
+   "vias": 68
   },
   {
    "block": "rf",
@@ -7182,13 +7183,13 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 160.313,
+   "length": 166.644,
    "nets": {
     "+3V3": {
      "class": "Power",
      "connections": 5,
      "failed": [],
-     "length": 3.116,
+     "length": 3.323,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7232,7 +7233,7 @@
      "class": "Default",
      "connections": 4,
      "failed": [],
-     "length": 19.916,
+     "length": 20.004,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 2,
@@ -7243,7 +7244,7 @@
      "class": "Power",
      "connections": 13,
      "failed": [],
-     "length": 49.228,
+     "length": 50.178,
      "neck_length": 0.4,
      "notes": [],
      "ripped": 1,
@@ -7287,7 +7288,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 2.547,
+     "length": 2.835,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7309,7 +7310,7 @@
      "class": "Default",
      "connections": 1,
      "failed": [],
-     "length": 5.014,
+     "length": 5.625,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7386,7 +7387,7 @@
      "class": "Default",
      "connections": 3,
      "failed": [],
-     "length": 19.74,
+     "length": 23.021,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 1,
@@ -7397,7 +7398,7 @@
      "class": "Default",
      "connections": 3,
      "failed": [],
-     "length": 8.368,
+     "length": 6.959,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7408,12 +7409,12 @@
      "class": "Default",
      "connections": 33,
      "failed": [],
-     "length": 18.563,
+     "length": 20.878,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
      "status": "routed",
-     "vias": 25
+     "vias": 24
     },
     "VBUS_UP": {
      "class": "Default",
@@ -7434,7 +7435,7 @@
     "/USB/USB_UP_N": "class USB90: route by waypoints",
     "/USB/USB_UP_P": "class USB90: route by waypoints"
    },
-   "vias": 52
+   "vias": 51
   },
   {
    "at": [
@@ -7469,7 +7470,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 41.384,
+   "length": 41.712,
    "nets": {
     "+3V3": {
      "class": "Power",
@@ -7488,7 +7489,7 @@
      "failed": [
       "U302.5: no free source terminal (pad or stub end is boxed in)"
      ],
-     "length": 14.521,
+     "length": 14.585,
      "neck_length": 0.691,
      "notes": [],
      "ripped": 0,
@@ -7510,7 +7511,7 @@
      "class": "Default",
      "connections": 9,
      "failed": [],
-     "length": 6.049,
+     "length": 6.321,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7532,7 +7533,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 6.764,
+     "length": 6.756,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7610,7 +7611,7 @@
     "F.Cu",
     "B.Cu"
    ],
-   "length": 47.826,
+   "length": 48.8,
    "nets": {
     "+3V3": {
      "class": "Power",
@@ -7640,7 +7641,7 @@
      "class": "Default",
      "connections": 8,
      "failed": [],
-     "length": 6.349,
+     "length": 6.806,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7662,7 +7663,7 @@
      "class": "Default",
      "connections": 2,
      "failed": [],
-     "length": 7.293,
+     "length": 7.81,
      "neck_length": 0.0,
      "notes": [],
      "ripped": 0,
@@ -7750,5 +7751,16 @@
    "skipped": 0
   }
  ],
- "unplaced": []
+ "unplaced": [
+  "TP413",
+  "TP414",
+  "TP1101",
+  "TP1201",
+  "TP1301",
+  "TP1401",
+  "TP1501",
+  "TP1601",
+  "TP1701",
+  "TP1801"
+ ]
 }

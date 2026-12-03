@@ -263,6 +263,11 @@
     "description": "Test point, bare 1.0 mm pad, top side (small pad for the switch node)",
     "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
   },
+  "pwr_tp_1mm0_gnd": {
+    "mpn": "", "lcsc": "", "value": "TP", "bom": false,
+    "description": "Test point, bare 1.0 mm GND pad, top side (ARCHITECTURE V10, same pad as S17): GND within 10 mm of every power test pad",
+    "symbol": "Connector:TestPoint", "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+  },
   "pwr_tp_loop_rh5019": {
     "mpn": "RH-5019", "lcsc": "C5199800", "manufacturer": "ronghe", "value": "GND loop",
     "description": "SMD loop test point 3.81x2.03 mm foot, 2.29 mm high, for a scope ground clip",

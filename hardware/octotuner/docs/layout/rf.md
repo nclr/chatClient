@@ -3,13 +3,15 @@
 Zones (ARCHITECTURE 7.1): RF front end x 0-40 / y 0-105 and RF spine x 40-200 / y 46-59, one L-shaped
 block region. Rulings applied: R4, S1, S8, S18, S19, S20, S24, S25, S26, M2, L2, L3, and of section 11:
 B1 (grown escape zone, other-net vias near RF75 tracks), B4 (bottom-row order), B6 (node joins), B7
-(accepted deviations, test points TP406 / TP407 / TP421 assigned to this block).
+(accepted deviations, test points TP406 / TP407 / TP421 assigned to this block); phase 3d: V3, V5, V6 and the
+C3 / D3 silk note (section "Phase 3d fixes").
 
 | file | what |
 |---|---|
 | `design/pcb/blocks/rf.py` | the block: placement, RF waypoints, node copper, cut-out, regulator group, test points, fences, stitching |
-| `design/pcb/blocks/rf_check.py` | measurements DRC cannot make (pour gaps at RF copper, RF_ANT clearance, cut-out, fences, lengths, corners, B4 port check and branch spacing, via distances to RF tracks, test points); `--render` writes the silk + fab views |
-| `design/pcb/blocks/rf_match.py` | re-run of `design/standalone/rf/tools/antenna_match.py` with the routed lengths (imports the model, changes nothing, writes nothing) |
+| `design/pcb/blocks/rf_check.py` | measurements DRC cannot make (pour gaps at RF copper, RF_ANT clearance, cut-out, fences, lengths, corners, B4 port check and branch spacing, via distances to RF tracks, test points, V5 ring gaps along the S26 outline and the vias at the row exit, shunt-inductor body gaps of spec 02 rule 4); `--render` writes the silk + fab views |
+| `design/pcb/blocks/rf_match.py` | re-run of `design/standalone/rf/tools/antenna_match.py` with the routed lengths and the RF_STAR island copper measured on the board (V6); prints only, writes nothing |
+| `design/standalone/rf/tools/antenna_match.py` | the match model; phase 3d added `island_c()` and the parameter `Cisl` (V6). The default `Cisl = 0` keeps its own report `out/antenna_match.txt` as it was (not rewritten) |
 | `design/pcb/standalone/rf/` | generated standalone board, DRC / stats reports, `render/` images (not for commit, ruling L7) |
 
 Reproduce (from `design/pcb`, about 12 s for the build, 3 s for each script):
@@ -22,6 +24,48 @@ python3 blocks/rf_match.py
 
 Nothing was committed; the schematic, the netlist, the toolkit core (`octopcb/`) and `kicad/octotuner.kicad_pcb`
 were not touched.
+
+## Phase 3d fixes (FIXLIST_phase3d section 2; every number from the last run)
+
+| id | what changed | measured result |
+|---|---|---|
+| **V5 / rf_si-3**, S26 cut-out stitching | `rf.py`. **L2** moves from below the row, (15.75, 62.25) at 270 deg, to above it, **(16.20, 59.55) at 90 deg**. **L3** moves east, x **18.05 -> 18.60** (y 59.90 unchanged). Below the row, R2.1 (land edge x 14.17) and the old L2 stem (x 15.425) left 1.26 mm; a via there needs 1.35 mm (0.50 mm S1 margin to the land + 0.45 mm via + 0.40 mm to the node copper). Two **exit vias at (15.20, 59.95) and (15.20, 61.85)**: 0.35 mm outside the C2 centre line, 0.95 mm along the outline either side of the row (y 60.90). Four **gap fillers** at (9.70, 59.10), (12.40, 59.10), (10.40, 62.70) and (12.55, 63.40), chosen by `cutout()`: every sub-gap <= 2.0 mm where there is room, then the most spacing. Walk vias within 0.75 mm of an exit via are dropped. `cutout()` measures the gaps along the closed outline (`ring_gaps`) and stops the build if one exceeds 2.5 mm. | Outline 35.82 mm. Ring vias (GND, centre 0.25-0.65 mm outside the outline): **27 -> 33**, measured 0.325-0.609 mm outside. Largest gap **5.11 -> 2.30 mm**. The 2.30 mm gap is the RF_ANT entry under the J1 courtyard, (6.20, 57.50)-(8.60, 57.50), unchanged. The next gaps are 1.95, 1.90 (the exit pair), 1.86 and 1.75 mm. The second failing gap, (11.00, 62.90)-(9.95, 63.10), goes 2.55 -> 1.95 mm with the filler at (10.40, 62.70). `rf_check.py` "ruling V5": PASS. |
+| "LNA_IN 0.6 mm rule" (kept) | My reading: the L1 no-pour around C2 pad 1 grown by 0.60 mm (`cutout()`, S1: L1 ground >= 0.5 mm from the cut-out lands) is unchanged, and no new GND copper comes closer to that land than 0.6 mm. That box keeps pour out, not vias; the exit-via annuli reach into its corners. | Exit-via copper **0.619 mm** from C2.1 and **0.415 mm** from the HPF_N1 node copper (keep-clear 0.40). L1 pour to C2.1 0.66 mm, unchanged. |
+| spec 02 rule 4 (follows from V5) | L2 / L3 / L4 still alternate 90 deg | Body gaps (F.Fab): L2 / L3 **2.02 -> 1.50 mm** (limit 1.5), L3 / L4 3.15 -> 2.60 mm. L2 / L4 5.69 -> 5.20 mm, parallel as before, with L3 between them. Node joins: L2.1 sits 0.44 mm from the row lands (as before, now above); L3.1 sits straight above R4.1, 0.355 mm. HPF_N1 fill 1.397 -> 1.387 mm2, HPF_N2 2.304 -> 2.349 mm2. |
+| **V3**, C12.2 | The two C12 GND vias move 0.10 mm west, x **115.70 -> 115.60** (y 53.75 / 54.45). `rf.py` now derives x from the pad edge: `VIA_PAD_GAP` 0.13 + via radius + 0.025. | Mask web to C12.2 **0.059 -> 0.156 mm**. stats V3: 899 vias checked, 9 EP_VIAS exempt, **0 below 0.10 mm**. |
+| silk_overlap C3 / D3 | D3 (DNP) moves 0.05 mm south, y **62.35 -> 62.40** | C3 / D3 silk, edge to edge: **0.13 -> 0.18 mm** (min_silk_clearance 0.15). Standalone DRC has no silk item. |
+| **V6 / rf_si-4**, star island in the match model | `antenna_match.py`: new `island_c()`, which adds the parallel plate to L2 over the stack-up to a fringe term per mm of outline. The fringe comes from the same 2-D solver (`fd_cprime`) for a strip as wide as the island, with the pour at the measured gap. New parameter `Cisl` (the whole RF_STAR copper): it replaces the land sum at the star when > 0, is part of the downstream cache key, and varies +-10 % in the tolerance run (drawn last). The default 0 leaves the tool's own report unchanged: re-run into a scratch folder, it was identical apart from the run time. `rf_match.py` measures the island on the board and runs every case with and without it. | RF_STAR on F.Cu (fill + 10 pads): 12.662 mm2, outline 19.647 mm, 4.26 x 4.37 mm. The pour is 0.370 mm from the edge at the L8.2 corner and 0.40 mm elsewhere; 0.37 is used. C = 0.1852 x 12.662 + 0.0349 x 19.647 = 2.345 + 0.685 = **3.030 pF**. The model had 1.272 pF of lands, so the island adds **+1.758 pF** (the review estimated +1.6). |
+
+V6, the match re-run (`rf_match.py`): S18 cut-out, final values, L9 13 nH, routed RF_LINK50 90.4 mm (90.419).
+
+| return loss at J1 / gain to a tuner port, dB | 174 | 230 | 470 | 650 | 800 | 862 MHz | min 470-862 | min 174-230 |
+|---|---|---|---|---|---|---|---|---|
+| lands only (phase 3c), branch 60.2 | 12.00 / +11.1 | 8.80 / +10.7 | 11.03 / +8.1 | 12.34 / +5.5 | 13.63 / +3.7 | 13.46 / +2.7 | 10.03 (530) | 8.54 |
+| **with the island (3.030 pF)**, branch 60.2 | 12.25 / +11.1 | 8.57 / +10.6 | 11.31 / +8.1 | 11.43 / +5.4 | 14.63 / +3.5 | 14.42 / +2.8 | **9.80 (560)** | **8.33** |
+| with the island, branch 21.3 | 12.25 / +11.2 | 8.57 / +10.7 | 11.31 / +8.2 | 11.43 / +5.5 | 14.63 / +3.7 | 14.43 / +3.0 | 9.80 (560) | 8.33 |
+| with the island, link + LNA_OUT + C9 = 96.2 | 12.02 / +11.1 | 8.78 / +10.6 | 11.33 / +8.1 | 12.80 / +5.3 | 17.87 / +3.5 | 16.38 / +2.8 | 10.21 (530) | 8.45 |
+
+- **Gain change from the island:** 0.00 / -0.05 / 0.00 / -0.14 / -0.11 / +0.09 dB at the six frequencies.
+- **Island sweep (min 470-862 / 174-230 MHz):** with +1.6 pF the run gives 9.83 / 8.35 dB, so the ruling's figures reproduce. The computed +1.758 pF gives **9.80 / 8.33**; +-10 % on it gives 9.87 / 8.37 to 9.73 / 8.29.
+- **Link length (min 470-862 MHz, with the island):** 85.4 mm 9.47, 87.9 mm 9.62, 90.4 mm 9.80, 92.9 mm 10.01, 95.4 mm 10.16, 96.2 mm 10.21 dB.
+- **L9 (min 470-862 / 174-230 MHz, with the island):**
+  - at 90.4 mm: 10 nH 7.95 / 8.26, 11 nH 8.48 / 8.26, 12 nH 9.08 / 8.28, **13 nH 9.80 / 8.33**, 15 nH 10.48 / 8.29;
+  - at 96.2 mm: 13 nH 10.21 / 8.45, 15 nH 11.63 / 8.40.
+- **Tolerance run** (rf.md 7.4 method, 1000 runs, the model's seed, link 90.4 +-5 mm, island +-10 %), worst / 5 % point / median:
+  - 470-862 MHz: **7.79** / 8.57 / 9.64 dB (lands only 7.76 / 8.83 / 9.89);
+  - 174-230 MHz: **6.68** / 7.42 / 8.26 dB (lands only 7.17 / 7.62 / 8.45);
+  - runs below the S24 first-article gate (8 / 7 dB): 3 / 4 of 1000 (lands only 2 / 0).
+
+**Result:** L9 stays 13 nH, as ruled. For the reviewer, two points:
+- With the island, 15 nH (same land, C98055) has the better UHF minimum (10.48 against 9.80 dB) for 0.04 dB less in band III. 15 nH remains the first tuning step at the first article.
+- In band III the tolerance worst case is now below the 7 dB gate in 4 runs of 1000.
+
+**Not changed:** no part value, no port, nothing outside x 9-20 / y 57-64 except the two C12 vias (0.10 mm). The front-end changes are at least 20 mm from x 40, the only edge of the front end that borders another block. GND vias 900 -> 906 (+2 exit, +4 fillers); the rest of the stitching count is unchanged. DRC 0 errors / 0 unconnected / 0 parity; region and net check PASS; stats PROBLEMS none (V1 closest TP406 12.264 mm, V3 0 below, V11 all strokes >= 0.15 mm). The build is deterministic: a second build gave the same board file (md5). The integration trial was not re-run this round.
+
+Toolkit limits met in this round, worked around in my files (core untouched):
+- stats has no check of the S26 ring. `rf.py` measures the ring and stops the build on a gap over 2.5 mm, and `rf_check.py` prints it.
+- The exit vias and fillers go through `blk._try_vias` (private) after my own `keep_clear` filter, as before.
+- Vias placed by hand keep the 0.13 mm router gap to lands by construction (the C12 pair).
 
 ## 0. What changed in this round (continuation after rulings B1-B10)
 
@@ -52,7 +96,7 @@ were not touched.
 |---|---|
 | DRC, project rules (`standalone/rf/rf.kicad_dru` identical to `kicad/octotuner.kicad_dru`), schematic parity | **0 errors**, 0 unconnected items, 0 parity differences; 11 warnings: 9 `track_dangling` (the 8 branch ends at the cell RF ports and the +5V5_PRE L4 end at its port, all expected in standalone) and 2 `silk_edge_clearance` (J1 library silk outline on the board edge, accepted by B7) |
 | region check / net check | PASS / PASS |
-| `stats` | **PROBLEMS none**; RF75 336.784 mm, RF50 99.175 mm, all on F.Cu, widths 0.14 / 0.35 only, no via on any RF net; one net changes layer: +5V5_PRE (two 0.60 / 0.30 vias: FB402 and TP406); no Power neck-down; no net-tied copper; pin-escape zone ESCAPE_U1, 0 waived rows |
+| `stats` | **PROBLEMS none** (phase 3d checks included: V1 closest part TP406 12.264 mm from y 105; V3 899 vias checked, 9 EP_VIAS exempt, 0 below 0.10 mm; V11 89 strokes, all >= 0.15 mm); RF75 336.784 mm, RF50 99.175 mm, all on F.Cu, widths 0.14 / 0.35 only, no via on any RF net; one net changes layer: +5V5_PRE (two 0.60 / 0.30 vias: FB402 and TP406); no Power neck-down; no net-tied copper; pin-escape zone ESCAPE_U1, 0 waived rows |
 | router | 3 nets (+5V_RF 4.847 mm, +5V5_F 8.863 mm, GND 1.45 mm of the regulator group), all routed, 15.16 mm, 0 vias, 0.2 s |
 | RF_LINK50 routed length | **90.4 mm** (90.419 mm; target 90, S25 window 85-100) |
 | branch lengths | RF_T1 / T4 / T5 / T8 **60.233 mm**, RF_T2 / T3 / T6 / T7 **21.292 mm**, all <= 100 mm; T5 = T8 and T6 = T7 (B4) |
@@ -61,8 +105,9 @@ were not touched.
 | L1 GND pour to the nine cut-out lands | GDT1.1 0.75, R1.1 0.75, C1.1 0.75, C1.2 1.04, L9.1 1.15, L9.2 1.29, D1.1 0.65, R2.1 0.68, C2.1 0.66 mm (S1: >= 0.5) |
 | L2 copper inside the cut-out / L3 copper under it | 0.000 mm2 / 41.028 of 41.028 mm2 (solid); J1 antipad: 0.000 mm2 on L2 and L3 |
 | fences | largest spacing of GND vias beside every branch and the link (centre 0.5-2.0 mm from the line): 2.50 mm on every side of every line |
-| vias beside RF tracks | 900 GND vias, nearest 0.405 mm edge to edge (RF_T2 / RF_T7 fence rows), none below 0.40 mm; 2 other-net vias, nearest 24.43 mm |
-| total vias | 902 (900 x 0.45 / 0.20 GND, 2 x 0.60 / 0.30 +5V5_PRE) |
+| vias beside RF tracks | 906 GND vias, nearest 0.405 mm edge to edge (RF_T2 / RF_T7 fence rows), none below 0.40 mm; 2 other-net vias, nearest 24.43 mm |
+| S26 ring (V5) | 33 GND vias 0.325-0.609 mm outside the outline; largest gap along the outline 2.30 mm (RF_ANT entry); the row exit has a via 0.95 mm either side |
+| total vias | 908 (906 x 0.45 / 0.20 GND, 2 x 0.60 / 0.30 +5V5_PRE) |
 | integration trial (scratch board, real `layout.py` with blocks `cell` + `rf`, `--no-route`) | region / net check PASS, **0 errors**, 0 parity differences; RF_T1..RF_T8 complete from R11-R18 to C1101-C1801 (no unconnected item and no dangling end on any RF_Tk), i.e. the B4 ports meet the cells' RF_IN lines; the unconnected items there are the unrouted cell nets, the regulator nets (router off) and the parked USB / power parts |
 
 ## 2. Placement rationale
@@ -88,9 +133,10 @@ courtyard), R2 below.
 
 ### 2.2 High-pass, pad, LNA
 
-Series parts C2 C3 R4 C4 on the row with touching courtyards, shunt parts at the nodes: L2 vertical below (at
-right angles to L9, 2.0 mm from it), L3 horizontal above (at right angles to L2, 2.2 mm away), D3 / R3 (DNP)
-below HPF_N2, R5 (DNP) below ATT_N, L4 vertical with its pad 1 on the LNA_IN line (zero stub), R6 and C5 above
+Series parts C2 C3 R4 C4 on the row with touching courtyards, shunt parts at the nodes: L2 vertical **above**
+the row at (16.20, 59.55) (phase 3d, V5: below the row it left no room for a ring via beside the row exit; at
+right angles to L9), L3 horizontal above R4 at (18.60, 59.90) (at right angles to L2, bodies 1.50 mm apart),
+D3 / R3 (DNP) below HPF_N2 (D3 at y 62.40), R5 (DNP) below ATT_N, L4 vertical with its pad 1 on the LNA_IN line (zero stub), R6 and C5 above
 it (stabiliser, AN-60-064). Shunt inductors L2 / L3 / L4 alternate 90 degrees.
 
 **U1 PGA-103+** rotation 90 at (25.45, 57.60): leads south, pin 1 west, pin 3 east, tab and the seven EP_VIAS
@@ -146,7 +192,8 @@ filtered so that no via comes within 0.40 mm (edge to edge) of an RF track or of
 the outer side of every port bend; a fence on both sides of RF_LINK50 and LNA_OUT in the RF zone (offset 1.0 mm,
 arc-aware); a 3 mm stitching grid over the rest of the RF zone, kept out of part courtyards, from under silk text,
 5.0 mm from the mounting holes (4, 4) / (4, 101) and 4.5 mm from the fiducials (8, 12) / (8, 93). Counts: spine
-rows 433, link fence 37, RF zone grid 341, cut-out ring 25, shunt / regulator / LNA / EP / test-loop vias 64.
+rows 433, link fence 37, RF zone grid 341, cut-out ring 31 (25 on the walk, 2 at the row exit, 4 gap fillers;
+V5), shunt / regulator / LNA / EP / test-loop vias 64.
 Every shunt capacitor in the RF path has two GND vias at its ground land (R4).
 
 ### 2.6 Test points (ruling B7)
@@ -184,8 +231,10 @@ joining them, each grown by 0.75 mm (square corners), cut on the C2 centre line 
 board's GND plane in the RF zone and is solid under the outline (measured 100 %); no via of another net within
 the outline + 2 mm. On F.Cu a second rule area with the same outline, with the node copper as holes, keeps the
 L1 ground pour out; around C2 pad 1 it extends 0.6 mm beyond the centre line so that the pour keeps >= 0.5 mm
-(measured 0.66 mm) from that land. 25 GND vias ring the outline 0.55 mm outside it, pitch <= 2.5 mm, except where
-the RF_ANT line enters and the row leaves. The ground lands D1.2 and R2.2 lie inside the outline: each has a
+(measured 0.66 mm) from that land. Phase 3d (V5): 31 vias placed by `cutout()` ring the outline (25 on a walk 0.55 mm
+outside it, two at the row exit at (15.20, 59.95) / (15.20, 61.85), four gap fillers). Counting two other GND vias
+of the block that fall in the band, 33 GND vias lie 0.325-0.609 mm outside the outline. The gaps along the outline are at most
+2.30 mm, at the RF_ANT entry under the J1 courtyard; the build stops if any gap exceeds 2.5 mm. The ground lands D1.2 and R2.2 lie inside the outline: each has a
 0.30 mm strap to two vias beyond the outline. J1 centre pin: 5.0 mm antipad (rule areas) on L2, L3, L4 and no L1
 pour inside it (spec 05 2.6), measured 0.000 mm2 of plane copper inside on L2 and L3. J1 legs solid on L2
 (local L2 zones, solid connection), thermal relief on L1 / L4 from the board planes (spec 05 4.4).
@@ -238,6 +287,10 @@ degrees (no straight-to-straight corner exists). All RF nets stay on F.Cu over u
 openings under RF copper are the S1 / S18 cut-out and the J1 antipad).
 
 ## 6. RF_LINK50 length and the antenna match (rulings S25, B7)
+
+Phase 3d (V6): the figures in this section count only the lands at the star. With the RF_STAR island copper
+(3.030 pF), the current figures are in "Phase 3d fixes": 9.80 / 8.33 dB nominal and a tolerance worst case of
+7.79 / 6.68 dB. This section is kept as the phase 3c record.
 
 Routed: **RF_LINK50 90.4 mm** (90.419 mm, C9 pad 2 to L6 pad 1, centre line, arcs included; unchanged by this
 round). The model puts C9 at the LNA; physically the LNA also sees LNA_OUT (4.8 mm) and C9 (about 1 mm) of 50 ohm

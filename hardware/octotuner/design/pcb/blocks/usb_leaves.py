@@ -14,10 +14,15 @@ y > 105) where no copper can exist: the region check then tests exactly the thre
 standalone board (bounding box + 3 mm, clipped to the board) spans x 37-240.
 
 Modules (same directory, prefix usb_leaves_): usb_leaves_geo.py (pair geometry), usb_leaves_a.py (leaf A),
-usb_leaves_b.py (leaf B), usb_leaves_check.py (measurements DRC does not make).
+usb_leaves_b.py (leaf B).  Report: docs/layout/usb_leaves.md.
+
+Environment USB_LEAVES_ONLY=A or =B builds one leaf only (debugging; parts, ports and drawing of the other
+leaf are left out).  The deliverable is always built without it.
 """
 import importlib.util
 from pathlib import Path
+
+import os
 
 from octopcb import floorplan
 
@@ -50,12 +55,15 @@ def _cell_ports():
     return out
 
 
-PORTS = la.PORTS + lb.PORTS + _cell_ports()
+# USB_LEAVES_ONLY=A / B builds one leaf (iteration aid; the deliverable is built without it)
+_ONLY = os.environ.get('USB_LEAVES_ONLY', '')
+_A, _B = _ONLY != 'B', _ONLY != 'A'
+PORTS = (la.PORTS if _A else []) + (lb.PORTS if _B else []) + _cell_ports()
 ALLOW_UNCONNECTED = la.ALLOW_UNCONNECTED + lb.ALLOW_UNCONNECTED
 
 
 def parts():
-    return la.PARTS + lb.PARTS
+    return (la.PARTS if _A else []) + (lb.PARTS if _B else [])
 
 
 def instances():
@@ -63,6 +71,9 @@ def instances():
 
 
 def build(blk, route=True):
-    rep = {'leaf_a': la.build(blk, route=route)}
-    rep['leaf_b'] = lb.build(blk, route=route)
+    rep = {}
+    if _A:
+        rep['leaf_a'] = la.build(blk, route=route)
+    if _B:
+        rep['leaf_b'] = lb.build(blk, route=route)
     return rep

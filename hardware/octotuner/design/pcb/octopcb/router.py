@@ -835,6 +835,10 @@ class Router:
         todo, skipped = self._scene(nets, exclude)
         prio = [self.blk.net(n) for n in priority]
         sig = self._signature(todo, prio) if self.cache else None
+        disk = _disk_cache(sig)
+        if sig is not None and sig not in _CACHE and disk is not None and disk.exists():
+            import pickle
+            _CACHE[sig] = pickle.loads(disk.read_bytes())
         if sig is not None and sig in _CACHE:
             result = _CACHE[sig]
             cached = True
@@ -843,6 +847,9 @@ class Router:
             cached = False
             if sig is not None:
                 _CACHE[sig] = result
+                if disk is not None:
+                    import pickle
+                    disk.write_bytes(pickle.dumps(result, protocol=4))
         best_conns, best_rep = result
         self._emit(best_conns)
         nets_rep = {}
@@ -999,6 +1006,20 @@ class Router:
                     for n, v in self.planes.items())
         h.update(repr(pl).encode())
         return h.hexdigest()
+
+
+def _disk_cache(sig):
+    """Optional on-disk solution cache (an iteration aid of the integrator): with the environment
+    variable OCTOPCB_ROUTER_CACHE=<directory> a solution is stored under its obstacle-picture
+    signature and re-used by a later process.  The signature covers everything the solver sees, so
+    a hit returns exactly what a fresh solve would; deliverable builds run without the variable."""
+    import os
+    from pathlib import Path
+    d = os.environ.get('OCTOPCB_ROUTER_CACHE')
+    if not d or sig is None:
+        return None
+    Path(d).mkdir(parents=True, exist_ok=True)
+    return Path(d) / f'{sig}.pkl'
 
 
 def blk_layer(layer):

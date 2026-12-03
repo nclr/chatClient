@@ -1,16 +1,336 @@
-footprints 961, track segments 0, vias 0
+footprints 961, track segments 5420, vias 3192
 track length per net class (mm):
-vias (pad/drill: count): 
-vias per net class: 
+  Default    5088.857   (B.Cu 1643.079, F.Cu 3445.778)
+  Power      3178.812   (B.Cu 999.506, F.Cu 2179.305)
+  RF50         99.175   (F.Cu 99.175)
+  RF75        371.171   (F.Cu 371.171)
+  USB90      1336.752   (B.Cu 7.571, F.Cu 1329.181)
+vias (pad/drill: count): 0.45/0.2: 2869, 0.6/0.3: 323
+vias per net class: Default: 2770, Power: 414, USB90: 8
 controlled-impedance widths found (allowed: RF75 0.14, RF50 0.35, USB90 0.28 with 0.20 neck-down):
-  RF75   (no tracks)
-  RF50   (no tracks)
-  USB90  (no tracks)
-Power neck-downs (copper below 0.3 mm at a pad): none
+  RF75   0.14 mm: 371.171 mm
+  RF50   0.35 mm: 99.175 mm
+  USB90  0.2 mm: 41.161 mm, 0.28 mm: 1295.591 mm
+controlled nets:
+  /RF/LNA_IN             RF75       4.082 mm  layers F.Cu  vias 0
+  /RF/LNA_OUT            RF50       4.806 mm  layers F.Cu  vias 0
+  /RF/LPF_1              RF50       1.975 mm  layers F.Cu  vias 0
+  /RF/LPF_2              RF50       1.975 mm  layers F.Cu  vias 0
+  /RF/RF_ANT             RF75       6.600 mm  layers F.Cu  vias 0
+  /RF/RF_LINK50          RF50      90.419 mm  layers F.Cu  vias 0
+  /USB/HUBA_N            USB90    107.297 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBA_P            USB90    107.297 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBB_N            USB90    148.492 mm  layers B.Cu,F.Cu  vias 2
+  /USB/HUBB_P            USB90    148.492 mm  layers B.Cu,F.Cu  vias 2
+  /USB/USB_CONN_N        USB90     16.232 mm  layers F.Cu  vias 0
+  /USB/USB_CONN_P        USB90     16.232 mm  layers F.Cu  vias 0
+  /USB/USB_UP_N          USB90     11.488 mm  layers F.Cu  vias 0
+  /USB/USB_UP_P          USB90     11.488 mm  layers F.Cu  vias 0
+  RF_T1                  RF75      61.703 mm  layers F.Cu  vias 0
+  RF_T2                  RF75      22.762 mm  layers F.Cu  vias 0
+  RF_T3                  RF75      22.762 mm  layers F.Cu  vias 0
+  RF_T4                  RF75      61.703 mm  layers F.Cu  vias 0
+  RF_T5                  RF75      61.703 mm  layers F.Cu  vias 0
+  RF_T6                  RF75      22.762 mm  layers F.Cu  vias 0
+  RF_T7                  RF75      22.762 mm  layers F.Cu  vias 0
+  RF_T8                  RF75      61.703 mm  layers F.Cu  vias 0
+  TUN_RFIN_T1            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T2            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T3            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T4            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T5            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T6            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T7            RF75       2.828 mm  layers F.Cu  vias 0
+  TUN_RFIN_T8            RF75       2.828 mm  layers F.Cu  vias 0
+  USB_T1_N               USB90     87.810 mm  layers F.Cu  vias 0
+  USB_T1_P               USB90     87.810 mm  layers F.Cu  vias 0
+  USB_T2_N               USB90     49.048 mm  layers F.Cu  vias 0
+  USB_T2_P               USB90     49.048 mm  layers F.Cu  vias 0
+  USB_T3_N               USB90      9.554 mm  layers F.Cu  vias 0
+  USB_T3_P               USB90      9.554 mm  layers F.Cu  vias 0
+  USB_T4_N               USB90     47.613 mm  layers F.Cu  vias 0
+  USB_T4_P               USB90     47.613 mm  layers F.Cu  vias 0
+  USB_T5_N               USB90     47.613 mm  layers F.Cu  vias 0
+  USB_T5_P               USB90     47.613 mm  layers F.Cu  vias 0
+  USB_T6_N               USB90      9.554 mm  layers F.Cu  vias 0
+  USB_T6_P               USB90      9.554 mm  layers F.Cu  vias 0
+  USB_T7_N               USB90     47.351 mm  layers F.Cu  vias 0
+  USB_T7_P               USB90     47.351 mm  layers F.Cu  vias 0
+  USB_T8_N               USB90     86.324 mm  layers F.Cu  vias 0
+  USB_T8_P               USB90     86.324 mm  layers F.Cu  vias 0
+Power neck-downs (copper below 0.3 mm outside the lands, per pad; limit 3.0 mm, ARCHITECTURE L2): 257 pad(s), longest 2.9 mm at U1102.44 [+1V2_ADC_T1]
+  +1V2_ADC_T1            U1102.44 2.9, U1102.47 0.58
+  +1V2_ADC_T2            U1202.44 2.9, U1202.47 0.58
+  +1V2_ADC_T3            U1302.44 2.9, U1302.47 0.58
+  +1V2_ADC_T4            U1402.44 2.9, U1402.47 0.58
+  +1V2_ADC_T5            U1502.44 2.89, U1502.47 0.57
+  +1V2_ADC_T6            U1602.44 2.89, U1602.47 0.57
+  +1V2_ADC_T7            U1702.44 2.89, U1702.47 0.57
+  +1V2_ADC_T8            U1802.44 2.89, U1802.47 0.57
+  +1V2_PLL_T1            C1138.1 0.68, U1102.7 0.68
+  +1V2_PLL_T2            C1238.1 0.68, U1202.7 0.68
+  +1V2_PLL_T3            C1338.1 0.68, U1302.7 0.68
+  +1V2_PLL_T4            C1438.1 0.68, U1402.7 0.68
+  +1V2_PLL_T5            C1538.1 0.68, U1502.7 0.68
+  +1V2_PLL_T6            C1638.1 0.68, U1602.7 0.68
+  +1V2_PLL_T7            C1738.1 0.68, U1702.7 0.68
+  +1V2_PLL_T8            C1838.1 0.68, U1802.7 0.68
+  +1V2_T1                C1130.1 1.67, C1131.1 1.7, C1132.1 0.8, C1133.1 2.33, U1102.12 1.67, U1102.20 1.2, U1102.23 0.5, U1102.28 0.8, U1102.34 2.33
+  +1V2_T2                C1230.1 1.67, C1231.1 1.7, C1232.1 0.8, C1233.1 2.33, U1202.12 1.67, U1202.20 1.2, U1202.23 0.5, U1202.28 0.8, U1202.34 2.33
+  +1V2_T3                C1330.1 1.67, C1331.1 1.7, C1332.1 0.8, C1333.1 2.32, U1302.12 1.67, U1302.20 1.2, U1302.23 0.5, U1302.28 0.8, U1302.34 2.32
+  +1V2_T4                C1430.1 1.67, C1431.1 1.7, C1432.1 0.8, C1433.1 2.32, U1402.12 1.67, U1402.20 1.2, U1402.23 0.5, U1402.28 0.8, U1402.34 2.32
+  +1V2_T5                C1530.1 1.68, C1531.1 1.7, C1532.1 0.8, C1533.1 2.32, U1502.12 1.68, U1502.20 1.2, U1502.23 0.5, U1502.28 0.8, U1502.34 2.32
+  +1V2_T6                C1630.1 1.68, C1631.1 1.7, C1632.1 0.8, C1633.1 2.32, U1602.12 1.68, U1602.20 1.2, U1602.23 0.5, U1602.28 0.8, U1602.34 2.32
+  +1V2_T7                C1730.1 1.67, C1731.1 1.7, C1732.1 0.81, C1733.1 2.32, U1702.12 1.67, U1702.20 1.2, U1702.23 0.5, U1702.28 0.81, U1702.34 2.32
+  +1V2_T8                C1830.1 1.67, C1831.1 1.7, C1832.1 0.8, C1833.1 2.33, U1802.12 1.67, U1802.20 1.2, U1802.23 0.5, U1802.28 0.8, U1802.34 2.33
+  +1V2_USB_T1            C1140.1 0.92, U1102.42 0.92
+  +1V2_USB_T2            C1240.1 0.92, U1202.42 0.92
+  +1V2_USB_T3            C1340.1 0.92, U1302.42 0.92
+  +1V2_USB_T4            C1440.1 0.92, U1402.42 0.92
+  +1V2_USB_T5            C1540.1 0.92, U1502.42 0.92
+  +1V2_USB_T6            C1640.1 0.92, U1602.42 0.92
+  +1V2_USB_T7            C1740.1 0.92, U1702.42 0.92
+  +1V2_USB_T8            C1840.1 0.92, U1802.42 0.92
+  +3V3_ADC_T1            U1102.43 1.99
+  +3V3_ADC_T2            U1202.43 1.99
+  +3V3_ADC_T3            U1302.43 1.99
+  +3V3_ADC_T4            U1402.43 1.99
+  +3V3_ADC_T5            U1502.43 1.98
+  +3V3_ADC_T6            U1602.43 1.98
+  +3V3_ADC_T7            U1702.43 1.98
+  +3V3_ADC_T8            U1802.43 1.98
+  +3V3_RTL_T1            C1124.1 0.45, C1125.1 0.45, C1126.1 1.34, U1102.14 0.45, U1102.25 0.66, U1102.26 0.21, U1102.33 1.34
+  +3V3_RTL_T2            C1224.1 0.45, C1225.1 0.45, C1226.1 1.34, U1202.14 0.45, U1202.25 0.66, U1202.26 0.21, U1202.33 1.34
+  +3V3_RTL_T3            C1324.1 0.45, C1325.1 0.45, C1326.1 1.34, U1302.14 0.45, U1302.25 0.66, U1302.26 0.21, U1302.33 1.34
+  +3V3_RTL_T4            C1424.1 0.45, C1425.1 0.45, C1426.1 1.34, U1402.14 0.45, U1402.25 0.66, U1402.26 0.21, U1402.33 1.34
+  +3V3_RTL_T5            C1524.1 0.45, C1525.1 0.45, C1526.1 1.34, U1502.14 0.45, U1502.25 0.65, U1502.26 0.2, U1502.33 1.34
+  +3V3_RTL_T6            C1624.1 0.45, C1625.1 0.45, C1626.1 1.34, U1602.14 0.45, U1602.25 0.65, U1602.26 0.2, U1602.33 1.34
+  +3V3_RTL_T7            C1724.1 0.45, C1725.1 0.45, C1726.1 1.34, U1702.14 0.45, U1702.25 0.65, U1702.26 0.2, U1702.33 1.34
+  +3V3_RTL_T8            C1824.1 0.45, C1825.1 0.45, C1826.1 1.34, U1802.14 0.45, U1802.25 0.65, U1802.26 0.2, U1802.33 1.34
+  +3V3_TUN_T1            C1104.1 1.51, U1101.2 0.11, U1101.11 0.23, U1101.18 1.51
+  +3V3_TUN_T2            C1204.1 1.51, U1201.2 0.11, U1201.11 0.23, U1201.18 1.51
+  +3V3_TUN_T3            C1304.1 1.51, U1301.2 0.11, U1301.11 0.23, U1301.18 1.51
+  +3V3_TUN_T4            C1404.1 1.51, U1401.2 0.11, U1401.11 0.23, U1401.18 1.51
+  +3V3_TUN_T5            C1504.1 1.51, U1501.2 0.11, U1501.11 0.23, U1501.18 1.51
+  +3V3_TUN_T6            C1604.1 1.51, U1601.2 0.11, U1601.11 0.23, U1601.18 1.51
+  +3V3_TUN_T7            C1704.1 1.51, U1701.2 0.11, U1701.11 0.23, U1701.18 1.51
+  +3V3_TUN_T8            C1804.1 1.51, U1801.2 0.11, U1801.11 0.23, U1801.18 1.51
+  /Power/VMID_H          U404.4 1.61
+  /USB/LeafA/+3V3_HUB1   C334.1 1.14, C335.1 1.13, C336.1 1.16, U302.5 0.0, U302.10 0.31, U302.15 0.31, U302.23 0.8, U302.29 1.06, U302.36 1.16
+  /USB/LeafB/+3V3_HUB2   C354.1 1.14, C355.1 1.13, C356.1 1.17, R356.1 1.14, R364.1 1.52, R365.1 1.14, U303.5 0.0, U303.10 0.3, U303.15 0.3, U303.23 0.8, U303.29 1.06, U303.36 1.17
+  /USB/Root/+3V3_HUB0    C311.1 1.8, C312.1 2.54, C313.1 2.25, C314.1 0.55, C315.1 1.0, U301.5 1.8, U301.10 2.54, U301.15 2.25, U301.23 0.55, U301.29 1.0, U301.36 2.02
+  SW_LX_T1               U1102.24 0.51
+  SW_LX_T2               U1202.24 0.51
+  SW_LX_T3               U1302.24 0.51
+  SW_LX_T4               U1402.24 0.51
+  SW_LX_T5               U1502.24 0.51
+  SW_LX_T6               U1602.24 0.51
+  SW_LX_T7               U1702.24 0.51
+  SW_LX_T8               U1802.24 0.51
+Power track below 0.3 mm, total per net (mm): +1V2_ADC_T1 4.266, +1V2_ADC_T2 4.266, +1V2_ADC_T3 4.266, +1V2_ADC_T4 4.266, +1V2_ADC_T5 4.266, +1V2_ADC_T6 4.266, +1V2_ADC_T7 4.266, +1V2_ADC_T8 4.266, +1V2_PLL_T1 1.286, +1V2_PLL_T2 1.286, +1V2_PLL_T3 1.286, +1V2_PLL_T4 1.286, +1V2_PLL_T5 1.286, +1V2_PLL_T6 1.286, +1V2_PLL_T7 1.286, +1V2_PLL_T8 1.286, +1V2_T1 9.716, +1V2_T2 9.716, +1V2_T3 9.716, +1V2_T4 9.716, +1V2_T5 9.716, +1V2_T6 9.716, +1V2_T7 9.716, +1V2_T8 9.716, +1V2_USB_T1 1.4, +1V2_USB_T2 1.4, +1V2_USB_T3 1.4, +1V2_USB_T4 1.4, +1V2_USB_T5 1.4, +1V2_USB_T6 1.4, +1V2_USB_T7 1.4, +1V2_USB_T8 1.4, +3V3_ADC_T1 2.385, +3V3_ADC_T2 2.385, +3V3_ADC_T3 2.385, +3V3_ADC_T4 2.385, +3V3_ADC_T5 2.385, +3V3_ADC_T6 2.385, +3V3_ADC_T7 2.385, +3V3_ADC_T8 2.385, +3V3_RTL_T1 4.66, +3V3_RTL_T2 4.66, +3V3_RTL_T3 4.66, +3V3_RTL_T4 4.66, +3V3_RTL_T5 4.66, +3V3_RTL_T6 4.66, +3V3_RTL_T7 4.66, +3V3_RTL_T8 4.66, +3V3_TUN_T1 3.476, +3V3_TUN_T2 3.476, +3V3_TUN_T3 3.476, +3V3_TUN_T4 3.476, +3V3_TUN_T5 3.476, +3V3_TUN_T6 3.476, +3V3_TUN_T7 3.476, +3V3_TUN_T8 3.476, /Power/VMID_H 1.825, /USB/LeafA/+3V3_HUB1 7.436, /USB/LeafB/+3V3_HUB2 10.536, /USB/Root/+3V3_HUB0 13.516, SW_LX_T1 0.904, SW_LX_T2 0.904, SW_LX_T3 0.904, SW_LX_T4 0.904, SW_LX_T5 0.904, SW_LX_T6 0.904, SW_LX_T7 0.904, SW_LX_T8 0.904
 net-tied copper lines (invisible to the track rules; each one is a PROBLEM): none
-pin-escape zones (IC courtyard + 1.0 mm, ARCHITECTURE L3 / B1): none
-waived pin escapes (copper of another net inside a zone, closer to an RF75 / USB90 track than the rule; B1 limit 1.5 mm per IC and net): 0
-nets that change layer: 0
-hub-to-hub twists (ARCHITECTURE B3: per line 0 or 2 vias, <= 4.0 mm on L4 over L3 GND, vias within 10.0 mm of the leaf hub): none
-zone fill area (mm2): +3V3 In2.Cu: 5508.72, GND B.Cu: 24990.51, GND F.Cu: 24979.07, GND In1.Cu: 24990.51, GND In2.Cu: 6270.23, VMID In2.Cu: 13007.18
+pin-escape zones (IC courtyard + 1.0 mm, ARCHITECTURE L3 / B1): ESCAPE_U1, ESCAPE_U1101, ESCAPE_U1102, ESCAPE_U1201, ESCAPE_U1202, ESCAPE_U1301, ESCAPE_U1302, ESCAPE_U1401, ESCAPE_U1402, ESCAPE_U1501, ESCAPE_U1502, ESCAPE_U1601, ESCAPE_U1602, ESCAPE_U1701, ESCAPE_U1702, ESCAPE_U1801, ESCAPE_U1802, ESCAPE_U301, ESCAPE_U302, ESCAPE_U303, ESCAPE_U304
+waived pin escapes (copper of another net inside a zone, closer to an RF75 / USB90 track than the rule; B1 limit 1.5 mm per IC and net): 22
+  U1101    TUN_VCC23_T1              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T1
+  U1102    +1V2_USB_T1               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T1_N
+  U1201    TUN_VCC23_T2              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T2
+  U1202    +1V2_USB_T2               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T2_N
+  U1301    TUN_VCC23_T3              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T3
+  U1302    +1V2_USB_T3               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T3_N
+  U1401    TUN_VCC23_T4              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T4
+  U1402    +1V2_USB_T4               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T4_N
+  U1501    TUN_VCC23_T5              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T5
+  U1502    +1V2_USB_T5               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T5_N
+  U1601    TUN_VCC23_T6              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T6
+  U1602    +1V2_USB_T6               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T6_N
+  U1701    TUN_VCC23_T7              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T7
+  U1702    +1V2_USB_T7               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T7_N
+  U1801    TUN_VCC23_T8              0.449 mm, min gap 0.350 mm (rule "RF75 to other nets" 0.6 mm; 1 item(s), 0 via(s)) beside TUN_RFIN_T8
+  U1802    +1V2_USB_T8               1.400 mm, min gap 0.225 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside USB_T8_N
+  U301     /USB/Root/+3V3_HUB0       1.076 mm, min gap 0.211 mm (rule "USB90 to other nets" 0.5 mm; 6 item(s), 0 via(s)) beside /USB/HUBB_P, /USB/USB_UP_N
+  U301     /USB/Root/X0_OUT          0.484 mm, min gap 0.267 mm (rule "USB90 to other nets" 0.5 mm; 2 item(s), 0 via(s)) beside /USB/USB_UP_P
+  U302     /USB/LeafA/+3V3_HUB1      1.460 mm, min gap 0.227 mm (rule "USB90 to other nets" 0.5 mm; 5 item(s), 1 via(s)) beside /USB/HUBA_N, USB_T2_P, USB_T3_N
+  U302     /USB/LeafA/X1_OUT         1.381 mm, min gap 0.270 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside /USB/HUBA_P
+  U303     /USB/LeafB/+3V3_HUB2      1.460 mm, min gap 0.227 mm (rule "USB90 to other nets" 0.5 mm; 5 item(s), 1 via(s)) beside /USB/HUBB_N, USB_T6_P, USB_T7_N
+  U303     /USB/LeafB/X2_OUT         1.381 mm, min gap 0.270 mm (rule "USB90 to other nets" 0.5 mm; 1 item(s), 0 via(s)) beside /USB/HUBB_P
+nets that change layer: 173
+  +1V2_ADC_T1            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T2            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T3            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T4            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T5            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T6            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T7            Power    B.Cu,F.Cu  vias 3
+  +1V2_ADC_T8            Power    B.Cu,F.Cu  vias 3
+  +1V2_PLL_T1            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T2            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T3            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T4            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T5            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T6            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T7            Power    B.Cu,F.Cu  vias 2
+  +1V2_PLL_T8            Power    B.Cu,F.Cu  vias 2
+  +1V2_T1                Power    B.Cu,F.Cu  vias 8
+  +1V2_T2                Power    B.Cu,F.Cu  vias 8
+  +1V2_T3                Power    B.Cu,F.Cu  vias 8
+  +1V2_T4                Power    B.Cu,F.Cu  vias 8
+  +1V2_T5                Power    B.Cu,F.Cu  vias 8
+  +1V2_T6                Power    B.Cu,F.Cu  vias 8
+  +1V2_T7                Power    B.Cu,F.Cu  vias 8
+  +1V2_T8                Power    B.Cu,F.Cu  vias 8
+  +1V2_USB_T1            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T2            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T3            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T4            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T5            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T6            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T7            Power    B.Cu,F.Cu  vias 4
+  +1V2_USB_T8            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T1            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T2            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T3            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T4            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T5            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T6            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T7            Power    B.Cu,F.Cu  vias 4
+  +3V3_ADC_T8            Power    B.Cu,F.Cu  vias 4
+  +3V3_RTL_T1            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T2            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T3            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T4            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T5            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T6            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T7            Power    B.Cu,F.Cu  vias 9
+  +3V3_RTL_T8            Power    B.Cu,F.Cu  vias 9
+  +3V3_T1                Power    B.Cu,F.Cu  vias 2
+  +3V3_T2                Power    B.Cu,F.Cu  vias 2
+  +3V3_T3                Power    B.Cu,F.Cu  vias 2
+  +3V3_T4                Power    B.Cu,F.Cu  vias 2
+  +3V3_T5                Power    B.Cu,F.Cu  vias 2
+  +3V3_T6                Power    B.Cu,F.Cu  vias 2
+  +3V3_T7                Power    B.Cu,F.Cu  vias 2
+  +3V3_T8                Power    B.Cu,F.Cu  vias 2
+  +3V3_TUN_T1            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T2            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T3            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T4            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T5            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T6            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T7            Power    B.Cu,F.Cu  vias 4
+  +3V3_TUN_T8            Power    B.Cu,F.Cu  vias 4
+  /Power/RF5V/+5V5_PRE   Power    B.Cu,F.Cu  vias 6
+  /Power/VMID_PG         Default  B.Cu,F.Cu  vias 2
+  /USB/CC2               Default  B.Cu,F.Cu  vias 2
+  /USB/HUBA_N            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
+  /USB/HUBA_P            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
+  /USB/HUBB_N            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
+  /USB/HUBB_P            USB90    B.Cu,F.Cu  vias 2  (hub-to-hub twist, ruling B3)
+  /USB/LEAFA_EN          Default  B.Cu,F.Cu  vias 3
+  /USB/LEAFB_EN          Default  B.Cu,F.Cu  vias 7
+  /USB/LeafA/+3V3_HUB1   Power    B.Cu,F.Cu  vias 11
+  /USB/LeafA/CFG_SEL0    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/CFG_SEL1    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/NON_REM1    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/OCS_N3      Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/OCS_N4      Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/PRTPWR1     Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/PRTPWR2     Default  B.Cu,F.Cu  vias 2
+  /USB/LeafA/SUSP_IND    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/+3V3_HUB2   Power    B.Cu,F.Cu  vias 12
+  /USB/LeafB/CFG_SEL0    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/CFG_SEL1    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/NON_REM1    Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/OCS_N3      Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/OCS_N4      Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/PRTPWR1     Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/PRTPWR2     Default  B.Cu,F.Cu  vias 2
+  /USB/LeafB/SUSP_IND    Default  B.Cu,F.Cu  vias 2
+  /USB/Root/+3V3_HUB0    Power    B.Cu,F.Cu  vias 9
+  /USB/Root/HS_IND       Default  B.Cu,F.Cu  vias 2
+  /USB/Root/LEAFA_PWR    Default  B.Cu,F.Cu  vias 2
+  /USB/Root/LEAFB_PWR    Default  B.Cu,F.Cu  vias 2
+  /USB/Root/NON_REM1     Default  B.Cu,F.Cu  vias 2
+  /USB/Root/SUSP_IND     Default  B.Cu,F.Cu  vias 2
+  /USB/VBUS_OK           Default  B.Cu,F.Cu  vias 4
+  /USB/VBUS_SENSE        Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T1              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T2              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T3              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T4              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T5              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T6              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T7              Default  B.Cu,F.Cu  vias 2
+  AGC_OD_T8              Default  B.Cu,F.Cu  vias 2
+  EE_SCL_T1              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T2              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T3              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T4              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T5              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T6              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T7              Default  B.Cu,F.Cu  vias 6
+  EE_SCL_T8              Default  B.Cu,F.Cu  vias 6
+  EE_SDA_T1              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T2              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T3              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T4              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T5              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T6              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T7              Default  B.Cu,F.Cu  vias 4
+  EE_SDA_T8              Default  B.Cu,F.Cu  vias 4
+  ENSWREG_T1             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T2             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T3             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T4             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T5             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T6             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T7             Default  B.Cu,F.Cu  vias 2
+  ENSWREG_T8             Default  B.Cu,F.Cu  vias 2
+  LED_K_T1               Default  B.Cu,F.Cu  vias 4
+  LED_K_T2               Default  B.Cu,F.Cu  vias 4
+  LED_K_T3               Default  B.Cu,F.Cu  vias 4
+  LED_K_T4               Default  B.Cu,F.Cu  vias 4
+  LED_K_T5               Default  B.Cu,F.Cu  vias 4
+  LED_K_T6               Default  B.Cu,F.Cu  vias 4
+  LED_K_T7               Default  B.Cu,F.Cu  vias 4
+  LED_K_T8               Default  B.Cu,F.Cu  vias 4
+  PWR_EN_1               Default  B.Cu,F.Cu  vias 2
+  PWR_EN_2               Default  B.Cu,F.Cu  vias 2
+  PWR_EN_3               Default  B.Cu,F.Cu  vias 2
+  PWR_EN_4               Default  B.Cu,F.Cu  vias 2
+  PWR_EN_5               Default  B.Cu,F.Cu  vias 3
+  PWR_EN_6               Default  B.Cu,F.Cu  vias 4
+  PWR_EN_7               Default  B.Cu,F.Cu  vias 2
+  PWR_EN_8               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T1               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T2               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T3               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T4               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T5               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T6               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T7               Default  B.Cu,F.Cu  vias 2
+  T_SCL_T8               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T1               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T2               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T3               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T4               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T5               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T6               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T7               Default  B.Cu,F.Cu  vias 2
+  T_SDA_T8               Default  B.Cu,F.Cu  vias 2
+  VBUS_UP                Default  B.Cu,F.Cu  vias 2
+  VIN_PROT               Power    B.Cu,F.Cu  vias 15
+  Y_P4_T1                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T2                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T3                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T4                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T5                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T6                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T7                Default  B.Cu,F.Cu  vias 2
+  Y_P4_T8                Default  B.Cu,F.Cu  vias 2
+hub-to-hub twists (ARCHITECTURE B3: per line 0 or 2 vias, <= 4.0 mm on L4 over L3 GND, vias within 10.0 mm of the leaf hub): 
+  /USB/HUBA_P      vias 2, L4 3.186 mm, L4 over L3 GND: yes, farthest via 5.51 mm from U302.31
+  /USB/HUBA_N      vias 2, L4 0.600 mm, L4 over L3 GND: yes, farthest via 5.92 mm from U302.30
+  /USB/HUBB_P      vias 2, L4 3.186 mm, L4 over L3 GND: yes, farthest via 9.84 mm from U303.31
+  /USB/HUBB_N      vias 2, L4 0.600 mm, L4 over L3 GND: yes, farthest via 9.08 mm from U303.30
+zone fill area (mm2): +3V3 In2.Cu: 4780.86, /Power/B1_SW F.Cu: 3.67, /Power/GND_JACK F.Cu: 76.74, /Power/RF5V/+5V5_PRE F.Cu: 23.86, /Power/RF5V/B2_SW F.Cu: 4.92, /Power/VIN_CM F.Cu: 21.17, /Power/VIN_FUSED B.Cu: 75.28, /Power/VIN_FUSED F.Cu: 85.06, /Power/VIN_RP F.Cu: 55.22, /RF/ATT_N F.Cu: 1.46, /RF/HPF_N1 F.Cu: 1.4, /RF/HPF_N2 F.Cu: 2.3, /RF/RF_ANT F.Cu: 11.22, /RF/RF_B F.Cu: 1.97, /RF/RF_DCB F.Cu: 1.99, /RF/RF_STAR F.Cu: 12.6, /USB/LeafA/+3V3_HUB1 In2.Cu: 135.43, /USB/LeafB/+3V3_HUB2 In2.Cu: 133.64, GND B.Cu: 22750.26, GND F.Cu: 18626.93, GND In1.Cu: 24458.13, GND In2.Cu: 6055.79, RF_A_T1 F.Cu: 0.98, RF_A_T2 F.Cu: 0.98, RF_A_T3 F.Cu: 0.98, RF_A_T4 F.Cu: 0.98, RF_A_T5 F.Cu: 0.98, RF_A_T6 F.Cu: 0.98, RF_A_T7 F.Cu: 0.98, RF_A_T8 F.Cu: 0.98, RF_B_T1 F.Cu: 0.52, RF_B_T2 F.Cu: 0.52, RF_B_T3 F.Cu: 0.52, RF_B_T4 F.Cu: 0.52, RF_B_T5 F.Cu: 0.52, RF_B_T6 F.Cu: 0.52, RF_B_T7 F.Cu: 0.52, RF_B_T8 F.Cu: 0.52, VIN_JACK F.Cu: 35.73, VIN_PROT B.Cu: 105.24, VIN_PROT F.Cu: 30.17, VMID B.Cu: 86.49, VMID F.Cu: 97.64, VMID In2.Cu: 11793.78
 PROBLEMS: none

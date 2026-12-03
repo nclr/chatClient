@@ -63,7 +63,9 @@ HUBA_X_P, HUBA_X_N = HUBA_X - 0.24, HUBA_X + 0.24     # heading north: D+ on the
 HUBB_X_P, HUBB_X_N = HUBB_X + 0.24, HUBB_X - 0.24     # heading south: D+ on the left (east)
 V3_PORT = (204.0, 40.0)       # +3V3 from the hub LDO (power block) -> L3 +3V3 plane of the usb zones
 LEAFA_EN_PORT = (200.0, 12.0)     # L4, west border just south of the notch: towards leaf A in strip A
-LEAFB_EN_PORT = (202.3, STUB_Y)   # L4, south end of the corridor stub: on down the corridor to leaf B
+LEAFB_EN_PORT = (203.45, STUB_Y)  # L1 (integrator change, docs/layout/BOARD.md): south end of the corridor stub
+LEAFB_EN_RUN_X = 202.3            # L4: LEAFB_EN runs south down the corridor stub here
+LEAFB_EN_HOP = (203.45, 41.30)    # integrator: via L4 -> L1, so that the VMID_A tie crosses the corridor on L4
 PORTS = [
     dict(name='+3V3', net=V3, x=V3_PORT[0], y=V3_PORT[1], layer='F.Cu', dir='E'),
     dict(name='+3V3_PLANE', net=V3, x=202.0, y=36.0, layer='In2.Cu', dir='C'),
@@ -75,7 +77,7 @@ PORTS = [
     dict(name='HUBB_N', net=HUBB_N, x=HUBB_X_N, y=HUBB_PORT_Y, layer='F.Cu', dir='S'),
     # leaf enables (root PRTPWR1/2 -> R324 / R325 22 k): the integrator joins them on L4 to the leaf ports
     dict(name='LEAFA_EN', net='/USB/LEAFA_EN', x=LEAFA_EN_PORT[0], y=LEAFA_EN_PORT[1], layer='B.Cu', dir='W'),
-    dict(name='LEAFB_EN', net='/USB/LEAFB_EN', x=LEAFB_EN_PORT[0], y=LEAFB_EN_PORT[1], layer='B.Cu', dir='S'),
+    dict(name='LEAFB_EN', net='/USB/LEAFB_EN', x=LEAFB_EN_PORT[0], y=LEAFB_EN_PORT[1], layer='F.Cu', dir='S'),
 ]
 ALLOW_UNCONNECTED = []
 
@@ -559,8 +561,14 @@ def draw_trunks(blk):
     d = LEAF_B_EDGE_Y - b1[1]
     blk.track(B, [vb, (vb[0] - (LEAF_B_EDGE_Y - vb[1]), LEAF_B_EDGE_Y), (b1[0] + d, LEAF_B_EDGE_Y), b1,
                   (b1[0], LEAF_B_Y + 0.35), (b1[0] - 0.35, LEAF_B_Y), (LEAF_B_X + 0.35, LEAF_B_Y),
-                  (LEAF_B_X, LEAF_B_Y + 0.35), (LEAF_B_X, STUB_Y - 10.0), (pb[0], STUB_Y - 10.0 + (LEAF_B_X - pb[0])),
-                  pb], 0.20, layer='B.Cu')
+                  (LEAF_B_X, LEAF_B_Y + 0.35), (LEAF_B_X, STUB_Y - 10.0),
+                  (LEAFB_EN_RUN_X, STUB_Y - 10.0 + (LEAF_B_X - LEAFB_EN_RUN_X)),
+                  (LEAFB_EN_RUN_X, LEAFB_EN_HOP[1] - 0.30), (LEAFB_EN_RUN_X + 0.30, LEAFB_EN_HOP[1]), LEAFB_EN_HOP],
+              0.20, layer='B.Cu')
+    # integrator change (docs/layout/BOARD.md): the last 2.7 mm on L1, east of HUBB, so that the VMID_A tie
+    # (L4, y 42.0-45.5) can cross the corridor; the leaf B block continues on L1 from the port
+    via(B, LEAFB_EN_HOP)
+    blk.track(B, [LEAFB_EN_HOP, pb], 0.20)
     # strap / LED lines
     S, H = '/USB/Root/SUSP_IND', '/USB/Root/HS_IND'
     r317, r319 = blk.pad('R317', 1), blk.pad('R319', 1)

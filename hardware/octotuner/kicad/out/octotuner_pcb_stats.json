@@ -1,60 +1,4203 @@
 {
- "controlled_nets": {},
- "escape_areas": [],
+ "controlled_nets": {
+  "/RF/LNA_IN": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 4.082,
+   "vias": 0
+  },
+  "/RF/LNA_OUT": {
+   "class": "RF50",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 4.806,
+   "vias": 0
+  },
+  "/RF/LPF_1": {
+   "class": "RF50",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 1.975,
+   "vias": 0
+  },
+  "/RF/LPF_2": {
+   "class": "RF50",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 1.975,
+   "vias": 0
+  },
+  "/RF/RF_ANT": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 6.6,
+   "vias": 0
+  },
+  "/RF/RF_LINK50": {
+   "class": "RF50",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 90.419,
+   "vias": 0
+  },
+  "/USB/HUBA_N": {
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "length": 107.297,
+   "vias": 2
+  },
+  "/USB/HUBA_P": {
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "length": 107.297,
+   "vias": 2
+  },
+  "/USB/HUBB_N": {
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "length": 148.492,
+   "vias": 2
+  },
+  "/USB/HUBB_P": {
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "length": 148.492,
+   "vias": 2
+  },
+  "/USB/USB_CONN_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 16.232,
+   "vias": 0
+  },
+  "/USB/USB_CONN_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 16.232,
+   "vias": 0
+  },
+  "/USB/USB_UP_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 11.488,
+   "vias": 0
+  },
+  "/USB/USB_UP_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 11.488,
+   "vias": 0
+  },
+  "RF_T1": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 61.703,
+   "vias": 0
+  },
+  "RF_T2": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 22.762,
+   "vias": 0
+  },
+  "RF_T3": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 22.762,
+   "vias": 0
+  },
+  "RF_T4": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 61.703,
+   "vias": 0
+  },
+  "RF_T5": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 61.703,
+   "vias": 0
+  },
+  "RF_T6": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 22.762,
+   "vias": 0
+  },
+  "RF_T7": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 22.762,
+   "vias": 0
+  },
+  "RF_T8": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 61.703,
+   "vias": 0
+  },
+  "TUN_RFIN_T1": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T2": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T3": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T4": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T5": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T6": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T7": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "TUN_RFIN_T8": {
+   "class": "RF75",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 2.828,
+   "vias": 0
+  },
+  "USB_T1_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 87.81,
+   "vias": 0
+  },
+  "USB_T1_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 87.81,
+   "vias": 0
+  },
+  "USB_T2_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 49.048,
+   "vias": 0
+  },
+  "USB_T2_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 49.048,
+   "vias": 0
+  },
+  "USB_T3_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 9.554,
+   "vias": 0
+  },
+  "USB_T3_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 9.554,
+   "vias": 0
+  },
+  "USB_T4_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 47.613,
+   "vias": 0
+  },
+  "USB_T4_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 47.613,
+   "vias": 0
+  },
+  "USB_T5_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 47.613,
+   "vias": 0
+  },
+  "USB_T5_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 47.613,
+   "vias": 0
+  },
+  "USB_T6_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 9.554,
+   "vias": 0
+  },
+  "USB_T6_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 9.554,
+   "vias": 0
+  },
+  "USB_T7_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 47.351,
+   "vias": 0
+  },
+  "USB_T7_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 47.351,
+   "vias": 0
+  },
+  "USB_T8_N": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 86.324,
+   "vias": 0
+  },
+  "USB_T8_P": {
+   "class": "USB90",
+   "layers": [
+    "F.Cu"
+   ],
+   "length": 86.324,
+   "vias": 0
+  }
+ },
+ "escape_areas": [
+  "ESCAPE_U1",
+  "ESCAPE_U1101",
+  "ESCAPE_U1102",
+  "ESCAPE_U1201",
+  "ESCAPE_U1202",
+  "ESCAPE_U1301",
+  "ESCAPE_U1302",
+  "ESCAPE_U1401",
+  "ESCAPE_U1402",
+  "ESCAPE_U1501",
+  "ESCAPE_U1502",
+  "ESCAPE_U1601",
+  "ESCAPE_U1602",
+  "ESCAPE_U1701",
+  "ESCAPE_U1702",
+  "ESCAPE_U1801",
+  "ESCAPE_U1802",
+  "ESCAPE_U301",
+  "ESCAPE_U302",
+  "ESCAPE_U303",
+  "ESCAPE_U304"
+ ],
  "footprints": 961,
  "hub_twists": [
   {
    "hub": "U302.31",
-   "island": "n/a",
-   "l4": 0.0,
+   "island": "yes",
+   "l4": 3.186,
    "net": "/USB/HUBA_P",
-   "via_dist": "n/a",
-   "vias": 0
+   "via_dist": 5.51,
+   "vias": 2
   },
   {
    "hub": "U302.30",
-   "island": "n/a",
-   "l4": 0.0,
+   "island": "yes",
+   "l4": 0.6,
    "net": "/USB/HUBA_N",
-   "via_dist": "n/a",
-   "vias": 0
+   "via_dist": 5.92,
+   "vias": 2
   },
   {
    "hub": "U303.31",
-   "island": "n/a",
-   "l4": 0.0,
+   "island": "yes",
+   "l4": 3.186,
    "net": "/USB/HUBB_P",
-   "via_dist": "n/a",
-   "vias": 0
+   "via_dist": 9.84,
+   "vias": 2
   },
   {
    "hub": "U303.30",
-   "island": "n/a",
-   "l4": 0.0,
+   "island": "yes",
+   "l4": 0.6,
    "net": "/USB/HUBB_N",
-   "via_dist": "n/a",
+   "via_dist": 9.08,
+   "vias": 2
+  }
+ ],
+ "layer_changing_nets": [
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T1",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T2",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T3",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T4",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T5",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T6",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T7",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_ADC_T8",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_PLL_T8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T1",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T2",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T3",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T4",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T5",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T6",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T7",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_T8",
+   "vias": 8
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T1",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T2",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T3",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T4",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T5",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T6",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T7",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+1V2_USB_T8",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T1",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T2",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T3",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T4",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T5",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T6",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T7",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_ADC_T8",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T1",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T2",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T3",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T4",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T5",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T6",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T7",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_RTL_T8",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_T8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T1",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T2",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T3",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T4",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T5",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T6",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T7",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "+3V3_TUN_T8",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/Power/RF5V/+5V5_PRE",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/Power/VMID_PG",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/CC2",
+   "vias": 2
+  },
+  {
+   "b3_twist": true,
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/HUBA_N",
+   "vias": 2
+  },
+  {
+   "b3_twist": true,
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/HUBA_P",
+   "vias": 2
+  },
+  {
+   "b3_twist": true,
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/HUBB_N",
+   "vias": 2
+  },
+  {
+   "b3_twist": true,
+   "class": "USB90",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/HUBB_P",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LEAFA_EN",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LEAFB_EN",
+   "vias": 7
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "vias": 11
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/CFG_SEL0",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/CFG_SEL1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/NON_REM1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/OCS_N3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/OCS_N4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/PRTPWR1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/PRTPWR2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafA/SUSP_IND",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "vias": 12
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/CFG_SEL0",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/CFG_SEL1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/NON_REM1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/OCS_N3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/OCS_N4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/PRTPWR1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/PRTPWR2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/LeafB/SUSP_IND",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/Root/+3V3_HUB0",
+   "vias": 9
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/Root/HS_IND",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/Root/LEAFA_PWR",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/Root/LEAFB_PWR",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/Root/NON_REM1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/Root/SUSP_IND",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/VBUS_OK",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "/USB/VBUS_SENSE",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "AGC_OD_T8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T1",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T2",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T3",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T4",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T5",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T6",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T7",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SCL_T8",
+   "vias": 6
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T1",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T2",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T3",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T4",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T5",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T6",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T7",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "EE_SDA_T8",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "ENSWREG_T8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T1",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T2",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T3",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T4",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T5",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T6",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T7",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "LED_K_T8",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_5",
+   "vias": 3
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_6",
+   "vias": 4
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "PWR_EN_8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SCL_T8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "T_SDA_T8",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "VBUS_UP",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Power",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "VIN_PROT",
+   "vias": 15
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T1",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T2",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T3",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T4",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T5",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T6",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T7",
+   "vias": 2
+  },
+  {
+   "b3_twist": false,
+   "class": "Default",
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "net": "Y_P4_T8",
+   "vias": 2
+  }
+ ],
+ "length_by_class": {
+  "Default": 5088.857,
+  "Power": 3178.812,
+  "RF50": 99.175,
+  "RF75": 371.171,
+  "USB90": 1336.752
+ },
+ "length_by_class_layer": {
+  "Default B.Cu": 1643.079,
+  "Default F.Cu": 3445.778,
+  "Power B.Cu": 999.506,
+  "Power F.Cu": 2179.305,
+  "RF50 F.Cu": 99.175,
+  "RF75 F.Cu": 371.171,
+  "USB90 B.Cu": 7.571,
+  "USB90 F.Cu": 1329.181
+ },
+ "neck_copper_by_net": {},
+ "power_narrow_by_net": {
+  "+1V2_ADC_T1": 4.266,
+  "+1V2_ADC_T2": 4.266,
+  "+1V2_ADC_T3": 4.266,
+  "+1V2_ADC_T4": 4.266,
+  "+1V2_ADC_T5": 4.266,
+  "+1V2_ADC_T6": 4.266,
+  "+1V2_ADC_T7": 4.266,
+  "+1V2_ADC_T8": 4.266,
+  "+1V2_PLL_T1": 1.286,
+  "+1V2_PLL_T2": 1.286,
+  "+1V2_PLL_T3": 1.286,
+  "+1V2_PLL_T4": 1.286,
+  "+1V2_PLL_T5": 1.286,
+  "+1V2_PLL_T6": 1.286,
+  "+1V2_PLL_T7": 1.286,
+  "+1V2_PLL_T8": 1.286,
+  "+1V2_T1": 9.716,
+  "+1V2_T2": 9.716,
+  "+1V2_T3": 9.716,
+  "+1V2_T4": 9.716,
+  "+1V2_T5": 9.716,
+  "+1V2_T6": 9.716,
+  "+1V2_T7": 9.716,
+  "+1V2_T8": 9.716,
+  "+1V2_USB_T1": 1.4,
+  "+1V2_USB_T2": 1.4,
+  "+1V2_USB_T3": 1.4,
+  "+1V2_USB_T4": 1.4,
+  "+1V2_USB_T5": 1.4,
+  "+1V2_USB_T6": 1.4,
+  "+1V2_USB_T7": 1.4,
+  "+1V2_USB_T8": 1.4,
+  "+3V3_ADC_T1": 2.385,
+  "+3V3_ADC_T2": 2.385,
+  "+3V3_ADC_T3": 2.385,
+  "+3V3_ADC_T4": 2.385,
+  "+3V3_ADC_T5": 2.385,
+  "+3V3_ADC_T6": 2.385,
+  "+3V3_ADC_T7": 2.385,
+  "+3V3_ADC_T8": 2.385,
+  "+3V3_RTL_T1": 4.66,
+  "+3V3_RTL_T2": 4.66,
+  "+3V3_RTL_T3": 4.66,
+  "+3V3_RTL_T4": 4.66,
+  "+3V3_RTL_T5": 4.66,
+  "+3V3_RTL_T6": 4.66,
+  "+3V3_RTL_T7": 4.66,
+  "+3V3_RTL_T8": 4.66,
+  "+3V3_TUN_T1": 3.476,
+  "+3V3_TUN_T2": 3.476,
+  "+3V3_TUN_T3": 3.476,
+  "+3V3_TUN_T4": 3.476,
+  "+3V3_TUN_T5": 3.476,
+  "+3V3_TUN_T6": 3.476,
+  "+3V3_TUN_T7": 3.476,
+  "+3V3_TUN_T8": 3.476,
+  "/Power/VMID_H": 1.825,
+  "/USB/LeafA/+3V3_HUB1": 7.436,
+  "/USB/LeafB/+3V3_HUB2": 10.536,
+  "/USB/Root/+3V3_HUB0": 13.516,
+  "SW_LX_T1": 0.904,
+  "SW_LX_T2": 0.904,
+  "SW_LX_T3": 0.904,
+  "SW_LX_T4": 0.904,
+  "SW_LX_T5": 0.904,
+  "SW_LX_T6": 0.904,
+  "SW_LX_T7": 0.904,
+  "SW_LX_T8": 0.904
+ },
+ "power_necks": [
+  {
+   "layer": "F.Cu",
+   "length": 2.9,
+   "net": "+1V2_ADC_T1",
+   "pad": "U1102.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.58,
+   "net": "+1V2_ADC_T1",
+   "pad": "U1102.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.9,
+   "net": "+1V2_ADC_T2",
+   "pad": "U1202.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.58,
+   "net": "+1V2_ADC_T2",
+   "pad": "U1202.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.9,
+   "net": "+1V2_ADC_T3",
+   "pad": "U1302.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.58,
+   "net": "+1V2_ADC_T3",
+   "pad": "U1302.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.9,
+   "net": "+1V2_ADC_T4",
+   "pad": "U1402.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.58,
+   "net": "+1V2_ADC_T4",
+   "pad": "U1402.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.89,
+   "net": "+1V2_ADC_T5",
+   "pad": "U1502.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.57,
+   "net": "+1V2_ADC_T5",
+   "pad": "U1502.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.89,
+   "net": "+1V2_ADC_T6",
+   "pad": "U1602.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.57,
+   "net": "+1V2_ADC_T6",
+   "pad": "U1602.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.89,
+   "net": "+1V2_ADC_T7",
+   "pad": "U1702.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.57,
+   "net": "+1V2_ADC_T7",
+   "pad": "U1702.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.89,
+   "net": "+1V2_ADC_T8",
+   "pad": "U1802.44"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.57,
+   "net": "+1V2_ADC_T8",
+   "pad": "U1802.47"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T1",
+   "pad": "C1138.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T1",
+   "pad": "U1102.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T2",
+   "pad": "C1238.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T2",
+   "pad": "U1202.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T3",
+   "pad": "C1338.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T3",
+   "pad": "U1302.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T4",
+   "pad": "C1438.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T4",
+   "pad": "U1402.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T5",
+   "pad": "C1538.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T5",
+   "pad": "U1502.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T6",
+   "pad": "C1638.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T6",
+   "pad": "U1602.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T7",
+   "pad": "C1738.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T7",
+   "pad": "U1702.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T8",
+   "pad": "C1838.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.68,
+   "net": "+1V2_PLL_T8",
+   "pad": "U1802.7"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T1",
+   "pad": "C1130.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T1",
+   "pad": "C1131.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T1",
+   "pad": "C1132.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.33,
+   "net": "+1V2_T1",
+   "pad": "C1133.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T1",
+   "pad": "U1102.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T1",
+   "pad": "U1102.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T1",
+   "pad": "U1102.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T1",
+   "pad": "U1102.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.33,
+   "net": "+1V2_T1",
+   "pad": "U1102.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T2",
+   "pad": "C1230.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T2",
+   "pad": "C1231.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T2",
+   "pad": "C1232.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.33,
+   "net": "+1V2_T2",
+   "pad": "C1233.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T2",
+   "pad": "U1202.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T2",
+   "pad": "U1202.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T2",
+   "pad": "U1202.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T2",
+   "pad": "U1202.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.33,
+   "net": "+1V2_T2",
+   "pad": "U1202.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T3",
+   "pad": "C1330.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T3",
+   "pad": "C1331.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T3",
+   "pad": "C1332.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T3",
+   "pad": "C1333.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T3",
+   "pad": "U1302.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T3",
+   "pad": "U1302.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T3",
+   "pad": "U1302.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T3",
+   "pad": "U1302.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T3",
+   "pad": "U1302.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T4",
+   "pad": "C1430.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T4",
+   "pad": "C1431.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T4",
+   "pad": "C1432.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T4",
+   "pad": "C1433.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T4",
+   "pad": "U1402.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T4",
+   "pad": "U1402.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T4",
+   "pad": "U1402.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T4",
+   "pad": "U1402.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T4",
+   "pad": "U1402.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.68,
+   "net": "+1V2_T5",
+   "pad": "C1530.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T5",
+   "pad": "C1531.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T5",
+   "pad": "C1532.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T5",
+   "pad": "C1533.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.68,
+   "net": "+1V2_T5",
+   "pad": "U1502.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T5",
+   "pad": "U1502.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T5",
+   "pad": "U1502.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T5",
+   "pad": "U1502.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T5",
+   "pad": "U1502.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.68,
+   "net": "+1V2_T6",
+   "pad": "C1630.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T6",
+   "pad": "C1631.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T6",
+   "pad": "C1632.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T6",
+   "pad": "C1633.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.68,
+   "net": "+1V2_T6",
+   "pad": "U1602.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T6",
+   "pad": "U1602.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T6",
+   "pad": "U1602.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T6",
+   "pad": "U1602.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T6",
+   "pad": "U1602.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T7",
+   "pad": "C1730.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T7",
+   "pad": "C1731.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.81,
+   "net": "+1V2_T7",
+   "pad": "C1732.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T7",
+   "pad": "C1733.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T7",
+   "pad": "U1702.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T7",
+   "pad": "U1702.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T7",
+   "pad": "U1702.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.81,
+   "net": "+1V2_T7",
+   "pad": "U1702.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.32,
+   "net": "+1V2_T7",
+   "pad": "U1702.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T8",
+   "pad": "C1830.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.7,
+   "net": "+1V2_T8",
+   "pad": "C1831.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T8",
+   "pad": "C1832.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.33,
+   "net": "+1V2_T8",
+   "pad": "C1833.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.67,
+   "net": "+1V2_T8",
+   "pad": "U1802.12"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.2,
+   "net": "+1V2_T8",
+   "pad": "U1802.20"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.5,
+   "net": "+1V2_T8",
+   "pad": "U1802.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "+1V2_T8",
+   "pad": "U1802.28"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.33,
+   "net": "+1V2_T8",
+   "pad": "U1802.34"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T1",
+   "pad": "C1140.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T1",
+   "pad": "U1102.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T2",
+   "pad": "C1240.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T2",
+   "pad": "U1202.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T3",
+   "pad": "C1340.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T3",
+   "pad": "U1302.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T4",
+   "pad": "C1440.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T4",
+   "pad": "U1402.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T5",
+   "pad": "C1540.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T5",
+   "pad": "U1502.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T6",
+   "pad": "C1640.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T6",
+   "pad": "U1602.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T7",
+   "pad": "C1740.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T7",
+   "pad": "U1702.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T8",
+   "pad": "C1840.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.92,
+   "net": "+1V2_USB_T8",
+   "pad": "U1802.42"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.99,
+   "net": "+3V3_ADC_T1",
+   "pad": "U1102.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.99,
+   "net": "+3V3_ADC_T2",
+   "pad": "U1202.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.99,
+   "net": "+3V3_ADC_T3",
+   "pad": "U1302.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.99,
+   "net": "+3V3_ADC_T4",
+   "pad": "U1402.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.98,
+   "net": "+3V3_ADC_T5",
+   "pad": "U1502.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.98,
+   "net": "+3V3_ADC_T6",
+   "pad": "U1602.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.98,
+   "net": "+3V3_ADC_T7",
+   "pad": "U1702.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.98,
+   "net": "+3V3_ADC_T8",
+   "pad": "U1802.43"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T1",
+   "pad": "C1124.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T1",
+   "pad": "C1125.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T1",
+   "pad": "C1126.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T1",
+   "pad": "U1102.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.66,
+   "net": "+3V3_RTL_T1",
+   "pad": "U1102.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.21,
+   "net": "+3V3_RTL_T1",
+   "pad": "U1102.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T1",
+   "pad": "U1102.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T2",
+   "pad": "C1224.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T2",
+   "pad": "C1225.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T2",
+   "pad": "C1226.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T2",
+   "pad": "U1202.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.66,
+   "net": "+3V3_RTL_T2",
+   "pad": "U1202.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.21,
+   "net": "+3V3_RTL_T2",
+   "pad": "U1202.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T2",
+   "pad": "U1202.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T3",
+   "pad": "C1324.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T3",
+   "pad": "C1325.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T3",
+   "pad": "C1326.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T3",
+   "pad": "U1302.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.66,
+   "net": "+3V3_RTL_T3",
+   "pad": "U1302.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.21,
+   "net": "+3V3_RTL_T3",
+   "pad": "U1302.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T3",
+   "pad": "U1302.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T4",
+   "pad": "C1424.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T4",
+   "pad": "C1425.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T4",
+   "pad": "C1426.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T4",
+   "pad": "U1402.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.66,
+   "net": "+3V3_RTL_T4",
+   "pad": "U1402.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.21,
+   "net": "+3V3_RTL_T4",
+   "pad": "U1402.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T4",
+   "pad": "U1402.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T5",
+   "pad": "C1524.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T5",
+   "pad": "C1525.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T5",
+   "pad": "C1526.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T5",
+   "pad": "U1502.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.65,
+   "net": "+3V3_RTL_T5",
+   "pad": "U1502.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.2,
+   "net": "+3V3_RTL_T5",
+   "pad": "U1502.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T5",
+   "pad": "U1502.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T6",
+   "pad": "C1624.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T6",
+   "pad": "C1625.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T6",
+   "pad": "C1626.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T6",
+   "pad": "U1602.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.65,
+   "net": "+3V3_RTL_T6",
+   "pad": "U1602.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.2,
+   "net": "+3V3_RTL_T6",
+   "pad": "U1602.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T6",
+   "pad": "U1602.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T7",
+   "pad": "C1724.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T7",
+   "pad": "C1725.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T7",
+   "pad": "C1726.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T7",
+   "pad": "U1702.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.65,
+   "net": "+3V3_RTL_T7",
+   "pad": "U1702.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.2,
+   "net": "+3V3_RTL_T7",
+   "pad": "U1702.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T7",
+   "pad": "U1702.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T8",
+   "pad": "C1824.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T8",
+   "pad": "C1825.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T8",
+   "pad": "C1826.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.45,
+   "net": "+3V3_RTL_T8",
+   "pad": "U1802.14"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.65,
+   "net": "+3V3_RTL_T8",
+   "pad": "U1802.25"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.2,
+   "net": "+3V3_RTL_T8",
+   "pad": "U1802.26"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.34,
+   "net": "+3V3_RTL_T8",
+   "pad": "U1802.33"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T1",
+   "pad": "C1104.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T1",
+   "pad": "U1101.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T1",
+   "pad": "U1101.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T1",
+   "pad": "U1101.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T2",
+   "pad": "C1204.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T2",
+   "pad": "U1201.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T2",
+   "pad": "U1201.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T2",
+   "pad": "U1201.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T3",
+   "pad": "C1304.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T3",
+   "pad": "U1301.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T3",
+   "pad": "U1301.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T3",
+   "pad": "U1301.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T4",
+   "pad": "C1404.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T4",
+   "pad": "U1401.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T4",
+   "pad": "U1401.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T4",
+   "pad": "U1401.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T5",
+   "pad": "C1504.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T5",
+   "pad": "U1501.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T5",
+   "pad": "U1501.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T5",
+   "pad": "U1501.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T6",
+   "pad": "C1604.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T6",
+   "pad": "U1601.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T6",
+   "pad": "U1601.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T6",
+   "pad": "U1601.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T7",
+   "pad": "C1704.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T7",
+   "pad": "U1701.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T7",
+   "pad": "U1701.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T7",
+   "pad": "U1701.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T8",
+   "pad": "C1804.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.11,
+   "net": "+3V3_TUN_T8",
+   "pad": "U1801.2"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.23,
+   "net": "+3V3_TUN_T8",
+   "pad": "U1801.11"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.51,
+   "net": "+3V3_TUN_T8",
+   "pad": "U1801.18"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.61,
+   "net": "/Power/VMID_H",
+   "pad": "U404.4"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.14,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "C334.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.13,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "C335.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.16,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "C336.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.0,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "U302.5"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.31,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "U302.10"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.31,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "U302.15"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "U302.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.06,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "U302.29"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.16,
+   "net": "/USB/LeafA/+3V3_HUB1",
+   "pad": "U302.36"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.14,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "C354.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.13,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "C355.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.17,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "C356.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.14,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "R356.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.52,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "R364.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.14,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "R365.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.0,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "U303.5"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.3,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "U303.10"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.3,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "U303.15"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.8,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "U303.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.06,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "U303.29"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.17,
+   "net": "/USB/LeafB/+3V3_HUB2",
+   "pad": "U303.36"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.8,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "C311.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.54,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "C312.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.25,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "C313.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.55,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "C314.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.0,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "C315.1"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.8,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "U301.5"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.54,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "U301.10"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.25,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "U301.15"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.55,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "U301.23"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 1.0,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "U301.29"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 2.02,
+   "net": "/USB/Root/+3V3_HUB0",
+   "pad": "U301.36"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T1",
+   "pad": "U1102.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T2",
+   "pad": "U1202.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T3",
+   "pad": "U1302.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T4",
+   "pad": "U1402.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T5",
+   "pad": "U1502.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T6",
+   "pad": "U1602.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T7",
+   "pad": "U1702.24"
+  },
+  {
+   "layer": "F.Cu",
+   "length": 0.51,
+   "net": "SW_LX_T8",
+   "pad": "U1802.24"
+  }
+ ],
+ "problems": [],
+ "tracks": 5420,
+ "vias": {
+  "0.45/0.2": 2869,
+  "0.6/0.3": 323
+ },
+ "vias_by_class": {
+  "Default": 2770,
+  "Power": 414,
+  "USB90": 8
+ },
+ "vias_total": 3192,
+ "waived_escapes": [
+  {
+   "area": "ESCAPE_U1101",
+   "controlled": [
+    "TUN_RFIN_T1"
+   ],
+   "gap": 0.35,
+   "ic": "U1101",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T1",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1102",
+   "controlled": [
+    "USB_T1_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1102",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T1",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1201",
+   "controlled": [
+    "TUN_RFIN_T2"
+   ],
+   "gap": 0.35,
+   "ic": "U1201",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T2",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1202",
+   "controlled": [
+    "USB_T2_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1202",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T2",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1301",
+   "controlled": [
+    "TUN_RFIN_T3"
+   ],
+   "gap": 0.35,
+   "ic": "U1301",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T3",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1302",
+   "controlled": [
+    "USB_T3_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1302",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T3",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1401",
+   "controlled": [
+    "TUN_RFIN_T4"
+   ],
+   "gap": 0.35,
+   "ic": "U1401",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T4",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1402",
+   "controlled": [
+    "USB_T4_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1402",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T4",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1501",
+   "controlled": [
+    "TUN_RFIN_T5"
+   ],
+   "gap": 0.35,
+   "ic": "U1501",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T5",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1502",
+   "controlled": [
+    "USB_T5_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1502",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T5",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1601",
+   "controlled": [
+    "TUN_RFIN_T6"
+   ],
+   "gap": 0.35,
+   "ic": "U1601",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T6",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1602",
+   "controlled": [
+    "USB_T6_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1602",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T6",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1701",
+   "controlled": [
+    "TUN_RFIN_T7"
+   ],
+   "gap": 0.35,
+   "ic": "U1701",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T7",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1702",
+   "controlled": [
+    "USB_T7_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1702",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T7",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1801",
+   "controlled": [
+    "TUN_RFIN_T8"
+   ],
+   "gap": 0.35,
+   "ic": "U1801",
+   "items": 1,
+   "length": 0.449,
+   "min": 0.6,
+   "other": "TUN_VCC23_T8",
+   "rule": "\"RF75 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U1802",
+   "controlled": [
+    "USB_T8_N"
+   ],
+   "gap": 0.225,
+   "ic": "U1802",
+   "items": 1,
+   "length": 1.4,
+   "min": 0.5,
+   "other": "+1V2_USB_T8",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U301",
+   "controlled": [
+    "/USB/HUBB_P",
+    "/USB/USB_UP_N"
+   ],
+   "gap": 0.211,
+   "ic": "U301",
+   "items": 6,
+   "length": 1.076,
+   "min": 0.5,
+   "other": "/USB/Root/+3V3_HUB0",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U301",
+   "controlled": [
+    "/USB/USB_UP_P"
+   ],
+   "gap": 0.267,
+   "ic": "U301",
+   "items": 2,
+   "length": 0.484,
+   "min": 0.5,
+   "other": "/USB/Root/X0_OUT",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U302",
+   "controlled": [
+    "/USB/HUBA_N",
+    "USB_T2_P",
+    "USB_T3_N"
+   ],
+   "gap": 0.227,
+   "ic": "U302",
+   "items": 5,
+   "length": 1.46,
+   "min": 0.5,
+   "other": "/USB/LeafA/+3V3_HUB1",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 1
+  },
+  {
+   "area": "ESCAPE_U302",
+   "controlled": [
+    "/USB/HUBA_P"
+   ],
+   "gap": 0.27,
+   "ic": "U302",
+   "items": 1,
+   "length": 1.381,
+   "min": 0.5,
+   "other": "/USB/LeafA/X1_OUT",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 0
+  },
+  {
+   "area": "ESCAPE_U303",
+   "controlled": [
+    "/USB/HUBB_N",
+    "USB_T6_P",
+    "USB_T7_N"
+   ],
+   "gap": 0.227,
+   "ic": "U303",
+   "items": 5,
+   "length": 1.46,
+   "min": 0.5,
+   "other": "/USB/LeafB/+3V3_HUB2",
+   "rule": "\"USB90 to other nets\"",
+   "vias": 1
+  },
+  {
+   "area": "ESCAPE_U303",
+   "controlled": [
+    "/USB/HUBB_P"
+   ],
+   "gap": 0.27,
+   "ic": "U303",
+   "items": 1,
+   "length": 1.381,
+   "min": 0.5,
+   "other": "/USB/LeafB/X2_OUT",
+   "rule": "\"USB90 to other nets\"",
    "vias": 0
   }
  ],
- "layer_changing_nets": [],
- "length_by_class": {},
- "length_by_class_layer": {},
- "neck_copper_by_net": {},
- "power_narrow_by_net": {},
- "power_necks": [],
- "problems": [],
- "tracks": 0,
- "vias": {},
- "vias_by_class": {},
- "vias_total": 0,
- "waived_escapes": [],
- "widths_by_class": {},
+ "widths_by_class": {
+  "Default": {
+   "0.12": 154.338,
+   "0.14": 8.256,
+   "0.15": 109.339,
+   "0.2": 3572.164,
+   "0.25": 29.631,
+   "0.3": 148.176,
+   "0.4": 5.954,
+   "0.5": 41.0,
+   "1.0": 1020.0
+  },
+  "Power": {
+   "0.2": 253.72,
+   "0.25": 4.34,
+   "0.3": 2188.943,
+   "0.4": 170.437,
+   "0.5": 449.797,
+   "0.6": 17.475,
+   "0.8": 94.099
+  },
+  "RF50": {
+   "0.35": 99.175
+  },
+  "RF75": {
+   "0.14": 371.171
+  },
+  "USB90": {
+   "0.2": 41.161,
+   "0.28": 1295.591
+  }
+ },
  "zone_fill_mm2": {
-  "+3V3 In2.Cu": 5508.72,
-  "GND B.Cu": 24990.51,
-  "GND F.Cu": 24979.07,
-  "GND In1.Cu": 24990.51,
-  "GND In2.Cu": 6270.23,
-  "VMID In2.Cu": 13007.18
+  "+3V3 In2.Cu": 4780.86,
+  "/Power/B1_SW F.Cu": 3.67,
+  "/Power/GND_JACK F.Cu": 76.74,
+  "/Power/RF5V/+5V5_PRE F.Cu": 23.86,
+  "/Power/RF5V/B2_SW F.Cu": 4.92,
+  "/Power/VIN_CM F.Cu": 21.17,
+  "/Power/VIN_FUSED B.Cu": 75.28,
+  "/Power/VIN_FUSED F.Cu": 85.06,
+  "/Power/VIN_RP F.Cu": 55.22,
+  "/RF/ATT_N F.Cu": 1.46,
+  "/RF/HPF_N1 F.Cu": 1.4,
+  "/RF/HPF_N2 F.Cu": 2.3,
+  "/RF/RF_ANT F.Cu": 11.22,
+  "/RF/RF_B F.Cu": 1.97,
+  "/RF/RF_DCB F.Cu": 1.99,
+  "/RF/RF_STAR F.Cu": 12.6,
+  "/USB/LeafA/+3V3_HUB1 In2.Cu": 135.43,
+  "/USB/LeafB/+3V3_HUB2 In2.Cu": 133.64,
+  "GND B.Cu": 22750.26,
+  "GND F.Cu": 18626.93,
+  "GND In1.Cu": 24458.13,
+  "GND In2.Cu": 6055.79,
+  "RF_A_T1 F.Cu": 0.98,
+  "RF_A_T2 F.Cu": 0.98,
+  "RF_A_T3 F.Cu": 0.98,
+  "RF_A_T4 F.Cu": 0.98,
+  "RF_A_T5 F.Cu": 0.98,
+  "RF_A_T6 F.Cu": 0.98,
+  "RF_A_T7 F.Cu": 0.98,
+  "RF_A_T8 F.Cu": 0.98,
+  "RF_B_T1 F.Cu": 0.52,
+  "RF_B_T2 F.Cu": 0.52,
+  "RF_B_T3 F.Cu": 0.52,
+  "RF_B_T4 F.Cu": 0.52,
+  "RF_B_T5 F.Cu": 0.52,
+  "RF_B_T6 F.Cu": 0.52,
+  "RF_B_T7 F.Cu": 0.52,
+  "RF_B_T8 F.Cu": 0.52,
+  "VIN_JACK F.Cu": 35.73,
+  "VIN_PROT B.Cu": 105.24,
+  "VIN_PROT F.Cu": 30.17,
+  "VMID B.Cu": 86.49,
+  "VMID F.Cu": 97.64,
+  "VMID In2.Cu": 11793.78
  }
 }

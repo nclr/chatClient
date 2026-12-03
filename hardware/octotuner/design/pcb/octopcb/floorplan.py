@@ -3,6 +3,8 @@
 Board coordinates: origin at the top-left board corner, x right, y DOWN, millimetres, top view.
 Nothing in here is a design choice of this toolkit: every number is copied from section 7.
 """
+import math
+
 from . import geom
 from .ctx import Block, cell_net_map, cell_ref_map
 from .pcb import FROM_MM
@@ -163,10 +165,17 @@ def mounting_holes(board, keepout=True):
 
 
 def fiducials(board):
+    """The three fiducials (1 mm dot, 2 mm mask opening) and, around each, an L1 rule area of FIDUCIAL_CLEAR
+    diameter (no pour, track or via of another net: 7.1 "3 mm clear of other copper", read as a clear
+    circle three times the dot diameter)."""
     blk = mech_block(board)
+    r = FIDUCIAL_CLEAR / 2 / math.cos(math.pi / 24)          # 24-gon circumscribing the clear circle
     for ref, (x, y) in zip(FIDUCIAL_REFS, FIDUCIALS):
         if ref in board.fps:
             blk.place(ref, x, y, 0, ref_text='hide')
+            poly = [(round(x + r * math.cos(math.pi * (2 * i + 1) / 24), 4), round(y + r * math.sin(math.pi * (2 * i + 1) / 24), 4))
+                    for i in range(24)]
+            blk.keepout('F.Cu', poly, tracks=True, vias=True, copper=True, pads=False, name=f'mech:{ref} clear')
     return blk
 
 
@@ -175,19 +184,25 @@ def _clip(r, box):
     return (x0, y0, x1, y1) if x1 - x0 > 1e-6 and y1 - y0 > 1e-6 else None
 
 
-def planes(board, box=None, l1=True, l3_inset=0.0):
+def planes(board, box=None, l1=True, l3_inset=0.0, split_gap=None):
     """The board-level copper planes of the decree, clipped to ``box`` (x0, y0, x1, y1; default =
     the whole board):
       L1 (optional) and L4: GND pour;  L2: GND, unbroken;
       L3: GND everywhere at priority 0, and one zone per row of the zones table whose plane is not
           GND (VMID, +3V3) at priority 1 - the split lines are the zone borders, the gap is the
           zone clearance.
+    split_gap (the integrated board, docs/layout/BOARD.md): L3 is built from explicit pieces for
+          every net of the table, GND included (rf front end + spine), each piece pulled back by
+          split_gap / 2 from every table line, so that every L3 split is at least split_gap wide
+          (instead of the zone clearance).
     Returns the block that owns them ('planes')."""
     box = box or (0.0, 0.0, BOARD_W, BOARD_H)
     blk = Block(board, 'planes', region=geom.rect(*box))
     full = geom.rect(*box)
     layers = (['F.Cu'] if l1 else []) + ['In1.Cu', 'B.Cu']
     blk.zone('GND', layers, full, priority=0, connect='tht_thermal', name='planes:GND')
+    if split_gap is not None:
+        return _split_planes(board, blk, box, split_gap)
     blk.zone('GND', 'In2.Cu', full, priority=0, connect='tht_thermal', name='planes:GND L3')
     # one zone per connected piece of each rail: rows of the table that touch are merged, because
     # KiCad reports abutting zones of equal priority as intersecting.  The four +3V3 rows (strip A,
@@ -219,6 +234,36 @@ def planes(board, box=None, l1=True, l3_inset=0.0):
             poly = [(round(pcbnew.ToMM(o.CPoint(j).x), 4), round(pcbnew.ToMM(o.CPoint(j).y), 4))
                     for j in range(o.PointCount())]
             names = '+'.join(n for r, n in rails[net]
+                             if geom.point_in_poly(poly, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2))
+            blk.zone(net, 'In2.Cu', poly, priority=1, connect='tht_thermal', name=f'planes:{net} L3 {names}')
+    return blk
+
+
+def _split_planes(board, blk, box, gap):
+    """L3 as explicit pieces per net (GND / VMID / +3V3), every piece pulled back gap / 2 from the
+    table lines (and from the board edge), priority 1.  Rows of one net that touch are one piece."""
+    import pcbnew
+    nets = {}
+    for z in ZONES:
+        r = _clip((z['x'][0], z['y'][0], z['x'][1], z['y'][1]), box)
+        if r is None or not board.has_net(z['l3']):
+            continue
+        nets.setdefault(z['l3'], []).append((r, z['name']))
+    for net in sorted(nets):
+        ps = pcbnew.SHAPE_POLY_SET()
+        for r, _ in nets[net]:
+            one = pcbnew.SHAPE_POLY_SET()
+            one.NewOutline()
+            for x, y in geom.rect(*r):
+                one.Append(FROM_MM(x), FROM_MM(y))
+            ps.BooleanAdd(one)
+        ps.Simplify()
+        ps.Deflate(FROM_MM(gap / 2), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, FROM_MM(0.005))
+        for i in range(ps.OutlineCount()):
+            o = ps.Outline(i)
+            poly = [(round(pcbnew.ToMM(o.CPoint(j).x), 4), round(pcbnew.ToMM(o.CPoint(j).y), 4))
+                    for j in range(o.PointCount())]
+            names = '+'.join(n for r, n in nets[net]
                              if geom.point_in_poly(poly, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2))
             blk.zone(net, 'In2.Cu', poly, priority=1, connect='tht_thermal', name=f'planes:{net} L3 {names}')
     return blk

@@ -12,10 +12,13 @@ frame), so the two leaves are the same construction.  Leaf-B-specific (board fra
     T5 east) and the PWR_EN ports lie 3 mm WEST of each pair.  PWR_EN_6 (x 137) sits between T7's lane and
     the cell edge: T7's lane stays >= 0.5 mm from a via placed on the PWR_EN_6 port itself;
   * HUBB arrives from the corridor along the board edge and enters the east-facing upstream pins after one
-    turn north (no wrap round the hub); the B3 twist sits on the edge lane east of the HUBB leg;
-  * pins 19-25 (south side, towards the board edge) escape through two via rows and two L4 trunk bundles
-    to a row of their straps south-west of the hub (west of the hub the middle mounting hole (120, 100.5)
-    limits the room);
+    turn north (no wrap round the hub); the B3 twist sits on the edge lane east of the HUBB leg (vias
+    9.1 / 9.8 mm from U303.30 / .31);
+  * pins 19-25 (south side, towards the board edge) use leaf A's north band (C354 at pin 23, R398 at
+    pin 20, R388 / C388) and its L4 trunk bundle, which ends at leaf B's own strap row (R364 R365 R356
+    pull-ups, R358 R359 pull-downs) at y 103.4 west of the band, east of the hole keep-out;
+  * LEAFB_EN: from C322's via on L4 along the board edge (0.5 mm from it), over the HUBB twist and up the
+    corridor at x 203 to the root's port (202.3, 44.0);
   * LED and test pads in the free area east of the crystal.
 """
 import importlib.util
@@ -49,20 +52,25 @@ Y_LB = 104.0                       # HUBB along the board edge
 Y_TWB = 103.75                     # ... at the twist (via edge clearance)
 X_TWB = 150.75                     # twist start (east end), travelling west (vias <= 10 mm from U303.30/31)
 X_V = 146.0                        # HUBB leg (north) east of the hub = leaf A's S leg rotated
-Y_EB, Y_EW = 99.25, 99.55          # entry at the pins / east of the escape zone (leaf A's entry rotated)
+Y_EB, Y_EW = 99.25, 99.6           # entry at the pins / east of the escape zone (leaf A's entry rotated)
 # downstream lanes (pair centre lines)
 Y_T8, Y_T7, Y_T5 = 94.47, 93.11, 93.7
 # PWR_EN runs on L4 under the lanes
 Y_EN = {5: 93.0, 6: 92.45, 7: 92.6, 8: 93.3}
-START = {7: (125.5, 95.6), 6: (126.2, 95.6), 5: (126.9, 95.6), 8: (124.1, 102.35)}
-# south pins 19-25: via rows (distance south of the pin centres), L4 trunk heights, strap row
-ROW_A, ROW_B = 0.775, 1.325
-TRUNK_U = {19: 101.58, 21: 101.30, 23: 100.89, 25: 100.48}    # north of the via rows (towards the hub)
-TRUNK_L = {20: 103.1, 22: 103.4, 24: 103.7}                    # south of the via rows (towards the edge)
-SW_Y, SW_VIA_Y = 102.9, 101.85
-SW_X = {19: 133.0, 21: 131.95, 23: 130.9, 25: 129.85, 20: 128.7, 22: 126.6, 24: 125.55}
-SW_REF = {19: 'R364', 21: 'R365', 23: 'C354', 25: 'R359', 20: 'R398', 22: 'R356', 24: 'R358'}
-SW_ROT = {19: 90, 21: 90, 23: 270, 25: 270, 20: 270, 22: 90, 24: 270}   # net pad on top (north)
+# rotated frame (leaf A's board frame) of the south band: leaf A's north row and trunk bundle are reused;
+# the straps sit in a row ABOVE (local) the bundle west of the hole keep-out (120, 100.5) r 4.5 = local
+# (158.5, 4.5), their trunk vias between row and bundle
+STRAP_B = {19: 148.6, 21: 149.8, 22: 151.0, 24: 152.2, 25: 153.4}     # local x of R364 R365 R356 R358 R359
+STRAP_YB, END_UP = 1.6, 2.85
+B_LOCAL = {'R344': (STRAP_B[19], STRAP_YB, 270), 'R345': (STRAP_B[21], STRAP_YB, 270),
+           'R336': (STRAP_B[22], STRAP_YB, 270), 'R338': (STRAP_B[24], STRAP_YB, 90),
+           'R339': (STRAP_B[25], STRAP_YB, 90),
+           'C330': (149.65, 9.05, 0)}                 # 10 uF bulk (leaf A's spot lies in the hole keep-out)
+RAIL_VB = (147.9, 1.1)            # local: rail via of the pull-up row (L3 rail island)
+GND_VB = (154.1, 1.0)              # local: GND via of the two GND straps
+Y_EN8 = 1.65                       # local: PWR_EN_8 on L4 between the strap row and the bundle
+X_EN8 = 154.3                      # local: ... down here (board x 124.2: 4.2 mm from the hole centre, on L4)
+START = {7: (125.5, 95.7), 6: (126.2, 95.7), 5: (126.9, 95.65), 8: (278.5 - X_EN8, 105.0 - (Y_EN8 + 0.4))}
 
 # leaf A reference -> leaf B reference
 REFMAP = {'U302': 'U303', 'Y302': 'Y303', 'FB331': 'FB351', 'D331': 'D351', 'C321': 'C322', 'TP381': 'TP385',
@@ -93,18 +101,26 @@ def netmap(n):
 
 # parts placed through the rotated frame (leaf A's table) and parts placed in the board frame
 ROT_PARTS = ['C340', 'C339', 'C336', 'R331', 'C338', 'C335', 'C321', 'R393', 'C333', 'R391', 'C332', 'R383',
-             'R343', 'R392', 'C337', 'R342', 'R382', 'R381', 'C383', 'C382', 'FB331']
+             'R343', 'R392', 'C337', 'R342', 'R382', 'R381', 'C383', 'C382', 'FB331',
+             'C334', 'R394', 'R384', 'C384']
 BOARD_PLACE = {
     'C351': (131.5, 96.4, 180),                     # pin 5 (between the pairs): via + L4 (T8's lane lies under col. 1)
-    'C350': (128.35, 100.6, 0),                     # 10 uF bulk beside the bead (leaf A's spot is in the hole keep-out)
-    'C388': (124.55, 103.6, 270),                   # PWR_EN_8 470 nF
     'R357': (153.5, 100.6, 0), 'R361': (155.5, 100.6, 180), 'D351': (158.0, 100.6, 0),
     'TP385': (175.5, 96.6, 0), 'TP388': (57.0, 95.6, 0),
 }
-PARTS = (['U303', 'Y303'] + [REFMAP[r] for r in ROT_PARTS] + list(BOARD_PLACE) + list(SW_REF.values()) + ['R388'])
+PARTS = (['U303', 'Y303'] + [REFMAP[r] for r in ROT_PARTS] + list(BOARD_PLACE) + [REFMAP[r] for r in B_LOCAL])
+LEAF_EN_PORT = (203.45, 44.0)      # = the root block's LEAFB_EN port (F.Cu since integration): arrives heading north
+# integrator change (docs/layout/BOARD.md): LEAFB_EN leaves L4 for L1 at x = 203.45 (east of HUBB, >= 0.84 mm
+# from it) between these y values, so that the integrator's L4 links can cross the corridor: the port stub
+# y 44.0-46.2 (VMID_A tie, y 42.0-45.5) and y 83.75-92.35 (VMID_B tie y 84.3-87.7, +5V5_PRE at y 91.45)
+LEAF_EN_HOP_X = 203.45
+LEAF_EN_HOP_TOP = 46.2
+LEAF_EN_HOP_LOW = (83.75, 92.35)
 PORTS = [
     dict(name='HUBB_P', net=HUBB_P, x=ROOT_P[0], y=ROOT_P[1], layer='F.Cu', dir='N'),
     dict(name='HUBB_N', net=HUBB_N, x=ROOT_N[0], y=ROOT_N[1], layer='F.Cu', dir='N'),
+    dict(name='LEAFB_EN', net=LEAF_EN, x=LEAF_EN_PORT[0], y=LEAF_EN_PORT[1], layer='F.Cu', dir='N'),
+    dict(name='LEAFB_3V3', net='+3V3', x=278.5 - la.BEAD_VIA[0], y=105.0 - la.BEAD_VIA[1], layer='In2.Cu', dir='-'),
 ]
 ALLOW_UNCONNECTED = []
 
@@ -123,15 +139,17 @@ def place(blk, br):
     br.place('U302', *la.HUB_AT, 90, ref_text='silk')
     br.ep_vias('U302')
     br.place('Y302', *la.XTAL_AT, 0, ref_text='silk')
+    la.ref_at(br, 'Y302', *la.XTAL_REF)
     for ref in ROT_PARTS:
         x, y, r = la.PLACE[ref]
+        br.place(ref, x, y, r)
+    for ref, (x, y, r) in B_LOCAL.items():
         br.place(ref, x, y, r)
     for ref, (x, y, r) in BOARD_PLACE.items():
         mode = 'silk' if ref.startswith('D') else ('hide' if ref.startswith('TP') else 'fab')
         blk.place(ref, x, y, r, ref_text=mode)
-    for n, ref in SW_REF.items():
-        blk.place(ref, SW_X[n], SW_Y, SW_ROT[n])
-    blk.place('R388', SW_X[20] - 1.05, SW_Y, 270)
+    la.ref_at(blk, 'D351', 158.0, 98.95, 0)          # above the LED, 0.27 mm from its outline
+    la.tp_labels(blk, {'TP385': 'EN5', 'TP388': 'EN8'})
 
 
 # ---------------------------------------------------------------------------- downstream pairs
@@ -191,7 +209,7 @@ def draw_hubb(blk):
     a_p, a_n = g.lines(a, 'L')
     diff = la.twist_diff((X_TWB, Y_TWB), (-1.0, 0.0))
     xw = X_TWB - 3.7
-    b = [(xw, Y_TWB), (X_V + c, Y_TWB), (X_V, Y_TWB - c), (X_V, Y_EW + c), (X_V - c, Y_EW), (143.05, Y_EW),
+    b = [(xw, Y_TWB), (X_V + c, Y_TWB), (X_V, Y_TWB - c), (X_V, Y_EW + c), (X_V - c, Y_EW), (142.75 + (Y_EW - Y_EB), Y_EW),
          (142.75, Y_EB), (p31.x, Y_EB)]
     b_p, b_n = g.lines(b, 'R')
     rest = (g.plen(a_p) + g.plen(b_p)) - (g.plen(a_n) + g.plen(b_n))
@@ -206,44 +224,57 @@ def draw_hubb(blk):
                          island=False, gnd_vias=False)
     if abs(end[0] - xw) > 1e-6:
         raise ValueError(f'HUBB twist ends at {end}, expected x {xw}: compensation did not cancel')
-    blk.zone(GND, 'In2.Cu', geom.rect(xw - 0.3, Y_TWB - 1.55, X_TWB + 0.6, 105.0), priority=12,
+    # L3 GND island under the twist down to C360's GND via (147.7, 101.98) and one more GND via north of the lane
+    # (LEAFB_EN passes between them and the twist's L4 pieces on L4)
+    blk.zone(GND, 'In2.Cu', geom.rect(xw - 0.3, 101.7, X_TWB + 0.6, 105.0), priority=12,
              name='usb_leaves:L3 GND under twist HUBB')
-    blk.via(GND, xw + 0.6, 102.75)                     # north of the lane (the board edge is south of it)
-    blk.via(GND, X_TWB - 0.4, 102.75)
+    blk.via(GND, X_TWB + 0.35, 101.85)
     tot_p, tot_n = lp + rep['len_p'], ln + rep['len_n']
     return {'length_p': round(tot_p, 4), 'length_n': round(tot_n, 4), 'skew': round(abs(tot_p - tot_n), 4),
             'twist': rep, 'diff_in_twist': round(diff, 4)}
 
 
-# ---------------------------------------------------------------------------- south pins -> via rows -> L4 trunks
-def draw_south(blk):
-    """Pins 19-25 face the board edge: straight down to two staggered via rows, L4 west in two bundles
-    (four nets between the rows and the exposed-pad vias, three between the rows and the edge), each trunk up
-    through a via north of its strap in the south-west row.  The trunk nearest its via row ends first."""
-    out = {}
-    for n in (19, 20, 21, 22, 23, 24, 25):
-        p = blk.pad(HUB, n)
-        dy = ROW_A if n in TRUNK_U else ROW_B
-        v = (p.x, round(p.y + dy, 4))
-        rail = p.net == blk.net(RAIL)
-        if rail:
-            blk.neck(RAIL, [p.xy, v])
-        else:
-            blk.track(p.net, [p.xy, v], 0.14)
-        blk.via(p.net, v)
-        yt = TRUNK_U[n] if n in TRUNK_U else TRUNK_L[n]
-        xs = SW_X[n]
-        k = abs(SW_VIA_Y - yt)
-        w = 0.30 if rail else 0.12
-        pts = [v, (v[0], yt), (xs + k, yt), (xs, SW_VIA_Y)]
-        blk.track(p.net, pts, w, layer='B.Cu')
-        blk.via(p.net, xs, SW_VIA_Y)
-        q = [pd for pd in blk.pads(SW_REF[n]) if pd.net == p.net][0]
-        blk.track(p.net, [(xs, SW_VIA_Y), q.xy], 0.30 if rail else 0.20)
-        out[str(n)] = round(g.plen(pts), 3)
-    a1, b1 = blk.pad('R398', 1), blk.pad('R388', 1)    # PRTPWR4 strap and series side by side, top pads joined
-    blk.track(a1.net, [a1.xy, b1.xy], 0.20)
-    return out
+# ---------------------------------------------------------------------------- south band (rotated frame)
+def draw_straps_b(br):
+    """The strap row's other pads (rotated frame): the three pull-ups (R364 / R365 / R356) joined on L1 to a
+    rail via in the L3 rail island, the two GND straps (R358 / R359) joined to one GND via; PWR_EN_8 from its
+    via between R388 and C388 on L4 under the strap row and down at X_EN8 (to START[8], board frame)."""
+    up = [br.pad(r, 1) for r in ('R344', 'R345', 'R336')]          # pad 1 = rail (north)
+    br.via(la.RAIL, RAIL_VB)
+    br.track(la.RAIL, [RAIL_VB, (up[0].x - 0.3, up[0].y), up[0].xy, up[-1].xy], 0.25)
+    gp = [br.pad(r, 2) for r in ('R338', 'R339')]                   # pad 2 = GND (north)
+    br.track(GND, [gp[0].xy, gp[1].xy, (GND_VB[0] - 0.3, gp[1].y), GND_VB], 0.25)
+    br.via(GND, GND_VB)
+    v = la.EN4_VIA
+    pts = [v, (v[0], Y_EN8 + 0.4), (v[0] + 0.4, Y_EN8), (X_EN8 - 0.4, Y_EN8), (X_EN8, Y_EN8 + 0.4)]
+    br.track('PWR_EN_4', pts, 0.20, layer='B.Cu')
+    return round(g.plen(pts), 3)
+
+
+def draw_leaf_en(blk, br):
+    """LEAFB_EN from its pocket via (rotated frame) on L4 to the board edge, east under the HUBB lane (round
+    the north side of the twist's L4 pieces), up the corridor under HUBB to the root block's LEAFB_EN port."""
+    v = la.EN_VIA
+    ye, yd = 0.6, 2.62                                  # local: 0.5 mm from the edge; detour >= 0.5 mm from the twist
+    a = [tb(p) for p in [v, (v[0], ye + 0.5), (v[0] - 0.5, ye), (132.4, ye), (132.4, yd - 0.4), (132.0, yd)]]
+    d = [tb(p) for p in [(132.0, yd), (127.0, yd)]]     # 0.15 mm between C360's GND via and the twist
+    xc = 203.0
+    port = LEAF_EN_PORT
+    c = [tb(p) for p in [(127.0, yd), (126.6, yd - 0.4), (126.6, ye + 0.45), (126.15, ye)]]
+    hx, (h1, h2) = LEAF_EN_HOP_X, LEAF_EN_HOP_LOW
+    dx = hx - xc
+    c += [(xc - 0.4, 105.0 - ye), (xc, 105.0 - ye - 0.4), (xc, h2 + dx), (hx, h2)]
+    c2 = [(hx, h1), (xc, h1 - dx), (xc, LEAF_EN_HOP_TOP + dx), (hx, LEAF_EN_HOP_TOP)]
+    l1 = [[(hx, h2), (hx, h1)], [(hx, LEAF_EN_HOP_TOP), port]]
+    blk.track(LEAF_EN, a, 0.20, layer='B.Cu')
+    blk.track(LEAF_EN, d, 0.15, layer='B.Cu')
+    blk.track(LEAF_EN, c, 0.20, layer='B.Cu')
+    blk.track(LEAF_EN, c2, 0.20, layer='B.Cu')
+    for pts in l1:
+        blk.track(LEAF_EN, pts, 0.20)
+    for v in ((hx, h2), (hx, h1), (hx, LEAF_EN_HOP_TOP)):
+        blk.via(LEAF_EN, v)
+    return round(g.plen(a) + g.plen(d) + g.plen(c) + g.plen(c2) + sum(g.plen(q) for q in l1), 3)
 
 
 # ---------------------------------------------------------------------------- pin 5 / pin 10 rail, SUSP_IND / LED
@@ -263,6 +294,11 @@ def draw_rail_b(blk):
     if abs(vq[1] - v10[1]) > 1e-6:
         pts.append(vq)
     blk.track(RAIL, pts, 0.30, layer='B.Cu')
+    # bulk C350: its rail pad down-east to a plane via on the L3 rail island (>= 0.6 mm from T8's lane)
+    c = blk.pad('C350', 1)
+    vc = (round(c.x + 0.675, 3), round(c.y + 0.95, 3))
+    blk.track(RAIL, [c.xy, (c.x, vc[1] - 0.675), vc], 0.30)
+    blk.via(RAIL, vc, power=True)
     return round(g.plen(pts), 3)
 
 
@@ -293,13 +329,17 @@ def draw_pwr_en(blk):
         port = floorplan.cell_port(k, 'PWR_EN')
         net, sv, y = port['net'], START[k], Y_EN[k]
         px = port['x']
-        blk.via(net, sv)
+        if k in (6, 7):                  # PWR_EN_5: the router joins the lane's start on L4 (no via)
+            blk.via(net, sv)
         if k == 6:
             v = (px, port['y'])
             pts = [sv, (sv[0], y + 0.3), (sv[0] + 0.3, y), (px - (y - v[1]), y), v]
         elif k == 5:
-            v = (px, 92.6)
-            pts = [sv, (sv[0], y + 0.3), (sv[0] + 0.3, y), (px - (y - v[1]), y), v]
+            v = (px, 92.45)                             # 0.64 mm from T5's lane
+            s5 = (128.25, 96.85)                        # beside R385 (the router joins it on L1)
+            blk.via(net, s5)
+            pts = [s5, (s5[0] - 0.45, s5[1] - 0.45), (s5[0] - 0.45, y + 0.3), (s5[0] - 0.15, y),
+                   (px - (y - v[1]), y), v]
         elif k == 7:
             v = (px, 92.6)
             pts = [sv, (sv[0], y + 0.3), (sv[0] - 0.3, y), v]
@@ -345,7 +385,9 @@ def build(blk, route=True):
     rep['east'] = la.draw_east(br, pin5=False)
     rep['rail'] = la.draw_rail(br, pin10=False)
     rep['rail_b'] = draw_rail_b(blk)
-    rep['south'] = draw_south(blk)
+    rep['south'] = la.draw_north(br, strap_x=STRAP_B, end_y=END_UP, stitch=False, straps=False)
+    rep['straps'] = draw_straps_b(br)
+    rep['leaf_en'] = draw_leaf_en(blk, br)
     rep['susp_ind'] = draw_susp_b(blk)
     rep['pwr_en'] = draw_pwr_en(blk)
     if route:
